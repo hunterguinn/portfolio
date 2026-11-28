@@ -50,27 +50,23 @@ function formatDate(iso: string) {
 function ArticleFooter({ meta }: { meta: ArticleMeta }) {
   const details = [
     { label: "Author", value: meta.author },
-    { label: "Published", value: <time dateTime={meta.published}>{formatDate(meta.published)}</time> },
     { label: "Last updated", value: <time dateTime={meta.updated}>{formatDate(meta.updated)}</time> },
   ]
   return (
-    <footer className="flex flex-col gap-6 border-t pt-6">
-      <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <footer className="flex flex-col gap-6 border-b pb-6">
+      <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {details.map((detail) => (
-          <div key={detail.label} className="flex flex-col gap-1">
+          <div key={detail.label} className="flex flex-col gap-2">
             <dt className="text-eyebrow text-muted">{detail.label}</dt>
-            <dd className="text-body text-foreground">{detail.value}</dd>
+            <dd className="text-caption text-foreground">{detail.value}</dd>
           </div>
         ))}
       </dl>
-      <div className="flex flex-col gap-2">
-        <p className="text-eyebrow text-muted">Tags</p>
-        <ul className="flex flex-wrap gap-2">
-          {meta.tags.map((tag) => (
-            <li key={tag} className="rounded-full border px-3 py-1 text-caption text-muted">{tag}</li>
-          ))}
-        </ul>
-      </div>
+      <ul className="flex flex-wrap gap-2">
+        {meta.tags.map((tag) => (
+          <li key={tag} className="pill-hover rounded-full border px-3 py-1 text-caption text-muted">{tag}</li>
+        ))}
+      </ul>
     </footer>
   )
 }
@@ -92,13 +88,6 @@ export function ArticleModal({
   const scrollRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const [closing, setClosing] = useState(false)
-  const largerHeadings = new Set([
-    "Building a shared foundation",
-    "Connecting design and code",
-    "Automation needs structure",
-    "Making the approach reproducible",
-    "Choosing the right medium",
-  ])
   const closingRef = useRef(false)
   const exitTimer = useRef<number | undefined>(undefined)
 
@@ -129,7 +118,7 @@ export function ArticleModal({
         className="sheet-panel modal-panel flex max-h-[calc(100dvh-2rem)] flex-col gap-12 outline-none"
       >
         <div className="flex shrink-0 items-start justify-between gap-4">
-          <h2 id={titleId} className="text-display">
+          <h2 id={titleId} className="text-heading font-medium">
             {title}
           </h2>
           <button
@@ -142,11 +131,12 @@ export function ArticleModal({
           </button>
         </div>
         <div ref={scrollRef} className="flex min-h-0 flex-col gap-12 overflow-y-auto overscroll-contain">
+          <ArticleFooter meta={meta} />
           {content.map((section, index) => (
             <section key={`${section.heading ?? "intro"}-${index}`} className="flex flex-col gap-6">
               {section.heading ? (
                 <div className="flex flex-col gap-2">
-                  <h3 className={largerHeadings.has(section.heading) ? "text-body text-strong" : "text-caption text-strong"}>
+                  <h3 className="text-body font-medium text-foreground">
                     {section.heading}
                   </h3>
                   <p className="text-body text-muted">{section.body.split("\n\n")[0]}</p>
@@ -164,7 +154,6 @@ export function ArticleModal({
               {section.blocks?.map((block, blockIndex) => <ArticleBlockView key={blockIndex} block={block} />)}
             </section>
           ))}
-          <ArticleFooter meta={meta} />
         </div>
       </div>
     </div>,
