@@ -112,8 +112,6 @@ export type AiCard = {
   /** Null marks unfinished copy, rendered as a labelled placeholder. */
   body: string | null
   articleTitle: string
-  /** Optional editorial title, independent of the homepage card. */
-  modalTitle?: string
   articleContent: ArticleSection[]
   meta: ArticleMeta
 }
