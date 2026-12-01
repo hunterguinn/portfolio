@@ -134,15 +134,8 @@ export const home = {
         articleTitle: "Leading Figma AI Adoption",
         articleContent: [
           {
-            body: "Since adopting Figma AI, I’ve led learning sessions across our design organization to help designers, researchers, and content strategists connect emerging capabilities to everyday product work.\n\nThe sessions covered the canvas AI agent, AI-assisted prototyping, design-to-code workflows, and plugin creation. I focused on where these capabilities could reduce repetitive work, accelerate exploration, and support product delivery—not simply how to use a new feature.",
-          },
-          {
             heading: "Structuring the learning experience",
-            body: "I structured the sessions around three stages of the product design process: discovery, design, and delivery.\n\nTo support hands-on learning, I created a shared Figma playground with prepared screens where participants could experiment with prompts, compare approaches, and learn alongside one another. This gave people with different levels of experience a low-risk environment to ask questions and develop their own judgment about where AI could be useful.",
-          },
-          {
-            heading: "Exploring AI across the design process",
-            body: "During discovery, I demonstrated how written requirements and our internal design system could provide context for early design concepts.\n\nSimple wireframes helped establish layout direction before moving into higher-fidelity exploration. Existing screens provided a starting point for exploring alternative approaches while retaining familiar components and interaction patterns.\n\nThe purpose was to make ideas concrete sooner, giving designers something to evaluate, question, and refine. Generating an interface was a starting point for discussion, rather than evidence that the underlying problem had been solved.",
+            body: "Since adopting Figma AI, I’ve led learning sessions across our design organization to help designers, researchers, and content strategists connect emerging capabilities to everyday product work.\n\nThe sessions covered the canvas AI agent, AI-assisted prototyping, design-to-code workflows, and plugin creation. I focused on where these capabilities could reduce repetitive work, accelerate exploration, and support product delivery—not simply how to use a new feature.\n\nI structured the sessions around three stages of the product design process: discovery, design, and delivery.\n\nTo support hands-on learning, I created a shared Figma playground with prepared screens where participants could experiment with prompts, compare approaches, and learn alongside one another. This gave people with different levels of experience a low-risk environment to ask questions and develop their own judgment about where AI could be useful.",
           },
           {
             heading: "Building repeatable practices",

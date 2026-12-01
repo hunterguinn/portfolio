@@ -38,6 +38,7 @@
 @theme inline {
   --text-*: initial;
   --font-weight-*: initial;
+  --font-weight-extralight: 200;
   --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -47,7 +48,7 @@
   --text-display--line-height: 1.15;
   --text-display--letter-spacing: normal;
   --text-hero: var(--font-size-hero);
-  --text-hero--font-weight: var(--font-weight-light);
+  --text-hero--font-weight: var(--font-weight-extralight);
   --text-hero--line-height: 1.15;
   --text-hero--letter-spacing: -0.02em;
   --text-heading: var(--font-size-heading);

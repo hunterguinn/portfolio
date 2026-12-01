@@ -44,6 +44,7 @@
 /* One centered reading column; its responsive width creates the horizontal gutters. */
 :root {
   --content-max-width: 46.25rem;
+  --modal-max-width: 43.75rem;
 }
 .page-band[class*="border-t-"] {
   border-top-color: var(--surface);
@@ -646,7 +647,7 @@
   @apply rounded-lg border p-5 text-left md:p-6;
   box-sizing: border-box;
   width: 90%;
-  max-width: var(--content-max-width);
+  max-width: var(--modal-max-width);
   background-color: var(--background);
   color: var(--foreground);
   border-color: var(--border);

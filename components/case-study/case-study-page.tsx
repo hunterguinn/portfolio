@@ -118,7 +118,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           </SectionShell>
         ))}
 
-        <SectionShell id="next-project">
+        <SectionShell id="next-project" className="pb-12 md:pb-14">
           <div data-reveal="" className="flex flex-col gap-4 md:gap-6">
             <SectionEyebrow>Next project</SectionEyebrow>
             {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" /> : null}

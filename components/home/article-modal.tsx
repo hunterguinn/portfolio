@@ -115,7 +115,7 @@ export function ArticleModal({
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
-        className="sheet-panel modal-panel flex max-h-[calc(100dvh-2rem)] flex-col gap-12 outline-none"
+        className="sheet-panel modal-panel flex max-h-[calc(100dvh-2rem)] flex-col gap-8 outline-none"
       >
         <div className="flex shrink-0 items-start justify-between gap-4">
           <h2 id={titleId} className="text-heading font-medium">
@@ -130,7 +130,7 @@ export function ArticleModal({
             <X weight="regular" className="size-4" aria-hidden="true" />
           </button>
         </div>
-        <div ref={scrollRef} className="flex min-h-0 flex-col gap-12 overflow-y-auto overscroll-contain">
+        <div ref={scrollRef} className="flex min-h-0 flex-col gap-8 overflow-y-auto overscroll-contain">
           <ArticleFooter meta={meta} />
           {content.map((section, index) => (
             <section key={`${section.heading ?? "intro"}-${index}`} className="flex flex-col gap-6">
