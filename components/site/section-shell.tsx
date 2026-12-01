@@ -46,21 +46,3 @@ export function SectionHeader({ children }: { children: React.ReactNode }) {
 export function SectionIntro({ children }: { children: React.ReactNode }) {
   return <p className="text-body text-muted">{children}</p>
 }
-
-/** Numbered row: a narrow index column (number or label) beside content that fills the remaining column. */
-export function IndexedRow({
-  index,
-  children,
-  className = "",
-}: {
-  index: React.ReactNode
-  children: React.ReactNode
-  className?: string
-}) {
-  return (
-    <div className={`grid gap-3 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-x-6 ${className}`}>
-      <div className="text-caption text-muted tabular-nums md:pt-1">{index}</div>
-      <div className="flex min-w-0 flex-col gap-6">{children}</div>
-    </div>
-  )
-}

@@ -213,7 +213,7 @@ export type Section = {
 }
 
 /** A major section on the page, grouping one or more source sections as numbered subsections. */
-export type Chapter = {
+type Chapter = {
   name: string
   sections: string[]
 }
@@ -230,7 +230,7 @@ export type CaseStudy = {
   chapters: Chapter[]
 }
 
-export type ProjectIcon = "landmark" | "wallet" | "credit-card" | "store" | "layers" | "briefcase" | "database" | "blocks" | "workflow"
+type ProjectIcon = "landmark" | "wallet" | "credit-card" | "store" | "layers" | "briefcase" | "database" | "blocks" | "workflow"
 
 export type ProjectSummary = {
   slug: CaseStudy["slug"]

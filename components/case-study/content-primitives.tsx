@@ -27,7 +27,6 @@ import { Avatar } from "@/components/site/avatar"
 import { MetricValue } from "@/components/site/project-metrics"
 
 export { Callout } from "@/components/site/callout"
-export { MetricValue } from "@/components/site/project-metrics"
 
 const cardIcons: Record<CardIcon, Icon> = {
   "shield-check": ShieldCheck,

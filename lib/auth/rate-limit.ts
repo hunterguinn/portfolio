@@ -1,7 +1,7 @@
 import "server-only"
 
-export const MAX_ATTEMPTS = 5
-export const WINDOW_SECONDS = 15 * 60
+const MAX_ATTEMPTS = 5
+const WINDOW_SECONDS = 15 * 60
 
 type AttemptResult = { allowed: boolean; retryAfterSeconds: number }
 
