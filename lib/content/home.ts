@@ -5,7 +5,7 @@ import type { AiCard, ProjectSummary, StackTool, Testimonial } from "./types"
 
 export const home = {
   headline:
-    "I design financial experiences by connecting customer needs, business priorities, and technical realities, turning complex requirements into interfaces that are easier to use and build.",
+    "I design digital experiences that simplify complexity, challenge assumptions, and make meaningful improvements to the way people interact with products and services.",
   greeting: "Hey, I'm Hunter 👋",
   current: {
     role: "Vice President, Product Designer",
