@@ -96,7 +96,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
           return (
             <li
               key={step.step}
-              className={`card-hover min-w-0 flex flex-col gap-3 rounded-lg border p-4 md:p-5 transition-[opacity,background-color,border-color] duration-300 motion-reduce:transition-none ${
+              className={`card-hover min-w-0 flex flex-col gap-3 rounded-lg border p-4 md:p-5 ${
                 inactive ? "opacity-60" : "opacity-100"
               }`}
             >

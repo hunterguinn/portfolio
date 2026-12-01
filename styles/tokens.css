@@ -131,8 +131,9 @@
   --motion-stagger: 120ms;
   --motion-stagger-cap: 360ms;
   --motion-trigger-offset: 48px;
-  --motion-card: 300ms;
-  --motion-card-lift-duration: 340ms;
+  --motion-hover-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --motion-card: 500ms;
+  --motion-card-lift-duration: 600ms;
   --motion-card-lift: -0.25rem;
   --motion-cover-hover: 600ms;
   --motion-cover-hover-scale: 1.035;

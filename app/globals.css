@@ -70,23 +70,21 @@
 .card-surface {
   @apply border border-border;
   background-color: color-mix(in srgb, var(--surface) 70%, var(--background));
-  transition:
-    background-color var(--motion-card) var(--motion-ease),
-    border-color var(--motion-card) var(--motion-ease);
 }
-/* Cards lift on hover; pills keep their restrained color-only feedback. */
+/* Cards lift on hover; pills keep their restrained color-only feedback. Every hover shares one curve. */
 .card-surface,
 .card-static,
 .card-hover {
   transition:
-    background-color var(--motion-card) var(--motion-ease),
-    border-color var(--motion-card) var(--motion-ease),
-    transform var(--motion-card-lift-duration) var(--motion-ease);
+    background-color var(--motion-card) var(--motion-hover-ease),
+    border-color var(--motion-card) var(--motion-hover-ease),
+    opacity var(--motion-card) var(--motion-hover-ease),
+    transform var(--motion-card-lift-duration) var(--motion-hover-ease);
 }
 .pill-hover {
   transition:
-    background-color var(--motion-card) var(--motion-ease),
-    border-color var(--motion-card) var(--motion-ease);
+    background-color var(--motion-card) var(--motion-hover-ease),
+    border-color var(--motion-card) var(--motion-hover-ease);
 }
 .light .avatar-initials {
   background-color: var(--background);
@@ -179,7 +177,7 @@
 
 /* Caret circle: persistent on touch and small screens; on hover-capable desktops it pops up from below the clipped image. */
 .project-preview-caret {
-  transition: transform var(--motion-card) var(--motion-ease);
+  transition: transform var(--motion-card) var(--motion-hover-ease);
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
   .project-preview-caret {
@@ -314,6 +312,25 @@
 }
 
 /*
+ * Cards that also reveal on scroll must keep their hover transitions: [data-reveal] and the
+ * instant rule above would otherwise replace them, making hover snap instead of ease.
+ */
+[data-reveal]:is(.card-surface, .card-static, .card-hover) {
+  transition:
+    opacity var(--motion-reveal) var(--motion-ease) var(--reveal-delay, 0ms),
+    translate var(--motion-reveal) var(--motion-ease) var(--reveal-delay, 0ms),
+    background-color var(--motion-card) var(--motion-hover-ease),
+    border-color var(--motion-card) var(--motion-hover-ease),
+    transform var(--motion-card-lift-duration) var(--motion-hover-ease);
+}
+[data-reveal][data-instant]:is(.card-surface, .card-static, .card-hover) {
+  transition:
+    background-color var(--motion-card) var(--motion-hover-ease),
+    border-color var(--motion-card) var(--motion-hover-ease),
+    transform var(--motion-card-lift-duration) var(--motion-hover-ease);
+}
+
+/*
  * Page introduction: a choreographed sequence that starts on first render. Groups enter 110ms apart
  * over 1,100ms each, so a five-step intro settles in about 1.5s. Persistent controls are not part of it.
  */
@@ -370,7 +387,9 @@
   .card-surface,
   .card-static,
   .card-hover,
-  .pill-hover {
+  .pill-hover,
+  [data-reveal]:is(.card-surface, .card-static, .card-hover),
+  [data-reveal][data-instant]:is(.card-surface, .card-static, .card-hover) {
     transition:
       background-color var(--motion-card) ease,
       border-color var(--motion-card) ease;
