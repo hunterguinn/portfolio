@@ -150,31 +150,9 @@ export const merrill: CaseStudy = {
         },
         {
           type: "p",
-          text: "However, if a client's external account holds *ineligible* assets, such as cryptocurrency or proprietary funds, then clients with over 50 securities were *forced* to make a partial transfer. I created tailored experiences for both (Figure 4.0, 4.1).",
+          text: "However, if a client's external account holds *ineligible* assets, such as cryptocurrency or proprietary funds, then clients with over 50 securities were *forced* to make a partial transfer. I created tailored experiences for both.",
         },
         { type: "selection-limit", figure: {}, limit: 50 },
-        {
-          type: "figure",
-          figure: {
-            reveal: true,
-            slots: [
-              {
-                kind: "image",
-                alt: "Full transfer screen where the entire external account moves to Merrill with no individual asset selection",
-                placeholder: "Merrill · Full Transfer – No Asset Selection",
-                aspect: "9 / 16",
-                label: "Figure 4.0 · Full Transfer – No Asset Selection",
-              },
-              {
-                kind: "image",
-                alt: "Partial transfer screen with an asset counter limiting selection to 50 securities",
-                placeholder: "Merrill · Partial Transfer – Limited Asset Selection",
-                aspect: "9 / 16",
-                label: "Figure 4.0 · Partial Transfer – Limited Asset Selection",
-              },
-            ],
-          },
-        },
         {
           type: "cards",
           cards: [
@@ -190,12 +168,11 @@ export const merrill: CaseStudy = {
               tone: "solution",
               body: "An asset counter made the selection limit visible, while contextual messaging explained when clients needed to change their selections and why.",
             },
-            // Temporary duplicate: replace with new copy.
             {
-              title: "Two Paths",
-              icon: "split",
+              title: "Tailored Asset Selection",
+              icon: "list-checks",
               tone: "solution",
-              body: "An asset counter made the selection limit visible, while contextual messaging explained when clients needed to change their selections and why.",
+              body: "Choosing a full transfer would take clients right to the last screen, while a partial transfer would allow clients to choose up to 50 securities.",
             },
           ],
         },
@@ -226,6 +203,10 @@ export const merrill: CaseStudy = {
           text: "One way was to sync-up the checkbox and amount input (Figure 5.0). Selecting a security would update the textbox, and changing the textbox would update its selection. However, this approach introduced accessibility and dev implementation concern.",
         },
         {
+          type: "p",
+          text: 'The second way was *removing* the checkbox entirely, which many clients were already doing in the mobile test. We could lean into this mental model – just use the amount field to determine which assets to transfer or not. Clients would enter the amount to transfer or enter "0" to exclude a security.',
+        },
+        {
           type: "transfer-demo",
           figure: { number: "Figure 5.0" },
           mode: "synchronized",
@@ -237,10 +218,6 @@ export const merrill: CaseStudy = {
             amountReselects: "entering an amount greater than $0 reselects a deselected asset",
             reselectRequiresAmount: "reselecting an asset requires users to enter a new amount",
           },
-        },
-        {
-          type: "p",
-          text: 'The second way was *removing* the checkbox entirely, which many clients were already doing in the mobile test. We could lean into this mental model – just use the amount field to determine which assets to transfer or not. Clients would enter the amount to transfer or enter "0" to exclude a security.',
         },
         {
           type: "transfer-demo",

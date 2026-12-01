@@ -61,7 +61,7 @@ export function SelectionLimit({ limit }: { limit: number }) {
             return (
               <label
                 key={value}
-                className={`flex min-h-11 items-center gap-3 rounded-md border p-4 transition-colors ${
+                className={`flex min-h-11 items-center gap-3 rounded-sm border p-4 transition-colors ${
                   disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
                 } ${transfer === value ? "border-foreground bg-surface" : "border-border"}`}
               >

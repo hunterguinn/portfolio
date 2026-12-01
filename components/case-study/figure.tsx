@@ -12,7 +12,7 @@ function CaptionContent({ number, caption, kind }: { number?: string; caption?: 
   return (
     <>
       {number ? <span className="shrink-0 text-eyebrow text-muted">{number}</span> : null}
-      <span title={caption} className="pill-hover shrink-0 rounded-full border px-2 py-1 text-caption font-sans uppercase text-muted">
+      <span title={caption} className="pill-hover shrink-0 rounded-full border px-2 py-1 text-caption font-mono uppercase text-muted">
         {label}
       </span>
     </>

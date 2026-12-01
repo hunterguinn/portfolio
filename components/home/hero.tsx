@@ -46,7 +46,7 @@ export function Hero() {
         <Link
           href="#work"
           aria-label="Continue to selected work"
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          className="absolute bottom-2 left-1/2 -translate-x-1/2 flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         >
           <CaretDown weight="regular" className="size-5" aria-hidden="true" />
         </Link>

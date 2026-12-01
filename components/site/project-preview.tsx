@@ -13,7 +13,7 @@ export function ProjectPreview({
   titleId?: string
 }) {
   return (
-    <div className="flex w-full min-w-0 flex-col gap-6">
+    <div className="flex w-full min-w-0 flex-col gap-8">
       <Link
         href={project.href}
         aria-label={`View project: ${project.title}`}
@@ -43,18 +43,17 @@ export function ProjectPreview({
           {project.title}
         </h3>
         <p className="text-body text-muted">{project.description}</p>
+        <dl className="hidden grid-cols-2 gap-3 md:grid">
+          {project.metrics.map((metric) => (
+            <div key={metric.label} className="card-static flex flex-col gap-1 rounded-lg border p-5">
+              <dt className="text-heading tabular-nums">
+                <MetricValue metric={metric} animate />
+              </dt>
+              <dd className="text-caption text-muted">{metric.label}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-
-      <dl className="hidden grid-cols-2 gap-3 md:grid">
-        {project.metrics.map((metric) => (
-          <div key={metric.label} className="card-static flex flex-col gap-1 rounded-lg border p-5">
-            <dt className="text-heading tabular-nums">
-              <MetricValue metric={metric} />
-            </dt>
-            <dd className="text-caption text-muted">{metric.label}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
   )
 }

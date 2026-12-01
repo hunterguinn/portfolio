@@ -195,7 +195,7 @@ export const home = {
       },
       {
         body: "Exploring how shared tokens, reusable components, and AI-assisted tooling can connect design decisions with implementation.",
-        articleTitle: "Connecting design systems to code with AI",
+        articleTitle: "Building scalable products",
         articleContent: [
           {
             heading: "Start with what repeats",
