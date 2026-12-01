@@ -1,7 +1,6 @@
 import { Quotes } from "@phosphor-icons/react/dist/ssr/Quotes"
 import { home } from "@/lib/content/home"
 import { SectionHeader, SectionShell, SectionTitle } from "@/components/site/section-shell"
-import { Avatar } from "@/components/site/avatar"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 
 export function TestimonialsSection() {
@@ -20,12 +19,11 @@ export function TestimonialsSection() {
               <span className="inline-flex size-8 items-center justify-center self-start rounded-md bg-surface text-muted transition-colors duration-200 group-hover:text-foreground">
                 <Quotes weight="regular" className="size-4" aria-hidden="true" />
               </span>
-              <figure className="flex flex-col gap-3">
+              <figure className="flex flex-col gap-6">
                 <blockquote>
                   <p className="text-body font-medium text-muted transition-colors duration-200">{`“${item.quote}”`}</p>
                 </blockquote>
                 <figcaption className="flex items-center gap-3">
-                  <Avatar name={item.name} size={36} />
                   <span className="flex flex-col gap-0">
                     <span className="text-body font-normal">{item.name}</span>
                     <span className="text-caption font-sans font-normal normal-case text-muted">{item.role}</span>

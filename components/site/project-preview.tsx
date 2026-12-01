@@ -24,12 +24,9 @@ export function ProjectPreview({
           src={project.cover.src}
           alt={project.cover.alt}
           fill
-          sizes="(min-width: 48rem) 740px, 90vw"
+          sizes="(min-width: 48rem) 700px, 90vw"
           className="project-preview-image object-cover"
         />
-        <span className="absolute bottom-4 left-4 tag-pill rounded-full border bg-background/60 px-3 py-1 text-caption text-muted transition-colors group-hover:text-foreground group-focus-visible:text-foreground">
-          {project.category}
-        </span>
         <span
           className="project-preview-caret absolute bottom-4 right-4 flex size-10 items-center justify-center rounded-full bg-background/60"
           aria-hidden="true"
@@ -39,9 +36,14 @@ export function ProjectPreview({
       </Link>
 
       <div className="flex flex-col gap-3">
-        <h3 id={titleId} className="text-display">
-          {project.title}
-        </h3>
+        <div className="flex min-w-0 flex-col items-start gap-1 md:flex-row md:items-center md:justify-between md:gap-6">
+          <h3 id={titleId} className="min-w-0 text-display [overflow-wrap:anywhere]">
+            {project.title}
+          </h3>
+          <span className="tag-pill pill-hover shrink-0 rounded-full border px-3 py-1 text-caption text-muted">
+            {project.category}
+          </span>
+        </div>
         <p className="text-body text-muted">{project.description}</p>
         <dl className="mt-1 hidden grid-cols-2 gap-3 md:grid">
           {project.metrics.map((metric) => (

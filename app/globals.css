@@ -43,7 +43,7 @@
 
 /* One centered reading column; its responsive width creates the horizontal gutters. */
 :root {
-  --content-max-width: 46.25rem;
+  --content-max-width: 700px;
   --modal-max-width: 43.75rem;
 }
 .page-band[class*="border-t-"] {
