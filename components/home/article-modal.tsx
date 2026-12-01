@@ -64,7 +64,7 @@ function ArticleFooter({ meta }: { meta: ArticleMeta }) {
       </dl>
       <ul className="flex flex-wrap gap-2">
         {meta.tags.map((tag) => (
-          <li key={tag} className="pill-hover rounded-full border px-3 py-1 text-caption text-muted">{tag}</li>
+          <li key={tag} className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-muted">{tag}</li>
         ))}
       </ul>
     </footer>

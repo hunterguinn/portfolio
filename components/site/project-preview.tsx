@@ -27,7 +27,7 @@ export function ProjectPreview({
           sizes="(min-width: 48rem) 740px, 90vw"
           className="project-preview-image object-cover"
         />
-        <span className="absolute bottom-4 left-4 rounded-full border bg-background/60 px-3 py-1 text-caption text-muted transition-colors group-hover:text-foreground group-focus-visible:text-foreground">
+        <span className="absolute bottom-4 left-4 tag-pill rounded-full border bg-background/60 px-3 py-1 text-caption text-muted transition-colors group-hover:text-foreground group-focus-visible:text-foreground">
           {project.category}
         </span>
         <span

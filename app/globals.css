@@ -630,3 +630,11 @@
   border-radius: var(--radius-full);
   background: var(--surface);
 }
+
+/* Shared tag height, including labels positioned over project covers. */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  height: calc(1lh + var(--spacing) * 2 + 2px);
+  white-space: nowrap;
+}
