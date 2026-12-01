@@ -1,6 +1,7 @@
 import type { Metric } from "@/lib/content/types"
+import { CountUp, parseMetric } from "@/components/site/count-up"
 
-export function MetricValue({ metric }: { metric: Metric }) {
+export function MetricValue({ metric, animate = false }: { metric: Metric; animate?: boolean }) {
   if (metric.value === null) {
     return (
       <span className="text-heading text-muted/50">
@@ -11,8 +12,13 @@ export function MetricValue({ metric }: { metric: Metric }) {
   }
   if (metric.counter) {
     const { prefix = "", suffix = "", decimals = 0, to } = metric.counter
+    if (animate) {
+      return <CountUp to={to} prefix={prefix} suffix={suffix} decimals={decimals} className="text-heading tabular-nums" />
+    }
     return <span className="text-heading tabular-nums">{`${prefix}${to.toFixed(decimals)}${suffix}`}</span>
   }
+  const parsed = animate ? parseMetric(metric.value) : null
+  if (parsed) return <CountUp {...parsed} className="text-heading tabular-nums" />
   return <span className="text-heading tabular-nums">{metric.value}</span>
 }
 

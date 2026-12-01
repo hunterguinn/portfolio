@@ -31,8 +31,8 @@
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
+  outline: 0.125rem solid var(--blue);
+  outline-offset: 0.1875rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -43,7 +43,8 @@
 
 /* One centered reading column; its responsive width creates the horizontal gutters. */
 :root {
-  --content-max-width: 740px;
+  --content-max-width: 46.25rem;
+  --modal-max-width: 43.75rem;
 }
 .page-band[class*="border-t-"] {
   border-top-color: var(--surface);
@@ -53,7 +54,6 @@
   width: 90%;
   max-width: var(--content-max-width);
   margin-inline: auto;
-  padding: 0;
 }
 
 /* Apple-style continuous corners (squircles), where the browser supports them. */
@@ -70,23 +70,21 @@
 .card-surface {
   @apply border border-border;
   background-color: color-mix(in srgb, var(--surface) 70%, var(--background));
-  transition:
-    background-color var(--motion-card) var(--motion-ease),
-    border-color var(--motion-card) var(--motion-ease);
 }
-/* Cards lift on hover; pills keep their restrained color-only feedback. */
+/* Cards lift on hover; pills keep their restrained color-only feedback. Every hover shares one curve. */
 .card-surface,
 .card-static,
 .card-hover {
   transition:
-    background-color var(--motion-card) var(--motion-ease),
-    border-color var(--motion-card) var(--motion-ease),
-    transform var(--motion-card-lift-duration) var(--motion-ease);
+    background-color var(--motion-card) var(--motion-hover-ease),
+    border-color var(--motion-card) var(--motion-hover-ease),
+    opacity var(--motion-card) var(--motion-hover-ease),
+    transform var(--motion-card-lift-duration) var(--motion-hover-ease);
 }
 .pill-hover {
   transition:
-    background-color var(--motion-card) var(--motion-ease),
-    border-color var(--motion-card) var(--motion-ease);
+    background-color var(--motion-card) var(--motion-hover-ease),
+    border-color var(--motion-card) var(--motion-hover-ease);
 }
 .light .avatar-initials {
   background-color: var(--background);
@@ -157,51 +155,42 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 9999px;
+  border-radius: 62.5rem;
   padding: 0.75rem 1.5rem;
   font-weight: 500;
 }
 
-/* Tints the project background image so the info text keeps contrast in both themes. */
-.project-preview-scrim {
-  background-color: color-mix(in srgb, var(--overlay-black) 50%, transparent);
-}
-.light .project-preview-scrim {
-  background-color: color-mix(in srgb, var(--overlay-white) 80%, transparent);
-}
-
-/* Fit the individual uploads without offsets or stretching; the stage supplies padding. */
-.project-preview-mockups > img {
-  max-height: 100%;
-  max-width: calc((100% - var(--spacing) * 4) / 2);
-}
-.project-preview-mockups[data-layout="terminals"] > img:first-child {
-  max-width: calc((100% - var(--spacing) * 4) * 2 / 3);
-}
-.project-preview-mockups[data-layout="terminals"] > img:last-child {
-  max-width: calc((100% - var(--spacing) * 4) / 3);
-}
-.project-preview-mockups[data-layout="browser"] {
-  align-items: flex-end;
-  transform-origin: center bottom;
-}
-.project-preview-mockups[data-layout="browser"] > img {
-  max-width: 100%;
-  object-position: center bottom;
-}
-
-/* Zoom only the mockups, leaving their background, captions, and layout still. */
+/* Zoom only the cover image; the card frame, caption, and layout stay still. */
 @media (prefers-reduced-motion: no-preference) {
-  .project-preview-mockups {
+  .project-preview-image {
     transition: transform var(--motion-cover-hover) var(--motion-ease);
   }
-  .project-preview:focus-visible .project-preview-mockups {
+  .project-preview:focus-visible .project-preview-image {
     transform: scale(var(--motion-cover-hover-scale));
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-preview:hover .project-preview-mockups {
+  .project-preview:hover .project-preview-image {
     transform: scale(var(--motion-cover-hover-scale));
+  }
+}
+
+/* Caret circle: persistent on touch and small screens; on hover-capable desktops it pops up from below the clipped image. */
+.project-preview-caret {
+  transition: transform var(--motion-card) var(--motion-hover-ease);
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+  .project-preview-caret {
+    transform: translateY(calc(100% + var(--spacing) * 4));
+  }
+  .project-preview:hover .project-preview-caret,
+  .project-preview:focus-visible .project-preview-caret {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-preview-caret {
+    transition: none;
   }
 }
 
@@ -277,8 +266,8 @@
 /*
  * In-view reveal. MotionReveal marks off-screen [data-reveal] units as [data-pending]; removing it
  * plays the reveal once. Content is never hidden without JS or when already on screen.
- * data-reveal=""      → text and cards: fade + 24px rise over 900ms
- * data-reveal="media" → figures and covers: fade + 32px rise over 1,200ms; inner .media-settle
+ * data-reveal=""      → text and cards: fade + 1.5rem rise over 900ms
+ * data-reveal="media" → figures and covers: fade + 2rem rise over 1,200ms; inner .media-settle
  *                       layers ease from 1.05 to 1 in step, and the caption follows 240ms later
  * data-reveal="fade"  → small labels: opacity only
  * Hover lifts on clickable cards use `transform`, separate from this `translate`, so they compose.
@@ -323,6 +312,25 @@
 }
 
 /*
+ * Cards that also reveal on scroll must keep their hover transitions: [data-reveal] and the
+ * instant rule above would otherwise replace them, making hover snap instead of ease.
+ */
+[data-reveal]:is(.card-surface, .card-static, .card-hover) {
+  transition:
+    opacity var(--motion-reveal) var(--motion-ease) var(--reveal-delay, 0ms),
+    translate var(--motion-reveal) var(--motion-ease) var(--reveal-delay, 0ms),
+    background-color var(--motion-card) var(--motion-hover-ease),
+    border-color var(--motion-card) var(--motion-hover-ease),
+    transform var(--motion-card-lift-duration) var(--motion-hover-ease);
+}
+[data-reveal][data-instant]:is(.card-surface, .card-static, .card-hover) {
+  transition:
+    background-color var(--motion-card) var(--motion-hover-ease),
+    border-color var(--motion-card) var(--motion-hover-ease),
+    transform var(--motion-card-lift-duration) var(--motion-hover-ease);
+}
+
+/*
  * Page introduction: a choreographed sequence that starts on first render. Groups enter 110ms apart
  * over 1,100ms each, so a five-step intro settles in about 1.5s. Persistent controls are not part of it.
  */
@@ -357,7 +365,7 @@
   --intro-step: 4;
 }
 
-/* Link arrows travel 4px in their direction over 250ms. */
+/* Link arrows travel 0.25rem in their direction over 250ms. */
 .arrow-nudge,
 .arrow-nudge-diagonal {
   transition: translate var(--motion-arrow) var(--motion-ease);
@@ -379,7 +387,9 @@
   .card-surface,
   .card-static,
   .card-hover,
-  .pill-hover {
+  .pill-hover,
+  [data-reveal]:is(.card-surface, .card-static, .card-hover),
+  [data-reveal][data-instant]:is(.card-surface, .card-static, .card-hover) {
     transition:
       background-color var(--motion-card) ease,
       border-color var(--motion-card) ease;
@@ -426,7 +436,7 @@
   background-color: var(--foreground);
   box-shadow: 0 0 0.5rem color-mix(in srgb, var(--foreground) 70%, transparent);
 }
-/* Same 6px dot as the section eyebrows, in green with a static soft glow. */
+/* Same 0.375rem dot as the section eyebrows, in green with a static soft glow. */
 .profile-availability-dot {
   background-color: var(--green);
   box-shadow: 0 0 0.5rem color-mix(in srgb, var(--green) 60%, transparent);
@@ -434,7 +444,7 @@
 
 /* Copy-email confirmation flips vertically without changing the button's footprint. */
 .copy-email-button {
-  perspective: 600px;
+  perspective: 37.5rem;
 }
 .copy-email-flip {
   display: grid;
@@ -506,8 +516,8 @@
   left: 0;
   display: grid;
   place-items: center;
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   overflow: hidden;
   border-radius: var(--radius-full);
   background: var(--overlay-white);
@@ -538,7 +548,7 @@
   gap: calc(var(--spacing) * 2);
   white-space: nowrap;
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateY(0.25rem);
   transition: opacity 160ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .cursor-pill-arrow {
@@ -568,16 +578,16 @@
     transform: translateX(0);
   }
   20% {
-    transform: translateX(-6px);
+    transform: translateX(-0.375rem);
   }
   40% {
-    transform: translateX(6px);
+    transform: translateX(0.375rem);
   }
   60% {
-    transform: translateX(-4px);
+    transform: translateX(-0.25rem);
   }
   80% {
-    transform: translateX(4px);
+    transform: translateX(0.25rem);
   }
 }
 .gate-shake {
@@ -653,10 +663,10 @@
 
 /* Shared modal appearance; colors come from the active site theme. */
 .modal-panel {
-  @apply rounded-lg border p-6 text-left;
+  @apply rounded-lg border p-5 text-left md:p-6;
   box-sizing: border-box;
   width: 90%;
-  max-width: var(--content-max-width);
+  max-width: var(--modal-max-width);
   background-color: var(--background);
   color: var(--foreground);
   border-color: var(--border);
@@ -697,7 +707,7 @@
   background-color: color-mix(in srgb, var(--muted) 25%, transparent);
 }
 
-/* Native range semantics with one shared 16px thumb geometry for ticks and labels. */
+/* Native range semantics with one shared 1rem thumb geometry for ticks and labels. */
 .transfer-range {
   appearance: none;
   height: calc(var(--spacing) * 6);
@@ -716,7 +726,7 @@
   width: calc(var(--spacing) * 4);
   height: calc(var(--spacing) * 4);
   margin-top: calc(var(--spacing) * -1.5);
-  border: 2px solid var(--foreground);
+  border: 0.125rem solid var(--foreground);
   border-radius: var(--radius-full);
   background: var(--surface);
 }
@@ -729,7 +739,7 @@
   box-sizing: border-box;
   width: calc(var(--spacing) * 4);
   height: calc(var(--spacing) * 4);
-  border: 2px solid var(--foreground);
+  border: 0.125rem solid var(--foreground);
   border-radius: var(--radius-full);
   background: var(--surface);
 }
