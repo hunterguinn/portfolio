@@ -1,8 +1,8 @@
 import "server-only"
 import { cookies } from "next/headers"
 
-export const SESSION_COOKIE = "__Host-project-access"
-export const SESSION_TTL_SECONDS = 8 * 60 * 60
+const SESSION_COOKIE = "__Host-project-access"
+const SESSION_TTL_SECONDS = 8 * 60 * 60
 
 const VERSION = "v1"
 const encoder = new TextEncoder()
@@ -24,7 +24,7 @@ function toBase64Url(bytes: ArrayBuffer) {
   return Buffer.from(bytes).toString("base64url")
 }
 
-export async function createSessionToken(now = Date.now()) {
+async function createSessionToken(now = Date.now()) {
   const secret = sessionSecret()
   if (!secret) throw new Error("PROJECT_SESSION_SECRET must be set to at least 32 characters.")
   const expiresAt = Math.floor(now / 1000) + SESSION_TTL_SECONDS
@@ -33,7 +33,7 @@ export async function createSessionToken(now = Date.now()) {
   return `${payload}.${toBase64Url(signature)}`
 }
 
-export async function verifySessionToken(token: string | undefined, now = Date.now()) {
+async function verifySessionToken(token: string | undefined, now = Date.now()) {
   const secret = sessionSecret()
   if (!secret || !token) return false
 

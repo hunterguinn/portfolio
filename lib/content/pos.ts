@@ -1,19 +1,5 @@
 import type { CaseStudy } from "./types"
 
-export const orderScreen = {
-  actions: ["Customer", "+Charge", "+Custom"],
-  items: [
-    { qty: 1, name: "Custom Pizza - Large", detail: "Red sauce, mozzarella, pepperoni (double)", price: "$28.00" },
-    { qty: 2, name: "House Salad", detail: "Grilled chicken, hot honey", price: "$32.00" },
-    { qty: 1, name: "Garlic Knots", price: "$12.00" },
-  ],
-  totals: [
-    { label: "Tax Exempt", value: "$4.00" },
-    { label: "Subtotal", value: "$72.00" },
-  ],
-  buttons: ["PAYMENT", "ADD ITEM"],
-}
-
 export const pos: CaseStudy = {
   slug: "pos",
   eyebrow: "Case Study / 2026",

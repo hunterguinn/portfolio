@@ -1,4 +1,4 @@
-export const PROTECTED_PROJECT_PATHS = ["/merrill", "/pos", "/unified"] as const
+const PROTECTED_PROJECT_PATHS = ["/merrill", "/pos", "/unified"] as const
 
 export type ProtectedProjectPath = (typeof PROTECTED_PROJECT_PATHS)[number]
 
