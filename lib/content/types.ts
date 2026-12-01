@@ -239,6 +239,7 @@ export type ProjectSummary = {
   href: string
   title: string
   category: string
+  year: string
   description: string
   team: string[]
   metrics: Metric[]

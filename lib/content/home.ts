@@ -32,6 +32,7 @@ export const home = {
         href: "/merrill",
         title: "Merrill Edge Asset Transfer",
         category: "Native app",
+        year: "2027",
         description:
           "I helped redesign how clients move investments into Merrill, simplifying external account connections, asset selection, and complex transfer requirements into a more manageable digital experience.",
         team: ["Product Design (Lead) • Digital Product • Investment Operations • Engineers • API Tech Team"],
@@ -67,6 +68,7 @@ export const home = {
         href: "/pos",
         title: "Point-of-Sale Software",
         category: "Responsive web",
+        year: "2026",
         description:
           "Following a vendor exit, I helped bring a critical point-of-sale platform in-house, establishing reusable design patterns across payment devices while supporting business continuity for merchants.",
         team: ["Product Design (Lead) • Merchant Services • Product Management • Engineers • Platform Architecture"],
@@ -102,6 +104,7 @@ export const home = {
         href: "/unified",
         title: "Unified Client Application",
         category: "Responsive web",
+        year: "2025",
         description:
           "I helped consolidate applications for business checking, credit cards, and payment services into a single experience, balancing simpler onboarding with complex eligibility, risk, and compliance requirements.",
         team: ["Product Design (Lead) · Product Management · Small Business CXO · Risk & KYC • Sales"],

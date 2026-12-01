@@ -204,6 +204,25 @@
   }
 }
 
+/* Caret circle: persistent on touch and small screens; on hover-capable desktops it pops up from below the clipped image. */
+.project-preview-caret {
+  transition: transform var(--motion-card) var(--motion-ease);
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+  .project-preview-caret {
+    transform: translateY(calc(100% + var(--spacing) * 5));
+  }
+  .project-preview:hover .project-preview-caret,
+  .project-preview:focus-visible .project-preview-caret {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-preview-caret {
+    transition: none;
+  }
+}
+
 /* Arrow circle: a down caret cycles like a small lottery-machine reel on hover. */
 .arrow-flip-wrap {
   position: relative;
