@@ -52,20 +52,20 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
         data-cursor="Read more"
         className="card-hover group flex min-w-0 w-full flex-col justify-between gap-7 rounded-lg border p-5 text-left md:p-6"
       >
-        <span className="flex flex-col gap-3 md:gap-7">
-          <span className="inline-flex size-8 items-center justify-center self-start rounded-md bg-blue/16 text-blue">
-            <Icon weight="regular" className="size-4" aria-hidden="true" />
-          </span>
-          <span className="text-body font-medium">{card.articleTitle}</span>
+        <span className="inline-flex size-8 items-center justify-center self-start rounded-md bg-surface text-muted transition-colors duration-200 group-hover:text-foreground group-focus-visible:text-foreground">
+          <Icon weight="regular" className="size-4" aria-hidden="true" />
         </span>
-        <span className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 text-caption">
-          <span className="inline-flex items-center gap-2 whitespace-nowrap text-muted">
-            <Clock weight="regular" className="size-4 shrink-0" aria-hidden="true" />
-            {readMinutes(card)} min read
-          </span>
-          <span className="inline-flex items-center gap-2 whitespace-nowrap text-foreground">
-            Read more
-            <ArrowRight weight="regular" className="arrow-nudge size-3.5" aria-hidden="true" />
+        <span className="flex w-full flex-col gap-3">
+          <span className="text-body font-medium">{card.articleTitle}</span>
+          <span className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 text-caption">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap text-muted">
+              <Clock weight="regular" className="size-4 shrink-0" aria-hidden="true" />
+              {readMinutes(card)} min read
+            </span>
+            <span className="inline-flex items-center gap-2 whitespace-nowrap text-foreground">
+              Read more
+              <ArrowRight weight="regular" className="arrow-nudge size-3.5" aria-hidden="true" />
+            </span>
           </span>
         </span>
       </button>
