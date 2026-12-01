@@ -6,19 +6,6 @@ import { OrderScreen } from "@/components/figures/order-screen"
 
 export type FigureKind = "image" | "video" | "visual" | "prototype" | "media"
 
-/** One caption treatment for grouped visuals and individually numbered media slots. */
-function CaptionContent({ number, caption, kind }: { number?: string; caption?: string; kind: FigureKind }) {
-  const label = kind === "visual" ? "Interactive" : kind
-  return (
-    <>
-      {number ? <span className="shrink-0 text-eyebrow text-muted">{number}</span> : null}
-      <span title={caption} className="pill-hover shrink-0 rounded-full border px-2 py-1 text-caption font-mono uppercase text-muted">
-        {label}
-      </span>
-    </>
-  )
-}
-
 /** Frame shared by image, video, and coded figures, with a figcaption below. */
 export function FigureFrame({
   meta,
@@ -34,14 +21,13 @@ export function FigureFrame({
   children: React.ReactNode
 }) {
   const captionText = meta.caption ?? meta.title
-  const showCaption = meta.number || captionText || !hasSlotLabels
+  const showCaption = showCaptionText && captionText
 
   return (
     <figure data-reveal="media" className="flex flex-col gap-4">
       {children}
       {showCaption ? (
         <figcaption className="flex flex-wrap items-center justify-end gap-2">
-          <CaptionContent number={meta.number} caption={captionText} kind={kind} />
           {showCaptionText && captionText ? <p className="w-full text-caption text-muted">{captionText}</p> : null}
         </figcaption>
       ) : null}
@@ -117,15 +103,7 @@ export function Figure({ figure }: { figure: FigureData }) {
       {figure.slots.map((slot) => (
         <div key={slot.placeholder} className="flex w-full flex-col gap-3">
           <MediaSlot slot={slot} />
-          {slot.label ? (
-            <div className="flex flex-wrap items-center justify-end gap-2">
-              <CaptionContent
-                kind={slot.fallback ? "visual" : slot.kind}
-                number={slot.label.match(/^(Figure\s+\d+(?:\.\d+)*)/i)?.[1]}
-                caption={slot.label.replace(/^Figure\s+\d+(?:\.\d+)*\s*[·–—:-]?\s*/i, "") || (slot.fallback ? "visual" : slot.kind)}
-              />
-            </div>
-          ) : null}
+
         </div>
       ))}
     </div>

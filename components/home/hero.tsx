@@ -6,7 +6,7 @@ import { site } from "@/lib/content/site"
 export function Hero() {
   return (
     <section id="intro" aria-labelledby="intro-title" className="page-band">
-      <div className="page-container relative flex h-[min(100svh,62.5rem)] flex-col justify-center">
+      <div className="page-container relative flex h-[min(100svh,800px)] max-h-[800px] pb-6 flex-col justify-center">
         <div className="grid w-full gap-10 md:grid-cols-[minmax(0,1fr)_9.375rem] md:gap-20">
           <div className="flex min-w-0 flex-col gap-12">
             <div className="flex flex-col gap-4">

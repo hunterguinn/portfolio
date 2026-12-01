@@ -63,7 +63,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         <SectionShell
           id="overview"
           bordered={false}
-          className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-center pb-24 lg:h-[min(100svh,62.5rem)] lg:max-h-[62.5rem] lg:min-h-0 lg:pb-0"
+          className="relative flex h-[min(calc(100svh-3.5rem),800px)] max-h-[800px] flex-col justify-center pb-6 lg:h-[min(100svh,800px)]"
         >
           <div className="flex flex-col gap-4 md:gap-6">
             <p data-intro="fade" className="text-eyebrow text-muted">
@@ -79,7 +79,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           <dl
             data-intro=""
             data-intro-step="3"
-            className={`grid gap-6 sm:grid-cols-2 ${study.slug === "merrill" ? "" : "border-t"}`}
+            className="grid gap-6 sm:grid-cols-2"
           >
             <MetaList title="The Team" items={study.team} />
             <MetaList title="The Timeline" items={study.timeline} />
