@@ -5,7 +5,6 @@ import { useEffect, useId, useRef, useState } from "react"
 import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft"
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown"
 import { ThemeToggle } from "./theme-toggle"
-import { RESTORE_HOME_KEY } from "./home-scroll-memory"
 
 export type RailSection = { id: string; name: string }
 
@@ -49,7 +48,6 @@ function BackButton({ className = "" }: { className?: string }) {
       href="/"
       aria-label="Back to portfolio"
       data-cursor="Go back"
-      onClick={() => sessionStorage.setItem(RESTORE_HOME_KEY, "1")}
       className={`btn-secondary inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-transparent ${className}`}
     >
       <ArrowLeft weight="regular" className="size-4" aria-hidden="true" />
@@ -284,13 +282,6 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
 /** Persistent page chrome: theme toggle, back link on nested pages, and the section rail. */
 export function SiteChrome({ sections, back = false }: { sections: RailSection[]; back?: boolean }) {
   const active = useActiveSection(sections)
-
-  useEffect(() => {
-    if (!back) return
-    const onPop = () => sessionStorage.setItem(RESTORE_HOME_KEY, "1")
-    window.addEventListener("popstate", onPop)
-    return () => window.removeEventListener("popstate", onPop)
-  }, [back])
 
   return (
     <>

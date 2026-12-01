@@ -134,8 +134,8 @@
   --motion-trigger-offset: 48px;
   --motion-hover-ease: cubic-bezier(0.33, 1, 0.68, 1);
   --motion-card: 400ms;
-  --motion-card-lift-duration: 400ms;
-  --motion-card-lift: -0.25rem;
+  --motion-card-lift-duration: 350ms;
+  --motion-card-lift: -0.125rem;
   --motion-cover-hover: 400ms;
   --motion-cover-hover-scale: 1.035;
   --motion-arrow: 250ms;

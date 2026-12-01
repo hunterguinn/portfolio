@@ -1,3 +1,4 @@
+import { Quotes } from "@phosphor-icons/react/dist/ssr/Quotes"
 import { home } from "@/lib/content/home"
 import { SectionHeader, SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { Avatar } from "@/components/site/avatar"
@@ -16,7 +17,10 @@ export function TestimonialsSection() {
         {testimonials.items.map((item, index) => (
           <li key={`${item.name}-${index}`} data-reveal="">
             <figure className="card-static flex h-full flex-col justify-between gap-10 rounded-lg border p-5 md:p-6">
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-3 md:gap-7">
+                <span className="inline-flex size-8 items-center justify-center self-start rounded-md bg-blue/16 text-blue">
+                  <Quotes weight="regular" className="size-4" aria-hidden="true" />
+                </span>
                 <blockquote>
                   <p className="text-body font-medium text-muted transition-colors duration-200">{`“${item.quote}”`}</p>
                 </blockquote>

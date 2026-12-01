@@ -83,7 +83,8 @@ All motion uses the shared tokens in `styles/tokens.css`; `components/site/motio
 | `--motion-media-scale` | 1.05 | Image starts slightly enlarged inside its clipped frame and settles to 1 |
 | `--motion-stagger` / `--motion-stagger-cap` | 120ms / 360ms | Reading-order stagger and its maximum delay |
 | `--motion-trigger-offset` | 48px | Reveal when the leading edge passes 48px inside the viewport |
-| `--motion-card` / `--motion-card-lift` | 300ms / -0.25rem | Clickable card lift with border and background change |
+| `--motion-card` | 400ms | Card border and background changes |
+| `--motion-card-lift-duration` / `--motion-card-lift` | 350ms / -0.125rem | Shared card hover lift |
 | `--motion-cover-hover` / `--motion-cover-hover-scale` | 600ms / 1.035 | Clipped project cover zoom on hover |
 | `--motion-arrow` / `--motion-arrow-distance` | 250ms / 0.25rem | Arrow travel on hover |
 | `--motion-button` | 250ms | Button background and border transitions |
@@ -94,7 +95,7 @@ Rules:
 - Units entering together stagger in reading order: heading, then intro, then cards. Media wrap their image in `.media-settle` so it eases from 1.05 to 1 within the clipped frame; captions follow 240ms later.
 - Units reveal once per page visit and never fade out. Content already on screen at load is never hidden; units skipped by fast scrolling appear instantly.
 - Only the page introduction uses `data-intro` with `data-intro-step` 1–4 (name, statement, role, tools; 110ms apart, settled in about 1.5s). Persistent controls are never part of it.
-- Hover feedback only on interactive elements and only for fine pointers: clickable cards (`.card-hover`) lift 4px using `transform` so they compose with the entrance `translate`; `.arrow-nudge` and `.arrow-nudge-diagonal` travel 4px; `.cover-zoom` uses `scale` so it composes with the entrance settle. Static cards, testimonials and metrics get entrance motion only.
+- Hover feedback only on interactive elements and only for fine pointers: cards (`.card-surface`, `.card-static`, `.card-hover`) lift 2px using `transform` so they compose with the entrance `translate`; `.arrow-nudge` and `.arrow-nudge-diagonal` travel 4px; `.cover-zoom` uses `scale` so it composes with the entrance settle. All card lifts share the same duration and distance tokens.
 - No bounce, overshoot, blur, rotation, parallax, animated gradients, floating or looping decoration, typewriter or word-by-word effects, or count-up numbers. Reduced-motion users get no movement.
 
 ## Reuse in Vercel v0

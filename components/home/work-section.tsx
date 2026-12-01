@@ -23,7 +23,7 @@ export function WorkSection() {
         <SectionEyebrow>{home.work.label}</SectionEyebrow>
         <SectionTitle id="work">{home.work.title}</SectionTitle>
       </SectionHeader>
-      <div className="flex flex-col gap-16 md:gap-24">
+      <div className="flex flex-col gap-10 md:gap-24">
         {home.work.projects.map((project) => (
           <ProjectEntry key={project.slug} project={project} />
         ))}

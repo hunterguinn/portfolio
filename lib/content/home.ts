@@ -131,6 +131,7 @@ export const home = {
     cards: [
       {
         body: "Supporting designers as they strengthen their Figma skills, adopt more consistent practices, and discover opportunities to improve their workflows.",
+        icon: "sparkle",
         articleTitle: "Leading Figma AI Adoption",
         articleContent: [
           {
@@ -157,6 +158,7 @@ export const home = {
       },
       {
         body: "Strengthening Figma skills, component practices, and shared workflows to help designers work more consistently and effectively across teams.",
+        icon: "graduation-cap",
         articleTitle: "Helping designers grow",
         articleContent: [
           {
@@ -176,6 +178,7 @@ export const home = {
       },
       {
         body: "Building interactive prototypes that bring complex workflows, application states, and design decisions to life beyond static mockups.",
+        icon: "cursor-click",
         articleTitle: "AI-powered prototypes",
         articleContent: [
           {
@@ -195,6 +198,7 @@ export const home = {
       },
       {
         body: "Exploring how shared tokens, reusable components, and AI-assisted tooling can connect design decisions with implementation.",
+        icon: "stack",
         articleTitle: "Building scalable products",
         articleContent: [
           {

@@ -109,6 +109,7 @@ export type ArticleMeta = {
 }
 
 export type AiCard = {
+  icon: "sparkle" | "graduation-cap" | "cursor-click" | "stack"
   /** Null marks unfinished copy, rendered as a labelled placeholder. */
   body: string | null
   articleTitle: string

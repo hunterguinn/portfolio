@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { ThemeProvider } from "next-themes"
+import { ScrollToTop } from "@/components/site/scroll-to-top"
 import { CustomCursor } from "@/components/site/custom-cursor"
 import { ContextMenuGuard } from "@/components/site/context-menu-guard"
 import { MotionReveal } from "@/components/site/motion-reveal"
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');history.scrollRestoration='manual'" }} />
       </head>
       <body>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="theme">
@@ -37,7 +38,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <main id="main">{children}</main>
+          <ScrollToTop />
+          <main id="main" className="pb-24 md:pb-28">{children}</main>
           <MotionReveal />
           <ProjectAccessGate />
           <ToastHost />

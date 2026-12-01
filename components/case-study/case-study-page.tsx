@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ContactSection } from "@/components/home/contact-section"
 import { CaretDown } from "@phosphor-icons/react/dist/ssr/CaretDown"
 import type { CaseStudy, Section } from "@/lib/content/types"
 import { home } from "@/lib/content/home"
@@ -52,6 +53,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
     { id: "overview", name: "Overview" },
     ...chapters.map((chapter) => ({ id: chapter.id, name: chapter.name })),
     { id: "next-project", name: "Next project" },
+    { id: "contact", name: "Let's connect" },
   ]
 
   return (
@@ -118,12 +120,13 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           </SectionShell>
         ))}
 
-        <SectionShell id="next-project" className="pb-12 md:pb-14">
+        <SectionShell id="next-project">
           <div data-reveal="" className="flex flex-col gap-4 md:gap-6">
             <SectionEyebrow>Next project</SectionEyebrow>
             {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" /> : null}
           </div>
         </SectionShell>
+        <ContactSection />
       </article>
     </>
   )
