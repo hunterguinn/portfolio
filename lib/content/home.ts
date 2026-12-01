@@ -1,8 +1,6 @@
-import merrillCoverOne from "@/assets/homepage/merrillCover-1.png"
-import merrillCoverTwo from "@/assets/homepage/merrillCover-2.png"
-import posCoverOne from "@/assets/homepage/POScover-1.png"
-import posCoverTwo from "@/assets/homepage/POScover-2.png"
-import unifiedCover from "@/assets/homepage/unifiedCover-1.png"
+import merrillCover from "@/assets/homepage/merrill.png"
+import posCover from "@/assets/homepage/point-of-sale.png"
+import unifiedCover from "@/assets/homepage/unified.png"
 import type { AiCard, ProjectSummary, StackTool, Testimonial } from "./types"
 
 export const home = {
@@ -36,13 +34,9 @@ export const home = {
         description:
           "I helped redesign how clients move investments into Merrill, simplifying external account connections, asset selection, and complex transfer requirements into a more manageable digital experience.",
         team: ["Product Design (Lead) • Digital Product • Investment Operations • Engineers • API Tech Team"],
-        background: "/images/home/merrill-bg.webp",
-        mockups: {
-          layout: "phones",
-          images: [
-            { src: merrillCoverOne, alt: "Merrill Edge on a phone: finding a financial institution for an asset transfer" },
-            { src: merrillCoverTwo, alt: "Merrill Edge on a phone: selecting assets and transfer amounts" },
-          ],
+        cover: {
+          src: merrillCover,
+          alt: "Merrill Edge on a phone: finding a financial institution for an asset transfer",
         },
         metricIcons: ["landmark", "wallet"],
         insight: {
@@ -72,13 +66,9 @@ export const home = {
         description:
           "Following a vendor exit, I helped bring a critical point-of-sale platform in-house, establishing reusable design patterns across payment devices while supporting business continuity for merchants.",
         team: ["Product Design (Lead) • Merchant Services • Product Management • Engineers • Platform Architecture"],
-        background: "/images/home/pos-bg.webp",
-        mockups: {
-          layout: "terminals",
-          images: [
-            { src: posCoverOne, alt: "PAX payment terminal showing a $32.54 purchase and accepted payment methods" },
-            { src: posCoverTwo, alt: "PAX A800 handheld terminal showing a $200 pre-authorization and keypad" },
-          ],
+        cover: {
+          src: posCover,
+          alt: "Point-of-sale tablet showing an order screen with menu items and a $63.98 total",
         },
         metricIcons: ["credit-card", "store"],
         insight: {
@@ -108,12 +98,9 @@ export const home = {
         description:
           "I helped consolidate applications for business checking, credit cards, and payment services into a single experience, balancing simpler onboarding with complex eligibility, risk, and compliance requirements.",
         team: ["Product Design (Lead) · Product Management · Small Business CXO · Risk & KYC • Sales"],
-        background: "/images/home/unified-bg.webp",
-        mockups: {
-          layout: "browser",
-          images: [
-            { src: unifiedCover, alt: "Business Advantage application in a browser: selecting business credit card products" },
-          ],
+        cover: {
+          src: unifiedCover,
+          alt: "Business Advantage application on a laptop: selecting business credit card products",
         },
         metricIcons: ["layers", "briefcase"],
         insight: {

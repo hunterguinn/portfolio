@@ -232,8 +232,6 @@ export type CaseStudy = {
 
 export type ProjectIcon = "landmark" | "wallet" | "credit-card" | "store" | "layers" | "briefcase" | "database" | "blocks" | "workflow"
 
-type ProjectMockup = { src: StaticImageData; alt: string }
-
 export type ProjectSummary = {
   slug: CaseStudy["slug"]
   href: string
@@ -245,9 +243,6 @@ export type ProjectSummary = {
   metrics: Metric[]
   metricIcons: [ProjectIcon, ProjectIcon]
   insight: { icon: ProjectIcon; title: string; body: string }
-  background: string
-  /** Uploaded device assets, composed by the shared homepage/next-project preview. */
-  mockups:
-    | { layout: "phones" | "terminals"; images: [ProjectMockup, ProjectMockup] }
-    | { layout: "browser"; images: [ProjectMockup] }
+  /** Finished 4:3 cover image shown by the shared homepage/next-project preview. */
+  cover: { src: StaticImageData; alt: string }
 }

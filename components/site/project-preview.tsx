@@ -12,8 +12,6 @@ export function ProjectPreview({
   project: ProjectSummary
   titleId?: string
 }) {
-  const { mockups } = project
-
   return (
     <div className="flex w-full min-w-0 flex-col gap-6">
       <Link
@@ -23,26 +21,12 @@ export function ProjectPreview({
         className="project-preview relative block aspect-[4/3] w-full min-w-0 overflow-hidden rounded-lg border border-border"
       >
         <Image
-          src={project.background}
-          alt=""
+          src={project.cover.src}
+          alt={project.cover.alt}
           fill
           sizes="(min-width: 48rem) 740px, 90vw"
-          className="object-cover"
+          className="project-preview-image object-cover"
         />
-        <div className="project-preview-scrim absolute inset-0" aria-hidden="true" />
-        <div className={`absolute inset-0 flex ${mockups.layout === "browser" ? "px-5 pt-12 md:px-6" : "p-5"}`}>
-          <div data-layout={mockups.layout} className="project-preview-mockups flex h-full w-full min-w-0 items-center justify-center gap-4">
-            {mockups.images.map((image) => (
-              <Image
-                key={image.src.src}
-                src={image.src}
-                alt={image.alt}
-                sizes={mockups.layout === "browser" ? "(min-width: 48rem) 700px, 90vw" : "(min-width: 48rem) 360px, 45vw"}
-                className="block h-full w-auto shrink-0 object-contain"
-              />
-            ))}
-          </div>
-        </div>
         <span className="project-preview-caret absolute bottom-5 right-5 flex size-12 items-center justify-center rounded-full bg-surface text-foreground">
           <CaretRight weight="regular" className="size-5" aria-hidden="true" />
         </span>
