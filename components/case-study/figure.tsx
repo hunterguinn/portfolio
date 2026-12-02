@@ -98,7 +98,29 @@ export function Figure({ figure }: { figure: FigureData }) {
   const hasSlotLabels = figure.slots.length > 0 && figure.slots.every((slot) => /^Figure\s+\d/i.test(slot.label ?? ""))
   const kinds = new Set(figure.slots.map((slot) => slot.fallback ? "visual" : slot.kind))
   const kind: FigureKind = kinds.size > 1 ? "media" : kinds.values().next().value ?? "image"
-  const grid = (
+  const grid = figure.layout ? (
+    <div className="grid grid-cols-1 items-start gap-3 rounded-lg border bg-surface p-6 lg:grid-cols-6 lg:gap-6 lg:p-20">
+      {figure.slots.map((slot, index) => {
+        const [width, height] = slot.aspect.split("/").map(Number)
+        const span = figure.layout === "three-over-two" && index >= 3 ? "lg:col-span-3" : "lg:col-span-2"
+        return (
+          <div key={slot.placeholder} className={`min-w-0 ${span}`}>
+            {slot.src ? (
+              <Image
+                src={slot.src}
+                alt={slot.alt}
+                width={width}
+                height={height}
+                sizes="(min-width: 1024px) 250px, 90vw"
+                unoptimized={slot.src.startsWith("/media/")}
+                className="media-settle h-auto w-full"
+              />
+            ) : <MediaSlot slot={slot} />}
+          </div>
+        )
+      })}
+    </div>
+  ) : (
     <div className="flex flex-col gap-4">
       {figure.slots.map((slot) => (
         <div key={slot.placeholder} className="flex w-full flex-col gap-3">
