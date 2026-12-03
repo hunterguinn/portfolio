@@ -44,7 +44,7 @@
   --font-weight-medium: 500;
   --leading-default: 1.55;
   --text-display: var(--font-size-display);
-  --text-display--font-weight: var(--font-weight-light);
+  --text-display--font-weight: var(--font-weight-extralight);
   --text-display--line-height: 1.15;
   --text-display--letter-spacing: normal;
   --text-hero: var(--font-size-hero);
@@ -103,14 +103,12 @@
 /* Responsive display sizes: small values first, restored to full size from the md breakpoint (48rem). */
 :root {
   --font-size-hero: 2.75rem;
-  --font-size-display: 2rem;
-  --font-size-heading: 1.5rem;
+  --font-size-display: 2.25rem;
+  --font-size-heading: 1.625rem;
 }
 @media (min-width: 48rem) {
   :root {
     --font-size-hero: 3.25rem;
-    --font-size-display: 2.25rem;
-    --font-size-heading: 1.5rem;
   }
 }
 

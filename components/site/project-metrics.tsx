@@ -4,7 +4,7 @@ import { CountUp, parseMetric } from "@/components/site/count-up"
 export function MetricValue({ metric, animate = false }: { metric: Metric; animate?: boolean }) {
   if (metric.value === null) {
     return (
-      <span className="text-heading text-muted/50">
+      <span className="metric-value text-heading text-muted/50">
         <span aria-hidden="true">—</span>
         <span className="sr-only">Metric pending</span>
       </span>
@@ -13,13 +13,13 @@ export function MetricValue({ metric, animate = false }: { metric: Metric; anima
   if (metric.counter) {
     const { prefix = "", suffix = "", decimals = 0, to } = metric.counter
     if (animate) {
-      return <CountUp to={to} prefix={prefix} suffix={suffix} decimals={decimals} className="text-heading tabular-nums" />
+      return <CountUp to={to} prefix={prefix} suffix={suffix} decimals={decimals} className="metric-value text-heading tabular-nums" />
     }
-    return <span className="text-heading tabular-nums">{`${prefix}${to.toFixed(decimals)}${suffix}`}</span>
+    return <span className="metric-value text-heading tabular-nums">{`${prefix}${to.toFixed(decimals)}${suffix}`}</span>
   }
   const parsed = animate ? parseMetric(metric.value) : null
-  if (parsed) return <CountUp {...parsed} className="text-heading tabular-nums" />
-  return <span className="text-heading tabular-nums">{metric.value}</span>
+  if (parsed) return <CountUp {...parsed} className="metric-value text-heading tabular-nums" />
+  return <span className="metric-value text-heading tabular-nums">{metric.value}</span>
 }
 
 /** The project-preview metrics, shared without changing their existing treatment. */

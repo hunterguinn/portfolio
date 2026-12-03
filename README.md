@@ -11,8 +11,8 @@ Next.js 16 / React 19 / Tailwind CSS 4. Install with `pnpm install --frozen-lock
 | Class | Size | Weight | Line height | Letter spacing |
 | --- | --- | --- | --- | --- |
 | `text-hero` | 3.25rem (52px); 2.75rem (44px) below `md` | 300 | 1.15 | -0.02em |
-| `text-display` | 2.25rem (36px); 2rem (32px) below `md` | 400 | 1.15 | normal |
-| `text-heading` | 1.5rem (24px) | 400 | 1.15 | normal |
+| `text-display` | 2.25rem (36px) at every breakpoint | 200 | 1.15 | normal |
+| `text-heading` | 1.625rem (26px) | 400 | 1.15 | normal |
 | `text-body` | 1rem (16px) | 400 | 1.5 | normal |
 | `text-caption` | 0.875rem (14px) | 400 | 1.5 | normal |
 | `text-eyebrow` | 0.75rem (12px) | 500 | 1.35 | normal |
@@ -141,3 +141,5 @@ Keep icon weight explicit and preserve the accessible label on the surrounding c
 - Content and image/logo files are unchanged. Existing page-level horizontal overflow on `/merrill` and `/pos` at 390px is present in both the source and migrated versions and is outside this styling migration.
 
 The 16px `text-body` role uses regular (400) weight across pages. Card title-to-description gaps increase by 4px at the large breakpoint; smaller breakpoint gaps are retained.
+
+Project-page metric values use the 16px body size at medium (500) weight, including metrics in Next project previews.

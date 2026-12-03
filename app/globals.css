@@ -647,3 +647,10 @@
 .light .image-card {
   background-color: var(--surface);
 }
+
+/* Project metrics are the explicit medium-weight exception to regular body copy. */
+.case-study .metric-value {
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-body--line-height);
+}
