@@ -15,7 +15,7 @@ export function TestimonialsSection() {
       <ul className="grid gap-3 md:grid-cols-2">
         {testimonials.items.map((item, index) => (
           <li key={`${item.name}-${index}`} data-reveal="">
-            <div className="card-static group flex h-full flex-col justify-between gap-7 rounded-lg border p-5 md:p-6">
+            <div className="card-static group flex h-full flex-col justify-between gap-10 rounded-lg border p-5 md:p-6">
               <span className="inline-flex size-8 items-center justify-center self-start rounded-md bg-surface text-muted transition-colors duration-200 group-hover:text-foreground">
                 <Quotes weight="regular" className="size-4" aria-hidden="true" />
               </span>

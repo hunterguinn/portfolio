@@ -58,7 +58,7 @@ function ArticleFooter({ meta }: { meta: ArticleMeta }) {
         {details.map((detail) => (
           <div key={detail.label} className="flex flex-col gap-2">
             <dt className="text-eyebrow text-muted">{detail.label}</dt>
-            <dd className="text-caption text-foreground">{detail.value}</dd>
+            <dd className="text-body text-foreground">{detail.value}</dd>
           </div>
         ))}
       </dl>
