@@ -654,3 +654,17 @@
   font-weight: var(--font-weight-medium);
   line-height: var(--text-body--line-height);
 }
+
+/* Shared opening layout: reserve room for the bottom-aligned continuation control. */
+.opening-section {
+  position: relative;
+  height: min(calc(100svh - 3.5rem), 800px);
+  max-height: 800px;
+  padding-bottom: 112px;
+}
+.opening-caret {
+  bottom: 48px;
+}
+@media (min-width: 64rem) {
+  .opening-section { height: min(100svh, 800px); }
+}

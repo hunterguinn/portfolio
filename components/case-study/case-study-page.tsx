@@ -59,11 +59,11 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
     <>
       <SiteChrome sections={rail} back />
-      <article className="case-study flex flex-col gap-28 md:gap-40 lg:gap-48">
+      <article className="case-study">
         <SectionShell
           id="overview"
           bordered={false}
-          className="relative flex h-[min(calc(100svh-3.5rem),800px)] max-h-[800px] flex-col justify-center pb-6 lg:h-[min(100svh,800px)]"
+          className="opening-section flex flex-col justify-center"
         >
           <div className="flex flex-col gap-4 md:gap-6">
             <p data-intro="fade" className="text-eyebrow text-muted">
@@ -87,12 +87,13 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           <Link
             href={`#${chapters[0]?.id ?? "next-project"}`}
             aria-label="Continue to case study"
-            className="absolute bottom-10 left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+            className="opening-caret absolute left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
             <CaretDown weight="regular" className="size-5" aria-hidden="true" />
           </Link>
         </SectionShell>
 
+        <div className="flex flex-col gap-28 md:gap-40 lg:gap-48">
         {chapters.map((chapter, chapterIndex) => (
           <SectionShell key={chapter.id} id={chapter.id}>
             <div data-reveal="" className="flex flex-col gap-4">
@@ -127,6 +128,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           </div>
         </SectionShell>
         <ContactSection />
+        </div>
       </article>
     </>
   )
