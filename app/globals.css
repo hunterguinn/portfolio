@@ -669,3 +669,10 @@
 @media (min-width: 64rem) {
   .opening-section { height: min(100svh, 800px); }
 }
+
+/* All project previews share body-sized bold metric values. */
+.project-preview-metrics .metric-value {
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-body--line-height);
+}

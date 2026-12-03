@@ -45,10 +45,10 @@ export function ProjectPreview({
           </span>
         </div>
         <p className="text-body text-muted">{project.description}</p>
-        <dl className="mt-1 hidden grid-cols-2 gap-3 md:grid">
+        <dl className="project-preview-metrics mt-1 hidden grid-cols-2 gap-3 md:grid">
           {project.metrics.map((metric) => (
             <div key={metric.label} className="card-static flex flex-col gap-1 rounded-lg border p-5">
-              <dt className="text-heading tabular-nums">
+              <dt className="text-body tabular-nums">
                 <MetricValue metric={metric} animate />
               </dt>
               <dd className="text-caption text-muted">{metric.label}</dd>

@@ -42,6 +42,7 @@
   --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
+  --font-weight-bold: 700;
   --leading-default: 1.55;
   --text-display: var(--font-size-display);
   --text-display--font-weight: var(--font-weight-extralight);
