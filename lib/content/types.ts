@@ -10,6 +10,8 @@ export type MediaSlot = {
   kind: "image" | "video"
   /** Path to the supplied asset, e.g. "/media/merrill/asset-selection.png" (file lives in /private/media and requires the project session). */
   src?: string
+  /** Pre-generated responsive variants served through the authenticated media route. */
+  srcSet?: string
   /** Video poster frame, when supplied. */
   poster?: string
   /** Meaningful alt text used once the asset is supplied. */

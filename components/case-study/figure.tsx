@@ -42,7 +42,7 @@ export function MediaSlot({ slot }: { slot: MediaSlotData }) {
     const contain = slot.fit === "contain"
     return (
       <div
-        className={`relative overflow-hidden rounded-lg ${contain ? "bg-media-canvas" : "bg-surface"}`}
+        className={`image-card pill-hover relative overflow-hidden rounded-lg border`}
         style={style}
       >
         <Image
@@ -82,7 +82,7 @@ export function MediaSlot({ slot }: { slot: MediaSlotData }) {
     <div
       role="img"
       aria-label={`Placeholder for ${slot.kind}: ${slot.placeholder}`}
-      className="card-surface flex flex-col items-center justify-center gap-3 rounded-lg p-4 text-center lg:p-6"
+      className="image-card pill-hover flex flex-col items-center justify-center gap-3 rounded-lg p-4 text-center lg:p-6"
       style={{ aspectRatio: "16 / 9" }}
     >
       <Icon weight="regular" className="size-5 text-muted" aria-hidden="true" />
@@ -99,20 +99,23 @@ export function Figure({ figure }: { figure: FigureData }) {
   const kinds = new Set(figure.slots.map((slot) => slot.fallback ? "visual" : slot.kind))
   const kind: FigureKind = kinds.size > 1 ? "media" : kinds.values().next().value ?? "image"
   const grid = figure.layout ? (
-    <div className="grid grid-cols-1 items-start gap-3 rounded-lg border bg-surface p-6 lg:grid-cols-6 lg:gap-6 lg:p-20">
+    <div className="image-card pill-hover grid grid-cols-1 items-start gap-3 rounded-lg border p-6 lg:grid-cols-6 lg:gap-6 lg:p-20">
       {figure.slots.map((slot, index) => {
         const [width, height] = slot.aspect.split("/").map(Number)
         const span = figure.layout === "three-over-two" && index >= 3 ? "lg:col-span-3" : "lg:col-span-2"
         return (
           <div key={slot.placeholder} className={`min-w-0 ${span}`}>
             {slot.src ? (
-              <Image
+              // Native srcSet preserves session cookies while selecting pre-compressed sizes.
+              <img
                 src={slot.src}
+                srcSet={slot.srcSet}
                 alt={slot.alt}
                 width={width}
                 height={height}
-                sizes="(min-width: 1024px) 250px, 90vw"
-                unoptimized={slot.src.startsWith("/media/")}
+                sizes={`(min-width: 1024px) ${figure.layout === "three-over-two" && index >= 3 ? 257 : 164}px, (min-width: 778px) 650px, calc(90vw - 50px)`}
+                loading="lazy"
+                decoding="async"
                 className="media-settle h-auto w-full"
               />
             ) : <MediaSlot slot={slot} />}

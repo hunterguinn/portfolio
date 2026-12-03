@@ -638,3 +638,12 @@
   height: calc(1lh + var(--spacing) * 2 + 2px);
   white-space: nowrap;
 }
+
+/* Image panels share card colors and pill feedback, without a hover lift. */
+.image-card {
+  border: 1px solid var(--border);
+  background-color: var(--card-background, color-mix(in srgb, var(--surface) 70%, var(--background)));
+}
+.light .image-card {
+  background-color: var(--surface);
+}
