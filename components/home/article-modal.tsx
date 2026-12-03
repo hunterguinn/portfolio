@@ -136,7 +136,7 @@ export function ArticleModal({
             <section key={`${section.heading ?? "intro"}-${index}`} className="flex flex-col gap-6">
               {section.heading ? (
                 <div className="flex flex-col gap-2">
-                  <h3 className="text-body font-medium text-foreground">
+                  <h3 className="text-body font-normal text-foreground">
                     {section.heading}
                   </h3>
                   <p className="text-body text-muted">{section.body.split("\n\n")[0]}</p>

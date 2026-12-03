@@ -96,12 +96,12 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
           return (
             <li
               key={step.step}
-              className={`card-hover min-w-0 flex flex-col gap-3 rounded-lg border p-4 md:p-5 ${
+              className={`card-hover min-w-0 flex flex-col gap-3 lg:gap-4 rounded-lg border p-4 md:p-5 ${
                 inactive ? "opacity-60" : "opacity-100"
               }`}
             >
               <span className="text-eyebrow text-muted tabular-nums">{`Step ${step.step}`}</span>
-              <h3 className="text-body text-strong">{step.title}</h3>
+              <h3 className="text-body font-normal">{step.title}</h3>
               <ul className="flex flex-col divide-y">
                 {step.items.map((item, index) => {
                   const state = badge[resolved[index]]

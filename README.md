@@ -14,7 +14,7 @@ Next.js 16 / React 19 / Tailwind CSS 4. Install with `pnpm install --frozen-lock
 | `text-display` | 2.25rem (36px); 2rem (32px) below `md` | 400 | 1.15 | normal |
 | `text-heading` | 1.5rem (24px) | 400 | 1.15 | normal |
 | `text-body` | 1rem (16px) | 400 | 1.5 | normal |
-| `text-caption` | 0.875rem (14px) | 400 | 1.35 | normal |
+| `text-caption` | 0.875rem (14px) | 400 | 1.5 | normal |
 | `text-eyebrow` | 0.75rem (12px) | 500 | 1.35 | normal |
 
 `text-eyebrow` retains uppercase text. `text-strong` applies 600 weight; `font-medium` applies 500 where the existing button requires it. Body defaults retain 1rem / 1.55. The system font stack remains `-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`; the existing mono alias uses the same stack. All former `type-*` roles now use these classes.
@@ -139,3 +139,5 @@ Keep icon weight explicit and preserve the accessible label on the surrounding c
 - Before/after browser comparisons cover `/`, `/merrill`, `/pos`, and `/unified` in dark and light mode at 390px, 768px, and 1440px (24 scenarios). All return HTTP 200, with no browser runtime errors and identical icon dimensions, text metrics, and rendered text/background/border colors.
 - Theme persistence, email clipboard confirmation, anchor links, project navigation, arrow hover animation, page curtain transitions, and synchronized transfer controls were checked in Chrome.
 - Content and image/logo files are unchanged. Existing page-level horizontal overflow on `/merrill` and `/pos` at 390px is present in both the source and migrated versions and is outside this styling migration.
+
+The 16px `text-body` role uses regular (400) weight across pages. Card title-to-description gaps increase by 4px at the large breakpoint; smaller breakpoint gaps are retained.

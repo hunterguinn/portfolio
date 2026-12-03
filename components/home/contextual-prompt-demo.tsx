@@ -18,7 +18,7 @@ function PurchaseScreen({ validation = false }: { validation?: boolean }) {
   return (
     <>
       <div className="space-y-1 border-b pb-4">
-        <p className="text-body font-medium">Buy VTI</p>
+        <p className="text-body font-normal">Buy VTI</p>
         <p className="text-caption text-muted">Vanguard Total Stock Market ETF</p>
       </div>
       <dl className="space-y-4 text-caption">
@@ -58,7 +58,7 @@ function StaticAction({ children, disabled = false }: { children: string; disabl
 function ReviewScreen() {
   return (
     <>
-      <p className="border-b pb-4 text-body font-medium">Review order</p>
+      <p className="border-b pb-4 text-body font-normal">Review order</p>
       <dl className="space-y-4 text-caption">
         <Detail label="Investment" value="VTI" />
         <Detail label="Order type" value="Market buy" />
@@ -109,7 +109,7 @@ export function ContextualPromptDemo({ scrollRootRef }: { scrollRootRef: RefObje
   return (
     <figure ref={figureRef} aria-labelledby={titleId} className="@container flex min-w-0 flex-col gap-4 py-4">
       <div className="space-y-2">
-        <h4 id={titleId} className="text-body font-medium">Extending designs with contextual prompts</h4>
+        <h4 id={titleId} className="text-body font-normal">Extending designs with contextual prompts</h4>
         <p className="text-caption text-muted">Existing screen + written requirements + explicit constraints</p>
       </div>
       <div data-demo-stage="prompt" data-reveal="fade" style={{ transitionDelay: "var(--motion-stagger-cap)" }} className="space-y-2 rounded-md border bg-surface p-4">

@@ -21,7 +21,7 @@ export function TestimonialsSection() {
               </span>
               <figure className="flex flex-col gap-6">
                 <blockquote>
-                  <p className="text-body font-medium text-muted transition-colors duration-200">{`“${item.quote}”`}</p>
+                  <p className="text-body font-normal text-muted transition-colors duration-200">{`“${item.quote}”`}</p>
                 </blockquote>
                 <figcaption className="flex items-center gap-3">
                   <span className="flex flex-col gap-0">

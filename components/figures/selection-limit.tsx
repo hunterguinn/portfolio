@@ -32,7 +32,7 @@ export function SelectionLimit({ limit }: { limit: number }) {
 
   return (
     <div className="card-static flex min-w-0 flex-col gap-8 font-normal rounded-lg border p-4 md:p-6">
-      <h3 className="text-body font-medium text-foreground">Transfer Logic – 100 Assets in Transfer</h3>
+      <h3 className="text-body font-normal text-foreground">Transfer Logic – 100 Assets in Transfer</h3>
 
       <fieldset className="flex min-w-0 flex-col gap-3">
         <legend className="mb-3 text-body text-foreground">What types of assets do you have?</legend>

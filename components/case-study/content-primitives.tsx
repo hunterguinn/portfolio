@@ -97,8 +97,8 @@ export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }
                 <Icon weight="regular" className="size-4" aria-hidden="true" />
               </span>
             ) : null}
-            <div className="flex flex-col gap-title-desc md:gap-1">
-              <h3 className="text-body text-strong">{card.title}</h3>
+            <div className="flex flex-col gap-title-desc md:gap-1 lg:gap-2">
+              <h3 className="text-body font-normal">{card.title}</h3>
               <p className="text-caption text-muted">{card.body}</p>
             </div>
           </li>
