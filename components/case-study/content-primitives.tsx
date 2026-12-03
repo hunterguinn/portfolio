@@ -90,7 +90,7 @@ export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }
             key={`${card.title}-${index}`}
             style={{ "--tone": tone } as React.CSSProperties}
             data-reveal=""
-            className="card-surface flex flex-col justify-between gap-3 rounded-lg p-5 md:gap-7 lg:p-6"
+            className="card-surface flex flex-col justify-between gap-3 rounded-lg p-5 md:gap-7 lg:gap-10 lg:p-6"
           >
             {Icon ? (
               <span className="inline-flex size-8 items-center justify-center self-start rounded-md bg-tone/16 text-tone">
