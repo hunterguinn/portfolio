@@ -109,7 +109,7 @@ export const merrill: CaseStudy = {
     {
       id: "design-exploration",
       label: "03 – Design Exploration",
-      title: "Making asset selection quick an easy",
+      title: "Making asset selection quick and easy",
       blocks: [
         {
           type: "pair",
@@ -121,55 +121,63 @@ export const merrill: CaseStudy = {
           ],
           aside: [
             {
-              type: "figure",
-              figure: {
-                number: "Figure 3.0",
-                reveal: true,
-                layout: "three-over-two",
-                slots: [
+              "type": "figure",
+              "figure": {
+                "title": "Small breakpoint data tables",
+                "layout": "three-column",
+                "slots": [
                   {
-                    kind: "image",
-                    src: "/media/merrill/merrillFig2.0.1-640.webp",
-                    srcSet: "/media/merrill/merrillFig2.0.1-320.webp 320w, /media/merrill/merrillFig2.0.1-640.webp 640w, /media/merrill/merrillFig2.0.1-784.webp 784w",
-                    alt: "All assets selected with full transfer amounts",
-                    placeholder: "merrillFig2.0.1.png",
-                    aspect: "784 / 1238",
+                    "kind": "image",
+                    "src": "/media/merrill/merrillFig2.0.1-640.webp",
+                    "srcSet": "/media/merrill/merrillFig2.0.1-320.webp 320w, /media/merrill/merrillFig2.0.1-640.webp 640w, /media/merrill/merrillFig2.0.1-784.webp 784w",
+                    "alt": "All assets selected with full transfer amounts",
+                    "placeholder": "merrillFig2.0.1.png",
+                    "aspect": "784 / 1238"
                   },
                   {
-                    kind: "image",
-                    src: "/media/merrill/merrillFig2.0.2-640.webp",
-                    srcSet: "/media/merrill/merrillFig2.0.2-320.webp 320w, /media/merrill/merrillFig2.0.2-640.webp 640w, /media/merrill/merrillFig2.0.2-784.webp 784w",
-                    alt: "Validation error for a zero cash transfer amount",
-                    placeholder: "merrillFig2.0.2.png",
-                    aspect: "784 / 1278",
+                    "kind": "image",
+                    "src": "/media/merrill/merrillFig2.0.2-640.webp",
+                    "srcSet": "/media/merrill/merrillFig2.0.2-320.webp 320w, /media/merrill/merrillFig2.0.2-640.webp 640w, /media/merrill/merrillFig2.0.2-784.webp 784w",
+                    "alt": "Validation error for a zero cash transfer amount",
+                    "placeholder": "merrillFig2.0.2.png",
+                    "aspect": "784 / 1278"
                   },
                   {
-                    kind: "image",
-                    src: "/media/merrill/merrillFig2.0.3-640.webp",
-                    srcSet: "/media/merrill/merrillFig2.0.3-320.webp 320w, /media/merrill/merrillFig2.0.3-640.webp 640w, /media/merrill/merrillFig2.0.3-784.webp 784w",
-                    alt: "Partial asset selection with excluded and partially selected assets",
-                    placeholder: "merrillFig2.0.3.png",
-                    aspect: "784 / 1278",
-                  },
-                  {
-                    kind: "image",
-                    src: "/media/merrill/merrillFig2.0.4-640.webp",
-                    srcSet: "/media/merrill/merrillFig2.0.4-320.webp 320w, /media/merrill/merrillFig2.0.4-640.webp 640w, /media/merrill/merrillFig2.0.4-1280.webp 1280w",
-                    alt: "Desktop asset table showing total values and full transfer amounts",
-                    placeholder: "merrillFig2.0.4.png",
-                    aspect: "1448 / 1206",
-                  },
-                  {
-                    kind: "image",
-                    src: "/media/merrill/merrillFig2.0.5-640.webp",
-                    srcSet: "/media/merrill/merrillFig2.0.5-320.webp 320w, /media/merrill/merrillFig2.0.5-640.webp 640w, /media/merrill/merrillFig2.0.5-1280.webp 1280w",
-                    alt: "Desktop asset table showing excluded assets and a partial transfer",
-                    placeholder: "merrillFig2.0.5.png",
-                    aspect: "1448 / 1216",
-                  },
-                ],
-              },
+                    "kind": "image",
+                    "src": "/media/merrill/merrillFig2.0.3-640.webp",
+                    "srcSet": "/media/merrill/merrillFig2.0.3-320.webp 320w, /media/merrill/merrillFig2.0.3-640.webp 640w, /media/merrill/merrillFig2.0.3-784.webp 784w",
+                    "alt": "Partial asset selection with excluded and partially selected assets",
+                    "placeholder": "merrillFig2.0.3.png",
+                    "aspect": "784 / 1278"
+                  }
+                ]
+              }
             },
+            {
+              "type": "figure",
+              "figure": {
+                "title": "Large breakpoint data tables",
+                "layout": "two-column",
+                "slots": [
+                  {
+                    "kind": "image",
+                    "src": "/media/merrill/merrillFig2.0.4-640.webp",
+                    "srcSet": "/media/merrill/merrillFig2.0.4-320.webp 320w, /media/merrill/merrillFig2.0.4-640.webp 640w, /media/merrill/merrillFig2.0.4-1280.webp 1280w",
+                    "alt": "Desktop asset table showing total values and full transfer amounts",
+                    "placeholder": "merrillFig2.0.4.png",
+                    "aspect": "1448 / 1206"
+                  },
+                  {
+                    "kind": "image",
+                    "src": "/media/merrill/merrillFig2.0.5-640.webp",
+                    "srcSet": "/media/merrill/merrillFig2.0.5-320.webp 320w, /media/merrill/merrillFig2.0.5-640.webp 640w, /media/merrill/merrillFig2.0.5-1280.webp 1280w",
+                    "alt": "Desktop asset table showing excluded assets and a partial transfer",
+                    "placeholder": "merrillFig2.0.5.png",
+                    "aspect": "1448 / 1216"
+                  }
+                ]
+              }
+            }
           ],
         },
       ],
@@ -188,6 +196,47 @@ export const merrill: CaseStudy = {
           text: "However, if a client's external account holds *ineligible* assets, such as cryptocurrency or proprietary funds, then clients with over 50 securities were *forced* to make a partial transfer. I created tailored experiences for both.",
         },
         { type: "selection-limit", figure: {}, limit: 50 },
+
+      ],
+    },
+    {
+      id: "implementing-a-fix",
+      label: "Design Exploration",
+      title: "Implementing a fix",
+      blocks: [
+        {
+          type: "p",
+          text: "I added a clear full-or-partial transfer decision after account selection. Clients transferring their entire account could continue without selecting individual assets, while partial transfers used a tailored asset-selection screen with a visible 50-security limit and contextual guidance.",
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "layout": "three-column",
+            "slots": [
+              {
+                "kind": "image",
+                "src": "/media/merrill/External Account Selection-1-640.webp",
+                "alt": "External Account Selection-1",
+                "placeholder": "External Account Selection-1.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Full or Partial-2-640.webp",
+                "alt": "Full or Partial-2",
+                "placeholder": "Full or Partial-2.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Asset Selection - Exceeding-640.webp",
+                "alt": "Asset Selection — Exceeding",
+                "placeholder": "Asset Selection - Exceeding.png",
+                "aspect": "930 / 1872"
+              }
+            ]
+          }
+        },
         {
           type: "cards",
           cards: [
@@ -517,7 +566,7 @@ export const merrill: CaseStudy = {
   ],
   chapters: [
     { name: "The Problem", sections: ["the-problem", "the-requirements"] },
-    { name: "Design Exploration", sections: ["design-exploration", "the-constraint"] },
+    { name: "Design Exploration", sections: ["design-exploration", "the-constraint", "implementing-a-fix"] },
     { name: "Usability Testing", sections: ["usability-testing", "exploring-two-solutions"] },
     { name: "High-Fidelity Design", sections: ["high-fidelity-design"] },
     { name: "The Result", sections: ["the-result"] },

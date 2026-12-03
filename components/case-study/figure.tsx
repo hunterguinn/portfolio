@@ -102,7 +102,7 @@ export function Figure({ figure }: { figure: FigureData }) {
     <div className="image-card pill-hover grid grid-cols-1 items-start gap-3 rounded-lg border p-8 lg:grid-cols-6 lg:gap-6">
       {figure.slots.map((slot, index) => {
         const [width, height] = slot.aspect.split("/").map(Number)
-        const span = figure.layout === "three-over-two" && index >= 3 ? "lg:col-span-3" : "lg:col-span-2"
+        const span = (figure.layout === "three-over-two" && index >= 3) || figure.layout === "two-column" ? "lg:col-span-3" : "lg:col-span-2"
         return (
           <div key={slot.placeholder} className={`min-w-0 ${span}`}>
             {slot.src ? (
@@ -113,7 +113,7 @@ export function Figure({ figure }: { figure: FigureData }) {
                 alt={slot.alt}
                 width={width}
                 height={height}
-                sizes={`(min-width: 1024px) ${figure.layout === "three-over-two" && index >= 3 ? 305 : 196}px, (min-width: 778px) 634px, calc(90vw - 66px)`}
+                sizes={`(min-width: 1024px) ${(figure.layout === "three-over-two" && index >= 3) || figure.layout === "two-column" ? 305 : 196}px, (min-width: 778px) 634px, calc(90vw - 66px)`}
                 loading="lazy"
                 decoding="async"
                 className="media-settle h-auto w-full"

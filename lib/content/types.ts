@@ -30,7 +30,7 @@ export type MediaSlot = {
 
 export type FigureData = {
   /** Responsive image gallery inside a padded surface panel. */
-  layout?: "three-over-two" | "three-column"
+  layout?: "three-over-two" | "three-column" | "two-column"
   number?: string
   /** Source figure label, e.g. "Full Transfer – No Asset Selection". */
   title?: string
