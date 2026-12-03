@@ -52,7 +52,7 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
         data-cursor="Read more"
         className="card-hover group flex min-w-0 w-full flex-col justify-between gap-7 rounded-lg border p-5 text-left md:p-6"
       >
-        <span className="inline-flex size-8 items-center justify-center self-start rounded-md bg-surface text-muted transition-colors duration-200 group-hover:text-foreground group-focus-visible:text-foreground">
+        <span className="card-icon inline-flex size-8 items-center justify-center self-start rounded-md bg-surface text-muted transition-colors duration-200 group-hover:text-foreground group-focus-visible:text-foreground">
           <Icon weight="regular" className="size-4" aria-hidden="true" />
         </span>
         <span className="flex w-full flex-col gap-4">

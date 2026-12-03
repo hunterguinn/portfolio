@@ -676,3 +676,9 @@
   font-weight: var(--font-weight-bold);
   line-height: var(--text-body--line-height);
 }
+
+/* Surface badges need an outline where light-mode cards share their fill. */
+.light .card-icon {
+  background-color: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
