@@ -325,42 +325,178 @@ export const merrill: CaseStudy = {
       blocks: [
         {
           type: "p",
-          text: "I translated the experience into high-fidelity designs, covering the core transfer experience (Figure 6.0), conditional content (Figure 6.1), and errors states (Figure 6.2).",
+          text: "I translated the experience into high-fidelity designs, covering the core transfer experience (Figure 6.0), conditional content (Figure 6.1), and error states (Figure 6.2).",
         },
         {
           type: "p",
           text: "I walked product and technology partners through each screen and user flow, showing how the experience should work and respond as clients moved through the transfer process.",
         },
-        ...(
-          [
-            ["Figure 6.0", "Core Transfer Experience", "core transfer flow"],
-            ["Figure 6.1", "Missing Account Details", "missing account details prompts"],
-            ["Figure 6.2", "Error Handling", "error states"],
-          ] as const
-        ).map(([number, title, subject]) => ({
-          type: "figure" as const,
-          figure: {
-            number,
-            title,
-            reveal: true,
-            slots: [
+        {
+          "type": "figure",
+          "figure": {
+            "number": "Figure 6.0",
+            "title": "Core Transfer Experience",
+            "reveal": true,
+            "layout": "three-column",
+            "slots": [
               {
-                kind: "image" as const,
-                alt: `High-fidelity desktop screens showing the ${subject}`,
-                placeholder: `Merrill · ${title} (desktop)`,
-                aspect: "16 / 10",
-                label: "Desktop",
+                "kind": "image",
+                "src": "/media/merrill/Merrill Account Selection-640.webp",
+                "alt": "Merrill Account Selection",
+                "placeholder": "Merrill Account Selection.png",
+                "aspect": "930 / 1872"
               },
               {
-                kind: "image" as const,
-                alt: `High-fidelity mobile screens showing the ${subject}`,
-                placeholder: `Merrill · ${title} (mobile)`,
-                aspect: "16 / 10",
-                label: "Mobile",
+                "kind": "image",
+                "src": "/media/merrill/Splash-640.webp",
+                "alt": "Splash",
+                "placeholder": "Splash.png",
+                "aspect": "930 / 1872"
               },
-            ],
-          },
-        })),
+              {
+                "kind": "image",
+                "src": "/media/merrill/Find Your FI-640.webp",
+                "alt": "Find Your FI",
+                "placeholder": "Find Your FI.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Connect with FI-640.webp",
+                "alt": "Connect with FI",
+                "placeholder": "Connect with FI.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/External Account Selection-1-640.webp",
+                "alt": "External Account Selection-1",
+                "placeholder": "External Account Selection-1.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Asset Selection - Full Transfer-640.webp",
+                "alt": "Asset Selection — Full Transfer",
+                "placeholder": "Asset Selection - Full Transfer.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Asset Selection - Partial Transfer-640.webp",
+                "alt": "Asset Selection — Partial Transfer",
+                "placeholder": "Asset Selection - Partial Transfer.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Review-640.webp",
+                "alt": "Review",
+                "placeholder": "Review.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Terms & Conditions-640.webp",
+                "alt": "Terms & Conditions",
+                "placeholder": "Terms & Conditions.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Transfer Success-640.webp",
+                "alt": "Transfer Success",
+                "placeholder": "Transfer Success.png",
+                "aspect": "930 / 1872"
+              }
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "number": "Figure 6.1",
+            "title": "Missing Account Details",
+            "reveal": true,
+            "layout": "three-column",
+            "slots": [
+              {
+                "kind": "image",
+                "src": "/media/merrill/Account Details - Empty-640.webp",
+                "alt": "Account Details — Empty",
+                "placeholder": "Account Details - Empty.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Account Details - Filled-640.webp",
+                "alt": "Account Details — Filled",
+                "placeholder": "Account Details - Filled.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Account Details - Joint-640.webp",
+                "alt": "Account Details — Joint",
+                "placeholder": "Account Details - Joint.png",
+                "aspect": "930 / 1872"
+              }
+            ]
+          }
+        },
+        {
+          "type": "figure",
+          "figure": {
+            "number": "Figure 6.2",
+            "title": "Error Handling",
+            "reveal": true,
+            "layout": "three-column",
+            "slots": [
+              {
+                "kind": "image",
+                "src": "/media/merrill/Account Details - Error-640.webp",
+                "alt": "Account Details — Error",
+                "placeholder": "Account Details - Error.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Account Details - Q1 - Error-640.webp",
+                "alt": "Account Details — Q1 - Error",
+                "placeholder": "Account Details - Q1 - Error.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Account Details - Q2 - Error-640.webp",
+                "alt": "Account Details — Q2 - Error",
+                "placeholder": "Account Details - Q2 - Error.png.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Account Details - Q4 - Error-640.webp",
+                "alt": "Account Details — Q4 - Error",
+                "placeholder": "Account Details - Q4 - Error.png.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Account Details - Joint - Error-640.webp",
+                "alt": "Account Details — Joint - Error",
+                "placeholder": "Account Details - Joint - Error.png",
+                "aspect": "930 / 1872"
+              },
+              {
+                "kind": "image",
+                "src": "/media/merrill/Asset Selection - Exceeding - Error-640.webp",
+                "alt": "Asset Selection — Exceeding - Error",
+                "placeholder": "Asset Selection - Exceeding - Error.png",
+                "aspect": "930 / 1872"
+              }
+            ]
+          }
+        },
       ],
     },
     {
