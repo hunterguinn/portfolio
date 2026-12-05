@@ -65,25 +65,23 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           bordered={false}
           className="opening-section flex flex-col justify-center"
         >
-          <div className="flex flex-col gap-4 md:gap-6">
-            <p data-intro="fade" className="text-eyebrow text-muted">
-              {study.eyebrow}
-            </p>
-            <h1 id="overview-title" data-intro="" data-intro-step="1" className="text-[2.25rem] leading-[1.1] font-light tracking-[-0.02em]">
-              {study.title}
-            </h1>
-            <p data-intro="" data-intro-step="2" className="text-body text-muted">
-              {study.intro}
-            </p>
+          <div className="opening-grid">
+            <div className="flex min-w-0 flex-col gap-4 md:gap-6">
+              <p data-intro="fade" className="text-eyebrow text-muted">
+                {study.eyebrow}
+              </p>
+              <h1 id="overview-title" data-intro="" data-intro-step="1" className="text-[2.25rem] leading-[1.1] font-light tracking-[-0.02em] text-balance">
+                {study.title}
+              </h1>
+              <p data-intro="" data-intro-step="2" className="text-body text-muted">
+                {study.intro}
+              </p>
+            </div>
+            <dl data-intro="" data-intro-step="3" className="flex flex-col gap-6 md:pt-16">
+              <MetaList title="The Team" items={study.team} />
+              <MetaList title="The Timeline" items={study.timeline} />
+            </dl>
           </div>
-          <dl
-            data-intro=""
-            data-intro-step="3"
-            className="grid gap-6 sm:grid-cols-2"
-          >
-            <MetaList title="The Team" items={study.team} />
-            <MetaList title="The Timeline" items={study.timeline} />
-          </dl>
           <Link
             href={`#${chapters[0]?.id ?? "next-project"}`}
             aria-label="Continue to case study"
@@ -96,11 +94,11 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         <div className="flex flex-col gap-28 md:gap-40 lg:gap-48">
         {chapters.map((chapter, chapterIndex) => (
           <SectionShell key={chapter.id} id={chapter.id}>
-            <div data-reveal="" className="flex flex-col gap-4">
-              <SectionEyebrow>{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
-              <SectionTitle id={chapter.id}>{chapter.name}</SectionTitle>
-            </div>
-            <div className="flex flex-col gap-16 md:gap-20">
+            <div className="split-grid">
+              <div data-reveal="" className="split-aside flex flex-col gap-4 lg:row-start-1">
+                <SectionEyebrow>{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
+                <SectionTitle id={chapter.id}>{chapter.name}</SectionTitle>
+              </div>
               {chapter.sections.map((section, sectionIndex) => (
                 <Blocks
                   key={section.id}

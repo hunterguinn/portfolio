@@ -1,4 +1,4 @@
-/** Editorial section: a single centred reading column inside the page container. */
+/** Editorial section inside the full-width page container, opened by a divider that draws in on view. */
 export function SectionShell({
   id,
   children,
@@ -11,15 +11,10 @@ export function SectionShell({
   className?: string
 }) {
   return (
-    <section
-      id={id}
-      aria-labelledby={id ? `${id}-title` : undefined}
-      className={`page-band ${bordered ? "border-t" : ""}`}
-    >
-      <div
-        className={`page-container mx-auto flex w-full flex-col gap-10 md:gap-12 ${className}`}
-      >
-        {children}
+    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="page-band">
+      <div className="page-container">
+        {bordered ? <span data-reveal="line" className="divider" aria-hidden="true" /> : null}
+        <div className={`flex w-full flex-col gap-10 md:gap-12 ${className}`}>{children}</div>
       </div>
     </section>
   )
@@ -27,7 +22,7 @@ export function SectionShell({
 
 export function SectionTitle({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
-    <h2 id={id ? `${id}-title` : undefined} className="text-display">
+    <h2 id={id ? `${id}-title` : undefined} className="text-display text-balance">
       {children}
     </h2>
   )
@@ -42,7 +37,7 @@ export function SectionHeader({ children }: { children: React.ReactNode }) {
   )
 }
 
-/** Intro copy under a section title, filling the reading column. Place inside SectionHeader. */
+/** Intro copy under a section title, held to a readable measure. Place inside SectionHeader. */
 export function SectionIntro({ children }: { children: React.ReactNode }) {
-  return <p className="text-body text-muted">{children}</p>
+  return <p className="reading-measure text-body text-muted text-pretty">{children}</p>
 }

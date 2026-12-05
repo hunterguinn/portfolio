@@ -437,25 +437,18 @@ export const unified: CaseStudy = {
           text: "For clients, the self-service journey saved time, reduced friction, and increased *approval* rates. For the bank, it *boosted* digital sales and allowed sales associates to support clients that need it most.",
         },
         {
-          type: "testimonial",
-          testimonial: {
+          type: "bento",
+          feature: {
             quote:
               "Hunter's proactiveness and attention to detail were a critical part of the project's success, with shifting requirements and multiple application releases. We truly couldn't have done it without you.",
             name: "Chelsea Brierton",
             role: "Design Lead @ Bank of America",
           },
-        },
-        {
-          type: "callout",
-          text: "The result wasn't just a redesigned application – it was a stronger foundation for how small businesses establish and grow their relationship with the bank.",
-        },
-        {
-          type: "metrics",
-          metrics: [
-            { value: null, label: "Submission in pilot testing", sourceValue: "0% faster" },
-            { value: null, label: "Small business clients supported", sourceValue: "0+" },
-            // Temporary duplicate: replace with new copy.
-            { value: null, label: "Small business clients supported", sourceValue: "0+" },
+          items: [
+            { icon: "layers", title: "8 products, 1 application", body: "A single self-service journey replaced separate applications for each small business product." },
+            { icon: "repeat", title: "Collected once", body: "Shared information is asked a single time, branching only where a product requires it." },
+            { icon: "user-check", title: "Higher approval rates", body: "Less friction for applicants and clearer eligibility helped more clients complete and qualify." },
+            { icon: "life-buoy", title: "Associates where needed", body: "Digital sales grew while sales associates focused on the clients who need support most." },
           ],
         },
       ],

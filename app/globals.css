@@ -40,10 +40,19 @@
     scroll-behavior: smooth;
   }
 }
+/* Lenis drives eased scrolling itself; native smoothing would fight it. */
+html.lenis {
+  scroll-behavior: auto;
+  height: auto;
+}
 
-/* One centered reading column; its responsive width creates the horizontal gutters. */
+/*
+ * Full-width editorial canvas. The container's relative width creates the gutters (wider on desktop
+ * to clear the section rail) and its max width caps very large screens. Sections never pad themselves.
+ */
 :root {
-  --content-max-width: 700px;
+  --content-max-width: 90rem;
+  --reading-max-width: 42rem;
   --modal-max-width: 43.75rem;
 }
 .page-band[class*="border-t-"] {
@@ -54,6 +63,60 @@
   width: 90%;
   max-width: var(--content-max-width);
   margin-inline: auto;
+}
+@media (min-width: 64rem) {
+  .page-container {
+    width: 84%;
+  }
+}
+.reading-measure {
+  max-width: var(--reading-max-width);
+}
+
+/* Opening sections: copy on the left, supporting details pushed to the far right. */
+.opening-grid {
+  display: grid;
+  width: 100%;
+  gap: calc(var(--spacing) * 10);
+}
+@media (min-width: 48rem) {
+  .opening-grid {
+    grid-template-columns: minmax(0, var(--reading-max-width)) 12rem;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 20);
+  }
+}
+
+/* Two-column editorial layout: title on the left, writeup on the right, media across both. */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(var(--spacing) * 10);
+}
+@media (min-width: 64rem) {
+  .split-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: calc(var(--spacing) * 16);
+    row-gap: calc(var(--spacing) * 14);
+  }
+  .split-aside {
+    grid-column: 1;
+  }
+  .split-main {
+    grid-column: 2;
+  }
+  .split-full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Hairline divider; with data-reveal="line" it draws across its full width when it enters view. */
+.divider {
+  display: block;
+  height: 1px;
+  width: 100%;
+  background-color: var(--border-hover);
+  transform-origin: left center;
 }
 
 /* Apple-style continuous corners (squircles), where the browser supports them. */
@@ -101,7 +164,7 @@
     border-color: var(--border-hover);
     background-color: var(--surface);
   }
-  #testimonials .card-static:hover blockquote p {
+  .bento .card-static:hover :is(blockquote p, .bento-body) {
     color: var(--foreground);
   }
 }
@@ -214,6 +277,14 @@
 }
 [data-reveal="fade"][data-pending] {
   translate: none;
+}
+[data-reveal="line"] {
+  transition: scale var(--motion-media) var(--motion-ease) var(--reveal-delay, 0ms);
+}
+[data-reveal="line"][data-pending] {
+  opacity: 1;
+  translate: none;
+  scale: 0 1;
 }
 
 /* Image layer inside the clipped frame: settles from 1.05 to 1 with the wrapper entrance. */
@@ -329,6 +400,7 @@
   [data-reveal][data-pending] :is(.media-settle, figcaption) {
     opacity: 1;
     translate: none;
+    scale: none;
     transform: none;
   }
   [data-intro] {

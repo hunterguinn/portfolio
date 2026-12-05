@@ -119,7 +119,13 @@ export type AiCard = {
   articleTitle: string
   articleContent: ArticleSection[]
   meta: ArticleMeta
+  /** Cards with a cover are featured as homepage highlights. */
+  cover?: { src: string; alt: string }
 }
+
+/** A testimonial or callout in the bento; name and role are optional for unattributed quotes. */
+export type BentoQuote = { quote: string; name?: string; role?: string }
+export type BentoItem = { icon: CardIcon; title: string; body: string }
 
 export type TransferRow = { symbol: string; name: string; shares: number; amount: number }
 
@@ -132,6 +138,7 @@ export type Block =
   | { type: "figure"; figure: FigureData }
   | { type: "pair"; main: Block[]; aside: Block[] }
   | { type: "metrics"; metrics: Metric[] }
+  | { type: "bento"; feature: BentoQuote; items: BentoItem[] }
   | {
       type: "transfer-steps"
       figure: FigureMeta

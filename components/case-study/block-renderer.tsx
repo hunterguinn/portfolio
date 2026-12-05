@@ -1,5 +1,6 @@
 import type { Block } from "@/lib/content/types"
 import { Pending } from "@/components/site/pending"
+import { Bento } from "@/components/site/bento"
 import { Figure, FigureFrame } from "./figure"
 import { Callout, Cards, Metrics, Paragraph, TestimonialQuote } from "./content-primitives"
 import { TransferSteps } from "@/components/figures/transfer-steps"
@@ -106,16 +107,43 @@ function groupBlocks(blocks: Block[]) {
   return groups
 }
 
-/** Renders a section's blocks. An optional heading reveals together with the prose that follows it. */
+/** Images, interactive visualizations, and the result bento span both columns of the split grid. */
+const fullWidthTypes = new Set<Block["type"]>([
+  "figure",
+  "transfer-steps",
+  "transfer-demo",
+  "selection-limit",
+  "application-flow",
+  "decision-matrix",
+  "delivery-timeline",
+  "research-summary",
+  "citizenship-form",
+  "prototype",
+  "bento",
+])
+
+/** Pairs flatten into the split flow: their writeup joins the right column, their media goes full width. */
+const flattenPairs = (blocks: Block[]): Block[] =>
+  blocks.flatMap((block) => (block.type === "pair" ? flattenPairs([...block.main, ...block.aside]) : [block]))
+
+/**
+ * Renders a section's blocks as children of a `.split-grid`: writeup and highlights in the right
+ * column, media across both. An optional heading reveals together with the prose that follows it.
+ */
 export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.ReactNode }) {
-  const groups = groupBlocks(blocks)
+  const groups = groupBlocks(flattenPairs(blocks))
   const leadsWithProse = Boolean(heading) && groups[0]?.prose
   const rest = leadsWithProse ? groups.slice(1) : groups
 
-  const body = (
-    <div className={blockStack}>
+  return (
+    <>
+      {heading && !leadsWithProse ? (
+        <div data-reveal="" className="split-main">
+          {heading}
+        </div>
+      ) : null}
       {leadsWithProse ? (
-        <div data-reveal="" className="flex min-w-0 flex-col gap-3 lg:gap-5">
+        <div data-reveal="" className="split-main flex min-w-0 flex-col gap-3 lg:gap-5">
           {heading}
           <div className={blockStack}>
             {groups[0].blocks.map((block, index) => (
@@ -126,24 +154,18 @@ export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.R
       ) : null}
       {rest.map((group, groupIndex) =>
         group.prose ? (
-          <div key={groupIndex} data-reveal="" className={blockStack}>
+          <div key={groupIndex} data-reveal="" className={`split-main ${blockStack}`}>
             {group.blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}
           </div>
         ) : (
-          <BlockView key={groupIndex} block={group.blocks[0]} />
+          <div key={groupIndex} className={`min-w-0 ${fullWidthTypes.has(group.blocks[0].type) ? "split-full" : "split-main"}`}>
+            <BlockView block={group.blocks[0]} />
+          </div>
         ),
       )}
-    </div>
-  )
-
-  if (!heading || leadsWithProse) return body
-  return (
-    <div className="flex min-w-0 flex-col gap-3 lg:gap-5">
-      <div data-reveal="">{heading}</div>
-      {body}
-    </div>
+    </>
   )
 }
 
@@ -158,20 +180,15 @@ function BlockView({ block }: { block: Block }) {
     case "testimonial":
       return <TestimonialQuote testimonial={block.testimonial} />
     case "cards":
-      return <Cards cards={block.cards} columns={block.columns} />
+      return <Cards cards={block.cards} />
     case "metrics":
       return <Metrics metrics={block.metrics} />
     case "figure":
       return <Figure figure={block.figure} />
     case "pair":
-      return (
-        <div className="flex min-w-0 flex-col gap-8 md:gap-10">
-          <Blocks blocks={block.main} />
-          <div className="min-w-0">
-            <Blocks blocks={block.aside} />
-          </div>
-        </div>
-      )
+      return null
+    case "bento":
+      return <Bento feature={block.feature} entries={block.items.map((item) => ({ kind: "item", item }))} />
     case "transfer-steps":
       return (
         <FigureFrame meta={block.figure} kind="visual">

@@ -4,15 +4,18 @@ import { SectionHeader, SectionShell, SectionTitle } from "@/components/site/sec
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import { ProjectPreview } from "@/components/site/project-preview"
 
-function ProjectEntry({ project }: { project: ProjectSummary }) {
+function ProjectEntry({ project, index }: { project: ProjectSummary; index: number }) {
   const titleId = `project-${project.slug}-title`
 
   return (
-    <article aria-labelledby={titleId} className="min-w-0">
-      <div data-reveal="media">
-        <ProjectPreview project={project} titleId={titleId} />
-      </div>
-    </article>
+    <li
+      aria-labelledby={titleId}
+      data-reveal="media"
+      style={{ "--reveal-delay": `${(index % 2) * 120}ms` } as React.CSSProperties}
+      className="flex min-w-0"
+    >
+      <ProjectPreview project={project} titleId={titleId} />
+    </li>
   )
 }
 
@@ -23,11 +26,11 @@ export function WorkSection() {
         <SectionEyebrow>{home.work.label}</SectionEyebrow>
         <SectionTitle id="work">{home.work.title}</SectionTitle>
       </SectionHeader>
-      <div className="flex flex-col gap-10 md:gap-24">
-        {home.work.projects.map((project) => (
-          <ProjectEntry key={project.slug} project={project} />
+      <ul className="grid gap-3 md:grid-cols-2">
+        {home.work.projects.map((project, index) => (
+          <ProjectEntry key={project.slug} project={project} index={index} />
         ))}
-      </div>
+      </ul>
     </SectionShell>
   )
 }

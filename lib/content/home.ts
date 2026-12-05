@@ -133,6 +133,7 @@ export const home = {
         body: "Supporting designers as they strengthen their Figma skills, adopt more consistent practices, and discover opportunities to improve their workflows.",
         icon: "sparkle",
         articleTitle: "Leading Figma AI Adoption",
+        cover: { src: "/images/articles/figma-ai-adoption.png", alt: "Designers gathered around a shared Figma canvas during an AI learning session" },
         articleContent: [
           {
             heading: "Structuring the learning experience",
@@ -160,6 +161,7 @@ export const home = {
         body: "Strengthening Figma skills, component practices, and shared workflows to help designers work more consistently and effectively across teams.",
         icon: "graduation-cap",
         articleTitle: "Helping designers grow",
+        cover: { src: "/images/articles/helping-designers-grow.png", alt: "A designer walking teammates through auto layout settings in Figma" },
         articleContent: [
           {
             heading: "Starting with everyday design problems",
@@ -180,6 +182,7 @@ export const home = {
         body: "Building interactive prototypes that bring complex workflows, application states, and design decisions to life beyond static mockups.",
         icon: "cursor-click",
         articleTitle: "AI-powered prototypes",
+        cover: { src: "/images/articles/ai-powered-prototypes.png", alt: "An interactive prototype showing error and recovery states in a financial flow" },
         articleContent: [
           {
             heading: "Beyond the ideal flow",

@@ -558,8 +558,17 @@ export const merrill: CaseStudy = {
           text: "This project reinforced the importance of designing within *technical* realities, not just the happy path. By translating backend rules and imperfect data into clear interactions, I created an experience that determined what was possible and asked for additional information *only* when needed.",
         },
         {
-          type: "callout",
-          text: "The challenge wasn't to replace a manual flow – it was adapting to real-world scenarios without passing any of that complexity on to clients.",
+          type: "bento",
+          feature: {
+            quote:
+              "The challenge wasn't to replace a manual flow – it was adapting to real-world scenarios without passing any of that complexity on to clients.",
+          },
+          items: [
+            { icon: "activity", title: "$19B in annual net client flows", body: "A faster transfer experience for one of Merrill's largest sources of incoming assets." },
+            { icon: "unplug", title: "Connected, not keyed in", body: "Open Finance links external brokerages, so clients choose assets instead of retyping account details." },
+            { icon: "list-checks", title: "Asks only when needed", body: "Missing or unclean API data triggers a targeted request rather than a full manual form." },
+            { icon: "users", title: "Validated with clients", body: "Usability testing compared two solutions before committing to the high-fidelity direction." },
+          ],
         },
       ],
     },

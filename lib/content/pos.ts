@@ -527,25 +527,18 @@ export const pos: CaseStudy = {
           text: "I approached the work by looking for improvements that could *scale* – clearer workflows, reusable patterns, and decisions that engineering could carry *consistently* across the product.",
         },
         {
-          type: "testimonial",
-          testimonial: {
+          type: "bento",
+          feature: {
             quote:
-              "Hunter took vague requirements and created high-fidelity designs in roughly 6 weeks. This helped all of us get to final requirements, make decisions, and deliver so much faster than we possible could. He makes the design team look great, building trust with partners and programs that bring millions of dollars to the bank.",
+              "Hunter took vague requirements and created high-fidelity designs in roughly 6 weeks. This helped all of us get to final requirements, make decisions, and deliver so much faster than we possible could.",
             name: "Nate Ernst",
             role: "Design Principal at Bank of America",
           },
-        },
-        {
-          type: "callout",
-          text: "Close collaboration provided clarity and that systems created the greatest amount of leverage, allowing us to drive significant improvements for users.",
-        },
-        {
-          type: "metrics",
-          metrics: [
-            { value: "$400 billion+", label: "Annual processing volume" },
-            { value: "20,000+", label: "Merchant clients empowered" },
-            // Temporary duplicate: replace with new copy.
-            { value: "20,000+", label: "Merchant clients empowered" },
+          items: [
+            { icon: "activity", title: "$400 billion+ processed", body: "Annual processing volume now running through the redesigned point-of-sale experience." },
+            { icon: "users", title: "20,000+ merchants", body: "Merchant clients empowered with clearer ordering, payment, and split-check workflows." },
+            { icon: "timer", title: "High fidelity in 6 weeks", body: "Vague requirements turned into decision-ready designs that unblocked product and engineering." },
+            { icon: "layers", title: "A system that scales", body: "Reusable patterns engineering could carry consistently across the product." },
           ],
         },
       ],

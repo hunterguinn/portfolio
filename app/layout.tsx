@@ -4,6 +4,7 @@ import { ScrollToTop } from "@/components/site/scroll-to-top"
 import { CustomCursor } from "@/components/site/custom-cursor"
 import { ContextMenuGuard } from "@/components/site/context-menu-guard"
 import { MotionReveal } from "@/components/site/motion-reveal"
+import { SmoothScroll } from "@/components/site/smooth-scroll"
 import { ToastHost } from "@/components/site/toast"
 import { ProjectAccessGate } from "@/components/site/project-access-gate"
 import "./globals.css"
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ScrollToTop />
           <main id="main" className="pb-20">{children}</main>
           <MotionReveal />
+          <SmoothScroll />
           <ProjectAccessGate />
           <ToastHost />
           <CustomCursor />
