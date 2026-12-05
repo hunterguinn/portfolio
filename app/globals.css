@@ -670,10 +670,10 @@
   .opening-section { height: min(100svh, 800px); }
 }
 
-/* All project previews share body-sized bold metric values. */
+/* All project previews share body-sized medium metric values. */
 .project-preview-metrics .metric-value {
   font-size: var(--text-body);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-medium);
   line-height: var(--text-body--line-height);
 }
 

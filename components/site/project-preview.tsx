@@ -5,49 +5,32 @@ import { MetricValue } from "@/components/site/project-metrics"
 import type { ProjectSummary } from "@/lib/content/types"
 
 /** The one project preview shared by the homepage and every "Next project" section. */
-export function ProjectPreview({
-  project,
-  titleId,
-}: {
-  project: ProjectSummary
-  titleId?: string
-}) {
+export function ProjectPreview({ project, titleId }: { project: ProjectSummary; titleId?: string }) {
   return (
-    <div className="flex w-full min-w-0 flex-col gap-7">
+    <div className="project-preview-card card-hover flex w-full min-w-0 flex-col gap-7 rounded-lg border p-5 lg:p-6">
       <Link
         href={project.href}
         aria-label={`View project: ${project.title}`}
         data-cursor="View project"
-        className="project-preview group relative block aspect-[3/2] w-full min-w-0 overflow-hidden rounded-lg border border-border"
+        className="project-preview relative block aspect-[3/2] w-full min-w-0 overflow-hidden rounded-lg"
       >
         <Image
           src={project.cover.src}
           alt={project.cover.alt}
           fill
-          sizes="(min-width: 48rem) 700px, 90vw"
+          sizes="(min-width: 1024px) 650px, (min-width: 778px) 660px, calc(90vw - 42px)"
           className="project-preview-image object-cover"
         />
-        <span
-          className="project-preview-caret absolute bottom-4 right-4 flex size-10 items-center justify-center rounded-full bg-background/60"
-          aria-hidden="true"
-        >
-          <CaretRight weight="regular" className="size-5 text-foreground" aria-hidden="true" />
-        </span>
       </Link>
 
-      <div className="flex flex-col gap-3">
-        <div className="flex min-w-0 flex-col items-start gap-1 md:flex-row md:items-center md:justify-between md:gap-6">
-          <h3 id={titleId} className="min-w-0 text-display [overflow-wrap:anywhere]">
-            {project.title}
-          </h3>
-          <span className="tag-pill pill-hover shrink-0 rounded-full border px-3 py-1 text-caption text-muted">
-            {project.category}
-          </span>
-        </div>
+      <div className="flex min-w-0 flex-col gap-3">
+        <h3 id={titleId} className="min-w-0 text-display [overflow-wrap:anywhere]">
+          {project.title}
+        </h3>
         <p className="text-body text-muted">{project.description}</p>
         <dl className="project-preview-metrics mt-1 hidden grid-cols-2 gap-3 md:grid">
           {project.metrics.map((metric) => (
-            <div key={metric.label} className="card-static flex flex-col gap-1 rounded-lg border p-5">
+            <div key={metric.label} className="card-static flex flex-col gap-1 rounded-lg bg-surface p-5">
               <dt className="text-body tabular-nums">
                 <MetricValue metric={metric} animate />
               </dt>
@@ -55,6 +38,22 @@ export function ProjectPreview({
             </div>
           ))}
         </dl>
+      </div>
+
+      <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap gap-3">
+          <span className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-muted">Shipped</span>
+          <span className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-muted">{project.category}</span>
+        </div>
+        <Link
+          href={project.href}
+          aria-label={`View project: ${project.title}`}
+          data-cursor="View project"
+          className="btn btn-primary group text-caption"
+        >
+          View project
+          <CaretRight weight="regular" className="arrow-nudge size-4 shrink-0" aria-hidden="true" />
+        </Link>
       </div>
     </div>
   )
