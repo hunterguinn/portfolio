@@ -8,7 +8,7 @@ Next.js 16 / React 19 / Tailwind CSS 4. Install with `pnpm install --frozen-lock
 
 ### Typography
 
-Geist is the only text family, including navigation, controls, labels, figures, and legacy mono aliases. The variable WOFF2 is self-hosted at `public/fonts/Geist-Variable.woff2`, preloaded by the root layout, and supports weights 100–900. Source: the `geist` package, version 1.9.2; its SIL Open Font License is retained in `public/fonts/OFL.txt`.
+Geist is the primary text family for navigation, controls, body copy, and figures. Eyebrows use self-hosted Geist Mono. The variable WOFF2 is self-hosted at `public/fonts/Geist-Variable.woff2`, preloaded by the root layout, and supports weights 100–900. Source: the `geist` package, version 1.9.2; its SIL Open Font License is retained in `public/fonts/OFL.txt`.
 
 | Class | Size | Weight | Line height | Letter spacing |
 | --- | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ Rules:
 - Units reveal once per page visit and never fade out. Content already on screen at load is never hidden; units skipped by fast scrolling appear instantly.
 - Only the page introduction uses `data-intro` with `data-intro-step` 1–4 (name, statement, role, tools; 110ms apart, settled in about 1.5s). Persistent controls are never part of it.
 - Hover feedback only on interactive elements and only for fine pointers: cards (`.card-surface`, `.card-static`, `.card-hover`) lift 2px using `transform` so they compose with the entrance `translate`; `.arrow-nudge` and `.arrow-nudge-diagonal` travel 4px; `.cover-zoom` uses `scale` so it composes with the entrance settle. All card lifts share the same duration and distance tokens.
-- No bounce, overshoot, blur, rotation, parallax, animated gradients, floating or looping decoration, typewriter or word-by-word effects, or count-up numbers. Reduced-motion users get no movement.
+- Outside the global navigation label transition, no bounce or overshoot. No blur, rotation, parallax, animated gradients, floating or looping decoration, typewriter or word-by-word effects, or count-up numbers. Reduced-motion users get no movement.
 
 ## Reuse in Vercel v0
 
@@ -146,4 +146,6 @@ The 16px `text-body` role uses regular (400) weight across pages. Card title-to-
 
 Project-page metric values use the 16px body size at medium (500) weight, including metrics in Next project previews.
 
-The shared content maximum is 900px. Large-screen project pages add a 192px sticky text navigation column separated by 48px; the content column still tops out at 900px. Homepage pages have no desktop rail. Project subsection gaps use `subsection` (96px) and `subsection-lg` (128px). Project card icon badges use 36px dimensions and the `radius-icon` token (12px).
+The shared content maximum is 900px. Large-screen project pages add a 192px sticky text navigation column separated by 48px; both columns together top out at 900px. Homepage pages have no desktop rail. Project subsection gaps use `subsection` (96px) and `subsection-lg` (128px). Project card icon badges use 36px dimensions and the `radius-icon` token (12px).
+
+Global navigation uses the segmented-control surface and a 12px radius, with measured label-width transitions on active, hovered, and keyboard-focused links. Only these navigation width changes use restrained overshoot; reduced-motion mode disables them. The Sun/Moon theme segmented control uses the same 12px radius. Project navigation is vertically centered and contains no Back button; project intro carets are removed. Explicit homepage section links are honored on cross-page navigation. Geist Mono uses the same included SIL Open Font License.

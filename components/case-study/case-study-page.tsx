@@ -1,6 +1,4 @@
-import Link from "next/link"
 import { ContactSection } from "@/components/home/contact-section"
-import { CaretDown } from "@phosphor-icons/react/dist/ssr/CaretDown"
 import type { CaseStudy, Section } from "@/lib/content/types"
 import { home } from "@/lib/content/home"
 import { nextProject } from "@/lib/content/site"
@@ -58,7 +56,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
   return (
     <>
-      <SiteChrome sections={navigationSections} back />
+      <SiteChrome sections={navigationSections} />
       <div className="project-layout">
       <aside className="hidden lg:block">
         <ProjectSectionNav sections={navigationSections} />
@@ -88,13 +86,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
             <MetaList title="The Team" items={study.team} />
             <MetaList title="The Timeline" items={study.timeline} />
           </dl>
-          <Link
-            href={`#${chapters[0]?.id ?? "next-project"}`}
-            aria-label="Continue to case study"
-            className="opening-caret absolute left-1/2 flex size-10 -translate-x-1/2 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          >
-            <CaretDown weight="regular" className="size-5" aria-hidden="true" />
-          </Link>
+
         </SectionShell>
 
         <div className="flex flex-col gap-28 md:gap-40 lg:gap-48">

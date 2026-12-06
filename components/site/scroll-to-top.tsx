@@ -8,7 +8,11 @@ export function ScrollToTop() {
   const pathname = usePathname()
 
   useLayoutEffect(() => {
-    const reset = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    const reset = () => {
+      const target = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null
+      if (target) target.scrollIntoView({ behavior: "instant" })
+      else window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    }
     reset()
     // Run after the router's own scroll handling has settled as well.
     let frame = requestAnimationFrame(() => {

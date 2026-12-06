@@ -26,7 +26,7 @@ export function Hero() {
                 <span className="text-body">{home.current.role}</span>
                 <span className="text-body text-muted">{home.current.company}</span>
               </dd>
-              <span className="text-eyebrow font-sans normal-case text-muted">{home.current.period}</span>
+              <span className="text-eyebrow normal-case text-muted">{home.current.period}</span>
             </dl>
           </div>
 

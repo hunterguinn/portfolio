@@ -10,6 +10,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @layer base {
   * {
     border-color: var(--border);
@@ -662,16 +670,13 @@
 /* Center opening content independently of its absolutely positioned continuation control. */
 .opening-section {
   position: relative;
-  height: min(calc(100svh - 3.5rem), 800px);
+  height: min(100svh, 800px);
   max-height: 800px;
   padding-bottom: 0;
 }
 .opening-caret {
   position: absolute;
   bottom: 32px;
-}
-@media (min-width: 64rem) {
-  .opening-section { height: min(100svh, 800px); }
 }
 
 /* All project previews share body-sized medium metric values. */
@@ -701,6 +706,23 @@
     display: grid;
     grid-template-columns: 12rem minmax(0, 1fr);
     gap: 3rem;
-    max-width: calc(var(--content-max-width) + 15rem);
+    max-width: var(--content-max-width);
   }
+}
+
+/* Intrinsic bar width follows the label widths, with a restrained navigation-only overshoot. */
+.global-section-label {
+  display: block;
+  overflow: hidden;
+  transition: width var(--motion-navigation) var(--motion-navigation-ease), margin-left var(--motion-navigation) var(--motion-navigation-ease), opacity var(--motion-button) ease;
+}
+.project-section-nav {
+  position: sticky;
+  top: 50svh;
+  transform: translateY(-50%);
+  max-height: calc(100svh - 10rem);
+  overflow-y: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .global-section-label { transition: none; }
 }

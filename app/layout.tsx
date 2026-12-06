@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { ThemeProvider } from "next-themes"
+import { GlobalNavigation } from "@/components/site/site-chrome"
 import { ScrollToTop } from "@/components/site/scroll-to-top"
 import { CustomCursor } from "@/components/site/custom-cursor"
 import { ContextMenuGuard } from "@/components/site/context-menu-guard"
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');history.scrollRestoration='manual'" }} />
       </head>
       <body>
@@ -39,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
+          <GlobalNavigation />
           <ScrollToTop />
           <main id="main" className="pb-20">{children}</main>
           <MotionReveal />

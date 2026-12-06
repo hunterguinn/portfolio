@@ -1,14 +1,20 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useId, useRef, useState } from "react"
-import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft"
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
+import { House } from "@phosphor-icons/react/dist/csr/House"
+import { Briefcase } from "@phosphor-icons/react/dist/csr/Briefcase"
+import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
+import { Quotes } from "@phosphor-icons/react/dist/csr/Quotes"
+import { Envelope } from "@phosphor-icons/react/dist/csr/Envelope"
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown"
 import { ThemeToggle } from "./theme-toggle"
 
 export type SectionLink = { id: string; name: string }
 
 function useActiveSection(sections: SectionLink[]) {
+  const pathname = usePathname()
   const [active, setActive] = useState(sections[0]?.id)
 
   useEffect(() => {
@@ -37,21 +43,84 @@ function useActiveSection(sections: SectionLink[]) {
       window.removeEventListener("scroll", schedule)
       window.removeEventListener("resize", schedule)
     }
-  }, [sections])
+  }, [sections, pathname])
 
   return active
 }
 
-function BackButton({ className = "" }: { className?: string }) {
+const homeSections = [
+  { id: "intro", name: "Home", Icon: House },
+  { id: "work", name: "Work", Icon: Briefcase },
+  { id: "ai", name: "Articles", Icon: Sparkle },
+  { id: "testimonials", name: "Testimonials", Icon: Quotes },
+  { id: "contact", name: "Contact", Icon: Envelope },
+]
+
+function GlobalNavItem({ section, active, expanded, budget, onHome, onHover, onFocus }: {
+  section: typeof homeSections[number]
+  active: boolean
+  expanded: boolean
+  budget: number
+  onHome: boolean
+  onHover: (id: string | null) => void
+  onFocus: (id: string | null) => void
+}) {
+  const textRef = useRef<HTMLSpanElement>(null)
+  const [labelWidth, setLabelWidth] = useState(0)
+  useLayoutEffect(() => {
+    const text = textRef.current
+    if (!text) return
+    const measure = () => setLabelWidth(text.getBoundingClientRect().width)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(text)
+    return () => observer.disconnect()
+  }, [])
   return (
     <Link
-      href="/"
-      aria-label="Back to portfolio"
-      data-cursor="Go back"
-      className={`btn-secondary inline-flex size-10 shrink-0 items-center justify-center rounded-md border border-transparent ${className}`}
+      href={`${onHome ? "" : "/"}#${section.id}`}
+      aria-label={section.name}
+      title={section.name}
+      aria-current={active ? "location" : undefined}
+      data-expanded={expanded}
+      onMouseEnter={() => onHover(section.id)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onFocus(section.id)}
+      onBlur={() => onFocus(null)}
+      className={`global-section-link relative inline-flex h-8 shrink-0 items-center rounded-icon px-2 text-caption transition-colors ${active ? "bg-foreground text-background" : "text-muted hover:text-foreground"}`}
     >
-      <ArrowLeft weight="regular" className="size-4" aria-hidden="true" />
+      <section.Icon weight="regular" className="size-4 shrink-0" aria-hidden="true" />
+      <span className="global-section-label" aria-hidden="true" style={{ width: expanded ? Math.min(labelWidth, budget) : 0, marginLeft: expanded ? 8 : 0, opacity: expanded ? 1 : 0 }}>
+        <span ref={textRef} className="block w-max whitespace-nowrap">{section.name}</span>
+      </span>
     </Link>
+  )
+}
+
+/** Persistent homepage links remain available from every page. */
+export function GlobalNavigation() {
+  const onHome = usePathname() === "/"
+  const current = useActiveSection(homeSections)
+  const [hovered, setHovered] = useState<string | null>(null)
+  const [focused, setFocused] = useState<string | null>(null)
+  const [viewportWidth, setViewportWidth] = useState(320)
+  useEffect(() => {
+    const update = () => setViewportWidth(window.innerWidth)
+    update()
+    window.addEventListener("resize", update, { passive: true })
+    return () => window.removeEventListener("resize", update)
+  }, [])
+  const expanded = new Set([onHome ? current : undefined, hovered, focused].filter(Boolean))
+  const budget = Math.max(0, viewportWidth - 48 - 170 - expanded.size * 8) / Math.max(1, expanded.size)
+  return (
+    <>
+      <nav aria-label="Main navigation" className="fixed left-1/2 top-6 z-50 flex w-max max-w-[calc(100vw-3rem)] -translate-x-1/2 items-center overflow-hidden rounded-icon border bg-surface p-1">
+        {homeSections.map((section) => (
+          <GlobalNavItem key={section.id} section={section} active={onHome && current === section.id} expanded={expanded.has(section.id)} budget={budget} onHome={onHome} onHover={setHovered} onFocus={setFocused} />
+        ))}
+      </nav>
+      <div className="fixed bottom-6 right-6 z-50 lg:bottom-auto lg:top-6"><ThemeToggle /></div>
+    </>
   )
 }
 
@@ -59,8 +128,7 @@ function BackButton({ className = "" }: { className?: string }) {
 export function ProjectSectionNav({ sections }: { sections: SectionLink[] }) {
   const active = useActiveSection(sections)
   return (
-    <nav aria-label="Project sections" className="sticky top-6 flex max-h-[calc(100svh-3rem)] flex-col gap-6 overflow-y-auto">
-      <BackButton />
+    <nav aria-label="Project sections" className="project-section-nav flex flex-col gap-3">
       <div className="flex flex-col gap-3">
         <p className="text-eyebrow text-muted">On this page</p>
         <ul className="flex flex-col">
@@ -112,7 +180,7 @@ function MobileSectionMenu({ sections, active }: { sections: SectionLink[]; acti
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-9 max-w-full items-center gap-2 rounded-full px-2 text-caption text-muted transition-colors hover:text-foreground"
+        className="btn-secondary flex h-10 max-w-full items-center gap-2 rounded-icon border px-3 text-caption text-muted transition-colors hover:text-foreground"
       >
         <span className="sr-only">Current section: </span>
         <span className="truncate">{current.name}</span>
@@ -126,7 +194,7 @@ function MobileSectionMenu({ sections, active }: { sections: SectionLink[]; acti
         id={menuId}
         aria-label="Sections"
         hidden={!open}
-        className="card-surface modal-card absolute left-0 top-11 w-64 max-w-[calc(100vw-2.5rem)] rounded-md p-2"
+        className="card-surface modal-card absolute bottom-11 left-0 w-64 max-w-[calc(100vw-2.5rem)] rounded-md p-2"
       >
         <ul className="flex flex-col">
           {sections.map((section) => (
@@ -153,25 +221,12 @@ function MobileSectionMenu({ sections, active }: { sections: SectionLink[]; acti
   )
 }
 
-/** Persistent page chrome: theme toggle, back link on nested pages, and responsive section navigation. */
-export function SiteChrome({ sections, back = false }: { sections: SectionLink[]; back?: boolean }) {
+/** Compact section menu complements the project sidebar on small screens. */
+export function SiteChrome({ sections }: { sections: SectionLink[] }) {
   const active = useActiveSection(sections)
-
   return (
-    <>
-      <div className="sticky top-0 z-40 lg:hidden">
-        <div className="page-band border-b border-b-surface bg-background/85 backdrop-blur-md">
-          <div className="page-container flex h-14 items-center gap-2">
-            {back ? <BackButton /> : null}
-            <MobileSectionMenu sections={sections} active={active} />
-            <ThemeToggle />
-          </div>
-        </div>
-      </div>
-
-      <div className="fixed right-6 top-6 z-40 hidden lg:block">
-        <ThemeToggle />
-      </div>
-    </>
+    <div className="fixed bottom-6 left-6 z-40 max-w-[calc(100vw-9rem)] lg:hidden">
+      <MobileSectionMenu sections={sections} active={active} />
+    </div>
   )
 }
