@@ -113,7 +113,7 @@ export function Figure({ figure }: { figure: FigureData }) {
                 alt={slot.alt}
                 width={width}
                 height={height}
-                sizes={`(min-width: 1024px) ${(figure.layout === "three-over-two" && index >= 3) || figure.layout === "two-column" ? 305 : 196}px, (min-width: 778px) 634px, calc(90vw - 66px)`}
+                sizes={`(min-width: 1024px) ${(figure.layout === "three-over-two" && index >= 3) || figure.layout === "two-column" ? 405 : 262}px, (min-width: 1000px) 834px, calc(90vw - 66px)`}
                 loading="lazy"
                 decoding="async"
                 className="media-settle h-auto w-full"

@@ -93,7 +93,7 @@ export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }
             className="card-surface flex flex-col justify-between gap-3 rounded-lg p-5 md:gap-7 lg:gap-10 lg:p-6"
           >
             {Icon ? (
-              <span className="inline-flex size-8 items-center justify-center self-start rounded-md bg-tone/16 text-tone">
+              <span className="project-card-icon inline-flex size-9 items-center justify-center self-start rounded-icon bg-tone/16 text-tone">
                 <Icon weight="regular" className="size-4" aria-hidden="true" />
               </span>
             ) : null}

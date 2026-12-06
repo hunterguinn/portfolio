@@ -12,8 +12,8 @@ Geist is the only text family, including navigation, controls, labels, figures, 
 
 | Class | Size | Weight | Line height | Letter spacing |
 | --- | --- | --- | --- | --- |
-| `text-hero` | 52px; 44px below `md` | 600 | 1.08 | -0.045em |
-| `text-display` | 36px at every breakpoint | 600 | 1.12 | -0.04em |
+| `text-hero` | 52px; 44px below `md` | 500 | 1.2 | -0.04em |
+| `text-display` | 36px at every breakpoint | 500 | 1.2 | -0.04em |
 | `text-heading` | 26px | 500 | 1.2 | -0.025em |
 | `text-body` | 16px | 400 | 1.5 | -0.01em |
 | `text-caption` | 14px | 400 | 1.5 | normal |
@@ -145,3 +145,5 @@ Keep icon weight explicit and preserve the accessible label on the surrounding c
 The 16px `text-body` role uses regular (400) weight across pages. Card title-to-description gaps increase by 4px at the large breakpoint; smaller breakpoint gaps are retained.
 
 Project-page metric values use the 16px body size at medium (500) weight, including metrics in Next project previews.
+
+The shared content maximum is 900px. Large-screen project pages add a 192px sticky text navigation column separated by 48px; the content column still tops out at 900px. Homepage pages have no desktop rail. Project subsection gaps use `subsection` (96px) and `subsection-lg` (128px). Project card icon badges use 36px dimensions and the `radius-icon` token (12px).

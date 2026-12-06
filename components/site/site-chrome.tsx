@@ -6,9 +6,9 @@ import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft"
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown"
 import { ThemeToggle } from "./theme-toggle"
 
-export type RailSection = { id: string; name: string }
+export type SectionLink = { id: string; name: string }
 
-function useActiveSection(sections: RailSection[]) {
+function useActiveSection(sections: SectionLink[]) {
   const [active, setActive] = useState(sections[0]?.id)
 
   useEffect(() => {
@@ -55,159 +55,33 @@ function BackButton({ className = "" }: { className?: string }) {
   )
 }
 
-const LINE_BASE = 16
-const LINE_ACTIVE = 24
-const LINE_BOOST = 20
-const PROXIMITY_FALLOFF = 32
-const PROXIMITY_REACH = 120
-const WIDTH_SMOOTHING = 14
-
-function DesktopRail({ sections, active }: { sections: RailSection[]; active?: string }) {
-  const navRef = useRef<HTMLElement>(null)
-  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([])
-  const lineRefs = useRef<(HTMLSpanElement | null)[]>([])
-  const widths = useRef<number[]>([])
-  const centers = useRef<number[]>([])
-  const pointer = useRef({ y: 0, reach: 0 })
-  const focused = useRef(-1)
-  const wake = useRef<() => void>(() => {})
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    let frame = 0
-    let lastTime = 0
-
-    const targetWidth = (index: number) => {
-      const base = sections[index].id === active ? LINE_ACTIVE : LINE_BASE
-      let boost = 0
-      const center = centers.current[index]
-      if (pointer.current.reach > 0 && Number.isFinite(center)) {
-        const distance = pointer.current.y - center
-        boost =
-          LINE_BOOST *
-          pointer.current.reach *
-          Math.exp(-(distance * distance) / (2 * PROXIMITY_FALLOFF * PROXIMITY_FALLOFF))
-      }
-      if (focused.current === index) boost = Math.max(boost, LINE_BOOST)
-      return base + boost
-    }
-
-    const step = (time: number) => {
-      const elapsed = Math.min((time - lastTime) / 1000, 0.05)
-      lastTime = time
-      const ease = reducedMotion.matches ? 1 : 1 - Math.exp(-WIDTH_SMOOTHING * elapsed)
-      let moving = false
-      sections.forEach((_, index) => {
-        const line = lineRefs.current[index]
-        if (!line) return
-        const target = targetWidth(index)
-        const from = widths.current[index] ?? target
-        let next = from + (target - from) * ease
-        if (Math.abs(target - next) < 0.1) next = target
-        else moving = true
-        widths.current[index] = next
-        line.style.width = `${next}px`
-      })
-      frame = moving ? requestAnimationFrame(step) : 0
-    }
-
-    const start = () => {
-      if (frame) return
-      lastTime = performance.now()
-      frame = requestAnimationFrame(step)
-    }
-
-    const release = () => {
-      if (pointer.current.reach === 0) return
-      pointer.current.reach = 0
-      start()
-    }
-
-    const onPointerMove = (event: PointerEvent) => {
-      const nav = navRef.current
-      const enabled = event.pointerType === "mouse" && !reducedMotion.matches
-      const rect = nav?.getBoundingClientRect()
-      if (!enabled || !rect || rect.width === 0) {
-        release()
-        return
-      }
-      const gap = Math.max(rect.left - event.clientX, event.clientX - rect.right, 0)
-      const closeness = Math.max(0, 1 - gap / PROXIMITY_REACH)
-      centers.current = linkRefs.current.map((link) => {
-        const box = link?.getBoundingClientRect()
-        return box ? box.top + box.height / 2 : Number.NaN
-      })
-      pointer.current = { y: event.clientY, reach: closeness * closeness * (3 - 2 * closeness) }
-      start()
-    }
-
-    wake.current = start
-    window.addEventListener("pointermove", onPointerMove, { passive: true })
-    window.addEventListener("blur", release)
-    document.documentElement.addEventListener("pointerleave", release)
-    start()
-
-    return () => {
-      cancelAnimationFrame(frame)
-      frame = 0
-      window.removeEventListener("pointermove", onPointerMove)
-      window.removeEventListener("blur", release)
-      document.documentElement.removeEventListener("pointerleave", release)
-    }
-  }, [sections, active])
-
+/** Text navigation stays in the project's left column and follows the visible chapter. */
+export function ProjectSectionNav({ sections }: { sections: SectionLink[] }) {
+  const active = useActiveSection(sections)
   return (
-    <nav
-      ref={navRef}
-      aria-label="Sections"
-      className="fixed left-3 top-1/2 z-30 hidden -translate-y-1/2 lg:block xl:left-5"
-    >
-      <ul className="flex flex-col">
-        {sections.map((section, index) => {
-          const current = section.id === active
-          return (
+    <nav aria-label="Project sections" className="sticky top-6 flex max-h-[calc(100svh-3rem)] flex-col gap-6 overflow-y-auto">
+      <BackButton />
+      <div className="flex flex-col gap-3">
+        <p className="text-eyebrow text-muted">On this page</p>
+        <ul className="flex flex-col">
+          {sections.map((section) => (
             <li key={section.id}>
               <a
-                ref={(element) => {
-                  linkRefs.current[index] = element
-                }}
                 href={`#${section.id}`}
-                aria-current={current ? "location" : undefined}
-                onFocus={(event) => {
-                  if (!event.currentTarget.matches(":focus-visible")) return
-                  focused.current = index
-                  wake.current()
-                }}
-                onBlur={() => {
-                  if (focused.current !== index) return
-                  focused.current = -1
-                  wake.current()
-                }}
-                className="group relative flex w-[4.75rem] items-center px-3 py-2 focus-visible:outline-offset-0"
+                aria-current={section.id === active ? "location" : undefined}
+                className={`block py-2 text-caption transition-colors hover:text-foreground ${section.id === active ? "text-foreground" : "text-muted"}`}
               >
-                <span
-                  ref={(element) => {
-                    lineRefs.current[index] = element
-                  }}
-                  aria-hidden="true"
-                  data-active={current}
-                  className={`rail-line block h-[0.1875rem] w-5 rounded-full transition-colors duration-300 ${
-                    current ? "bg-foreground" : "bg-border group-hover:bg-muted group-focus-visible:bg-muted"
-                  }`}
-                />
-                <span className="pointer-events-none absolute left-[4.75rem] whitespace-nowrap rounded-full border bg-background px-3 py-1 text-caption text-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  {section.name}
-                </span>
+                {section.name}
               </a>
             </li>
-          )
-        })}
-      </ul>
+          ))}
+        </ul>
+      </div>
     </nav>
   )
 }
 
-function MobileSectionMenu({ sections, active }: { sections: RailSection[]; active?: string }) {
+function MobileSectionMenu({ sections, active }: { sections: SectionLink[]; active?: string }) {
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
@@ -279,8 +153,8 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
   )
 }
 
-/** Persistent page chrome: theme toggle, back link on nested pages, and the section rail. */
-export function SiteChrome({ sections, back = false }: { sections: RailSection[]; back?: boolean }) {
+/** Persistent page chrome: theme toggle, back link on nested pages, and responsive section navigation. */
+export function SiteChrome({ sections, back = false }: { sections: SectionLink[]; back?: boolean }) {
   const active = useActiveSection(sections)
 
   return (
@@ -295,15 +169,9 @@ export function SiteChrome({ sections, back = false }: { sections: RailSection[]
         </div>
       </div>
 
-      {back ? (
-        <div className="fixed left-6 top-6 z-40 hidden lg:block">
-          <BackButton />
-        </div>
-      ) : null}
       <div className="fixed right-6 top-6 z-40 hidden lg:block">
         <ThemeToggle />
       </div>
-      <DesktopRail sections={sections} active={active} />
     </>
   )
 }

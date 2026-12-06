@@ -6,7 +6,7 @@ import { home } from "@/lib/content/home"
 import { nextProject } from "@/lib/content/site"
 import { ProjectPreview } from "@/components/site/project-preview"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
-import { SiteChrome, type RailSection } from "@/components/site/site-chrome"
+import { SiteChrome, ProjectSectionNav, type SectionLink } from "@/components/site/site-chrome"
 import { Blocks, numberFiguresInSection } from "./block-renderer"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 
@@ -49,7 +49,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   const next = nextProject[study.slug]
   const nextSummary = home.work.projects.find((project) => project.href === next.href)
   const chapters = resolveChapters(study)
-  const rail: RailSection[] = [
+  const navigationSections: SectionLink[] = [
     { id: "overview", name: "Overview" },
     ...chapters.map((chapter) => ({ id: chapter.id, name: chapter.name })),
     { id: "next-project", name: "Next project" },
@@ -58,8 +58,12 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
   return (
     <>
-      <SiteChrome sections={rail} back />
-      <article className="case-study">
+      <SiteChrome sections={navigationSections} back />
+      <div className="project-layout">
+      <aside className="hidden lg:block">
+        <ProjectSectionNav sections={navigationSections} />
+      </aside>
+      <article className="case-study min-w-0">
         <SectionShell
           id="overview"
           bordered={false}
@@ -100,7 +104,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
               <SectionEyebrow>{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
               <SectionTitle id={chapter.id}>{chapter.name}</SectionTitle>
             </div>
-            <div className="flex flex-col gap-16 md:gap-20">
+            <div className="flex flex-col gap-subsection lg:gap-subsection-lg">
               {chapter.sections.map((section, sectionIndex) => (
                 <Blocks
                   key={section.id}
@@ -130,6 +134,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         <ContactSection />
         </div>
       </article>
+      </div>
     </>
   )
 }

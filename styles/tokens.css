@@ -46,13 +46,13 @@
   --font-weight-bold: 700;
   --leading-default: 1.55;
   --text-display: var(--font-size-display);
-  --text-display--font-weight: var(--font-weight-semibold);
-  --text-display--line-height: 1.12;
+  --text-display--font-weight: var(--font-weight-medium);
+  --text-display--line-height: 1.2;
   --text-display--letter-spacing: -0.04em;
   --text-hero: var(--font-size-hero);
-  --text-hero--font-weight: var(--font-weight-semibold);
-  --text-hero--line-height: 1.08;
-  --text-hero--letter-spacing: -0.045em;
+  --text-hero--font-weight: var(--font-weight-medium);
+  --text-hero--line-height: 1.2;
+  --text-hero--letter-spacing: -0.04em;
   --text-heading: var(--font-size-heading);
   --text-heading--font-weight: var(--font-weight-medium);
   --text-heading--line-height: 1.2;
@@ -93,10 +93,13 @@
   --spacing-gutter: calc(var(--spacing) * 5);
   --spacing-gutter-desktop: calc(var(--spacing) * 10);
   --spacing-title-desc: 0.125rem;
+  --spacing-subsection: 6rem;
+  --spacing-subsection-lg: 8rem;
   --radius-*: initial;
   --radius-none: 0;
   --radius-full: 6.25rem;
   /* Use a consistent 1.5rem (24px) radius for cards and controls; pills use the 6.25rem (100px) radius. */
+  --radius-icon: 0.75rem;
   --radius-sm: 1rem;
   --radius-md: 1.5rem;
   --radius-lg: 1.5rem;

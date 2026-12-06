@@ -18,7 +18,7 @@ export function ProjectPreview({ project, titleId }: { project: ProjectSummary; 
           src={project.cover.src}
           alt={project.cover.alt}
           fill
-          sizes="(min-width: 1024px) 650px, (min-width: 778px) 660px, calc(90vw - 42px)"
+          sizes="(min-width: 1024px) 850px, (min-width: 1000px) 860px, calc(90vw - 42px)"
           className="project-preview-image object-cover"
         />
       </Link>
