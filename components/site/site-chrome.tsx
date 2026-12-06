@@ -1,14 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
-import { House } from "@phosphor-icons/react/dist/csr/House"
-import { Briefcase } from "@phosphor-icons/react/dist/csr/Briefcase"
-import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
-import { Quotes } from "@phosphor-icons/react/dist/csr/Quotes"
-import { Envelope } from "@phosphor-icons/react/dist/csr/Envelope"
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown"
+import { site } from "@/lib/content/site"
 import { ThemeToggle } from "./theme-toggle"
 
 export type SectionLink = { id: string; name: string }
@@ -49,78 +45,71 @@ function useActiveSection(sections: SectionLink[]) {
 }
 
 const homeSections = [
-  { id: "intro", name: "Home", Icon: House },
-  { id: "work", name: "Work", Icon: Briefcase },
-  { id: "ai", name: "Articles", Icon: Sparkle },
-  { id: "testimonials", name: "Testimonials", Icon: Quotes },
-  { id: "contact", name: "Contact", Icon: Envelope },
+  { id: "intro", name: site.name },
+  { id: "work", name: "Work" },
+  { id: "ai", name: "Articles" },
+  { id: "testimonials", name: "Testimonials" },
+  { id: "contact", name: "Contact" },
 ]
 
-function GlobalNavItem({ section, active, expanded, budget, onHome, onHover, onFocus }: {
-  section: typeof homeSections[number]
-  active: boolean
-  expanded: boolean
-  budget: number
-  onHome: boolean
-  onHover: (id: string | null) => void
-  onFocus: (id: string | null) => void
-}) {
-  const textRef = useRef<HTMLSpanElement>(null)
-  const [labelWidth, setLabelWidth] = useState(0)
-  useLayoutEffect(() => {
-    const text = textRef.current
-    if (!text) return
-    const measure = () => setLabelWidth(text.getBoundingClientRect().width)
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(text)
-    return () => observer.disconnect()
-  }, [])
-  return (
-    <Link
-      href={`${onHome ? "" : "/"}#${section.id}`}
-      aria-label={section.name}
-      title={section.name}
-      aria-current={active ? "location" : undefined}
-      data-expanded={expanded}
-      onMouseEnter={() => onHover(section.id)}
-      onMouseLeave={() => onHover(null)}
-      onFocus={() => onFocus(section.id)}
-      onBlur={() => onFocus(null)}
-      className={`global-section-link relative inline-flex h-8 shrink-0 items-center rounded-icon px-2 text-caption transition-colors ${active ? "bg-foreground text-background" : "text-muted hover:text-foreground"}`}
-    >
-      <section.Icon weight="regular" className="size-4 shrink-0" aria-hidden="true" />
-      <span className="global-section-label" aria-hidden="true" style={{ width: expanded ? Math.min(labelWidth, budget) : 0, marginLeft: expanded ? 8 : 0, opacity: expanded ? 1 : 0 }}>
-        <span ref={textRef} className="block w-max whitespace-nowrap">{section.name}</span>
-      </span>
-    </Link>
-  )
-}
-
-/** Persistent homepage links remain available from every page. */
+/** Full-width homepage navigation reveals on upward scroll and keyboard focus. */
 export function GlobalNavigation() {
-  const onHome = usePathname() === "/"
+  const pathname = usePathname()
+  const onHome = pathname === "/"
   const current = useActiveSection(homeSections)
-  const [hovered, setHovered] = useState<string | null>(null)
-  const [focused, setFocused] = useState<string | null>(null)
-  const [viewportWidth, setViewportWidth] = useState(320)
+  const headerRef = useRef<HTMLElement>(null)
+  const [hidden, setHidden] = useState(false)
+
   useEffect(() => {
-    const update = () => setViewportWidth(window.innerWidth)
-    update()
-    window.addEventListener("resize", update, { passive: true })
-    return () => window.removeEventListener("resize", update)
-  }, [])
-  const expanded = new Set([onHome ? current : undefined, hovered, focused].filter(Boolean))
-  const budget = Math.max(0, viewportWidth - 48 - 170 - expanded.size * 8) / Math.max(1, expanded.size)
+    setHidden(false)
+    let previousY = Math.max(0, window.scrollY)
+    let direction = 0
+    let distance = 0
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = Math.min(Math.max(0, window.scrollY), Math.max(0, document.documentElement.scrollHeight - window.innerHeight))
+      const delta = y - previousY
+      previousY = y
+      const keyboardFocus = headerRef.current?.querySelector(":focus-visible")
+      if (y <= 96 || keyboardFocus) {
+        distance = 0
+        setHidden(false)
+        return
+      }
+      const nextDirection = Math.sign(delta)
+      if (!nextDirection) return
+      distance = nextDirection === direction ? distance + Math.abs(delta) : Math.abs(delta)
+      direction = nextDirection
+      if (distance >= 16) setHidden(direction > 0)
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    window.addEventListener("scroll", schedule, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", schedule)
+    }
+  }, [pathname])
+
+  const href = (id: string) => `${onHome ? "" : "/"}#${id}`
   return (
-    <>
-      <nav aria-label="Main navigation" className="fixed left-1/2 top-6 z-50 flex w-max max-w-[calc(100vw-3rem)] -translate-x-1/2 items-center overflow-hidden rounded-icon border bg-surface p-1">
-        {homeSections.map((section) => (
-          <GlobalNavItem key={section.id} section={section} active={onHome && current === section.id} expanded={expanded.has(section.id)} budget={budget} onHome={onHome} onHover={setHovered} onFocus={setFocused} />
-        ))}
+    <header ref={headerRef} className="global-header" data-hidden={hidden} onFocusCapture={() => setHidden(false)}>
+      <nav aria-label="Main navigation" className="flex w-full flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-3 md:flex-nowrap md:px-6">
+        <Link href={href("intro")} aria-current={onHome && current === "intro" ? "location" : undefined} className="order-1 shrink-0 text-body font-medium text-foreground">
+          {site.name}
+        </Link>
+        <div className="order-3 flex w-full items-center justify-between gap-3 md:order-2 md:ml-6 md:w-auto md:flex-1 md:justify-start md:gap-8">
+          {homeSections.slice(1).map((section) => (
+            <Link key={section.id} href={href(section.id)} aria-current={onHome && current === section.id ? "location" : undefined}
+              className={`inline-flex h-8 shrink-0 items-center text-caption transition-colors hover:text-foreground ${onHome && current === section.id ? "text-foreground" : "text-muted"}`}
+            >
+              {section.name}
+            </Link>
+          ))}
+        </div>
+        <div className="order-2 shrink-0 md:order-3"><ThemeToggle /></div>
       </nav>
-      <div className="fixed bottom-6 right-6 z-50 lg:bottom-auto lg:top-6"><ThemeToggle /></div>
-    </>
+    </header>
   )
 }
 

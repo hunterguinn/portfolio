@@ -710,12 +710,6 @@
   }
 }
 
-/* Intrinsic bar width follows the label widths, with a restrained navigation-only overshoot. */
-.global-section-label {
-  display: block;
-  overflow: hidden;
-  transition: width var(--motion-navigation) var(--motion-navigation-ease), margin-left var(--motion-navigation) var(--motion-navigation-ease), opacity var(--motion-button) ease;
-}
 .project-section-nav {
   position: sticky;
   top: 50svh;
@@ -723,6 +717,26 @@
   max-height: calc(100svh - 10rem);
   overflow-y: auto;
 }
+
+/* The viewport-wide header remains translucent while strongly blurring content beneath it. */
+.global-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+  background-color: color-mix(in srgb, var(--background) 75%, transparent);
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  transition: transform var(--motion-button) var(--motion-ease), background-color var(--motion-button) ease;
+}
+.global-header[data-hidden="true"] {
+  transform: translateY(calc(-100% - 1px));
+  pointer-events: none;
+}
+@media (max-width: 47.999rem) {
+  [id] { scroll-margin-top: calc(var(--spacing) * 32); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .global-section-label { transition: none; }
+  .global-header { transition: none; }
 }
