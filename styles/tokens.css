@@ -144,6 +144,8 @@
   --motion-arrow: 250ms;
   --motion-arrow-distance: 0.25rem;
   --motion-button: 250ms;
+  --motion-navigation: 520ms;
+  --motion-navigation-ease: cubic-bezier(0.22, 1.08, 0.36, 1);
 }
 
 @utility text-strong {

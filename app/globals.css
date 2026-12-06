@@ -718,25 +718,44 @@
   overflow-y: auto;
 }
 
-/* The viewport-wide header remains translucent while strongly blurring content beneath it. */
-.global-header {
-  position: sticky;
-  top: 0;
+/* Persistent floating navigation: title widths settle smoothly with restrained overshoot. */
+.floating-navigation {
+  position: fixed;
+  top: 24px;
+  left: 50%;
   z-index: 50;
-  width: 100%;
-  border-bottom: 1px solid var(--border);
-  background-color: color-mix(in srgb, var(--background) 75%, transparent);
+  display: flex;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-icon);
+  background-color: color-mix(in srgb, var(--surface) 90%, transparent);
   -webkit-backdrop-filter: blur(32px);
   backdrop-filter: blur(32px);
-  transition: transform var(--motion-button) var(--motion-ease), background-color var(--motion-button) ease;
+  transform: translateX(-50%);
 }
-.global-header[data-hidden="true"] {
-  transform: translateY(calc(-100% - 1px));
-  pointer-events: none;
+.global-section-link {
+  transition: color var(--motion-button) ease, background-color var(--motion-button) ease;
+}
+.global-section-label {
+  display: block;
+  overflow: hidden;
+  transition: width var(--motion-navigation) var(--motion-navigation-ease), margin-left var(--motion-navigation) var(--motion-navigation-ease), opacity var(--motion-button) ease;
+}
+@media (min-width: 48rem) {
+  .floating-navigation {
+    max-width: calc(100vw - 48px);
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
 }
 @media (max-width: 47.999rem) {
   [id] { scroll-margin-top: calc(var(--spacing) * 32); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .global-header { transition: none; }
+  .global-section-label { transition: none; }
 }
