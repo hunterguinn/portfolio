@@ -32,7 +32,7 @@ export function SelectionLimit({ limit }: { limit: number }) {
 
   return (
     <div className="card-static flex min-w-0 flex-col gap-8 lg:gap-10 font-normal rounded-lg border p-4 md:p-6">
-      <h3 className="text-body font-normal text-foreground">Transfer Logic – 100 Assets in Transfer</h3>
+      <h3 className="text-body font-medium text-foreground">Transfer Logic – 100 Assets in Transfer</h3>
 
       <fieldset className="flex min-w-0 flex-col gap-3">
         <legend className="mb-3 text-body text-foreground">What types of assets do you have?</legend>
@@ -93,7 +93,7 @@ export function SelectionLimit({ limit }: { limit: number }) {
         <legend className="sr-only">Partial transfer asset count</legend>
         <label htmlFor={`${baseId}-selected`} className="flex flex-wrap items-baseline justify-between gap-2 text-body text-foreground">
           Assets in this partial transfer
-          <span className="font-mono text-caption font-normal text-muted tabular-nums">{sliderValue} / {TOTAL_ASSETS}</span>
+          <span className="font-sans text-caption font-normal text-muted tabular-nums">{sliderValue} / {TOTAL_ASSETS}</span>
         </label>
         <div className="relative min-w-0 pt-3">
           <span className="sr-only" id={`${baseId}-threshold`}>{`Partial transfer limit: ${limit} assets.`}</span>
@@ -116,7 +116,7 @@ export function SelectionLimit({ limit }: { limit: number }) {
             className="transfer-range block w-full disabled:cursor-not-allowed"
             style={{ "--range-progress": `${sliderValue}%` } as CSSProperties}
           />
-          <div aria-hidden="true" className="relative mx-2 h-8 font-mono text-caption font-normal text-muted tabular-nums">
+          <div aria-hidden="true" className="relative mx-2 h-8 font-sans text-caption font-normal text-muted tabular-nums">
             {[0, 25, 50, 75, 100].map((value) => (
               <span key={value} className="absolute top-0 flex -translate-x-1/2 flex-col items-center gap-1" style={{ left: `${value}%` }}>
                 <span className="h-1.5 w-px bg-muted/50" />

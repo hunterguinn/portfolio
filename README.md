@@ -8,16 +8,18 @@ Next.js 16 / React 19 / Tailwind CSS 4. Install with `pnpm install --frozen-lock
 
 ### Typography
 
+Geist is the only text family, including navigation, controls, labels, figures, and legacy mono aliases. The variable WOFF2 is self-hosted at `public/fonts/Geist-Variable.woff2`, preloaded by the root layout, and supports weights 100–900. Source: the `geist` package, version 1.9.2; its SIL Open Font License is retained in `public/fonts/OFL.txt`.
+
 | Class | Size | Weight | Line height | Letter spacing |
 | --- | --- | --- | --- | --- |
-| `text-hero` | 3.25rem (52px); 2.75rem (44px) below `md` | 300 | 1.15 | -0.02em |
-| `text-display` | 2.25rem (36px) at every breakpoint | 200 | 1.15 | normal |
-| `text-heading` | 1.625rem (26px) | 400 | 1.15 | normal |
-| `text-body` | 1rem (16px) | 400 | 1.5 | normal |
-| `text-caption` | 0.875rem (14px) | 400 | 1.5 | normal |
-| `text-eyebrow` | 0.75rem (12px) | 500 | 1.35 | normal |
+| `text-hero` | 52px; 44px below `md` | 600 | 1.08 | -0.045em |
+| `text-display` | 36px at every breakpoint | 600 | 1.12 | -0.04em |
+| `text-heading` | 26px | 500 | 1.2 | -0.025em |
+| `text-body` | 16px | 400 | 1.5 | -0.01em |
+| `text-caption` | 14px | 400 | 1.5 | normal |
+| `text-eyebrow` | 12px | 500 | 1.4 | 0.04em |
 
-`text-eyebrow` retains uppercase text. `text-strong` applies 600 weight; `font-medium` applies 500 where the existing button requires it. Body defaults retain 1rem / 1.55. The system font stack remains `-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`; the existing mono alias uses the same stack. All former `type-*` roles now use these classes.
+Card titles and metric values use medium (500) weight; prose stays regular (400). `text-strong` supplies medium emphasis. All spacing remains in the shared roles rather than local font overrides. Font sizes and layout spacing are retained; the weight and tracking hierarchy takes inspiration from the supplied Geist references.
 
 ### Colors
 

@@ -2,6 +2,14 @@
 
 @import "../styles/tokens.css";
 
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @layer base {
   * {
     border-color: var(--border);

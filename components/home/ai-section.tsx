@@ -56,7 +56,7 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
           <Icon weight="regular" className="size-4" aria-hidden="true" />
         </span>
         <span className="flex w-full flex-col gap-4">
-          <span className="text-body font-normal">{card.articleTitle}</span>
+          <span className="text-body font-medium">{card.articleTitle}</span>
           <span className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 text-caption">
             <span className="inline-flex items-center gap-2 whitespace-nowrap text-muted">
               <Clock weight="regular" className="size-4 shrink-0" aria-hidden="true" />

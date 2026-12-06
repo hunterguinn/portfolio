@@ -9,7 +9,7 @@ function Stage({ label, title, children }: { label: string; title: string; child
     <div className="card-surface flex flex-col gap-4 rounded-lg p-5 lg:p-6">
       <div className="flex flex-col gap-title-desc lg:gap-1.5">
         <p className="text-eyebrow text-muted">{label}</p>
-        <h3 className="text-body font-normal">{title}</h3>
+        <h3 className="text-body font-medium">{title}</h3>
       </div>
       {children}
     </div>
@@ -57,7 +57,7 @@ export function ApplicationFlow({
           <div key={path.label} className="flex flex-col gap-4 card-surface rounded-lg p-5 lg:p-6">
             <div className="flex flex-col gap-title-desc lg:gap-1.5">
               <p className="text-eyebrow text-muted">Product path</p>
-              <h3 className="text-body font-normal">{path.label}</h3>
+              <h3 className="text-body font-medium">{path.label}</h3>
             </div>
             <ul className="flex flex-wrap gap-2">
               {path.items.map((item) => (

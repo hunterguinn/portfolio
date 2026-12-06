@@ -47,7 +47,7 @@ export function ContactSection() {
                   <span className="text-body">{link.label}</span>
                   <ArrowUpRight weight="regular" className="arrow-nudge-diagonal size-4 shrink-0 text-foreground" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-mono text-muted transition-colors group-hover:text-foreground">
+                <span className="font-sans text-mono text-muted transition-colors group-hover:text-foreground">
                   {link.handle}
                   <span className="sr-only">(opens in a new tab)</span>
                 </span>

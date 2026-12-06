@@ -12,7 +12,7 @@ export function PrototypeSlots({
 }) {
   return (
     <div className="flex flex-col gap-5">
-      <h3 className="text-body font-normal">{title}</h3>
+      <h3 className="text-body font-medium">{title}</h3>
       <div className="flex flex-col gap-6">
         {slots.map((slot) => (
           <div key={slot.device} className="flex w-full flex-col gap-3">

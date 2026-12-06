@@ -109,7 +109,7 @@ export function ContextualPromptDemo({ scrollRootRef }: { scrollRootRef: RefObje
   return (
     <figure ref={figureRef} aria-labelledby={titleId} className="@container flex min-w-0 flex-col gap-4 py-4">
       <div className="space-y-2">
-        <h4 id={titleId} className="text-body font-normal">Extending designs with contextual prompts</h4>
+        <h4 id={titleId} className="text-body font-medium">Extending designs with contextual prompts</h4>
         <p className="text-caption text-muted">Existing screen + written requirements + explicit constraints</p>
       </div>
       <div data-demo-stage="prompt" data-reveal="fade" style={{ transitionDelay: "var(--motion-stagger-cap)" }} className="space-y-2 rounded-md border bg-surface p-4">

@@ -105,7 +105,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
               }`}
             >
               <span className="text-eyebrow text-muted tabular-nums">{`Step ${step.step}`}</span>
-              <h3 className="text-body font-normal">{step.title}</h3>
+              <h3 className="text-body font-medium">{step.title}</h3>
               <ul className="flex flex-col divide-y">
                 {step.items.map((item, index) => {
                   const state = badge[resolved[index]]

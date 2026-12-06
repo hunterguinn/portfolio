@@ -136,7 +136,7 @@ export function Figure({ figure }: { figure: FigureData }) {
 
   return (
     <FigureFrame meta={figure} kind={kind} hasSlotLabels={hasSlotLabels} showCaptionText={figure.showCaptionText}>
-      {figure.title ? <h3 className="text-body font-normal">{figure.title}</h3> : null}
+      {figure.title ? <h3 className="text-body font-medium">{figure.title}</h3> : null}
       {grid}
     </FigureFrame>
   )
