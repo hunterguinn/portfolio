@@ -2,8 +2,7 @@ import Link from "next/link"
 import { CaretDown } from "@phosphor-icons/react/dist/ssr/CaretDown"
 import { home } from "@/lib/content/home"
 import { site } from "@/lib/content/site"
-import { MotionHighlight, stagger } from "@/components/site/motion-content"
-import type { CSSProperties } from "react"
+import { MotionHeading, MotionLabel, MotionWords, stagger } from "@/components/site/motion-content"
 
 const portfolioLabel = "Portfolio / 2027"
 
@@ -15,15 +14,13 @@ export function Hero() {
           <div className="flex min-w-0 flex-col gap-12">
             <div className="flex flex-col gap-4">
               <p className="text-eyebrow text-muted">
-                <span data-motion="motion-typewriter" data-motion-id="home.hero.label" data-motion-trigger="intro" style={{ "--motion-characters": portfolioLabel.length } as CSSProperties}>
-                  {portfolioLabel}
-                </span>
+                <MotionLabel text={portfolioLabel} motionId="home.hero.label" intro />
               </p>
-              <h1 id="intro-title" data-motion="motion-mask-rise" data-motion-id="home.hero.name" data-motion-trigger="intro" className="text-hero whitespace-nowrap">
+              <MotionHeading as="h1" id="intro-title" motionId="home.hero.name" intro className="text-hero whitespace-nowrap">
                 {site.name}
-              </h1>
-              <p data-motion="motion-slide-up" data-motion-id="home.hero.headline" data-motion-trigger="intro" className="text-body text-muted">
-                <MotionHighlight text={home.headline} phrase="simplify complexity" motionId="home.hero.highlight" part />
+              </MotionHeading>
+              <p data-motion="motion-stagger" data-motion-id="home.hero.headline" data-motion-trigger="intro" className="text-body text-muted">
+                <MotionWords text={home.headline} highlight={{ phrase: "simplify complexity,", motionId: "home.hero.highlight" }} />
               </p>
             </div>
             <dl data-motion="motion-stagger" data-motion-id="home.hero.current" data-motion-trigger="intro" className="flex flex-col gap-2">

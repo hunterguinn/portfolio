@@ -7,7 +7,7 @@ import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SiteChrome, ProjectSectionNav, type SectionLink } from "@/components/site/site-chrome"
 import { Blocks, numberFiguresInSection } from "./block-renderer"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
-import { stagger } from "@/components/site/motion-content"
+import { MotionHeading, MotionLabel, stagger } from "@/components/site/motion-content"
 
 function MetaList({ title, items, index }: { title: string; items: string[]; index: number }) {
   return (
@@ -69,13 +69,13 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           className="opening-section flex flex-col justify-center"
         >
           <div className="flex flex-col gap-4 md:gap-6">
-            <p data-motion="motion-fade" data-motion-trigger="intro" data-motion-id="project.overview.eyebrow" className="text-eyebrow text-muted">
-              {study.eyebrow}
+            <p className="text-eyebrow text-muted">
+              <MotionLabel text={study.eyebrow} motionId="project.overview.eyebrow" intro />
             </p>
-            <h1 id="overview-title" data-motion="motion-mask-rise" data-motion-trigger="intro" data-motion-id="project.overview.title" className="text-display">
+            <MotionHeading as="h1" id="overview-title" motionId="project.overview.title" intro className="text-display">
               {study.title}
-            </h1>
-            <p data-motion="motion-slide-up" data-motion-trigger="intro" data-motion-id="project.overview.description" className="text-body text-muted">
+            </MotionHeading>
+            <p data-motion="motion-fade" data-motion-trigger="intro" data-motion-id="project.overview.description" className="text-body text-muted">
               {study.intro}
             </p>
           </div>
@@ -90,7 +90,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         {chapters.map((chapter, chapterIndex) => (
           <SectionShell key={chapter.id} id={chapter.id} dividerMotionId="project.chapter.divider">
             <div className="flex flex-col gap-4">
-              <SectionEyebrow motionId="project.chapter.number">{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
+              <SectionEyebrow motionId="project.chapter.number" typewriter>{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
               <SectionTitle id={chapter.id} motionId={chapter.id === "the-result" ? "project.outcome.heading" : "project.chapter.heading"}>{chapter.name}</SectionTitle>
             </div>
             <div className="flex flex-col gap-subsection lg:gap-subsection-lg">
@@ -103,9 +103,9 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
                   )}
                   heading={
                     section.title !== chapter.name ? (
-                      <h3 id={sectionIndex === 0 ? undefined : section.id} data-motion="motion-mask-rise" data-motion-id="project.content.heading" className="text-heading">
+                      <MotionHeading as="h3" id={sectionIndex === 0 ? undefined : section.id} motionId="project.content.heading" className="text-heading">
                         {section.title}
-                      </h3>
+                      </MotionHeading>
                     ) : undefined
                   }
                 />
@@ -116,7 +116,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
         <SectionShell id="next-project">
           <div className="flex flex-col gap-4 md:gap-6">
-            <SectionEyebrow motionId="project.next.eyebrow">Next project</SectionEyebrow>
+            <SectionEyebrow motionId="project.next.eyebrow" typewriter>Next project</SectionEyebrow>
             {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" motionScope="project.next" /> : null}
           </div>
         </SectionShell>

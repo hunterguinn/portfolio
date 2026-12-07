@@ -13,6 +13,7 @@ import { PrototypeSlots } from "@/components/figures/prototype-slots"
 import { SelectionLimit } from "@/components/figures/selection-limit"
 
 const isProse = (block: Block) => block.type === "p" || block.type === "pending"
+const outcomePhrases = ["real-world scenarios", "greatest amount of leverage", "a stronger foundation"]
 
 function collectFigureSuffixes(value: unknown, suffixes: Set<number>) {
   if (typeof value === "string") {
@@ -117,7 +118,7 @@ export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.R
       {leadsWithProse ? (
         <div className="flex min-w-0 flex-col gap-3 lg:gap-5">
           {heading}
-          <div data-motion="motion-slide-up" data-motion-id="project.content.prose" className={blockStack}>
+          <div data-motion="motion-fade" data-motion-id="project.content.prose" className={blockStack}>
             {groups[0].blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}
@@ -126,7 +127,7 @@ export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.R
       ) : null}
       {rest.map((group, groupIndex) =>
         group.prose ? (
-          <div key={groupIndex} data-motion="motion-slide-up" data-motion-id="project.content.prose" className={blockStack}>
+          <div key={groupIndex} data-motion="motion-fade" data-motion-id="project.content.prose" className={blockStack}>
             {group.blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}
@@ -154,7 +155,7 @@ function BlockView({ block }: { block: Block }) {
     case "pending":
       return <Pending>{block.text}</Pending>
     case "callout":
-      return <Callout text={block.text} />
+      return <Callout text={block.text} highlight={outcomePhrases.find((phrase) => block.text.includes(phrase))} />
     case "testimonial":
       return <TestimonialQuote testimonial={block.testimonial} />
     case "cards":

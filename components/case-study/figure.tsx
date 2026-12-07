@@ -27,7 +27,7 @@ export function FigureFrame({
   const showCaption = showCaptionText && captionText
 
   return (
-    <figure data-motion={separateItems ? undefined : "motion-media-reveal"} data-motion-id={separateItems ? undefined : `${motionScope}.${kind === "visual" || kind === "prototype" ? "interactive" : "media"}`} className="flex flex-col gap-4">
+    <figure data-motion={separateItems ? undefined : kind === "visual" || kind === "prototype" ? "motion-media-reveal" : "motion-stagger"} data-motion-id={separateItems ? undefined : `${motionScope}.${kind === "visual" || kind === "prototype" ? "interactive" : "media"}`} className="flex flex-col gap-4">
       {children}
       {showCaption ? (
         <figcaption data-motion={separateItems ? "motion-fade" : undefined} data-motion-part={separateItems ? undefined : "caption"} data-motion-id={`${motionScope}.caption`} className="flex flex-wrap items-center justify-end gap-2">
@@ -45,7 +45,9 @@ export function MediaSlot({ slot, motionScope = "project.figure" }: { slot: Medi
     const contain = slot.fit === "contain"
     return (
       <div
-        className={`image-card pill-hover relative overflow-hidden rounded-lg border`}
+        data-motion-part="motion-media-curtain"
+        data-motion-id={`${motionScope}.curtain`}
+        className="image-card pill-hover relative overflow-hidden rounded-lg border"
         style={style}
       >
         <Image
@@ -109,8 +111,8 @@ export function Figure({ figure, motionScope = "project.figure" }: { figure: Fig
         const [width, height] = slot.aspect.split("/").map(Number)
         const span = (figure.layout === "three-over-two" && index >= 3) || figure.layout === "two-column" ? "lg:col-span-3" : "lg:col-span-2"
         return (
-          <div key={slot.placeholder} data-motion={separateItems ? "motion-media-reveal" : undefined} data-motion-id={separateItems ? `${motionScope}.comparison` : undefined} style={stagger(index)} className={`min-w-0 ${span}`}>
-            <div className="overflow-clip">
+          <div key={slot.placeholder} data-motion={separateItems ? slot.src ? "motion-stagger" : "motion-media-reveal" : undefined} data-motion-id={separateItems ? `${motionScope}.comparison` : undefined} style={stagger(index)} className={`min-w-0 ${span}`}>
+            <div data-motion-part={slot.src ? "motion-media-curtain" : undefined} data-motion-id={slot.src ? `${motionScope}.curtain` : undefined} data-motion-direction="inline" className="overflow-hidden">
             {slot.src ? (
               // Native srcSet preserves session cookies while selecting pre-compressed sizes.
               <img
@@ -135,7 +137,7 @@ export function Figure({ figure, motionScope = "project.figure" }: { figure: Fig
   ) : (
     <div className="flex flex-col gap-4">
       {figure.slots.map((slot, index) => (
-        <div key={slot.placeholder} data-motion={separateItems ? "motion-media-reveal" : undefined} data-motion-id={separateItems ? `${motionScope}.comparison` : undefined} style={stagger(index)} className="flex w-full flex-col gap-3">
+        <div key={slot.placeholder} data-motion={separateItems ? slot.src && slot.kind === "image" ? "motion-stagger" : "motion-media-reveal" : undefined} data-motion-id={separateItems ? `${motionScope}.comparison` : undefined} style={stagger(index)} className="flex w-full flex-col gap-3">
           <MediaSlot slot={slot} motionScope={motionScope} />
         </div>
       ))}

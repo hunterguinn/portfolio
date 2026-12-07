@@ -1,9 +1,11 @@
+import { MotionHeading } from "@/components/site/motion-content"
+
 /** Editorial section: a single centred reading column inside the page container. */
 export function SectionShell({
   id,
   children,
   bordered = true,
-  dividerMotionId,
+  dividerMotionId = id ? `${id}.divider` : undefined,
   className = "",
 }: {
   id?: string
@@ -32,9 +34,11 @@ export function SectionShell({
 
 export function SectionTitle({ id, motionId, children }: { id?: string; motionId?: string; children: React.ReactNode }) {
   return (
-    <h2 id={id ? `${id}-title` : undefined} data-motion={motionId ? "motion-mask-rise" : undefined} data-motion-id={motionId} className="text-display">
-      {children}
-    </h2>
+    motionId ? (
+      <MotionHeading as="h2" id={id ? `${id}-title` : undefined} motionId={motionId} className="text-display">{children}</MotionHeading>
+    ) : (
+      <h2 id={id ? `${id}-title` : undefined} className="text-display">{children}</h2>
+    )
   )
 }
 
@@ -43,5 +47,5 @@ export function SectionHeader({ children }: { children: React.ReactNode }) {
 }
 
 export function SectionIntro({ children, motionId }: { children: React.ReactNode; motionId: string }) {
-  return <p data-motion="motion-slide-up" data-motion-id={motionId} className="text-body text-muted">{children}</p>
+  return <p data-motion="motion-fade" data-motion-id={motionId} className="text-body text-muted">{children}</p>
 }

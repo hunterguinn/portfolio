@@ -3,14 +3,16 @@ import Image from "next/image"
 import Link from "next/link"
 import { MetricValue } from "@/components/site/project-metrics"
 import type { ProjectSummary } from "@/lib/content/types"
-import { stagger } from "@/components/site/motion-content"
+import { MotionHeading, stagger } from "@/components/site/motion-content"
 
 /** The one project preview shared by the homepage and every "Next project" section. */
 export function ProjectPreview({ project, titleId, motionScope = "home.work" }: { project: ProjectSummary; titleId?: string; motionScope?: string }) {
   return (
-    <div data-motion="motion-slide-scale" data-motion-id={`${motionScope}.project-card`} className="project-preview-card card-hover flex w-full min-w-0 flex-col gap-7 rounded-lg border p-5 lg:p-6">
+    <div data-motion-id={`${motionScope}.project-card`} className="project-preview-card card-hover flex w-full min-w-0 flex-col gap-7 rounded-lg border p-5 lg:p-6">
       <Link
         href={project.href}
+        data-motion="motion-media-curtain"
+        data-motion-id={`${motionScope}.project-cover`}
         aria-label={`View project: ${project.title}`}
         data-cursor="View project"
         className="project-preview relative block aspect-[3/2] w-full min-w-0 overflow-hidden rounded-lg"
@@ -21,16 +23,16 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
           fill
           sizes="(min-width: 1024px) 850px, (min-width: 1000px) 860px, calc(90vw - 42px)"
           data-motion-part="media-inner"
-          data-motion-id={`${motionScope}.project-cover`}
+          data-motion-id={`${motionScope}.project-image`}
           className="project-preview-image object-cover"
         />
       </Link>
 
       <div className="flex min-w-0 flex-col gap-3">
-        <h3 id={titleId} data-motion="motion-mask-rise" data-motion-id={`${motionScope}.project-title`} className="min-w-0 text-display [overflow-wrap:anywhere]">
+        <MotionHeading as="h3" id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-display [overflow-wrap:anywhere]">
           {project.title}
-        </h3>
-        <p data-motion="motion-slide-up" data-motion-id={`${motionScope}.project-description`} className="text-body text-muted">{project.description}</p>
+        </MotionHeading>
+        <p data-motion="motion-fade" data-motion-id={`${motionScope}.project-description`} className="text-body text-muted">{project.description}</p>
         <dl className="project-preview-metrics mt-1 hidden grid-cols-2 gap-3 md:grid">
           {project.metrics.map((metric, index) => (
             <div key={metric.label} data-motion="motion-slide-scale" data-motion-id={`${motionScope}.project-metric`} style={stagger(index)} className="card-static flex flex-col gap-1 rounded-lg bg-surface p-5">

@@ -66,7 +66,7 @@ const highlightedInsights = new Set(["preselecting", "coherent", "counteroffers"
 function emphasize(text: string) {
   return text.split(/\*([^*]+)\*/).map((part, index) =>
     index % 2 === 1 ? (
-      <span key={index} className="text-foreground" data-motion-part={highlightedInsights.has(part) ? "motion-word-highlight" : undefined} data-motion-id={highlightedInsights.has(part) ? "project.content.insight" : undefined}>
+      <span key={index} className="text-foreground" data-motion={highlightedInsights.has(part) ? "motion-word-highlight" : undefined} data-motion-id={highlightedInsights.has(part) ? "project.content.insight" : undefined}>
         {part}
       </span>
     ) : (

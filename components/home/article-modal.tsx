@@ -9,6 +9,7 @@ import { ProjectMetrics } from "@/components/site/project-metrics"
 import { Callout } from "@/components/site/callout"
 import { Figure } from "@/components/case-study/figure"
 import { ContextualPromptDemo } from "./contextual-prompt-demo"
+import { MotionHeading, MotionHighlight } from "@/components/site/motion-content"
 
 /** Matches the longest exit animation (`sheet-drop`) in globals.css. */
 const EXIT_MS = 280
@@ -71,15 +72,20 @@ function ArticleFooter({ meta }: { meta: ArticleMeta }) {
   )
 }
 
+const articleIntroPhrases = ["everyday product work", "monthly training sessions", "important questions are still open", "decisions the team will make repeatedly"]
+
 function ArticleContentSection({ section }: { section: ArticleSection }) {
   const paragraphs = section.body.split("\n\n")
   const prose = section.heading ? paragraphs.slice(1) : paragraphs
+  const phrase = articleIntroPhrases.find((candidate) => paragraphs[0].includes(candidate))
   return (
     <section className="flex flex-col gap-6">
       {section.heading ? (
-        <div data-motion="motion-slide-up" data-motion-id="home.article.content-heading" className="flex flex-col gap-2">
-          <h3 className="text-body font-medium text-foreground">{section.heading}</h3>
-          <p className="text-body text-muted">{paragraphs[0]}</p>
+        <div className="flex flex-col gap-2">
+          <MotionHeading as="h3" motionId="home.article.content-heading" className="text-body font-medium text-foreground">{section.heading}</MotionHeading>
+          <p data-motion="motion-fade" data-motion-id="home.article.content-intro" className="text-body text-muted">
+            {phrase ? <MotionHighlight text={paragraphs[0]} phrase={phrase} motionId="home.article.intro-highlight" part /> : paragraphs[0]}
+          </p>
         </div>
       ) : null}
       {prose.length || section.items || section.conclusion ? (
