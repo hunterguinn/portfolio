@@ -25,6 +25,7 @@ import type { Icon } from "@phosphor-icons/react"
 import type { Card, CardIcon, CardTone, Metric, Testimonial } from "@/lib/content/types"
 import { Avatar } from "@/components/site/avatar"
 import { MetricValue } from "@/components/site/project-metrics"
+import { stagger } from "@/components/site/motion-content"
 
 export { Callout } from "@/components/site/callout"
 
@@ -59,11 +60,13 @@ const toneColors: Record<CardTone, string> = {
   solution: "var(--green)",
 }
 
+const highlightedInsights = new Set(["preselecting", "coherent", "counteroffers"])
+
 /** Words wrapped in single asterisks in case-study copy render in the primary foreground color. */
 function emphasize(text: string) {
   return text.split(/\*([^*]+)\*/).map((part, index) =>
     index % 2 === 1 ? (
-      <span key={index} className="text-foreground">
+      <span key={index} className="text-foreground" data-motion-part={highlightedInsights.has(part) ? "motion-word-highlight" : undefined} data-motion-id={highlightedInsights.has(part) ? "project.content.insight" : undefined}>
         {part}
       </span>
     ) : (
@@ -88,8 +91,9 @@ export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }
         return (
           <li
             key={`${card.title}-${index}`}
-            style={{ "--tone": tone } as React.CSSProperties}
-            data-reveal=""
+            style={{ ...stagger(index), "--tone": tone } as React.CSSProperties}
+            data-motion="motion-slide-scale"
+            data-motion-id="project.content.card"
             className="card-surface flex flex-col justify-between gap-3 rounded-lg p-5 md:gap-7 lg:gap-10 lg:p-6"
           >
             {Icon ? (
@@ -119,7 +123,7 @@ export function TestimonialQuote({
 }) {
   if (compact) {
     return (
-      <figure data-reveal="" className="flex h-full w-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
+      <figure data-motion="motion-slide-up" data-motion-id="project.outcome.quote" className="flex h-full w-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
         <div className="flex flex-col gap-3 md:gap-7">
           <blockquote>
             <p
@@ -142,7 +146,7 @@ export function TestimonialQuote({
   }
 
   return (
-    <figure data-reveal="" className="flex h-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
+    <figure data-motion="motion-slide-up" data-motion-id="project.outcome.quote" className="flex h-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
       <div className="flex flex-col gap-5">
         {compact ? <Quotes weight="regular" className="size-5 text-muted" aria-hidden="true" /> : null}
         <blockquote>
@@ -164,9 +168,9 @@ export function TestimonialQuote({
 
 export function Metrics({ metrics }: { metrics: Metric[] }) {
   return (
-    <dl data-reveal="" className="grid gap-3 md:grid-cols-3">
+    <dl className="grid gap-3 md:grid-cols-3">
       {metrics.map((metric, index) => (
-        <div key={`${metric.label}-${index}`} className="card-surface flex flex-col-reverse gap-3 rounded-lg p-5 md:p-6">
+        <div key={`${metric.label}-${index}`} data-motion="motion-slide-scale" data-motion-id="project.outcome.metric" style={stagger(index)} className="card-surface flex flex-col-reverse gap-3 rounded-lg p-5 md:p-6">
           <dt className="flex flex-wrap items-center gap-2 text-caption text-muted">
             {metric.label}
             {metric.value === null ? (

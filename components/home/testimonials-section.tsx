@@ -2,6 +2,7 @@ import { Quotes } from "@phosphor-icons/react/dist/ssr/Quotes"
 import { home } from "@/lib/content/home"
 import { SectionHeader, SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
+import { stagger } from "@/components/site/motion-content"
 
 export function TestimonialsSection() {
   const { testimonials } = home
@@ -9,12 +10,12 @@ export function TestimonialsSection() {
   return (
     <SectionShell id="testimonials">
       <SectionHeader>
-        <SectionEyebrow>{testimonials.label}</SectionEyebrow>
-        <SectionTitle id="testimonials">{testimonials.title}</SectionTitle>
+        <SectionEyebrow motionId="home.testimonials.eyebrow">{testimonials.label}</SectionEyebrow>
+        <SectionTitle id="testimonials" motionId="home.testimonials.heading">{testimonials.title}</SectionTitle>
       </SectionHeader>
       <ul className="grid gap-3 md:grid-cols-2">
         {testimonials.items.map((item, index) => (
-          <li key={`${item.name}-${index}`} data-reveal="">
+          <li key={`${item.name}-${index}`} data-motion="motion-slide-scale" data-motion-id="home.testimonials.card" style={stagger(index)}>
             <div className="card-static group flex h-full flex-col justify-between gap-10 rounded-lg border p-5 md:p-6">
               <span className="card-icon inline-flex size-8 items-center justify-center self-start rounded-md bg-surface text-muted transition-colors duration-200 group-hover:text-foreground">
                 <Quotes weight="regular" className="size-4" aria-hidden="true" />

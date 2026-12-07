@@ -35,9 +35,9 @@ function ArticleBlockView({ block }: { block: ArticleBlock }) {
         </div>
       )
     case "callout":
-      return <Callout text={block.text} attribution={block.attribution} />
+      return <Callout text={block.text} attribution={block.attribution} motionScope="home.article.callout" />
     case "figure":
-      return <Figure figure={block.figure} />
+      return <Figure figure={block.figure} motionScope="home.article.figure" />
   }
 }
 
@@ -71,6 +71,30 @@ function ArticleFooter({ meta }: { meta: ArticleMeta }) {
   )
 }
 
+function ArticleContentSection({ section }: { section: ArticleSection }) {
+  const paragraphs = section.body.split("\n\n")
+  const prose = section.heading ? paragraphs.slice(1) : paragraphs
+  return (
+    <section className="flex flex-col gap-6">
+      {section.heading ? (
+        <div data-motion="motion-slide-up" data-motion-id="home.article.content-heading" className="flex flex-col gap-2">
+          <h3 className="text-body font-medium text-foreground">{section.heading}</h3>
+          <p className="text-body text-muted">{paragraphs[0]}</p>
+        </div>
+      ) : null}
+      {prose.length || section.items || section.conclusion ? (
+        <div data-motion="motion-slide-up" data-motion-id="home.article.content-prose" className="flex flex-col gap-6">
+          {prose.map((paragraph, index) => <p key={index} className="text-body text-muted">{paragraph}</p>)}
+          {section.items ? <ArticleList items={section.items} /> : null}
+          {section.conclusion ? <p className="text-body text-muted">{section.conclusion}</p> : null}
+        </div>
+      ) : null}
+      {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
+      {section.blocks?.map((block, index) => <ArticleBlockView key={index} block={block} />)}
+    </section>
+  )
+}
+
 export function ArticleModal({
   title,
   content,
@@ -85,7 +109,6 @@ export function ArticleModal({
   returnFocusTo: HTMLElement | null
 }) {
   const dialogRef = useRef<HTMLDivElement>(null)
-  const scrollRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
   const [closing, setClosing] = useState(false)
   const closingRef = useRef(false)
@@ -130,29 +153,10 @@ export function ArticleModal({
             <X weight="regular" className="size-4" aria-hidden="true" />
           </button>
         </div>
-        <div ref={scrollRef} className="flex min-h-0 flex-col gap-8 overflow-y-auto overscroll-contain">
+        <div data-motion-root className="flex min-h-0 flex-col gap-8 overflow-y-auto overscroll-contain">
           <ArticleFooter meta={meta} />
           {content.map((section, index) => (
-            <section key={`${section.heading ?? "intro"}-${index}`} className="flex flex-col gap-6">
-              {section.heading ? (
-                <div className="flex flex-col gap-2">
-                  <h3 className="text-body font-medium text-foreground">
-                    {section.heading}
-                  </h3>
-                  <p className="text-body text-muted">{section.body.split("\n\n")[0]}</p>
-                </div>
-              ) : null}
-              {section.body
-                .split("\n\n")
-                .slice(section.heading ? 1 : 0)
-                .map((paragraph, paragraphIndex) => (
-                  <p key={paragraphIndex} className="text-body text-muted">{paragraph}</p>
-                ))}
-              {section.items ? <ArticleList items={section.items} /> : null}
-              {section.conclusion ? <p className="text-body text-muted">{section.conclusion}</p> : null}
-              {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo scrollRootRef={scrollRef} /> : null}
-              {section.blocks?.map((block, blockIndex) => <ArticleBlockView key={blockIndex} block={block} />)}
-            </section>
+            <ArticleContentSection key={`${section.heading ?? "intro"}-${index}`} section={section} />
           ))}
         </div>
       </div>

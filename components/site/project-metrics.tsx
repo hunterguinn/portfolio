@@ -1,5 +1,6 @@
 import type { Metric } from "@/lib/content/types"
 import { CountUp, parseMetric } from "@/components/site/count-up"
+import { stagger } from "@/components/site/motion-content"
 
 export function MetricValue({ metric, animate = false }: { metric: Metric; animate?: boolean }) {
   if (metric.value === null) {
@@ -26,10 +27,12 @@ export function MetricValue({ metric, animate = false }: { metric: Metric; anima
 export function ProjectMetrics({ metrics, spaciousBottom = false }: { metrics: Metric[]; spaciousBottom?: boolean }) {
   return (
     <dl className="grid gap-3 sm:grid-cols-2">
-      {metrics.map((metric) => (
+      {metrics.map((metric, index) => (
         <div
           key={metric.label}
-          data-reveal=""
+          data-motion="motion-slide-scale"
+          data-motion-id="home.article.metric"
+          style={stagger(index)}
           className={`card-static flex flex-col-reverse gap-1 rounded-md border p-4 lg:px-6 lg:pt-5 ${spaciousBottom ? "lg:pb-6" : "lg:pb-5"}`}
         >
           <dt className="text-caption text-muted">{metric.label}</dt>

@@ -3,6 +3,7 @@ import { FilmStrip } from "@phosphor-icons/react/dist/ssr/FilmStrip"
 import { Image as ImageIcon } from "@phosphor-icons/react/dist/ssr/Image"
 import type { FigureData, FigureMeta, MediaSlot as MediaSlotData } from "@/lib/content/types"
 import { OrderScreen } from "@/components/figures/order-screen"
+import { stagger } from "@/components/site/motion-content"
 
 export type FigureKind = "image" | "video" | "visual" | "prototype" | "media"
 
@@ -10,24 +11,26 @@ export type FigureKind = "image" | "video" | "visual" | "prototype" | "media"
 export function FigureFrame({
   meta,
   kind = "visual",
-  hasSlotLabels = false,
   showCaptionText = false,
+  separateItems = false,
+  motionScope = "project.figure",
   children,
 }: {
   meta: FigureMeta
   kind?: FigureKind
-  hasSlotLabels?: boolean
   showCaptionText?: boolean
+  separateItems?: boolean
+  motionScope?: string
   children: React.ReactNode
 }) {
   const captionText = meta.caption ?? meta.title
   const showCaption = showCaptionText && captionText
 
   return (
-    <figure data-reveal="media" className="flex flex-col gap-4">
+    <figure data-motion={separateItems ? undefined : "motion-media-reveal"} data-motion-id={separateItems ? undefined : `${motionScope}.${kind === "visual" || kind === "prototype" ? "interactive" : "media"}`} className="flex flex-col gap-4">
       {children}
       {showCaption ? (
-        <figcaption className="flex flex-wrap items-center justify-end gap-2">
+        <figcaption data-motion={separateItems ? "motion-fade" : undefined} data-motion-part={separateItems ? undefined : "caption"} data-motion-id={`${motionScope}.caption`} className="flex flex-wrap items-center justify-end gap-2">
           {showCaptionText && captionText ? <p className="w-full text-caption text-muted">{captionText}</p> : null}
         </figcaption>
       ) : null}
@@ -35,7 +38,7 @@ export function FigureFrame({
   )
 }
 
-export function MediaSlot({ slot }: { slot: MediaSlotData }) {
+export function MediaSlot({ slot, motionScope = "project.figure" }: { slot: MediaSlotData; motionScope?: string }) {
   const style = { aspectRatio: slot.aspect }
 
   if (slot.src && slot.kind === "image") {
@@ -52,7 +55,9 @@ export function MediaSlot({ slot }: { slot: MediaSlotData }) {
           sizes="(min-width: 1024px) 60vw, 100vw"
           // The image optimizer fetches without the visitor's session cookie, so protected media loads directly.
           unoptimized={slot.src.startsWith("/media/")}
-          className={`media-settle ${contain ? "object-contain p-5 md:p-8" : "object-cover object-top"}`}
+          data-motion-part="media-inner"
+          data-motion-id={`${motionScope}.image`}
+          className={contain ? "object-contain p-5 md:p-8" : "object-cover object-top"}
         />
       </div>
     )
@@ -94,8 +99,8 @@ export function MediaSlot({ slot }: { slot: MediaSlotData }) {
   )
 }
 
-export function Figure({ figure }: { figure: FigureData }) {
-  const hasSlotLabels = figure.slots.length > 0 && figure.slots.every((slot) => /^Figure\s+\d/i.test(slot.label ?? ""))
+export function Figure({ figure, motionScope = "project.figure" }: { figure: FigureData; motionScope?: string }) {
+  const separateItems = figure.slots.length > 1
   const kinds = new Set(figure.slots.map((slot) => slot.fallback ? "visual" : slot.kind))
   const kind: FigureKind = kinds.size > 1 ? "media" : kinds.values().next().value ?? "image"
   const grid = figure.layout ? (
@@ -104,7 +109,8 @@ export function Figure({ figure }: { figure: FigureData }) {
         const [width, height] = slot.aspect.split("/").map(Number)
         const span = (figure.layout === "three-over-two" && index >= 3) || figure.layout === "two-column" ? "lg:col-span-3" : "lg:col-span-2"
         return (
-          <div key={slot.placeholder} className={`min-w-0 ${span}`}>
+          <div key={slot.placeholder} data-motion={separateItems ? "motion-media-reveal" : undefined} data-motion-id={separateItems ? `${motionScope}.comparison` : undefined} style={stagger(index)} className={`min-w-0 ${span}`}>
+            <div className="overflow-clip">
             {slot.src ? (
               // Native srcSet preserves session cookies while selecting pre-compressed sizes.
               <img
@@ -116,27 +122,29 @@ export function Figure({ figure }: { figure: FigureData }) {
                 sizes={`(min-width: 1024px) ${(figure.layout === "three-over-two" && index >= 3) || figure.layout === "two-column" ? 405 : 262}px, (min-width: 1000px) 834px, calc(90vw - 66px)`}
                 loading="lazy"
                 decoding="async"
-                className="media-settle h-auto w-full"
+                data-motion-part="media-inner"
+                data-motion-id={`${motionScope}.image`}
+                className="h-auto w-full"
               />
-            ) : <MediaSlot slot={slot} />}
+            ) : <MediaSlot slot={slot} motionScope={motionScope} />}
+            </div>
           </div>
         )
       })}
     </div>
   ) : (
     <div className="flex flex-col gap-4">
-      {figure.slots.map((slot) => (
-        <div key={slot.placeholder} className="flex w-full flex-col gap-3">
-          <MediaSlot slot={slot} />
-
+      {figure.slots.map((slot, index) => (
+        <div key={slot.placeholder} data-motion={separateItems ? "motion-media-reveal" : undefined} data-motion-id={separateItems ? `${motionScope}.comparison` : undefined} style={stagger(index)} className="flex w-full flex-col gap-3">
+          <MediaSlot slot={slot} motionScope={motionScope} />
         </div>
       ))}
     </div>
   )
 
   return (
-    <FigureFrame meta={figure} kind={kind} hasSlotLabels={hasSlotLabels} showCaptionText={figure.showCaptionText}>
-      {figure.title ? <h3 className="text-body font-medium">{figure.title}</h3> : null}
+    <FigureFrame meta={figure} kind={kind} separateItems={separateItems} motionScope={motionScope} showCaptionText={figure.showCaptionText}>
+      {figure.title ? <h3 data-motion={separateItems ? "motion-fade" : undefined} data-motion-id={separateItems ? `${motionScope}.title` : undefined} className="text-body font-medium">{figure.title}</h3> : null}
       {grid}
     </FigureFrame>
   )

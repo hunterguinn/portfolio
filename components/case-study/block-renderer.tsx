@@ -115,9 +115,9 @@ export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.R
   const body = (
     <div className={blockStack}>
       {leadsWithProse ? (
-        <div data-reveal="" className="flex min-w-0 flex-col gap-3 lg:gap-5">
+        <div className="flex min-w-0 flex-col gap-3 lg:gap-5">
           {heading}
-          <div className={blockStack}>
+          <div data-motion="motion-slide-up" data-motion-id="project.content.prose" className={blockStack}>
             {groups[0].blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}
@@ -126,7 +126,7 @@ export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.R
       ) : null}
       {rest.map((group, groupIndex) =>
         group.prose ? (
-          <div key={groupIndex} data-reveal="" className={blockStack}>
+          <div key={groupIndex} data-motion="motion-slide-up" data-motion-id="project.content.prose" className={blockStack}>
             {group.blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}
@@ -141,7 +141,7 @@ export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.R
   if (!heading || leadsWithProse) return body
   return (
     <div className="flex min-w-0 flex-col gap-3 lg:gap-5">
-      <div data-reveal="">{heading}</div>
+      <div>{heading}</div>
       {body}
     </div>
   )
@@ -174,7 +174,7 @@ function BlockView({ block }: { block: Block }) {
       )
     case "transfer-steps":
       return (
-        <FigureFrame meta={block.figure} kind="visual">
+        <FigureFrame meta={block.figure} kind="visual" separateItems>
           <TransferSteps steps={block.steps} />
         </FigureFrame>
       )
@@ -192,7 +192,7 @@ function BlockView({ block }: { block: Block }) {
       )
     case "application-flow":
       return (
-        <FigureFrame meta={block.figure} kind="visual">
+        <FigureFrame meta={block.figure} kind="visual" separateItems>
           <ApplicationFlow {...block} />
         </FigureFrame>
       )

@@ -1,4 +1,4 @@
-/* Design system: colors, typography, spacing, and border radius only.
+/* Design system: colors, typography, spacing, border radius, and motion.
  * Import after tailwindcss in v0 / any Tailwind CSS v4 project. */
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -117,23 +117,25 @@
   }
 }
 
-/*
- * Motion. One language for every reveal and interaction; components/site/motion-reveal.tsx mirrors
- * the trigger offset and stagger values. Long, smooth settles; no bounce, blur, rotation, parallax,
- * count-ups or loops.
- */
+/* Shared entrances and preserved interaction timings. */
 :root {
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-intro: 1100ms;
-  --motion-intro-step: 110ms;
-  --motion-reveal: 900ms;
-  --motion-media: 1200ms;
-  --motion-caption-delay: 240ms;
-  --motion-distance: 1.5rem;
-  --motion-distance-media: 2rem;
+  --motion-micro: 150ms;
+  --motion-fast: 250ms;
+  --motion-reveal: 480ms;
+  --motion-mask: 520ms;
+  --motion-media: 600ms;
+  --motion-delay: 100ms;
+  --motion-stagger: 70ms;
+  --motion-stagger-cap: 280ms;
+  --motion-caption-delay: 100ms;
+  --motion-character: 22ms;
+  --motion-distance: 16px;
+  --motion-distance-text: 12px;
+  --motion-distance-media: 24px;
+  --motion-card-scale: 0.90;
+  --motion-subtle-scale: 0.97;
   --motion-media-scale: 1.05;
-  --motion-stagger: 120ms;
-  --motion-stagger-cap: 360ms;
   --motion-trigger-offset: 48px;
   --motion-hover-ease: cubic-bezier(0.33, 1, 0.68, 1);
   --motion-card: 400ms;
@@ -141,9 +143,9 @@
   --motion-card-lift: -0.125rem;
   --motion-cover-hover: 400ms;
   --motion-cover-hover-scale: 1.035;
-  --motion-arrow: 250ms;
+  --motion-arrow: var(--motion-fast);
   --motion-arrow-distance: 0.25rem;
-  --motion-button: 250ms;
+  --motion-button: var(--motion-fast);
   --motion-navigation: 520ms;
   --motion-navigation-ease: cubic-bezier(0.22, 1.08, 0.36, 1);
 }

@@ -12,6 +12,7 @@ import type { AiCard } from "@/lib/content/types"
 import { SectionHeader, SectionIntro, SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import { ArticleModal } from "./article-modal"
+import { MotionHighlight, stagger } from "@/components/site/motion-content"
 
 const articleIcons = {
   sparkle: Sparkle,
@@ -40,11 +41,11 @@ function readMinutes(card: AiCard) {
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE))
 }
 
-function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, trigger: HTMLElement) => void }) {
+function AiCardView({ card, index, onOpen }: { card: AiCard; index: number; onOpen: (title: string, trigger: HTMLElement) => void }) {
   const Icon = articleIcons[card.icon]
 
   return (
-    <li data-reveal="" className="flex">
+    <li data-motion="motion-slide-scale" data-motion-id="home.articles.card" style={stagger(index)} className="flex">
       <button
         type="button"
         onClick={(event) => onOpen(card.articleTitle, event.currentTarget)}
@@ -80,13 +81,15 @@ export function AiSection() {
   return (
     <SectionShell id="ai">
       <SectionHeader>
-        <SectionEyebrow>{ai.label}</SectionEyebrow>
-        <SectionTitle id="ai">{ai.title}</SectionTitle>
-        <SectionIntro>{ai.intro}</SectionIntro>
+        <SectionEyebrow motionId="home.articles.eyebrow">{ai.label}</SectionEyebrow>
+        <SectionTitle id="ai" motionId="home.articles.heading">{ai.title}</SectionTitle>
+        <SectionIntro motionId="home.articles.intro">
+          <MotionHighlight text={ai.intro} phrase="Figma AI enablement" motionId="home.articles.highlight" part />
+        </SectionIntro>
       </SectionHeader>
       <ul className="grid gap-3 sm:grid-cols-2">
-        {ai.cards.map((card) => (
-          <AiCardView key={card.articleTitle} card={card} onOpen={(_, trigger) => setOpen({ card, trigger })} />
+        {ai.cards.map((card, index) => (
+          <AiCardView key={card.articleTitle} card={card} index={index} onOpen={(_, trigger) => setOpen({ card, trigger })} />
         ))}
       </ul>
       {open ? <ArticleModal title={open.card.articleTitle} content={open.card.articleContent} meta={open.card.meta} returnFocusTo={open.trigger} onClose={() => setOpen(null)} /> : null}

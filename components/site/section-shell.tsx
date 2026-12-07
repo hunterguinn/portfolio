@@ -3,17 +3,22 @@ export function SectionShell({
   id,
   children,
   bordered = true,
+  dividerMotionId,
   className = "",
 }: {
   id?: string
   children: React.ReactNode
   bordered?: boolean
+  dividerMotionId?: string
   className?: string
 }) {
   return (
     <section
       id={id}
       aria-labelledby={id ? `${id}-title` : undefined}
+      data-motion={bordered && dividerMotionId ? "motion-line-draw" : undefined}
+      data-motion-line={bordered && dividerMotionId ? "horizontal" : undefined}
+      data-motion-id={bordered ? dividerMotionId : undefined}
       className={`page-band ${bordered ? "border-t" : ""}`}
     >
       <div
@@ -25,24 +30,18 @@ export function SectionShell({
   )
 }
 
-export function SectionTitle({ id, children }: { id?: string; children: React.ReactNode }) {
+export function SectionTitle({ id, motionId, children }: { id?: string; motionId?: string; children: React.ReactNode }) {
   return (
-    <h2 id={id ? `${id}-title` : undefined} className="text-display">
+    <h2 id={id ? `${id}-title` : undefined} data-motion={motionId ? "motion-mask-rise" : undefined} data-motion-id={motionId} className="text-display">
       {children}
     </h2>
   )
 }
 
-/** Section title and its intro copy, revealed together as one unit. */
 export function SectionHeader({ children }: { children: React.ReactNode }) {
-  return (
-    <div data-reveal="" className="flex flex-col gap-6">
-      {children}
-    </div>
-  )
+  return <div className="flex flex-col gap-6">{children}</div>
 }
 
-/** Intro copy under a section title, filling the reading column. Place inside SectionHeader. */
-export function SectionIntro({ children }: { children: React.ReactNode }) {
-  return <p className="text-body text-muted">{children}</p>
+export function SectionIntro({ children, motionId }: { children: React.ReactNode; motionId: string }) {
+  return <p data-motion="motion-slide-up" data-motion-id={motionId} className="text-body text-muted">{children}</p>
 }

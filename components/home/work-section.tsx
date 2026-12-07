@@ -9,7 +9,7 @@ function ProjectEntry({ project }: { project: ProjectSummary }) {
 
   return (
     <article aria-labelledby={titleId} className="min-w-0">
-      <div data-reveal="media">
+      <div>
         <ProjectPreview project={project} titleId={titleId} />
       </div>
     </article>
@@ -20,8 +20,8 @@ export function WorkSection() {
   return (
     <SectionShell id="work">
       <SectionHeader>
-        <SectionEyebrow>{home.work.label}</SectionEyebrow>
-        <SectionTitle id="work">{home.work.title}</SectionTitle>
+        <SectionEyebrow motionId="home.work.eyebrow">{home.work.label}</SectionEyebrow>
+        <SectionTitle id="work" motionId="home.work.heading">{home.work.title}</SectionTitle>
       </SectionHeader>
       <div className="flex flex-col gap-10 md:gap-24">
         {home.work.projects.map((project) => (

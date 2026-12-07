@@ -93,13 +93,16 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
       </div>
 
       <ol className="image-card pill-hover grid divide-y overflow-hidden rounded-lg border lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-        {availableSteps.map((step) => {
+        {availableSteps.map((step, stepIndex) => {
           const resolved = step.items.map((item) => resolve(item, scenario))
           const inactive = scenario === "success" && step.requirement === "Conditional"
 
           return (
             <li
               key={step.step}
+              data-motion="motion-slide-up"
+              data-motion-id="project.figure.transfer-step"
+              style={{ "--motion-index": stepIndex } as React.CSSProperties}
               className={`min-w-0 flex flex-col gap-3 lg:gap-4 p-5 md:p-6 ${
                 inactive ? "opacity-60" : "opacity-100"
               }`}

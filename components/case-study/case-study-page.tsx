@@ -7,10 +7,11 @@ import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SiteChrome, ProjectSectionNav, type SectionLink } from "@/components/site/site-chrome"
 import { Blocks, numberFiguresInSection } from "./block-renderer"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
+import { stagger } from "@/components/site/motion-content"
 
-function MetaList({ title, items }: { title: string; items: string[] }) {
+function MetaList({ title, items, index }: { title: string; items: string[]; index: number }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div data-motion="motion-fade" data-motion-trigger="intro" data-motion-id="project.overview.metadata" style={stagger(index)} className="flex flex-col gap-2">
       <dt className="text-eyebrow text-muted">{title}</dt>
       <dd>
         <ul className="flex flex-col gap-1 text-caption">
@@ -68,33 +69,29 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           className="opening-section flex flex-col justify-center"
         >
           <div className="flex flex-col gap-4 md:gap-6">
-            <p data-intro="fade" className="text-eyebrow text-muted">
+            <p data-motion="motion-fade" data-motion-trigger="intro" data-motion-id="project.overview.eyebrow" className="text-eyebrow text-muted">
               {study.eyebrow}
             </p>
-            <h1 id="overview-title" data-intro="" data-intro-step="1" className="text-display">
+            <h1 id="overview-title" data-motion="motion-mask-rise" data-motion-trigger="intro" data-motion-id="project.overview.title" className="text-display">
               {study.title}
             </h1>
-            <p data-intro="" data-intro-step="2" className="text-body text-muted">
+            <p data-motion="motion-slide-up" data-motion-trigger="intro" data-motion-id="project.overview.description" className="text-body text-muted">
               {study.intro}
             </p>
           </div>
-          <dl
-            data-intro=""
-            data-intro-step="3"
-            className="grid gap-6 sm:grid-cols-2"
-          >
-            <MetaList title="The Team" items={study.team} />
-            <MetaList title="The Timeline" items={study.timeline} />
+          <dl className="grid gap-6 sm:grid-cols-2">
+            <MetaList title="The Team" items={study.team} index={0} />
+            <MetaList title="The Timeline" items={study.timeline} index={1} />
           </dl>
 
         </SectionShell>
 
         <div className="flex flex-col gap-28 md:gap-40 lg:gap-48">
         {chapters.map((chapter, chapterIndex) => (
-          <SectionShell key={chapter.id} id={chapter.id}>
-            <div data-reveal="" className="flex flex-col gap-4">
-              <SectionEyebrow>{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
-              <SectionTitle id={chapter.id}>{chapter.name}</SectionTitle>
+          <SectionShell key={chapter.id} id={chapter.id} dividerMotionId="project.chapter.divider">
+            <div className="flex flex-col gap-4">
+              <SectionEyebrow motionId="project.chapter.number">{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
+              <SectionTitle id={chapter.id} motionId={chapter.id === "the-result" ? "project.outcome.heading" : "project.chapter.heading"}>{chapter.name}</SectionTitle>
             </div>
             <div className="flex flex-col gap-subsection lg:gap-subsection-lg">
               {chapter.sections.map((section, sectionIndex) => (
@@ -106,7 +103,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
                   )}
                   heading={
                     section.title !== chapter.name ? (
-                      <h3 id={sectionIndex === 0 ? undefined : section.id} className="text-heading">
+                      <h3 id={sectionIndex === 0 ? undefined : section.id} data-motion="motion-mask-rise" data-motion-id="project.content.heading" className="text-heading">
                         {section.title}
                       </h3>
                     ) : undefined
@@ -118,9 +115,9 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         ))}
 
         <SectionShell id="next-project">
-          <div data-reveal="" className="flex flex-col gap-4 md:gap-6">
-            <SectionEyebrow>Next project</SectionEyebrow>
-            {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" /> : null}
+          <div className="flex flex-col gap-4 md:gap-6">
+            <SectionEyebrow motionId="project.next.eyebrow">Next project</SectionEyebrow>
+            {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" motionScope="project.next" /> : null}
           </div>
         </SectionShell>
         <ContactSection />

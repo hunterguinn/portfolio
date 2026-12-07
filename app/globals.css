@@ -204,107 +204,143 @@
   }
 }
 
-/*
- * In-view reveal. MotionReveal marks off-screen [data-reveal] units as [data-pending]; removing it
- * plays the reveal once. Content is never hidden without JS or when already on screen.
- * data-reveal=""      → text and cards: fade + 1.5rem rise over 900ms
- * data-reveal="media" → figures and covers: fade + 2rem rise over 1,200ms; inner .media-settle
- *                       layers ease from 1.05 to 1 in step, and the caption follows 240ms later
- * data-reveal="fade"  → small labels: opacity only
- * Hover lifts on clickable cards use `transform`, separate from this `translate`, so they compose.
- */
-[data-reveal] {
-  transition:
-    opacity var(--motion-reveal) var(--motion-ease) var(--reveal-delay, 0ms),
-    translate var(--motion-reveal) var(--motion-ease) var(--reveal-delay, 0ms);
+/* Attributes opt in; without the observer, the complete server-rendered content stays visible. */
+@keyframes motion-fade { from { opacity: 0; } }
+@keyframes motion-slide-up { from { opacity: 0; translate: 0 var(--unit-rise); } }
+@keyframes motion-slide-scale { from { opacity: 0; translate: 0 var(--unit-rise); scale: var(--unit-scale); } }
+@keyframes motion-mask-rise {
+  from { clip-path: inset(-0.18em -0.2em 100%); translate: 0 var(--unit-rise); }
+  to { clip-path: inset(-0.18em -0.2em); translate: 0 0; }
 }
-[data-reveal][data-pending] {
-  opacity: 0;
-  translate: 0 var(--motion-distance);
+@keyframes motion-typewriter {
+  from { clip-path: inset(-0.18em 100% -0.18em 0); }
+  to { clip-path: inset(-0.18em 0); }
 }
-[data-reveal="media"] {
-  transition-duration: var(--motion-media);
+@keyframes motion-word-highlight {
+  0% { background-size: 0% 100%; }
+  65% { background-size: 100% 100%; }
+  100% { background-size: 100% 0%; }
 }
-[data-reveal="media"][data-pending] {
-  translate: 0 var(--motion-distance-media);
+@keyframes motion-media-inner { from { scale: var(--motion-media-scale); } }
+@keyframes motion-line-draw {
+  from { opacity: 1; scale: var(--line-origin-scale, 0 1); }
+  to { opacity: 1; scale: 1; }
 }
-[data-reveal="fade"][data-pending] {
-  translate: none;
-}
+@keyframes motion-line-source { from, to { border-color: transparent; } }
 
-/* Image layer inside the clipped frame: settles from 1.05 to 1 with the wrapper entrance. */
-.media-settle {
-  transition: transform var(--motion-media) var(--motion-ease) var(--reveal-delay, 0ms);
+[data-motion-line] {
+  position: relative;
+  --line-color: var(--border);
+  --line-inset: -1px 0 auto;
+  --line-width: 100%;
+  --line-height: 1px;
 }
-[data-reveal][data-pending] .media-settle {
-  transform: scale(var(--motion-media-scale));
+[data-motion-line="vertical"] {
+  --line-color: var(--foreground);
+  --line-inset: 0 auto 0 -2px;
+  --line-width: 2px;
+  --line-height: 100%;
+  --line-origin-scale: 1 0;
 }
-[data-reveal="media"] > figcaption {
-  transition: opacity var(--motion-reveal) var(--motion-ease)
-    calc(var(--reveal-delay, 0ms) + var(--motion-caption-delay));
+[data-motion-part="motion-word-highlight"], [data-motion="motion-word-highlight"] {
+  background: linear-gradient(color-mix(in srgb, var(--foreground) 11%, transparent) 0 0) left center / 0% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
-[data-reveal="media"][data-pending] > figcaption {
-  opacity: 0;
-}
+[data-motion="motion-typewriter"] { display: inline-block; }
 
-[data-reveal][data-instant],
-[data-reveal][data-instant] :is(.media-settle, figcaption) {
-  transition: none;
-}
-
-/*
- * Cards that also reveal on scroll must keep their hover transitions: [data-reveal] and the
- * instant rule above would otherwise replace them, making hover snap instead of ease.
- */
-[data-reveal]:is(.card-surface, .card-static, .card-hover) {
-  transition:
-    opacity var(--motion-reveal) var(--motion-ease) var(--reveal-delay, 0ms),
-    translate var(--motion-reveal) var(--motion-ease) var(--reveal-delay, 0ms),
-    background-color var(--motion-card) var(--motion-hover-ease),
-    border-color var(--motion-card) var(--motion-hover-ease),
-    transform var(--motion-card-lift-duration) var(--motion-hover-ease);
-}
-[data-reveal][data-instant]:is(.card-surface, .card-static, .card-hover) {
-  transition:
-    background-color var(--motion-card) var(--motion-hover-ease),
-    border-color var(--motion-card) var(--motion-hover-ease),
-    transform var(--motion-card-lift-duration) var(--motion-hover-ease);
-}
-
-/*
- * Page introduction: a choreographed sequence that starts on first render. Groups enter 110ms apart
- * over 1,100ms each, so a five-step intro settles in about 1.5s. Persistent controls are not part of it.
- */
-@keyframes intro-rise {
-  from {
-    opacity: 0;
-    translate: 0 var(--motion-distance);
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-motion], [data-motion-part]) {
+    --unit-rise: var(--motion-rise, var(--motion-distance));
+    --unit-scale: var(--motion-scale, var(--motion-card-scale));
+    --unit-duration: var(--motion-duration, var(--motion-reveal));
+    --unit-delay: calc(var(--motion-base-delay, var(--motion-delay)) + var(--motion-sequence, 0ms) + min(var(--motion-stagger-cap), var(--motion-index, 0) * var(--motion-stagger)));
+    --unit-ease: var(--motion-ease);
   }
-}
-@keyframes intro-fade {
-  from {
-    opacity: 0;
+  :is([data-motion], [data-motion-part]) { --unit-name: motion-slide-up; }
+  :is([data-motion="motion-fade"], [data-motion-part="motion-fade"]) { --unit-name: motion-fade; --unit-duration: var(--motion-duration, var(--motion-fast)); }
+  :is([data-motion="motion-slide-scale"], [data-motion-part="motion-slide-scale"]) { --unit-name: motion-slide-scale; }
+  :is([data-motion="motion-mask-rise"], [data-motion-part="motion-mask-rise"]) {
+    --unit-name: motion-mask-rise;
+    --unit-duration: var(--motion-duration, var(--motion-mask));
+    --unit-rise: var(--motion-rise, var(--motion-distance-text));
   }
+  [data-motion="motion-typewriter"] {
+    --unit-name: motion-typewriter;
+    --unit-duration: calc(var(--motion-character) * var(--motion-characters));
+    --unit-ease: steps(var(--motion-characters), end);
+  }
+  :is([data-motion="motion-word-highlight"], [data-motion-part="motion-word-highlight"]) { --unit-name: motion-word-highlight; }
+  :is([data-motion="motion-media-reveal"], [data-motion-part="motion-media-reveal"]) {
+    --unit-duration: var(--motion-duration, var(--motion-media));
+    --unit-rise: var(--motion-rise, var(--motion-distance-media));
+  }
+  [data-motion-part="media-inner"] { --unit-name: motion-media-inner; --unit-duration: var(--motion-media); }
+  [data-motion-part="caption"] { --unit-name: motion-fade; --unit-duration: var(--motion-fast); }
+  [data-motion="motion-stagger"] { --unit-name: none; }
+  [data-motion="motion-line-draw"] { --unit-name: motion-line-source; --unit-duration: var(--motion-fast); }
+
+  [data-motion-state]:not(:focus-within), [data-motion-state]:not(:focus-within) [data-motion-part] {
+    animation-name: var(--unit-name);
+    animation-duration: var(--unit-duration);
+    animation-timing-function: var(--unit-ease);
+    animation-delay: var(--unit-delay);
+    animation-fill-mode: backwards;
+  }
+  [data-motion-state="pending"], [data-motion-state="pending"] [data-motion-part] { animation-play-state: paused !important; }
+  [data-motion-line][data-motion-state]:not(:focus-within)::before {
+    content: "";
+    position: absolute;
+    inset: var(--line-inset);
+    width: var(--line-width);
+    height: var(--line-height);
+    background-color: var(--line-color);
+    opacity: 0;
+    transform-origin: top left;
+    pointer-events: none;
+    animation: motion-line-draw var(--unit-duration) var(--unit-ease) var(--unit-delay) backwards;
+  }
+  [data-motion-line][data-motion-state="pending"]::before { animation-play-state: paused; }
 }
-[data-intro] {
-  animation: intro-rise var(--motion-intro) var(--motion-ease) both;
-  animation-delay: calc(var(--intro-step, 0) * var(--motion-intro-step));
+
+[data-motion-id="home.hero.name"] { --motion-sequence: var(--motion-stagger); }
+[data-motion-id="home.hero.headline"] { --motion-sequence: calc(var(--motion-stagger) * 2); }
+[data-motion-id="home.hero.highlight"] { --motion-sequence: calc(var(--motion-stagger) * 2 + var(--motion-reveal)); --motion-duration: 300ms; }
+[data-motion-id="home.hero.current"] { --motion-sequence: calc(var(--motion-stagger) * 3); }
+[data-motion-id="home.hero.tools"] { --motion-sequence: calc(var(--motion-stagger) * 4); }
+[data-motion-id="home.hero.tool"] { --motion-scale: var(--motion-subtle-scale); --motion-duration: calc(var(--motion-fast) + var(--motion-stagger)); }
+[data-motion-id="home.hero.scroll-cue"] { --motion-sequence: calc(var(--motion-stagger) * 9); }
+[data-motion-id="home.articles.highlight"] { --motion-sequence: var(--motion-reveal); }
+[data-motion-id$=".project-card"] { --motion-scale: var(--motion-subtle-scale); }
+[data-motion-id$=".project-title"] { --motion-duration: var(--motion-fast); }
+[data-motion-id$=".project-metric"] { --motion-scale: var(--motion-subtle-scale); }
+:is([data-motion-id$=".project-tag"], [data-motion-id$=".project-action"]) {
+  --motion-duration: var(--motion-fast);
+  --motion-rise: var(--motion-distance-text);
 }
-[data-intro="fade"] {
-  animation-name: intro-fade;
+
+[data-motion-id="project.overview.title"] { --motion-sequence: var(--motion-stagger); }
+[data-motion-id="project.overview.description"] { --motion-sequence: calc(var(--motion-stagger) * 2); }
+[data-motion-id="project.overview.metadata"] { --motion-sequence: calc(var(--motion-stagger) * 3); }
+:is([data-motion-id^="project.content."], [data-motion-id^="project.overview."], [data-motion-id="project.outcome.quote"], [data-motion-id^="home.article.content"], [data-motion-id$=".callout.copy"]) {
+  --motion-rise: var(--motion-distance-text);
 }
-[data-intro-step="1"] {
-  --intro-step: 1;
-}
-[data-intro-step="2"] {
-  --intro-step: 2;
-}
-[data-intro-step="3"] {
-  --intro-step: 3;
-}
-[data-intro-step="4"] {
-  --intro-step: 4;
-}
+[data-motion-id="project.content.insight"] { --motion-sequence: var(--motion-reveal); }
+:is([data-motion-id="project.figure.application-step"], [data-motion-id="project.figure.transfer-step"], [data-motion-id="project.figure.interactive"]) { --motion-rise: var(--motion-distance-text); }
+[data-motion-id="project.content.card"] { --motion-rise: var(--motion-distance); }
+[data-motion-id="project.content.heading"] { --motion-duration: var(--motion-fast); }
+[data-motion-id$=".callout.copy"] { --motion-sequence: var(--motion-stagger); }
+[data-motion-id$=".callout.attribution"] { --motion-sequence: calc(var(--motion-stagger) * 2); }
+[data-motion-id="project.outcome.metric"], [data-motion-id="home.article.metric"] { --motion-scale: var(--motion-subtle-scale); }
+[data-motion-id$=".figure.caption"] { --motion-sequence: var(--motion-caption-delay); }
+[data-motion-id$=".figure.comparison"] { --motion-stagger: calc(var(--motion-reveal) / 12); --motion-stagger-cap: var(--motion-caption-delay); }
+
+/* Preserve the authored pace of the contextual prompt demonstration. */
+[data-motion-id="home.article.demo"] { --motion-base-delay: 0ms; }
+[data-motion-id^="home.article.demo."] { --motion-duration: 900ms; --motion-rise: 1.5rem; }
+[data-motion-id="home.article.demo.prompt"] { --motion-sequence: 360ms; }
+[data-motion-id="home.article.demo.validation"] { --motion-sequence: 720ms; }
+[data-motion-id="home.article.demo.review"] { --motion-sequence: 840ms; }
 
 /* Link arrows travel 0.25rem in their direction over 250ms. */
 .arrow-nudge,
@@ -321,16 +357,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal],
-  [data-reveal] :is(.media-settle, figcaption) {
-    transition: none;
-  }
   .card-surface,
   .card-static,
   .card-hover,
-  .pill-hover,
-  [data-reveal]:is(.card-surface, .card-static, .card-hover),
-  [data-reveal][data-instant]:is(.card-surface, .card-static, .card-hover) {
+  .pill-hover {
     transition:
       background-color var(--motion-card) ease,
       border-color var(--motion-card) ease;
@@ -340,15 +370,6 @@
   .card-hover:hover,
   .pill-hover:hover {
     transform: none;
-  }
-  [data-reveal][data-pending],
-  [data-reveal][data-pending] :is(.media-settle, figcaption) {
-    opacity: 1;
-    translate: none;
-    transform: none;
-  }
-  [data-intro] {
-    animation: none;
   }
   .arrow-nudge,
   .arrow-nudge-diagonal {
@@ -431,7 +452,7 @@
     height 420ms cubic-bezier(0.34, 1.4, 0.5, 1),
     padding 420ms cubic-bezier(0.34, 1.4, 0.5, 1),
     background-color 200ms ease,
-    opacity 150ms ease,
+    opacity var(--motion-micro) ease,
     transform 160ms ease;
 }
 .cursor-root[data-interactive="true"] {
