@@ -58,7 +58,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
     <>
       <SiteChrome sections={navigationSections} />
       <div className="project-layout">
-      <aside className="hidden lg:block">
+      <aside className="project-navigation-rail">
         <ProjectSectionNav sections={navigationSections} />
       </aside>
       <article className="case-study min-w-0">

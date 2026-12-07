@@ -7,7 +7,7 @@ import { House } from "@phosphor-icons/react/dist/csr/House"
 import { Briefcase } from "@phosphor-icons/react/dist/csr/Briefcase"
 import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
 import { Quotes } from "@phosphor-icons/react/dist/csr/Quotes"
-import { Envelope } from "@phosphor-icons/react/dist/csr/Envelope"
+import { ArrowUpRight } from "@phosphor-icons/react/dist/csr/ArrowUpRight"
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown"
 import { site } from "@/lib/content/site"
 import { ThemeToggle } from "./theme-toggle"
@@ -50,11 +50,10 @@ function useActiveSection(sections: SectionLink[]) {
 }
 
 const homeSections = [
-  { id: "intro", name: site.name, Icon: House },
+  { id: "intro", name: "Home", Icon: House },
   { id: "work", name: "Work", Icon: Briefcase },
   { id: "ai", name: "Articles", Icon: Sparkle },
   { id: "testimonials", name: "Testimonials", Icon: Quotes },
-  { id: "contact", name: "Contact", Icon: Envelope },
 ]
 
 function GlobalNavItem({ section, active, expanded, budget, onHome, onHover, onFocus }: {
@@ -91,36 +90,11 @@ function GlobalNavItem({ section, active, expanded, budget, onHome, onHover, onF
       className={`global-section-link relative inline-flex h-8 shrink-0 items-center rounded-icon px-2 text-caption transition-colors ${active ? "bg-foreground text-background" : "text-muted hover:text-foreground"}`}
     >
       <section.Icon weight="regular" className="size-4 shrink-0" aria-hidden="true" />
-      <span className="global-section-label" aria-hidden="true" style={{ width: expanded ? Math.min(labelWidth, budget) : 0, marginLeft: expanded ? 12 : 0, opacity: expanded ? 1 : 0 }}>
+      <span className="global-section-label" aria-hidden="true" style={{ width: expanded ? Math.min(labelWidth, budget) : 0, marginLeft: expanded ? 8 : 0, opacity: expanded ? 1 : 0 }}>
         <span ref={textRef} className="block w-max whitespace-nowrap">{section.name}{"\u00a0"}</span>
       </span>
     </Link>
   )
-}
-
-/** Visitor-local time, refreshed at the minute boundary without screen-reader announcements. */
-function LocalTime() {
-  const [value, setValue] = useState({ text: "--:-- --", iso: "", zone: "" })
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>
-    const update = () => {
-      const now = new Date()
-      const parts = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZoneName: "short" }).formatToParts(now)
-      const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((entry) => entry.type === type)?.value ?? ""
-      const zone = part("timeZoneName")
-      setValue({ text: `${part("hour")}:${part("minute")} ${part("dayPeriod")} ${zone}`, iso: now.toISOString(), zone })
-      clearTimeout(timer)
-      timer = setTimeout(update, 60000 - Date.now() % 60000 + 20)
-    }
-    const onVisible = () => { if (!document.hidden) update() }
-    update()
-    document.addEventListener("visibilitychange", onVisible)
-    return () => {
-      clearTimeout(timer)
-      document.removeEventListener("visibilitychange", onVisible)
-    }
-  }, [])
-  return <time className="local-time whitespace-nowrap text-right font-mono text-caption tabular-nums text-muted" title="Your local time" dateTime={value.iso || undefined} style={{ minWidth: `${9 + (value.zone.length || 3)}ch` }}>{value.text}</time>
 }
 
 /** Persistent homepage links remain available from every page. */
@@ -138,8 +112,8 @@ export function GlobalNavigation() {
   }, [])
   const expanded = new Set([onHome ? current : undefined, hovered, focused].filter(Boolean))
   const compact = viewportWidth < 768
-  const reserved = compact ? 186 : 438
-  const budget = Math.max(0, viewportWidth - (compact ? 24 : 48) - reserved - expanded.size * 12) / Math.max(1, expanded.size)
+  const reserved = compact ? 158 : 424
+  const budget = Math.max(0, viewportWidth - (compact ? 24 : 48) - reserved - expanded.size * 8) / Math.max(1, expanded.size)
   return (
     <nav aria-label="Main navigation" className="floating-navigation">
       <div className="floating-navigation-links flex items-center justify-center gap-1 md:gap-2">
@@ -147,8 +121,11 @@ export function GlobalNavigation() {
           <GlobalNavItem key={section.id} section={section} active={onHome && current === section.id} expanded={expanded.has(section.id)} budget={budget} onHome={onHome} onHover={setHovered} onFocus={setFocused} />
         ))}
       </div>
-      <div className="floating-navigation-utilities flex items-center justify-between gap-4">
-        <LocalTime />
+      <div className="floating-navigation-utilities flex items-center justify-between gap-3">
+        <a href={`mailto:${site.email}`} data-cursor="Go to link" className="group inline-flex h-8 shrink-0 items-center gap-2 rounded-icon px-2 text-caption text-muted transition-colors hover:text-foreground">
+          Contact
+          <ArrowUpRight weight="regular" className="arrow-nudge-diagonal size-4 shrink-0" aria-hidden="true" />
+        </a>
         <ThemeToggle />
       </div>
     </nav>
@@ -160,8 +137,6 @@ export function ProjectSectionNav({ sections }: { sections: SectionLink[] }) {
   const active = useActiveSection(sections)
   return (
     <nav aria-label="Project sections" className="project-section-nav flex flex-col gap-3">
-      <div className="flex flex-col gap-3">
-        <p className="text-eyebrow text-muted">On this page</p>
         <ul className="flex flex-col">
           {sections.map((section) => (
             <li key={section.id}>
@@ -175,7 +150,6 @@ export function ProjectSectionNav({ sections }: { sections: SectionLink[] }) {
             </li>
           ))}
         </ul>
-      </div>
     </nav>
   )
 }
@@ -256,7 +230,7 @@ function MobileSectionMenu({ sections, active }: { sections: SectionLink[]; acti
 export function SiteChrome({ sections }: { sections: SectionLink[] }) {
   const active = useActiveSection(sections)
   return (
-    <div className="fixed bottom-6 left-6 z-40 max-w-[calc(100vw-3rem)] lg:hidden">
+    <div className="project-navigation-mobile fixed bottom-6 left-6 z-40 max-w-[calc(100vw-3rem)]">
       <MobileSectionMenu sections={sections} active={active} />
     </div>
   )

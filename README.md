@@ -10,16 +10,16 @@ Next.js 16 / React 19 / Tailwind CSS 4. Install with `pnpm install --frozen-lock
 
 Geist is the primary text family for navigation, controls, body copy, and figures. Eyebrows use self-hosted Geist Mono. The variable WOFF2 is self-hosted at `public/fonts/Geist-Variable.woff2`, preloaded by the root layout, and supports weights 100–900. Source: the `geist` package, version 1.9.2; its SIL Open Font License is retained in `public/fonts/OFL.txt`.
 
-| Class | Size | Weight | Line height | Letter spacing |
-| --- | --- | --- | --- | --- |
-| `text-hero` | 52px; 44px below `md` | 500 | 1.2 | -0.04em |
-| `text-display` | 36px at every breakpoint | 500 | 1.2 | -0.04em |
-| `text-heading` | 26px | 500 | 1.2 | -0.025em |
-| `text-body` | 16px | 400 | 1.5 | -0.01em |
-| `text-caption` | 14px | 400 | 1.5 | normal |
-| `text-eyebrow` | 12px | 500 | 1.4 | 0.04em |
+| Class | Size | Weight | Line height |
+| --- | --- | --- | --- |
+| `text-hero` | 52px; 44px below `md` | 500 | 1.2 |
+| `text-display` | 36px at every breakpoint | 500 | 1.2 |
+| `text-heading` | 26px | 500 | 1.2 |
+| `text-body` | 16px | 400 | 1.5 |
+| `text-caption` | 14px | 400 | 1.5 |
+| `text-eyebrow` | 12px | 500 | 1.4 |
 
-Card titles and metric values use medium (500) weight; prose stays regular (400). `text-strong` supplies medium emphasis. All spacing remains in the shared roles rather than local font overrides. Font sizes and layout spacing are retained; the weight and tracking hierarchy takes inspiration from the supplied Geist references.
+Card titles and metric values use medium (500) weight; prose stays regular (400). `text-strong` supplies medium emphasis. All spacing remains in the shared roles rather than local font overrides. Font sizes and layout spacing are retained; the weight hierarchy takes inspiration from the supplied Geist references.
 
 ### Colors
 
@@ -146,6 +146,6 @@ The 16px `text-body` role uses regular (400) weight across pages. Card title-to-
 
 Project-page metric values use the 16px body size at medium (500) weight, including metrics in Next project previews.
 
-The shared content maximum is 900px. Large-screen project pages add a 192px sticky text navigation column separated by 48px; both columns together top out at 900px. Homepage pages have no desktop rail. Project subsection gaps use `subsection` (96px) and `subsection-lg` (128px). Project card icon badges use 36px dimensions and the `radius-icon` token (12px).
+The shared content maximum is 900px. Project content is centered at the same width as the homepage. From 1440px, an absolutely positioned 192px rail sits 32px outside the reading column and holds viewport-centered sticky section links. Narrower screens use the existing section menu. Project subsection gaps use `subsection` (96px) and `subsection-lg` (128px). Project card icon badges use 36px dimensions and the `radius-icon` token (12px).
 
-Global navigation is a persistent floating segmented bar centered 24px from the top. Active, hovered, and keyboard-focused icons reveal their title with 12px icon-to-label spacing and a literal trailing space. Labels use a smooth 520ms transition with restrained overshoot; reduced-motion mode disables the movement. Link gaps are 4px on small screens and 8px on larger screens. The visitor-local clock uses Geist Mono, a 12-hour time, and the browser's timezone abbreviation, updating at minute boundaries and when the tab becomes visible. The Sun/Moon theme toggle is the last item inside the bar. On small screens the clock and theme toggle occupy a second row. The bar does not hide during scrolling. Project navigation remains centered, and explicit homepage section links work across routes.
+Global navigation is a persistent floating segmented bar centered 12px from the top. Its 8px padding and 20px outer radius nest evenly around 32px-high controls with 12px inner radii. Home, Work, Articles, and Testimonials reveal titles on active, hovered, and keyboard-focused states, with 8px icon-to-label spacing and a literal trailing space. Labels use a smooth 520ms transition with restrained overshoot; reduced-motion mode disables the movement. Link gaps are 4px on small screens and 8px on larger screens. A Contact email link uses the same address as the footer, followed by a single theme button showing the current theme's Sun or Moon icon. On small screens these utilities occupy a second row. The bar stays visible during scrolling, and explicit homepage section links work across routes.
