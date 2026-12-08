@@ -31,6 +31,7 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-size: var(--text-body);
+    letter-spacing: var(--tracking-body);
     line-height: var(--leading-default);
   }
   b,
