@@ -698,8 +698,8 @@ html.lenis, html.lenis body { height: auto; }
 .icon-control {
   display: inline-flex;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: calc(var(--spacing) * 11);
+  height: calc(var(--spacing) * 11);
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-icon);
@@ -708,12 +708,17 @@ html.lenis, html.lenis body { height: auto; }
   transition: background-color var(--motion-button) var(--motion-interaction-ease);
 }
 .icon-control:hover { background-color: color-mix(in srgb, var(--foreground) 10%, var(--surface)); }
+.section-menu-trigger {
+  width: auto;
+  min-width: calc(var(--spacing) * 11);
+  flex-shrink: 1;
+}
 /* Page-level cards use surface; inset blocks on these cards use background. */
 .project-preview-metrics .card-static { background-color: var(--surface); }
 .light :is(.card-surface, .card-static, .card-hover, .image-card) {
   background-color: var(--surface);
 }
 .light :is(.card-surface, .card-static, .card-hover, .image-card)
-  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .card-icon, .project-card-icon, .icon-control) {
+  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .card-icon, .icon-control) {
   background-color: var(--background);
 }

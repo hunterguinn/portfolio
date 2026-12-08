@@ -22,10 +22,10 @@
 }
 
 .light {
-  --background: #eaeaea;
+  --background: #e0e0e0;
   --foreground: #000000;
   --muted: #606060;
-  --surface: #e0e0e0;
+  --surface: #eaeaea;
   --border: #c4c4c4;
   --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
   --blue: #0066cc;
