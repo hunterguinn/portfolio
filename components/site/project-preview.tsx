@@ -1,4 +1,5 @@
 import { PreviewBorderTrace } from "./preview-border-trace"
+import { CaretRight } from "@phosphor-icons/react/dist/ssr/CaretRight"
 import Image from "next/image"
 import Link from "next/link"
 import { MetricValue } from "@/components/site/project-metrics"
@@ -10,20 +11,18 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
   return (
     <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card relative card-hover flex w-full min-w-0 flex-col gap-7 rounded-lg border p-4 lg:p-5">
       <PreviewBorderTrace />
-      <Link
-        href={project.href}
+      <Link href={project.href} className="project-preview-link absolute inset-0 z-10 rounded-lg" aria-label={`View project: ${project.title}`} />
+      <div
         data-motion="motion-reveal"
         data-motion-stage="cover"
         data-motion-id={`${motionScope}.project-cover`}
-        aria-label={`View project: ${project.title}`}
-        data-cursor="View project"
         className="project-preview relative block aspect-[3/2] w-full min-w-0 overflow-hidden rounded-lg"
       >
         <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1024px) 760px, (min-width: 889px) 768px, calc(90vw - 32px)" className="project-preview-image object-cover" />
-      </Link>
+      </div>
       <div className="flex min-w-0 flex-col gap-3 p-1 sm:p-3">
         <MotionHeading as="h3" id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading md:text-display [overflow-wrap:anywhere]">
-          <Link href={project.href} data-cursor="View project">{project.title}</Link>
+          {project.title}
         </MotionHeading>
         <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="text-body text-muted">{project.description}</p>
         <dl className="project-preview-metrics mt-1 hidden grid-cols-3 gap-3 md:grid">
@@ -38,6 +37,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
             <dd className="text-caption text-muted">{project.year === "2027" ? "In development" : "Shipped"}</dd>
           </div>
         </dl>
+        <span className="btn btn-primary ml-auto mt-3 inline-flex md:hidden" aria-hidden="true">View project <CaretRight weight="regular" className="size-4" /></span>
       </div>
     </div>
   )

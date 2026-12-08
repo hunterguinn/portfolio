@@ -133,7 +133,7 @@
   --motion-mask-stagger: 250ms;
   --motion-body: 500ms;
   --motion-body-rise: 16px;
-  --motion-character: 40ms;
+  --motion-character: 80ms;
   --motion-reveal: 500ms;
   --motion-reveal-rise: 30px;
   --motion-line: 800ms;
@@ -191,4 +191,11 @@
   --motion-border-trace: 600ms;
   --motion-border-trace-ease: cubic-bezier(0.4, 0, 0.6, 1);
   --motion-border-trace-width: 1px;
+}
+
+:root {
+  --motion-highlight-delay: 600ms;
+  --motion-highlight-duration: 1400ms;
+  --motion-highlight-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --highlight-fill: color-mix(in srgb, var(--foreground) 12%, transparent);
 }

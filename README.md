@@ -78,7 +78,7 @@ Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in
 | --- | --- | --- |
 | Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1100ms per line, with `--motion-mask-stagger` (250ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
 | Body copy | `motion-body` | `--motion-body`: 500ms. The complete paragraph or related copy group fades in while rising 16px (`--motion-body-rise`). |
-| Eyebrow | `motion-typewriter` / `MotionLabel` | `--motion-character`: 40ms per character. The label reserves its full width and the caret disappears on completion. |
+| Eyebrow | `motion-typewriter` / `MotionLabel` | `--motion-character`: 80ms per character. The label reserves its full width and the caret disappears on completion. |
 | Cards, imagery, and supporting surfaces | `motion-reveal` | `--motion-reveal`: 500ms. A clipped vertical mask travels upward from a 30px offset below its final position; there is no entrance scaling or curtain layer. Animate the surface as one unit, not its child text. |
 | Divider | `motion-line-draw` | `--motion-line`: 800ms. Only the border draws: horizontally on sections and vertically on callouts. |
 | Caption | `motion-body` with `data-motion-caption` | Same 500ms body reveal; starts at least 150ms (`--motion-caption-delay`) after the preceding visible beat. |
@@ -97,7 +97,7 @@ Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in
 | `Hero` | `home.hero.label` and `.tools-label` type; `.name` masks; `.headline` and `.current` use body motion; `.tools` reveals the tool list as one unit. |
 | `SectionShell`, `SectionEyebrow`, `SectionTitle`, `SectionIntro` | `{work,ai,testimonials,contact,next-project}.divider` and `project.chapter.divider` draw. `home.work.*`, `home.articles.*`, `home.testimonials.*`, and `global.contact.*` use `.eyebrow`, `.heading`, and, where present, `.intro` or grouped `.copy` in semantic order. |
 | `AiSection`, `TestimonialsSection`, `ContactSection` | `home.articles.card`, `home.testimonials.card`, and `global.contact.link` reveal as sibling surfaces; `global.contact.copy` groups the supporting copy and copyright. |
-| `ProjectPreview` | `{home.work,project.next}.project-cover` uses the shared vertical mask, followed by `.project-title`, `.project-description`, staggered `.project-metric` surfaces (two metrics and year/status). The image and title retain project navigation. |
+| `ProjectPreview` | `{home.work,project.next}.project-cover` uses the shared vertical mask, followed by `.project-title`, `.project-description`, staggered `.project-metric` surfaces (two metrics and year/status). One full-card link provides project navigation. |
 | `CaseStudyPage`, `Blocks`, `Paragraph` | `project.overview.eyebrow` and `project.chapter.number` type; `.title`, `.chapter.heading`, `.outcome.heading`, and `.content.heading` mask; `.description`, grouped `.metadata`, and grouped `.content.prose` use body motion. `project.next.eyebrow` types. |
 | `Cards`, `Metrics`, `TestimonialQuote` | `project.content.card`, `project.outcome.metric`, and `project.outcome.quote` use the shared clipped reveal. Metrics display their final values. |
 | `Figure`, `FigureFrame`, `MediaSlot` | `{project,home.article}.figure` scopes `.title`, `.media`, `.comparison`, `.caption`, `.interactive`, and `.fallback`. `project.figure.application-step`, `.transfer-step`, and `.research-card` use the clipped reveal; `.transfer-caption` uses body motion. |
@@ -161,7 +161,7 @@ Each counter independently samples its duration and delay, starting after its me
 
 ### Preview metadata and icon controls
 
-Homepage and Next Project previews have a three-column row at the existing `md` breakpoint: two animated metrics plus a static year/status card (2027: In development; 2026 and 2025: Shipped). Tiles use surface fill, 20px horizontal / 16px vertical padding, and a 2px internal gap. The previous tags and primary CTA are removed; both the image and title link to the project.
+Homepage and Next Project previews have a three-column row at the existing `md` breakpoint: two animated metrics plus a static year/status card (2027: In development; 2026 and 2025: Shipped). Tiles use surface fill, 20px horizontal / 16px vertical padding, and a 2px internal gap. The previous tags and primary CTA are removed; the entire card links to the project.
 
 Surface is #141414 in dark mode and #E0E0E0 in light mode. The light border token is #C4C4C4, shared by dividers, outlines, and inactive rail marks. In light mode, the page uses background (#EAEAEA), top-level cards use surface (#E0E0E0), and inset cards, blocks, and icon badges inside those cards use background (#EAEAEA). Standalone icon controls use surface.
 
@@ -192,3 +192,26 @@ Related siblings and masked lines stagger by 250ms (`--motion-stagger`, `--motio
 | `--motion-border-trace-width` | 1px |
 
 The stroke uses `muted`: lighter in dark mode and darker in light mode. Normalized path lengths animate stroke-dashoffset between 1 and 0. Hover exit reverses from the current transition progress; keyboard focus within the card also reveals the trace. Reduced-motion mode switches states immediately. Preview titles use text-heading below md and text-display from md.
+
+### Card interaction, borders, and testimonials
+
+In light mode, lighter surface cards and standalone icon controls retain a 1px shared border. Darker background-filled inset cards, blocks, and icon controls use transparent borders (preserving geometry). The back and theme controls follow the same rule.
+
+The custom cursor stays a dot over interactive elements; hover labels, arrows, and pill morphing are removed. Native text-entry cursors remain available. On press, the dot scales to 45%.
+
+ProjectPreview has one accessible full-card link, preserving native link behavior and keyboard focus. Below md, a primary-style “View project” label with a right caret appears at the bottom right, activating the same full-card link without nested interactive elements. Cover zoom and border tracing also respond to card hover/focus.
+
+Testimonials stack full-width with an 8px gap; quote text uses text-heading (26px). One word in each quote is wrapped in the reusable AnimatedHighlight component: exceptional, expertise, faster, and leadership.
+
+### Live text highlighting
+
+AnimatedHighlight measures text fragments with Range.getClientRects so wrapped text draws in natural line order. Each line draws left-to-right behind the text, retaining its completed state once per mount/page visit. The existing motion scheduler emits motion-complete after the owning entrance finishes; highlight drawing waits a further 600ms. Restored/skipped content and reduced-motion preferences reveal highlights immediately. ResizeObserver updates fragment geometry when wrapping changes without replaying the entrance.
+
+| Token | Value |
+| --- | --- |
+| --motion-highlight-delay | 600ms |
+| --motion-highlight-duration | 1400ms per line |
+| --motion-highlight-ease | cubic-bezier(0.4, 0, 0.2, 1) |
+| --highlight-fill | foreground at 12% opacity |
+
+Typewriter character timing is doubled to 80ms (--motion-character); other entrance effects retain their existing timing and behavior.

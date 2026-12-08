@@ -129,6 +129,7 @@ export function MotionReveal() {
       seen.add(element)
       clear(element)
       document.dispatchEvent(new CustomEvent("metric-reveal", { detail: { element, skip: true } }))
+      document.dispatchEvent(new CustomEvent("motion-complete", { detail: { element, skip: true } }))
     }
 
     function play(element: HTMLElement, stage: Stage, start: number, now: number) {
@@ -296,6 +297,7 @@ export function MotionReveal() {
         const owner = element.closest<HTMLElement>(target)
         if (owner && active.has(owner)) clear(owner)
       } else if (active.has(element)) {
+        document.dispatchEvent(new CustomEvent("motion-complete", { detail: { element } }))
         clear(element)
       }
     }
