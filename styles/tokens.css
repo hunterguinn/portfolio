@@ -11,7 +11,7 @@
   --background: #0a0a0a;
   --foreground: #f0f0f0;
   --muted: #6a6a6a;
-  --surface: #14141a;
+  --surface: #141414;
   --border: #202020;
   --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
   --blue: #66b3ff;
@@ -22,11 +22,11 @@
 }
 
 .light {
-  --background: #ebebef;
+  --background: #eaeaea;
   --foreground: #000000;
   --muted: #606060;
-  --surface: #eaeaed;
-  --border: #c4c4cc;
+  --surface: #e0e0e0;
+  --border: #c4c4c4;
   --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
   --blue: #0066cc;
   --red: #c22b32;

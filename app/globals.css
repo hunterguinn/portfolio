@@ -708,11 +708,12 @@ html.lenis, html.lenis body { height: auto; }
   transition: background-color var(--motion-button) var(--motion-interaction-ease);
 }
 .icon-control:hover { background-color: color-mix(in srgb, var(--foreground) 10%, var(--surface)); }
-/* Separate parent fills from their inset surface cards and badges. */
-.light :is(.project-preview-card, #ai .card-hover, #testimonials .card-static) {
-  background-color: var(--background);
-}
-.project-preview-metrics .card-static,
-.light :is(.card-icon, .project-card-icon) {
+/* Page-level cards use surface; inset blocks on these cards use background. */
+.project-preview-metrics .card-static { background-color: var(--surface); }
+.light :is(.card-surface, .card-static, .card-hover, .image-card) {
   background-color: var(--surface);
+}
+.light :is(.card-surface, .card-static, .card-hover, .image-card)
+  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .card-icon, .project-card-icon, .icon-control) {
+  background-color: var(--background);
 }

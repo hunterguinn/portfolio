@@ -27,11 +27,11 @@ The palette has **12 color tokens**, down from 25. Each is used by a component o
 
 | Utility / variable | Dark | Light |
 | --- | --- | --- |
-| `bg-background` / `--background` | #0a0a0a | #ebebef |
-| `bg-surface` / `--surface` | #14141A | #EAEAED |
+| `bg-background` / `--background` | #0a0a0a | #EAEAEA |
+| `bg-surface` / `--surface` | #141414 | #E0E0E0 |
 | `text-foreground` / `--foreground` | #f0f0f0 | #1d1d1f |
 | `text-muted` / `--muted` | #6a6a6a | #606060 |
-| `border-border` / `--border` | #202020 | #C4C4CC |
+| `border-border` / `--border` | #202020 | #C4C4C4 |
 | `--overlay-white` | #ffffff | #ffffff |
 | `--overlay-black` | #000000 | #000000 |
 | `bg-media-canvas` / `--media-canvas` | #ecebe7 | #ecebe7 |
@@ -163,6 +163,6 @@ Each counter independently samples its duration and delay, starting after its me
 
 Homepage and Next Project previews have a three-column row at the existing `md` breakpoint: two animated metrics plus a static year/status card (2027: In development; 2026 and 2025: Shipped). Tiles use surface fill, 20px horizontal / 16px vertical padding, and a 2px internal gap. The previous tags and primary CTA are removed; both the image and title link to the project.
 
-Surface is #14141A in dark mode and #EAEAED in light mode. The light border token is #C4C4CC, shared by dividers, outlines, and inactive rail marks. Light-mode preview, article, and testimonial parent cards use background fill to distinguish their inset surface tiles and badges.
+Surface is #141414 in dark mode and #E0E0E0 in light mode. The light border token is #C4C4C4, shared by dividers, outlines, and inactive rail marks. In light mode, the page uses background (#EAEAEA), top-level cards use surface (#E0E0E0), and inset cards, blocks, and icon badges inside those cards use background (#EAEAEA). Standalone icon controls use surface.
 
 Icon badges and icon controls use 36px dimensions and a 12px radius. The theme toggle and icon-only Portfolio return link share `icon-control` with surface fill and color-only hover feedback. The return link uses Phosphor ArrowRight and keeps an accessible Portfolio label. Avatars and status dots retain their circular geometry.
