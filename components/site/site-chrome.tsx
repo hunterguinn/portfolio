@@ -1,21 +1,21 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
-import { usePathname } from "next/navigation"
-import { House } from "@phosphor-icons/react/dist/csr/House"
-import { Briefcase } from "@phosphor-icons/react/dist/csr/Briefcase"
-import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
-import { Quotes } from "@phosphor-icons/react/dist/csr/Quotes"
-import { ArrowUpRight } from "@phosphor-icons/react/dist/csr/ArrowUpRight"
+import { useEffect, useId, useRef, useState } from "react"
+import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft"
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown"
-import { site } from "@/lib/content/site"
-import { ThemeToggle } from "./theme-toggle"
 
-export type SectionLink = { id: string; name: string }
+export type RailSection = { id: string; name: string }
 
-function useActiveSection(sections: SectionLink[]) {
-  const pathname = usePathname()
+export const HOME_SECTIONS: RailSection[] = [
+  { id: "intro", name: "Intro" },
+  { id: "work", name: "Selected Work" },
+  { id: "ai", name: "Articles" },
+  { id: "testimonials", name: "Testimonials" },
+  { id: "contact", name: "Contact" },
+]
+
+function useActiveSection(sections: RailSection[]) {
   const [active, setActive] = useState(sections[0]?.id)
 
   useEffect(() => {
@@ -26,8 +26,8 @@ function useActiveSection(sections: SectionLink[]) {
       const line = window.innerHeight * 0.35
       let current = sections[0].id
       for (const section of sections) {
-        const el = document.getElementById(section.id)
-        if (el && el.getBoundingClientRect().top <= line) current = section.id
+        const element = document.getElementById(section.id)
+        if (element && element.getBoundingClientRect().top <= line) current = section.id
       }
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
       if (atBottom) current = sections[sections.length - 1].id
@@ -44,117 +44,176 @@ function useActiveSection(sections: SectionLink[]) {
       window.removeEventListener("scroll", schedule)
       window.removeEventListener("resize", schedule)
     }
-  }, [sections, pathname])
+  }, [sections])
 
   return active
 }
 
-const homeSections = [
-  { id: "intro", name: "Home", Icon: House },
-  { id: "work", name: "Work", Icon: Briefcase },
-  { id: "ai", name: "Articles", Icon: Sparkle },
-  { id: "testimonials", name: "Testimonials", Icon: Quotes },
-]
-
-function GlobalNavItem({ section, active, expanded, budget, onHome, onHover, onFocus }: {
-  section: typeof homeSections[number]
-  active: boolean
-  expanded: boolean
-  budget: number
-  onHome: boolean
-  onHover: (id: string | null) => void
-  onFocus: (id: string | null) => void
-}) {
-  const textRef = useRef<HTMLSpanElement>(null)
-  const [labelWidth, setLabelWidth] = useState(0)
-  useLayoutEffect(() => {
-    const text = textRef.current
-    if (!text) return
-    const measure = () => setLabelWidth(text.getBoundingClientRect().width)
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(text)
-    return () => observer.disconnect()
-  }, [])
+function BackButton() {
   return (
     <Link
-      href={`${onHome ? "" : "/"}#${section.id}`}
-      aria-label={section.name}
-      title={section.name}
-      aria-current={active ? "location" : undefined}
-      data-expanded={expanded}
-      onMouseEnter={() => onHover(section.id)}
-      onMouseLeave={() => onHover(null)}
-      onFocus={() => onFocus(section.id)}
-      onBlur={() => onFocus(null)}
-      className={`global-section-link relative inline-flex h-8 shrink-0 items-center rounded-icon px-2 text-caption transition-colors ${active ? "bg-foreground text-background" : "text-muted hover:text-foreground"}`}
+      href="/"
+      className="btn-secondary fixed left-4 top-4 z-40 inline-flex h-9 items-center gap-2 rounded-full border border-transparent pl-3 pr-4 text-caption md:left-6 md:top-6"
     >
-      <section.Icon weight="regular" className="size-4 shrink-0" aria-hidden="true" />
-      <span className="global-section-label" aria-hidden="true" style={{ width: expanded ? Math.min(labelWidth, budget) : 0, marginLeft: expanded ? 8 : 0, opacity: expanded ? 1 : 0 }}>
-        <span ref={textRef} className="block w-max whitespace-nowrap">{section.name}{"\u00a0"}</span>
-      </span>
+      <ArrowLeft weight="regular" className="size-4" aria-hidden="true" />
+      Portfolio
     </Link>
   )
 }
 
-/** Persistent homepage links remain available from every page. */
-export function GlobalNavigation() {
-  const onHome = usePathname() === "/"
-  const current = useActiveSection(homeSections)
-  const [hovered, setHovered] = useState<string | null>(null)
-  const [focused, setFocused] = useState<string | null>(null)
-  const [viewportWidth, setViewportWidth] = useState(320)
-  useEffect(() => {
-    const update = () => setViewportWidth(window.innerWidth)
-    update()
-    window.addEventListener("resize", update, { passive: true })
-    return () => window.removeEventListener("resize", update)
-  }, [])
-  const expanded = new Set([onHome ? current : undefined, hovered, focused].filter(Boolean))
-  const compact = viewportWidth < 768
-  const reserved = compact ? 158 : 424
-  const budget = Math.max(0, viewportWidth - (compact ? 24 : 48) - reserved - expanded.size * 8) / Math.max(1, expanded.size)
-  return (
-    <nav aria-label="Main navigation" className="floating-navigation">
-      <div className="floating-navigation-links flex items-center justify-center gap-1 md:gap-2">
-        {homeSections.map((section) => (
-          <GlobalNavItem key={section.id} section={section} active={onHome && current === section.id} expanded={expanded.has(section.id)} budget={budget} onHome={onHome} onHover={setHovered} onFocus={setFocused} />
-        ))}
-      </div>
-      <div className="floating-navigation-utilities flex items-center justify-between gap-3">
-        <a href={`mailto:${site.email}`} data-cursor="Go to link" className="group inline-flex h-8 shrink-0 items-center gap-2 rounded-icon px-2 text-caption text-muted transition-colors hover:text-foreground">
-          Contact
-          <ArrowUpRight weight="regular" className="arrow-nudge-diagonal size-4 shrink-0" aria-hidden="true" />
-        </a>
-        <ThemeToggle />
-      </div>
-    </nav>
-  )
-}
+const LINE_BASE = 16
+const LINE_ACTIVE = 24
+const LINE_BOOST = 20
+const PROXIMITY_FALLOFF = 32
+const PROXIMITY_REACH = 120
+const WIDTH_SMOOTHING = 14
 
-/** Text navigation stays in the project's left column and follows the visible chapter. */
-export function ProjectSectionNav({ sections }: { sections: SectionLink[] }) {
-  const active = useActiveSection(sections)
+function DesktopRail({ sections, active }: { sections: RailSection[]; active?: string }) {
+  const navRef = useRef<HTMLElement>(null)
+  const linkRefs = useRef<(HTMLAnchorElement | null)[]>([])
+  const lineRefs = useRef<(HTMLSpanElement | null)[]>([])
+  const widths = useRef<number[]>([])
+  const centers = useRef<number[]>([])
+  const pointer = useRef({ y: 0, reach: 0 })
+  const focused = useRef(-1)
+  const wake = useRef<() => void>(() => {})
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let frame = 0
+    let lastTime = 0
+
+    const targetWidth = (index: number) => {
+      const base = sections[index].id === active ? LINE_ACTIVE : LINE_BASE
+      let boost = 0
+      const center = centers.current[index]
+      if (pointer.current.reach > 0 && Number.isFinite(center)) {
+        const distance = pointer.current.y - center
+        boost =
+          LINE_BOOST *
+          pointer.current.reach *
+          Math.exp(-(distance * distance) / (2 * PROXIMITY_FALLOFF * PROXIMITY_FALLOFF))
+      }
+      if (focused.current === index) boost = Math.max(boost, LINE_BOOST)
+      return base + boost
+    }
+
+    const step = (time: number) => {
+      const elapsed = Math.min((time - lastTime) / 1000, 0.05)
+      lastTime = time
+      const ease = reducedMotion.matches ? 1 : 1 - Math.exp(-WIDTH_SMOOTHING * elapsed)
+      let moving = false
+      sections.forEach((_, index) => {
+        const line = lineRefs.current[index]
+        if (!line) return
+        const target = targetWidth(index)
+        const from = widths.current[index] ?? target
+        let next = from + (target - from) * ease
+        if (Math.abs(target - next) < 0.1) next = target
+        else moving = true
+        widths.current[index] = next
+        line.style.width = `${next}px`
+      })
+      frame = moving ? requestAnimationFrame(step) : 0
+    }
+
+    const start = () => {
+      if (frame) return
+      lastTime = performance.now()
+      frame = requestAnimationFrame(step)
+    }
+
+    const release = () => {
+      if (pointer.current.reach === 0) return
+      pointer.current.reach = 0
+      start()
+    }
+
+    const onPointerMove = (event: PointerEvent) => {
+      const nav = navRef.current
+      const enabled = event.pointerType === "mouse" && !reducedMotion.matches
+      const rect = nav?.getBoundingClientRect()
+      if (!enabled || !rect || rect.width === 0) {
+        release()
+        return
+      }
+      const gap = Math.max(rect.left - event.clientX, event.clientX - rect.right, 0)
+      const closeness = Math.max(0, 1 - gap / PROXIMITY_REACH)
+      centers.current = linkRefs.current.map((link) => {
+        const box = link?.getBoundingClientRect()
+        return box ? box.top + box.height / 2 : Number.NaN
+      })
+      pointer.current = { y: event.clientY, reach: closeness * closeness * (3 - 2 * closeness) }
+      start()
+    }
+
+    wake.current = start
+    window.addEventListener("pointermove", onPointerMove, { passive: true })
+    window.addEventListener("blur", release)
+    document.documentElement.addEventListener("pointerleave", release)
+    start()
+
+    return () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+      window.removeEventListener("pointermove", onPointerMove)
+      window.removeEventListener("blur", release)
+      document.documentElement.removeEventListener("pointerleave", release)
+    }
+  }, [sections, active])
+
   return (
-    <nav aria-label="Project sections" className="project-section-nav flex flex-col gap-3">
-        <ul className="flex flex-col">
-          {sections.map((section) => (
+    <nav
+      ref={navRef}
+      aria-label="Sections"
+      className="fixed left-3 top-1/2 z-30 hidden -translate-y-1/2 lg:block xl:left-5"
+    >
+      <ul className="flex flex-col">
+        {sections.map((section, index) => {
+          const current = section.id === active
+          return (
             <li key={section.id}>
               <a
+                ref={(element) => {
+                  linkRefs.current[index] = element
+                }}
                 href={`#${section.id}`}
-                aria-current={section.id === active ? "location" : undefined}
-                className={`block py-2 text-caption transition-colors hover:text-foreground ${section.id === active ? "text-foreground" : "text-muted"}`}
+                aria-label={section.name}
+                aria-current={current ? "location" : undefined}
+                onFocus={(event) => {
+                  if (!event.currentTarget.matches(":focus-visible")) return
+                  focused.current = index
+                  wake.current()
+                }}
+                onBlur={() => {
+                  if (focused.current !== index) return
+                  focused.current = -1
+                  wake.current()
+                }}
+                className="group relative flex w-[4.75rem] items-center px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
-                {section.name}
+                <span
+                  ref={(element) => {
+                    lineRefs.current[index] = element
+                  }}
+                  aria-hidden="true"
+                  className={`block h-0.5 w-4 rounded-full transition-colors duration-300 ${
+                    current ? "bg-foreground" : "bg-border group-hover:bg-muted group-focus-visible:bg-muted"
+                  }`}
+                />
+                <span className="pointer-events-none absolute left-[4.75rem] whitespace-nowrap rounded-md border border-border bg-surface px-3 py-1 text-caption text-foreground opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  {section.name}
+                </span>
               </a>
             </li>
-          ))}
-        </ul>
+          )
+        })}
+      </ul>
     </nav>
   )
 }
 
-function MobileSectionMenu({ sections, active }: { sections: SectionLink[]; active?: string }) {
+function MobileSectionMenu({ sections, active }: { sections: RailSection[]; active?: string }) {
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
@@ -185,7 +244,7 @@ function MobileSectionMenu({ sections, active }: { sections: SectionLink[]; acti
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="btn-secondary flex h-10 max-w-full items-center gap-2 rounded-icon border px-3 text-caption text-muted transition-colors hover:text-foreground"
+        className="btn-secondary flex h-10 max-w-full items-center gap-2 rounded-md border px-3 text-caption text-muted transition-colors hover:text-foreground"
       >
         <span className="sr-only">Current section: </span>
         <span className="truncate">{current.name}</span>
@@ -199,7 +258,7 @@ function MobileSectionMenu({ sections, active }: { sections: SectionLink[]; acti
         id={menuId}
         aria-label="Sections"
         hidden={!open}
-        className="card-surface modal-card absolute bottom-11 left-0 w-64 max-w-[calc(100vw-2.5rem)] rounded-md p-2"
+        className="card-surface modal-card absolute bottom-12 left-0 w-64 max-w-[calc(100vw-2rem)] rounded-md p-2"
       >
         <ul className="flex flex-col">
           {sections.map((section) => (
@@ -208,7 +267,7 @@ function MobileSectionMenu({ sections, active }: { sections: SectionLink[]; acti
                 href={`#${section.id}`}
                 aria-current={section.id === active ? "location" : undefined}
                 onClick={() => setOpen(false)}
-                className={`flex items-center gap-3 rounded-md px-3 py-2 text-caption transition-colors hover:bg-foreground/10 ${
+                className={`flex items-center gap-3 rounded-md px-3 py-2 text-caption transition-colors hover:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${
                   section.id === active ? "text-foreground" : "text-muted"
                 }`}
               >
@@ -226,12 +285,16 @@ function MobileSectionMenu({ sections, active }: { sections: SectionLink[]; acti
   )
 }
 
-/** Compact section menu complements the project sidebar on small screens. */
-export function SiteChrome({ sections }: { sections: SectionLink[] }) {
+export function SiteChrome({ sections, back = false }: { sections: RailSection[]; back?: boolean }) {
   const active = useActiveSection(sections)
+
   return (
-    <div className="project-navigation-mobile fixed bottom-6 left-6 z-40 max-w-[calc(100vw-3rem)]">
-      <MobileSectionMenu sections={sections} active={active} />
-    </div>
+    <>
+      {back ? <BackButton /> : null}
+      <div className="fixed bottom-4 left-4 z-40 max-w-[calc(100vw-2rem)] lg:hidden">
+        <MobileSectionMenu sections={sections} active={active} />
+      </div>
+      <DesktopRail sections={sections} active={active} />
+    </>
   )
 }

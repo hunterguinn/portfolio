@@ -682,77 +682,12 @@
   box-shadow: inset 0 0 0 1px var(--border);
 }
 
-/* The reading column stays centered; desktop navigation sits outside its width. */
+/* Keep the project reading column centered independently of fixed navigation. */
 .project-layout {
-  position: relative;
   width: 90%;
   max-width: var(--content-max-width);
   margin-inline: auto;
 }
 .project-layout .page-container {
   width: 100%;
-}
-.project-navigation-rail {
-  display: none;
-}
-@media (min-width: 90rem) {
-  .project-navigation-rail {
-    display: block;
-    position: absolute;
-    inset-block: 0;
-    right: calc(100% + 2rem);
-    width: 12rem;
-  }
-  .project-navigation-mobile {
-    display: none;
-  }
-}
-.project-section-nav {
-  position: sticky;
-  top: 50svh;
-  transform: translateY(-50%);
-  max-height: calc(100svh - 10rem);
-  overflow-y: auto;
-}
-
-/* Persistent floating navigation: title widths settle smoothly with restrained overshoot. */
-.floating-navigation {
-  position: fixed;
-  top: 12px;
-  left: 50%;
-  z-index: 50;
-  display: flex;
-  width: max-content;
-  max-width: calc(100vw - 24px);
-  flex-direction: column;
-  gap: 8px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius-icon) + 8px);
-  background-color: color-mix(in srgb, var(--surface) 90%, transparent);
-  -webkit-backdrop-filter: blur(32px);
-  backdrop-filter: blur(32px);
-  transform: translateX(-50%);
-}
-.global-section-link {
-  transition: color var(--motion-button) ease, background-color var(--motion-button) ease;
-}
-.global-section-label {
-  display: block;
-  overflow: hidden;
-  transition: width var(--motion-navigation) var(--motion-navigation-ease), margin-left var(--motion-navigation) var(--motion-navigation-ease), opacity var(--motion-button) ease;
-}
-@media (min-width: 48rem) {
-  .floating-navigation {
-    max-width: calc(100vw - 48px);
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-  }
-}
-@media (max-width: 47.999rem) {
-  [id] { scroll-margin-top: calc(var(--spacing) * 32); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .global-section-label { transition: none; }
 }

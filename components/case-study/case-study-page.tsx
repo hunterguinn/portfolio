@@ -4,7 +4,7 @@ import { home } from "@/lib/content/home"
 import { nextProject } from "@/lib/content/site"
 import { ProjectPreview } from "@/components/site/project-preview"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
-import { SiteChrome, ProjectSectionNav, type SectionLink } from "@/components/site/site-chrome"
+import { SiteChrome, type RailSection } from "@/components/site/site-chrome"
 import { Blocks, numberFiguresInSection } from "./block-renderer"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import { MotionHeading, MotionLabel } from "@/components/site/motion-content"
@@ -48,20 +48,17 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   const next = nextProject[study.slug]
   const nextSummary = home.work.projects.find((project) => project.href === next.href)
   const chapters = resolveChapters(study)
-  const navigationSections: SectionLink[] = [
+  const navigationSections: RailSection[] = [
     { id: "overview", name: "Overview" },
     ...chapters.map((chapter) => ({ id: chapter.id, name: chapter.name })),
-    { id: "next-project", name: "Next project" },
-    { id: "contact", name: "Let's connect" },
+    { id: "next-project", name: "Next Project" },
+    { id: "contact", name: "Contact" },
   ]
 
   return (
     <>
-      <SiteChrome sections={navigationSections} />
+      <SiteChrome sections={navigationSections} back />
       <div className="project-layout">
-      <aside className="project-navigation-rail">
-        <ProjectSectionNav sections={navigationSections} />
-      </aside>
       <article className="case-study min-w-0">
         <SectionShell
           id="overview"

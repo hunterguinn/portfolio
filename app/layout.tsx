@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { ThemeProvider } from "next-themes"
-import { GlobalNavigation } from "@/components/site/site-chrome"
 import { ScrollToTop } from "@/components/site/scroll-to-top"
+import { ThemeToggle } from "@/components/site/theme-toggle"
 import { CustomCursor } from "@/components/site/custom-cursor"
 import { ContextMenuGuard } from "@/components/site/context-menu-guard"
 import { MotionReveal } from "@/components/site/motion-reveal"
@@ -41,7 +41,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <GlobalNavigation />
+          <div className="fixed right-4 top-4 z-40 md:right-6 md:top-6">
+            <ThemeToggle />
+          </div>
           <ScrollToTop />
           <main id="main" className="pb-20">{children}</main>
           <MotionReveal />

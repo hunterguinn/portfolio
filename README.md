@@ -121,3 +121,9 @@ Apply `font-sans` to the root/body and select `.dark` or `.light` on the root (o
   <p className="mt-3 text-body text-muted">Project description</p>
 </article>
 ```
+
+## Section navigation
+
+`components/site/site-chrome.tsx` provides the shared section navigation. At desktop widths (1024px and above), it renders a fixed, vertically centered rail whose 16px inactive and 24px active marks expand with cursor proximity; section labels appear on hover and keyboard focus. Below desktop, the same section list is available through a compact, keyboard-accessible menu. Both use the page's section IDs and update the active location while scrolling. Anchor scrolling is smooth unless the visitor requests reduced motion.
+
+The homepage list is defined by `HOME_SECTIONS` and points to `intro`, `work`, `ai`, `testimonials`, and `contact`. Case-study lists are derived from each study's overview, chapter, next-project, and contact sections. The project rail also keeps a Portfolio link for returning home. The theme toggle remains an independent upper-right control in `app/layout.tsx`.
