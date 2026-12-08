@@ -4,8 +4,20 @@ import { useEffect } from "react"
 import { usePathname } from "next/navigation"
 
 const target = "[data-motion]"
-const scrollRoot = "[data-motion-root]"
+const groupSelector = "[data-motion-group]"
+const rootSelector = "[data-motion-root]"
 type Root = HTMLElement | null
+
+const stages = {
+  "motion-line-draw": "divider",
+  "motion-typewriter": "eyebrow",
+  "motion-mask-rise": "heading",
+  "motion-body": "body",
+  "motion-card": "content",
+  "motion-media-curtain": "content",
+} as const
+const stageOrder = ["divider", "eyebrow", "heading", "body", "content", "caption"] as const
+type Stage = typeof stageOrder[number]
 
 function rootBounds(root: Root) {
   if (!root) return { top: 0, bottom: window.innerHeight }
@@ -26,7 +38,7 @@ function mountHeadingMask(heading: HTMLElement, onComplete: () => void) {
   const lines = centers.filter((center, index) => !index || center - centers[index - 1] > lineHeight / 2)
   if (!lines.length) return false
 
-  // Sample the original browser-wrapped lines; only the decorative copies move.
+  // The semantic source keeps native wrapping; stationary windows clip inert copies.
   const cuts = [0, ...lines.slice(1).map((center, index) => (lines[index] + center) / 2), height]
   const fragment = document.createDocumentFragment()
   for (let index = 0; index < lines.length; index++) {
@@ -56,205 +68,221 @@ export function MotionReveal() {
   const pathname = usePathname()
 
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return
-
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const offset = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--motion-trigger-offset")) || 0
+    const inset = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--motion-viewport-inset")) / 100
     const seen = new WeakSet<HTMLElement>()
-    const roots = new Map<Root, {
-      observer: IntersectionObserver
-      pending: Set<HTMLElement>
-      cleanup: () => void
-    }>()
-    const marked = new Set<HTMLElement>()
-    const activeMasks = new Set<HTMLElement>()
-    const enteringAtAnchor = Boolean(location.hash) || window.scrollY > offset
+    const active = new Set<HTMLElement>()
+    const pending = new Map<HTMLElement, { root: Root; group: HTMLElement; stage: Stage }>()
+    const roots = new Map<Root, { position: number; jump: boolean; cleanup: () => void }>()
+    let frame = 0
+    let restore = Boolean(location.hash) || window.scrollY > window.innerHeight * inset
     let viewportWidth = window.innerWidth
 
-    function clearMask(element: HTMLElement) {
-      if (!activeMasks.delete(element)) return
-      element.removeAttribute("data-motion-masked")
-      element.querySelector(":scope > [data-motion-overlay]")?.replaceChildren()
+    function clear(element: HTMLElement) {
+      active.delete(element)
+      element.removeAttribute("data-motion-state")
+      element.style.removeProperty("--motion-group-offset")
+      element.style.removeProperty("--motion-index")
+      if (element.hasAttribute("data-motion-masked")) {
+        element.removeAttribute("data-motion-masked")
+        element.querySelector(":scope > [data-motion-overlay]")?.replaceChildren()
+      }
     }
 
-    function clearMasks() {
-      activeMasks.forEach(clearMask)
-    }
-
-    function settle(element: HTMLElement, root: Root, play: boolean) {
-      const entry = roots.get(root)
-      entry?.observer.unobserve(element)
-      entry?.pending.delete(element)
+    function skip(element: HTMLElement) {
+      pending.delete(element)
       seen.add(element)
-      if (play && element.dataset.motion === "motion-mask-rise") {
-        play = !element.matches(":focus-within") && mountHeadingMask(element, () => clearMask(element))
-        if (play) {
-          activeMasks.add(element)
-          element.dataset.motionMasked = ""
+      clear(element)
+    }
+
+    function play(element: HTMLElement, offset: string, index: number) {
+      if (element.matches(":focus-within")) return skip(element)
+      if (element.dataset.motion === "motion-mask-rise") {
+        if (!mountHeadingMask(element, () => clear(element))) return skip(element)
+        element.dataset.motionMasked = ""
+      }
+      pending.delete(element)
+      seen.add(element)
+      active.add(element)
+      element.style.setProperty("--motion-group-offset", offset)
+      element.style.setProperty("--motion-index", String(index))
+      element.dataset.motionState = "play"
+    }
+
+    function flush() {
+      frame = 0
+      const bounds = new Map<Root, ReturnType<typeof rootBounds>>()
+      for (const root of roots.keys()) bounds.set(root, rootBounds(root))
+      const batches = new Map<HTMLElement, { element: HTMLElement; stage: Stage; ready: boolean }[]>()
+      const skipped: HTMLElement[] = []
+
+      for (const [element, { group, root, stage }] of pending) {
+        const { top, bottom } = bounds.get(root)!
+        const height = bottom - top
+        const rect = element.getBoundingClientRect()
+        if (!rect.height || !height) continue
+        const end = stage === "divider" ? rect.top + 1 : rect.bottom
+        const visible = Math.min(end, bottom) - Math.max(rect.top, top)
+        if (end <= top || (restore && !root && visible > 0)) {
+          skipped.push(element)
+          continue
+        }
+        if (visible <= 0) continue
+        const ready = rect.top <= bottom - height * inset && visible >= Math.min((end - rect.top) / 2, height * inset)
+        if (!batches.has(group)) batches.set(group, [])
+        batches.get(group)!.push({ element, stage, ready })
+      }
+
+      for (const element of active) {
+        const root = element.closest<HTMLElement>(rootSelector)
+        const view = bounds.get(root)
+        if (!view) continue
+        if (restore && !root) skipped.push(element)
+        else if (roots.get(root)?.jump) {
+          const rect = element.getBoundingClientRect()
+          if (rect.bottom <= view.top || rect.top >= view.bottom) skipped.push(element)
         }
       }
-      if (play) {
-        element.dataset.motionState = "play"
-        marked.add(element)
-      } else {
-        clearMask(element)
-        element.removeAttribute("data-motion-state")
-        marked.delete(element)
+      skipped.forEach(skip)
+      restore = false
+      for (const entry of roots.values()) entry.jump = false
+
+      for (const members of batches.values()) {
+        if (!members.some(({ ready }) => ready)) continue
+        members.sort((a, b) => a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1)
+        const present = new Set(members.map(({ stage }) => stage))
+        const offsets = new Map<Stage, string>()
+        const intervals = ["0ms"]
+        stageOrder.forEach((stage, index) => {
+          if (!present.has(stage)) return
+          if (stage === "caption") intervals.push("var(--motion-caption-delay)")
+          else if (offsets.size) intervals.push(`var(--motion-stage-${stage}) - var(--motion-stage-${stageOrder[index - 1]})`)
+          offsets.set(stage, `calc(${intervals.join(" + ")})`)
+        })
+        let contentIndex = 0
+        const lastContentIndex = Math.max(0, members.filter(({ stage }) => stage === "content").length - 1)
+        for (const { element, stage } of members) {
+          const index = stage === "content" ? contentIndex++ : stage === "caption" ? lastContentIndex : 0
+          play(element, offsets.get(stage)!, index)
+        }
       }
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(flush)
     }
 
     function watch(root: Root) {
-      const previous = roots.get(root)
-      if (previous) return previous
-      const pending = new Set<HTMLElement>()
-      const observer = new IntersectionObserver((entries) => {
-        for (const { target, isIntersecting } of entries) {
-          const element = target as HTMLElement
-          if (isIntersecting && pending.has(element)) settle(element, root, !preference.matches)
-        }
-      }, { root, rootMargin: `0px 0px -${offset}px 0px` })
+      if (roots.has(root)) return
       const scroller = root ?? window
-      const scrollPosition = () => root ? root.scrollTop : window.scrollY
-      let frame = 0
-      let lastScroll = scrollPosition()
-      let instant = false
-
-      function flush(force = false) {
-        instant ||= force
-        if (frame) return
-        frame = requestAnimationFrame(() => {
-          frame = 0
-          const { top, bottom } = rootBounds(root)
-          const position = scrollPosition()
-          const restoring = instant
-          const jumped = Math.abs(position - lastScroll) > (bottom - top) / 2
-          lastScroll = position
-          instant = false
-          if (!restoring && !jumped) return
-          for (const element of pending) {
-            const rect = element.getBoundingClientRect()
-            if (rect.bottom <= top || (restoring && rect.top < bottom)) settle(element, root, false)
-          }
-          if (restoring) {
-            for (const element of marked) {
-              if (element.dataset.motionState === "play" && element.closest(scrollRoot) === root) settle(element, root, false)
-            }
-          }
-        })
+      const position = () => root ? root.scrollTop : window.scrollY
+      const onScroll = () => {
+        const next = position()
+        if (Math.abs(next - entry.position) > (root?.clientHeight ?? window.innerHeight) / 2) entry.jump = true
+        entry.position = next
+        if (pending.size || (entry.jump && active.size)) schedule()
       }
-      const onScroll = () => flush()
-      const onViewportChange = () => flush(true)
-      const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) flush(true) }
-      scroller.addEventListener("scroll", onScroll, { passive: true })
-      if (!root) {
-        window.addEventListener("hashchange", onViewportChange)
-        window.addEventListener("pageshow", onPageShow)
-      }
-      const entry = {
-        observer,
-        pending,
-        cleanup() {
-          observer.disconnect()
-          cancelAnimationFrame(frame)
-          scroller.removeEventListener("scroll", onScroll)
-          if (!root) {
-            window.removeEventListener("hashchange", onViewportChange)
-            window.removeEventListener("pageshow", onPageShow)
-          }
-        },
-      }
+      const entry = { position: position(), jump: false, cleanup: () => scroller.removeEventListener("scroll", onScroll) }
       roots.set(root, entry)
-      return entry
+      scroller.addEventListener("scroll", onScroll, { passive: true })
     }
 
-    function register(element: HTMLElement, initial = false) {
-      if (seen.has(element) || marked.has(element)) return
-      if (preference.matches) {
+    function register(element: HTMLElement) {
+      if (seen.has(element) || pending.has(element)) return
+      const stage = element.hasAttribute("data-motion-caption") ? "caption" : stages[element.dataset.motion as keyof typeof stages]
+      if (!stage) return
+      if (preference.matches || element.parentElement?.closest('[data-motion="motion-card"], [data-motion="motion-media-curtain"]')) {
         seen.add(element)
         return
       }
-      const root = element.closest<HTMLElement>(scrollRoot)
-      const { top, bottom } = rootBounds(root)
-      const rect = element.getBoundingClientRect()
-      if (!rect.height) return
-      if (rect.bottom <= top) {
-        settle(element, root, false)
-        return
-      }
-      if (rect.top < bottom - offset) {
-        settle(element, root, !(initial && !root && enteringAtAnchor))
-        return
-      }
-      const entry = watch(root)
+      const root = element.closest<HTMLElement>(rootSelector)
+      const group = element.closest<HTMLElement>(groupSelector) ?? element
+      watch(root)
+      pending.set(element, { root, group, stage })
       element.dataset.motionState = "pending"
-      marked.add(element)
-      entry.pending.add(element)
-      entry.observer.observe(element)
     }
 
-    function collect(node: ParentNode, initial = false) {
-      if (node instanceof HTMLElement && node.matches(target)) register(node, initial)
-      node.querySelectorAll<HTMLElement>(target).forEach((element) => register(element, initial))
+    function collect(node: ParentNode) {
+      if (node instanceof HTMLElement && node.matches(target)) register(node)
+      node.querySelectorAll<HTMLElement>(target).forEach(register)
     }
 
     const mounts = new MutationObserver((records) => {
-      let contentChanged = false
+      let changed = false
       for (const record of records) {
-        if (record.target instanceof HTMLElement && record.target.hasAttribute("data-motion-overlay")) continue
-        contentChanged = true
+        if (record.target instanceof HTMLElement && record.target.closest("[data-motion-overlay]")) continue
+        changed = true
         record.addedNodes.forEach((node) => { if (node instanceof HTMLElement) collect(node) })
       }
-      if (!contentChanged) return
-      for (const element of marked) {
-        if (element.isConnected) continue
-        clearMask(element)
-        for (const { observer, pending } of roots.values()) {
-          if (pending.delete(element)) observer.unobserve(element)
-        }
-        marked.delete(element)
-      }
+      if (!changed) return
+      for (const element of [...pending.keys(), ...active]) if (!element.isConnected) skip(element)
       for (const [root, entry] of roots) {
         if (!root || root.isConnected) continue
         entry.cleanup()
         roots.delete(root)
       }
+      schedule()
     })
     const showOnFocus = (event: FocusEvent) => {
       if (!(event.target instanceof HTMLElement)) return
       let element = event.target.closest<HTMLElement>(target)
       while (element) {
-        if (marked.has(element)) settle(element, element.closest(scrollRoot), false)
+        if (element.hasAttribute("data-motion-state") && element.dataset.motion !== "motion-line-draw") skip(element)
         element = element.parentElement?.closest<HTMLElement>(target) ?? null
       }
     }
     const onPreference = () => {
-      if (preference.matches) {
-        document.querySelectorAll<HTMLElement>("[data-motion-state]").forEach((element) => settle(element, element.closest(scrollRoot), false))
-      }
+      if (preference.matches) [...pending.keys(), ...active].forEach(skip)
     }
-
-    const refresh = () => {
+    const onRestore = () => { restore = true; schedule() }
+    const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) onRestore() }
+    const clearMasks = () => {
+      for (const element of active) if (element.hasAttribute("data-motion-masked")) clear(element)
+    }
+    const onResize = () => {
       if (window.innerWidth !== viewportWidth) {
         clearMasks()
         viewportWidth = window.innerWidth
       }
-      collect(document)
+      schedule()
     }
-    collect(document, true)
-    window.addEventListener("resize", refresh)
-    document.fonts.addEventListener("loadingdone", clearMasks)
+    const onEnd = (event: AnimationEvent) => {
+      const element = event.target
+      if (!(element instanceof HTMLElement) || event.pseudoElement) return
+      if (event.animationName === "motion-media-inner" || event.animationName === "motion-typewriter") {
+        const owner = element.closest<HTMLElement>(target)
+        if (owner && active.has(owner)) clear(owner)
+      } else if (active.has(element)) {
+        // Keep the image animation alive after the frame has finished opening.
+        if (event.animationName === "motion-media-curtain" && element.querySelector('[data-motion-part="media-inner"]')) return
+        clear(element)
+      }
+    }
+    const layout = new ResizeObserver(schedule)
+    collect(document)
+    layout.observe(document.body)
+    schedule()
     mounts.observe(document.body, { childList: true, subtree: true })
+    window.addEventListener("resize", onResize)
+    window.addEventListener("hashchange", onRestore)
+    window.addEventListener("pageshow", onPageShow)
+    document.fonts.addEventListener("loadingdone", clearMasks)
     document.addEventListener("focusin", showOnFocus)
+    document.addEventListener("animationend", onEnd)
     preference.addEventListener("change", onPreference)
 
     return () => {
       mounts.disconnect()
-      window.removeEventListener("resize", refresh)
-      document.fonts.removeEventListener("loadingdone", clearMasks)
-      clearMasks()
+      layout.disconnect()
+      cancelAnimationFrame(frame)
       roots.forEach(({ cleanup }) => cleanup())
-      document.querySelectorAll("[data-motion-state]").forEach((element) => element.removeAttribute("data-motion-state"))
+      ;[...pending.keys(), ...active].forEach(clear)
+      window.removeEventListener("resize", onResize)
+      window.removeEventListener("hashchange", onRestore)
+      window.removeEventListener("pageshow", onPageShow)
+      document.fonts.removeEventListener("loadingdone", clearMasks)
       document.removeEventListener("focusin", showOnFocus)
+      document.removeEventListener("animationend", onEnd)
       preference.removeEventListener("change", onPreference)
     }
   }, [pathname])

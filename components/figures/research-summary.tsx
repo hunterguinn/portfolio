@@ -1,5 +1,3 @@
-import { stagger } from "@/components/site/motion-content"
-
 export function ResearchSummary({
   questions,
   findings,
@@ -8,8 +6,8 @@ export function ResearchSummary({
   findings: { title: string; items: { text: string; status: "Confirmed" | "Unconfirmed" }[] }
 }) {
   return (
-    <div className="grid gap-3 lg:grid-cols-3">
-      <section data-motion="motion-slide-scale" data-motion-id="project.figure.research-card" className="card-surface flex flex-col gap-5 rounded-lg p-5 md:p-6" aria-labelledby="research-questions">
+    <div data-motion-group="project.figure.research" className="grid gap-3 lg:grid-cols-3">
+      <section data-motion="motion-card" data-motion-id="project.figure.research-card" className="card-surface flex flex-col gap-5 rounded-lg p-5 md:p-6" aria-labelledby="research-questions">
         <h3 id="research-questions" className="text-body font-medium">
           {questions.title}
         </h3>
@@ -24,7 +22,7 @@ export function ResearchSummary({
           ))}
         </ul>
       </section>
-      <section data-motion="motion-slide-scale" data-motion-id="project.figure.research-card" style={stagger(1)} className="card-surface flex flex-col gap-5 rounded-lg p-5 md:p-6" aria-labelledby="research-findings">
+      <section data-motion="motion-card" data-motion-id="project.figure.research-card" className="card-surface flex flex-col gap-5 rounded-lg p-5 md:p-6" aria-labelledby="research-findings">
         <h3 id="research-findings" className="text-body font-medium">
           {findings.title}
         </h3>
@@ -43,7 +41,7 @@ export function ResearchSummary({
           ))}
         </ul>
       </section>
-      <section data-motion="motion-slide-scale" data-motion-id="project.figure.research-card" style={stagger(2)} className="card-surface flex flex-col gap-5 rounded-lg p-5 md:p-6" aria-labelledby="research-questions-copy">
+      <section data-motion="motion-card" data-motion-id="project.figure.research-card" className="card-surface flex flex-col gap-5 rounded-lg p-5 md:p-6" aria-labelledby="research-questions-copy">
         <h3 id="research-questions-copy" className="text-body font-medium">
           {questions.title}
         </h3>

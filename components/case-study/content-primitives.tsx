@@ -25,7 +25,6 @@ import type { Icon } from "@phosphor-icons/react"
 import type { Card, CardIcon, CardTone, Metric, Testimonial } from "@/lib/content/types"
 import { Avatar } from "@/components/site/avatar"
 import { MetricValue } from "@/components/site/project-metrics"
-import { stagger } from "@/components/site/motion-content"
 
 export { Callout } from "@/components/site/callout"
 
@@ -60,13 +59,11 @@ const toneColors: Record<CardTone, string> = {
   solution: "var(--green)",
 }
 
-const highlightedInsights = new Set(["preselecting", "coherent", "counteroffers"])
-
 /** Words wrapped in single asterisks in case-study copy render in the primary foreground color. */
 function emphasize(text: string) {
   return text.split(/\*([^*]+)\*/).map((part, index) =>
     index % 2 === 1 ? (
-      <span key={index} className="text-foreground" data-motion={highlightedInsights.has(part) ? "motion-word-highlight" : undefined} data-motion-id={highlightedInsights.has(part) ? "project.content.insight" : undefined}>
+      <span key={index} className="text-foreground">
         {part}
       </span>
     ) : (
@@ -76,7 +73,7 @@ function emphasize(text: string) {
 }
 
 export function Paragraph({ children }: { children: React.ReactNode }) {
-  return <p className="text-body text-muted">{typeof children === "string" ? emphasize(children) : children}</p>
+  return <p data-motion="motion-body" data-motion-id="project.content.prose" className="text-body text-muted">{typeof children === "string" ? emphasize(children) : children}</p>
 }
 
 export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }) {
@@ -84,15 +81,15 @@ export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }
   const grid = count >= 3 ? "md:grid-cols-3" : count === 2 ? "md:grid-cols-2" : ""
   const spanOrphan = count === 2 && cards.length % 2 === 1 ? "md:last:col-span-2" : ""
   return (
-    <ul className={`grid gap-3 ${grid} ${spanOrphan}`}>
+    <ul data-motion-group="project.content.cards" className={`grid gap-3 ${grid} ${spanOrphan}`}>
       {cards.map((card, index) => {
         const tone = toneColors[card.tone ?? "approach"]
         const Icon = card.icon ? cardIcons[card.icon] : null
         return (
           <li
             key={`${card.title}-${index}`}
-            style={{ ...stagger(index), "--tone": tone } as React.CSSProperties}
-            data-motion="motion-slide-scale"
+            style={{ "--tone": tone } as React.CSSProperties}
+            data-motion="motion-card"
             data-motion-id="project.content.card"
             className="card-surface flex flex-col justify-between gap-3 rounded-lg p-5 md:gap-7 lg:gap-10 lg:p-6"
           >
@@ -123,7 +120,7 @@ export function TestimonialQuote({
 }) {
   if (compact) {
     return (
-      <figure data-motion="motion-slide-up" data-motion-id="project.outcome.quote" className="flex h-full w-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
+      <figure className="flex h-full w-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
         <div className="flex flex-col gap-3 md:gap-7">
           <blockquote>
             <p
@@ -146,7 +143,7 @@ export function TestimonialQuote({
   }
 
   return (
-    <figure data-motion="motion-slide-up" data-motion-id="project.outcome.quote" className="flex h-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
+    <figure data-motion="motion-card" data-motion-size="large" data-motion-id="project.outcome.quote" className="flex h-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
       <div className="flex flex-col gap-5">
         {compact ? <Quotes weight="regular" className="size-5 text-muted" aria-hidden="true" /> : null}
         <blockquote>
@@ -168,9 +165,9 @@ export function TestimonialQuote({
 
 export function Metrics({ metrics }: { metrics: Metric[] }) {
   return (
-    <dl className="grid gap-3 md:grid-cols-3">
+    <dl data-motion-group="project.outcome.metrics" className="grid gap-3 md:grid-cols-3">
       {metrics.map((metric, index) => (
-        <div key={`${metric.label}-${index}`} data-motion="motion-slide-scale" data-motion-id="project.outcome.metric" style={stagger(index)} className="card-surface flex flex-col-reverse gap-3 rounded-lg p-5 md:p-6">
+        <div key={`${metric.label}-${index}`} data-motion="motion-card" data-motion-size="large" data-motion-id="project.outcome.metric" className="card-surface flex flex-col-reverse gap-3 rounded-lg p-5 md:p-6">
           <dt className="flex flex-wrap items-center gap-2 text-caption text-muted">
             {metric.label}
             {metric.value === null ? (

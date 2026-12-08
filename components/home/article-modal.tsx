@@ -9,7 +9,7 @@ import { ProjectMetrics } from "@/components/site/project-metrics"
 import { Callout } from "@/components/site/callout"
 import { Figure } from "@/components/case-study/figure"
 import { ContextualPromptDemo } from "./contextual-prompt-demo"
-import { MotionHeading, MotionHighlight } from "@/components/site/motion-content"
+import { MotionHeading } from "@/components/site/motion-content"
 
 /** Matches the longest exit animation (`sheet-drop`) in globals.css. */
 const EXIT_MS = 280
@@ -25,14 +25,14 @@ function ArticleList({ items }: { items: string[] }) {
 function ArticleBlockView({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "p":
-      return <p className="text-body text-muted">{block.text}</p>
+      return <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{block.text}</p>
     case "list":
       return <ArticleList items={block.items} />
     case "metrics":
       return (
         <div className="space-y-2">
           <ProjectMetrics metrics={block.metrics} />
-          {block.note ? <p className="text-body text-muted">{block.note}</p> : null}
+          {block.note ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{block.note}</p> : null}
         </div>
       )
     case "callout":
@@ -72,27 +72,22 @@ function ArticleFooter({ meta }: { meta: ArticleMeta }) {
   )
 }
 
-const articleIntroPhrases = ["everyday product work", "monthly training sessions", "important questions are still open", "decisions the team will make repeatedly"]
-
 function ArticleContentSection({ section }: { section: ArticleSection }) {
   const paragraphs = section.body.split("\n\n")
   const prose = section.heading ? paragraphs.slice(1) : paragraphs
-  const phrase = articleIntroPhrases.find((candidate) => paragraphs[0].includes(candidate))
   return (
-    <section className="flex flex-col gap-6">
+    <section data-motion-group="home.article.section" className="flex flex-col gap-6">
       {section.heading ? (
         <div className="flex flex-col gap-2">
           <MotionHeading as="h3" motionId="home.article.content-heading" className="text-body font-medium text-foreground">{section.heading}</MotionHeading>
-          <p data-motion="motion-fade" data-motion-id="home.article.content-intro" className="text-body text-muted">
-            {phrase ? <MotionHighlight text={paragraphs[0]} phrase={phrase} motionId="home.article.intro-highlight" part /> : paragraphs[0]}
-          </p>
+          <p data-motion="motion-body" data-motion-id="home.article.content-intro" className="text-body text-muted">{paragraphs[0]}</p>
         </div>
       ) : null}
       {prose.length || section.items || section.conclusion ? (
-        <div data-motion="motion-slide-up" data-motion-id="home.article.content-prose" className="flex flex-col gap-6">
-          {prose.map((paragraph, index) => <p key={index} className="text-body text-muted">{paragraph}</p>)}
+        <div className="flex flex-col gap-6">
+          {prose.map((paragraph, index) => <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{paragraph}</p>)}
           {section.items ? <ArticleList items={section.items} /> : null}
-          {section.conclusion ? <p className="text-body text-muted">{section.conclusion}</p> : null}
+          {section.conclusion ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{section.conclusion}</p> : null}
         </div>
       ) : null}
       {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}

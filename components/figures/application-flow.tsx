@@ -1,14 +1,12 @@
-import { stagger } from "@/components/site/motion-content"
-
 type Group = { label: string; title: string; items: string[] }
 
 function Chip({ children }: { children: React.ReactNode }) {
   return <li className="text-caption rounded-full border px-3 py-1">{children}</li>
 }
 
-function Stage({ label, title, index, children }: { label: string; title: string; index: number; children: React.ReactNode }) {
+function Stage({ label, title, children }: { label: string; title: string; children: React.ReactNode }) {
   return (
-    <div data-motion="motion-slide-up" data-motion-id="project.figure.application-step" style={stagger(index)} className="card-surface flex flex-col gap-4 rounded-lg p-5 lg:p-6">
+    <div data-motion="motion-card" data-motion-size="large" data-motion-id="project.figure.application-step" className="card-surface flex flex-col gap-4 rounded-lg p-5 lg:p-6">
       <div className="flex flex-col gap-title-desc lg:gap-1.5">
         <p className="text-eyebrow text-muted">{label}</p>
         <h3 className="text-body font-medium">{title}</h3>
@@ -35,7 +33,7 @@ export function ApplicationFlow({
 }) {
   return (
     <div className="flex flex-col">
-      <Stage label={once.label} title={once.title} index={0}>
+      <Stage label={once.label} title={once.title}>
         <ul className="flex flex-wrap gap-2">
           {once.items.map((item) => (
             <Chip key={item}>{item}</Chip>
@@ -43,7 +41,7 @@ export function ApplicationFlow({
         </ul>
       </Stage>
       <Connector />
-      <Stage label={selection.label} title={selection.title} index={1}>
+      <Stage label={selection.label} title={selection.title}>
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {selection.products.map((product) => (
             <li key={product.name} className="flex items-center justify-between gap-3 rounded-md bg-background px-3 py-2 text-caption">
@@ -54,9 +52,9 @@ export function ApplicationFlow({
         </ul>
       </Stage>
       <Connector />
-      <div data-motion="motion-slide-up" data-motion-id="project.figure.application-step" style={stagger(2)} className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-3">
         {paths.map((path) => (
-          <div key={path.label} className="flex flex-col gap-4 card-surface rounded-lg p-5 lg:p-6">
+          <div key={path.label} data-motion="motion-card" data-motion-id="project.figure.application-step" className="flex flex-col gap-4 card-surface rounded-lg p-5 lg:p-6">
             <div className="flex flex-col gap-title-desc lg:gap-1.5">
               <p className="text-eyebrow text-muted">Product path</p>
               <h3 className="text-body font-medium">{path.label}</h3>
@@ -71,7 +69,7 @@ export function ApplicationFlow({
         ))}
       </div>
       <Connector />
-      <Stage label={review.label} title={review.title} index={3}>
+      <Stage label={review.label} title={review.title}>
         <ul className="flex flex-wrap gap-2">
           {review.items.map((item) => (
             <Chip key={item}>{item}</Chip>

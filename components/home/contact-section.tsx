@@ -2,7 +2,6 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight"
 import { site } from "@/lib/content/site"
 import { SectionHeader, SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
-import { stagger } from "@/components/site/motion-content"
 
 const links = [
   { label: "LinkedIn", handle: "/in/hunterguinn", href: site.linkedin },
@@ -29,14 +28,14 @@ export function ContactSection() {
       </SectionHeader>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-6">
         <div className="flex flex-col gap-4">
-          <p data-motion="motion-slide-up" data-motion-id="global.contact.copy" className="text-body text-muted">
+          <p data-motion="motion-body" data-motion-id="global.contact.copy" className="text-body text-muted">
             Always interested in new opportunities, collaborations, and conversations about technology and design.
           </p>
-          <p data-motion="motion-fade" data-motion-id="global.contact.copyright" className="text-caption text-muted">{site.copyright}</p>
+          <p data-motion="motion-body" data-motion-id="global.contact.copyright" className="text-caption text-muted">{site.copyright}</p>
         </div>
         <ul className="grid grid-cols-2 gap-3">
-          {links.map((link, index) => (
-            <li key={link.label} data-motion="motion-slide-scale" data-motion-id="global.contact.link" style={stagger(index)} className="flex">
+          {links.map((link) => (
+            <li key={link.label} data-motion="motion-card" data-motion-id="global.contact.link" className="flex">
               <a
                 href={link.href}
                 target="_blank"

@@ -18,6 +18,7 @@ export function SectionShell({
     <section
       id={id}
       aria-labelledby={id ? `${id}-title` : undefined}
+      data-motion-group={id ?? "section"}
       data-motion={bordered && dividerMotionId ? "motion-line-draw" : undefined}
       data-motion-line={bordered && dividerMotionId ? "horizontal" : undefined}
       data-motion-id={bordered ? dividerMotionId : undefined}
@@ -47,5 +48,5 @@ export function SectionHeader({ children }: { children: React.ReactNode }) {
 }
 
 export function SectionIntro({ children, motionId }: { children: React.ReactNode; motionId: string }) {
-  return <p data-motion="motion-fade" data-motion-id={motionId} className="text-body text-muted">{children}</p>
+  return <p data-motion="motion-body" data-motion-id={motionId} className="text-body text-muted">{children}</p>
 }

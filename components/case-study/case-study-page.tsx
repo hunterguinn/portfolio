@@ -7,13 +7,13 @@ import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SiteChrome, ProjectSectionNav, type SectionLink } from "@/components/site/site-chrome"
 import { Blocks, numberFiguresInSection } from "./block-renderer"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
-import { MotionHeading, MotionLabel, stagger } from "@/components/site/motion-content"
+import { MotionHeading, MotionLabel } from "@/components/site/motion-content"
 
-function MetaList({ title, items, index }: { title: string; items: string[]; index: number }) {
+function MetaList({ title, items }: { title: string; items: string[] }) {
   return (
-    <div data-motion="motion-fade" data-motion-trigger="intro" data-motion-id="project.overview.metadata" style={stagger(index)} className="flex flex-col gap-2">
-      <dt className="text-eyebrow text-muted">{title}</dt>
-      <dd>
+    <div className="flex flex-col gap-2">
+      <dt className="text-eyebrow text-muted"><MotionLabel text={title} motionId="project.overview.metadata-label" /></dt>
+      <dd data-motion="motion-body" data-motion-id="project.overview.metadata">
         <ul className="flex flex-col gap-1 text-caption">
           {items.map((item) => (
             <li key={item}>{item}</li>
@@ -70,18 +70,18 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         >
           <div className="flex flex-col gap-4 md:gap-6">
             <p className="text-eyebrow text-muted">
-              <MotionLabel text={study.eyebrow} motionId="project.overview.eyebrow" intro />
+              <MotionLabel text={study.eyebrow} motionId="project.overview.eyebrow" />
             </p>
-            <MotionHeading as="h1" id="overview-title" motionId="project.overview.title" intro className="text-display">
+            <MotionHeading as="h1" id="overview-title" motionId="project.overview.title" className="text-display">
               {study.title}
             </MotionHeading>
-            <p data-motion="motion-fade" data-motion-trigger="intro" data-motion-id="project.overview.description" className="text-body text-muted">
+            <p data-motion="motion-body" data-motion-id="project.overview.description" className="text-body text-muted">
               {study.intro}
             </p>
           </div>
           <dl className="grid gap-6 sm:grid-cols-2">
-            <MetaList title="The Team" items={study.team} index={0} />
-            <MetaList title="The Timeline" items={study.timeline} index={1} />
+            <MetaList title="The Team" items={study.team} />
+            <MetaList title="The Timeline" items={study.timeline} />
           </dl>
 
         </SectionShell>
@@ -90,7 +90,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         {chapters.map((chapter, chapterIndex) => (
           <SectionShell key={chapter.id} id={chapter.id} dividerMotionId="project.chapter.divider">
             <div className="flex flex-col gap-4">
-              <SectionEyebrow motionId="project.chapter.number" typewriter>{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
+              <SectionEyebrow motionId="project.chapter.number">{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
               <SectionTitle id={chapter.id} motionId={chapter.id === "the-result" ? "project.outcome.heading" : "project.chapter.heading"}>{chapter.name}</SectionTitle>
             </div>
             <div className="flex flex-col gap-subsection lg:gap-subsection-lg">
@@ -116,7 +116,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
         <SectionShell id="next-project">
           <div className="flex flex-col gap-4 md:gap-6">
-            <SectionEyebrow motionId="project.next.eyebrow" typewriter>Next project</SectionEyebrow>
+            <SectionEyebrow motionId="project.next.eyebrow">Next project</SectionEyebrow>
             {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" motionScope="project.next" /> : null}
           </div>
         </SectionShell>

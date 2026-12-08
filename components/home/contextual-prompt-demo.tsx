@@ -81,12 +81,12 @@ export function ContextualPromptDemo() {
   const titleId = useId()
 
   return (
-    <figure data-motion="motion-stagger" data-motion-id="home.article.demo" aria-labelledby={titleId} className="@container flex min-w-0 flex-col gap-4 py-4">
+    <figure data-motion-group="home.article.demo" aria-labelledby={titleId} className="@container flex min-w-0 flex-col gap-4 py-4">
       <div className="space-y-2">
         <h4 id={titleId} className="text-body font-medium">Extending designs with contextual prompts</h4>
         <p className="text-caption text-muted">Existing screen + written requirements + explicit constraints</p>
       </div>
-      <div data-motion-part="motion-fade" data-motion-id="home.article.demo.prompt" className="space-y-2 rounded-md border bg-surface p-4">
+      <div data-motion="motion-card" data-motion-size="large" data-motion-id="home.article.demo.prompt" className="space-y-2 rounded-md border bg-surface p-4">
         <p className="text-eyebrow text-muted">Contextual prompt</p>
         <blockquote className="text-caption">
           “Using the selected investment screen, create an insufficient buying power validation state and an order review screen. Reuse existing components, preserve the visual hierarchy, and only modify elements necessary to support each scenario.”
@@ -97,7 +97,8 @@ export function ContextualPromptDemo() {
           <section
             key={screen.label}
             aria-labelledby={`${titleId}-${index}`}
-            data-motion-part="motion-slide-up"
+            data-motion="motion-card"
+            data-motion-size="large"
             data-motion-id={`home.article.demo.${screen.id}`}
             className="mx-auto flex w-full min-w-0 max-w-xs flex-col gap-3 @2xl:max-w-none"
           >
@@ -111,7 +112,7 @@ export function ContextualPromptDemo() {
           </section>
         ))}
       </div>
-      <figcaption className="space-y-2 text-caption text-muted">
+      <figcaption data-motion="motion-body" data-motion-caption data-motion-id="home.article.demo.caption" className="space-y-2 text-caption text-muted">
         <p>An illustrative example of how contextual prompts can extend an existing design into additional application states while preserving its underlying components and visual structure.</p>
         <p>All financial values are illustrative. Static demonstration only; no trading functionality or live Figma integration.</p>
       </figcaption>

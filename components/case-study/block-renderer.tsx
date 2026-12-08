@@ -13,7 +13,6 @@ import { PrototypeSlots } from "@/components/figures/prototype-slots"
 import { SelectionLimit } from "@/components/figures/selection-limit"
 
 const isProse = (block: Block) => block.type === "p" || block.type === "pending"
-const outcomePhrases = ["real-world scenarios", "greatest amount of leverage", "a stronger foundation"]
 
 function collectFigureSuffixes(value: unknown, suffixes: Set<number>) {
   if (typeof value === "string") {
@@ -96,7 +95,7 @@ export function numberFiguresInSection(blocks: Block[], sectionNumber: number): 
 
 const blockStack = "flex min-w-0 flex-col gap-8 md:gap-10"
 
-/** Consecutive paragraphs reveal as one readable group; every other block is its own reveal unit. */
+/** Preserve the spacing between prose runs and other blocks. */
 function groupBlocks(blocks: Block[]) {
   const groups: { prose: boolean; blocks: Block[] }[] = []
   for (const block of blocks) {
@@ -116,9 +115,9 @@ export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.R
   const body = (
     <div className={blockStack}>
       {leadsWithProse ? (
-        <div className="flex min-w-0 flex-col gap-3 lg:gap-5">
+        <div data-motion-group="project.content.lead" className="flex min-w-0 flex-col gap-3 lg:gap-5">
           {heading}
-          <div data-motion="motion-fade" data-motion-id="project.content.prose" className={blockStack}>
+          <div className={blockStack}>
             {groups[0].blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}
@@ -127,7 +126,7 @@ export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.R
       ) : null}
       {rest.map((group, groupIndex) =>
         group.prose ? (
-          <div key={groupIndex} data-motion="motion-fade" data-motion-id="project.content.prose" className={blockStack}>
+          <div key={groupIndex} className={blockStack}>
             {group.blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}
@@ -155,7 +154,7 @@ function BlockView({ block }: { block: Block }) {
     case "pending":
       return <Pending>{block.text}</Pending>
     case "callout":
-      return <Callout text={block.text} highlight={outcomePhrases.find((phrase) => block.text.includes(phrase))} />
+      return <Callout text={block.text} />
     case "testimonial":
       return <TestimonialQuote testimonial={block.testimonial} />
     case "cards":
