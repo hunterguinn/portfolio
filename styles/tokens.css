@@ -47,8 +47,8 @@
   --leading-default: 1.55;
   --tracking-hero: -0.06em;
   --tracking-display: -0.04em;
-  --tracking-heading: -0.02em;
-  --tracking-body: -0.02em;
+  --tracking-heading: 0em;
+  --tracking-body: 0em;
   --tracking-eyebrow: 0em;
   --text-display: var(--font-size-display);
   --text-display--font-weight: var(--font-weight-medium);
@@ -172,3 +172,14 @@
   }
 }
 
+
+/* Scroll and preview-counter tuning. Timings are milliseconds. */
+:root {
+  --scroll-lerp: 0.1;
+  --scroll-wheel-multiplier: 1;
+  --motion-counter-duration-min: 2000ms;
+  --motion-counter-duration-max: 4000ms;
+  --motion-counter-delay-min: 100ms;
+  --motion-counter-delay-max: 250ms;
+  --motion-counter-ease-power: 3;
+}

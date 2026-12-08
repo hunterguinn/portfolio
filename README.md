@@ -10,14 +10,14 @@ Next.js 16 / React 19 / Tailwind CSS 4. Install with `pnpm install --frozen-lock
 
 Geist is the primary text family for navigation, controls, body copy, and figures. Eyebrows use self-hosted Geist Mono. The variable WOFF2 is self-hosted at `public/fonts/Geist-Variable.woff2`, preloaded by the root layout, and supports weights 100–900. Source: the `geist` package, version 1.9.2; its SIL Open Font License is retained in `public/fonts/OFL.txt`.
 
-| Class | Size | Weight | Line height |
-| --- | --- | --- | --- |
-| `text-hero` | 52px; 44px below `md` | 500 | 1.2 |
-| `text-display` | 36px at every breakpoint | 500 | 1.2 |
-| `text-heading` | 26px | 500 | 1.2 |
-| `text-body` | 16px | 400 | 1.5 |
-| `text-caption` | 14px | 400 | 1.5 |
-| `text-eyebrow` | 12px | 500 | 1.4 |
+| Class | Size | Weight | Line height | Letter spacing |
+| --- | --- | --- | --- | --- |
+| `text-hero` | 52px; 44px below `md` | 500 | 1.2 | -0.06em |
+| `text-display` | 36px at every breakpoint | 500 | 1.2 | -0.04em |
+| `text-heading` | 26px | 500 | 1.2 | 0em |
+| `text-body` | 16px | 400 | 1.5 | 0em |
+| `text-caption` | 14px | 400 | 1.5 | 0em |
+| `text-eyebrow` | 12px | 500 | 1.4 | 0em |
 
 Card titles and metric values use medium (500) weight; prose stays regular (400). `text-strong` supplies medium emphasis. All spacing remains in the shared roles rather than local font overrides. Font sizes and layout spacing are retained; the weight hierarchy takes inspiration from the supplied Geist references.
 
@@ -127,3 +127,34 @@ Apply `font-sans` to the root/body and select `.dark` or `.light` on the root (o
 `components/site/site-chrome.tsx` provides the shared section navigation. At desktop widths (1024px and above), it renders a fixed, vertically centered rail whose 16px inactive and 24px active marks expand with cursor proximity; section labels appear on hover and keyboard focus. Below desktop, the same section list is available through a compact, keyboard-accessible menu. Both use the page's section IDs and update the active location while scrolling. Anchor scrolling is smooth unless the visitor requests reduced motion.
 
 The homepage list is defined by `HOME_SECTIONS` and points to `intro`, `work`, `ai`, `testimonials`, and `contact`. Case-study lists are derived from each study's overview, chapter, next-project, and contact sections. The project rail also keeps a Portfolio link for returning home. The theme toggle remains an independent upper-right control in `app/layout.tsx`.
+
+### Reading width and preview insets
+
+The shared `--content-max-width` is **800px**. All content below a project preview image—including title, description, metrics, tags, and CTA—has an additional 12px horizontal inset, shared by homepage and Next Project previews.
+
+### Smooth scrolling
+
+`SmoothScroll` owns one Lenis 1.3.17 instance per route. Tuning lives in `styles/tokens.css`:
+
+| Token | Default | Purpose |
+| --- | --- | --- |
+| `--scroll-lerp` | 0.1 | Gentle interpolation and deceleration |
+| `--scroll-wheel-multiplier` | 1 | Preserve input distance |
+
+Touch stays native (`syncTouch: false`); wheel/trackpad input is not amplified. Nested scrollers, article sheets, dialogs, and explicit `data-lenis-prevent` containers retain native scrolling. No scroll snapping, locking, or artificial scroll containers are introduced. Lenis drives real window scroll events, preserving section tracking and all existing reveal viewport thresholds, delays, and stage sequencing.
+
+Same-page anchors use Lenis with the target's existing scroll margin, hash/history updates, and focus on completion. Cross-page and history scroll resets remain instant through `ScrollToTop`, which also discards pending inertia. CSS `scroll-behavior` stays `auto` to avoid competing animation. Reduced-motion preferences are observed live: the Lenis instance is destroyed and scrolling stays native.
+
+### Preview metric count-ups
+
+`MetricValue` opts into `CountUp` only in the shared `ProjectPreview`, including Next Project. It listens to the existing motion scheduler's per-surface reveal start rather than adding another viewport observer. Counters run once per mounted page visit; skipped/restored/keyboard-focused surfaces show final values. Reduced-motion users see final values immediately, including when the preference changes mid-animation. Server/no-JavaScript output is the final value.
+
+| Motion token | Default |
+| --- | --- |
+| `--motion-counter-duration-min` | 2000ms |
+| `--motion-counter-duration-max` | 4000ms |
+| `--motion-counter-delay-min` | 100ms |
+| `--motion-counter-delay-max` | 250ms |
+| `--motion-counter-ease-power` | 3 |
+
+Each counter independently samples its duration and delay, starting after its metric surface's scheduled reveal. Cubic ease-out (`1 - (1 - t)^power`) settles gradually. Prefixes, suffixes, decimal precision, grouping, and percentages stay intact. An invisible final-value copy reserves space, tabular digits stabilize increments, and assistive technology receives a single final value rather than repeated announcements.

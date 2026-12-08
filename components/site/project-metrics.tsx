@@ -1,6 +1,7 @@
+import { CountUp } from "./count-up"
 import type { Metric } from "@/lib/content/types"
 
-export function MetricValue({ metric }: { metric: Metric }) {
+export function MetricValue({ metric, animate = false }: { metric: Metric; animate?: boolean }) {
   if (metric.value === null) {
     return (
       <span className="metric-value text-heading text-muted/50">
@@ -11,9 +12,10 @@ export function MetricValue({ metric }: { metric: Metric }) {
   }
   if (metric.counter) {
     const { prefix = "", suffix = "", decimals = 0, to } = metric.counter
-    return <span className="metric-value text-heading tabular-nums">{`${prefix}${to.toFixed(decimals)}${suffix}`}</span>
+    const value = `${prefix}${to.toFixed(decimals)}${suffix}`
+    return <span className="metric-value text-heading tabular-nums">{animate ? <CountUp value={value} /> : value}</span>
   }
-  return <span className="metric-value text-heading tabular-nums">{metric.value}</span>
+  return <span className="metric-value text-heading tabular-nums">{animate ? <CountUp value={metric.value} /> : metric.value}</span>
 }
 
 /** The project-preview metrics, shared without changing their existing treatment. */

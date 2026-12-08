@@ -127,6 +127,7 @@ export function MotionReveal() {
       pending.delete(element)
       seen.add(element)
       clear(element)
+      document.dispatchEvent(new CustomEvent("metric-reveal", { detail: { element, skip: true } }))
     }
 
     function play(element: HTMLElement, stage: Stage, start: number, now: number) {
@@ -140,6 +141,8 @@ export function MotionReveal() {
       active.set(element, { start, stage })
       element.style.setProperty("--motion-start-delay", `${Math.max(0, start - now)}ms`)
       element.dataset.motionState = "play"
+      element.dataset.motionStart = String(start)
+      document.dispatchEvent(new CustomEvent("metric-reveal", { detail: { element, start, skip: false } }))
     }
 
     function flush(now: number) {

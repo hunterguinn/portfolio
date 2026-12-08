@@ -22,11 +22,12 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
           src={project.cover.src}
           alt={project.cover.alt}
           fill
-          sizes="(min-width: 1024px) 850px, (min-width: 1000px) 860px, calc(90vw - 42px)"
+          sizes="(min-width: 1024px) 750px, (min-width: 889px) 758px, calc(90vw - 42px)"
           className="project-preview-image object-cover"
         />
       </Link>
 
+      <div className="flex min-w-0 flex-col gap-7 px-3">
       <div className="flex min-w-0 flex-col gap-3">
         <MotionHeading as="h3" id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-display [overflow-wrap:anywhere]">
           {project.title}
@@ -36,7 +37,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
           {project.metrics.map((metric) => (
             <div key={metric.label} data-motion="motion-reveal" data-motion-id={`${motionScope}.project-metric`} className="card-static flex flex-col gap-1 rounded-lg bg-surface p-5">
               <dt className="text-body tabular-nums">
-                <MetricValue metric={metric} />
+                <MetricValue metric={metric} animate />
               </dt>
               <dd className="text-caption text-muted">{metric.label}</dd>
             </div>
@@ -58,6 +59,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
           View project
           <CaretRight weight="regular" className="arrow-nudge size-4 shrink-0" aria-hidden="true" />
         </Link>
+      </div>
       </div>
     </div>
   )

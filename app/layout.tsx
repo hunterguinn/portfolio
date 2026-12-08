@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { ThemeProvider } from "next-themes"
+import { SmoothScroll } from "@/components/site/smooth-scroll"
 import { ScrollToTop } from "@/components/site/scroll-to-top"
 import { ThemeToggle } from "@/components/site/theme-toggle"
 import { CustomCursor } from "@/components/site/custom-cursor"
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <ThemeToggle />
           </div>
           <ScrollToTop />
+          <SmoothScroll />
           <main id="main" className="pb-20">{children}</main>
           <MotionReveal />
           <ProjectAccessGate />

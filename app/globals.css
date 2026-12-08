@@ -52,15 +52,11 @@
   outline-offset: 0.1875rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
+html { scroll-behavior: auto; }
 
 /* One centered reading column; its responsive width creates the horizontal gutters. */
 :root {
-  --content-max-width: 900px;
+  --content-max-width: 800px;
   --modal-max-width: 43.75rem;
 }
 .page-band[class*="border-t-"] {
@@ -691,3 +687,9 @@
 .project-layout .page-container {
   width: 100%;
 }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.metric-counter { display: inline-grid; white-space: nowrap; }
+.metric-counter > span { grid-area: 1 / 1; }
+.metric-counter-reserve { visibility: hidden; }

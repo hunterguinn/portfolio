@@ -1,5 +1,6 @@
 "use client"
 
+import { syncInstantScroll } from "./smooth-scroll"
 import { useLayoutEffect } from "react"
 import { usePathname } from "next/navigation"
 
@@ -12,6 +13,7 @@ export function ScrollToTop() {
       const target = window.location.hash ? document.getElementById(decodeURIComponent(window.location.hash.slice(1))) : null
       if (target) target.scrollIntoView({ behavior: "instant" })
       else window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+      syncInstantScroll()
     }
     reset()
     // Run after the router's own scroll handling has settled as well.
