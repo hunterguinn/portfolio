@@ -68,6 +68,18 @@ html { scroll-behavior: auto; }
   max-width: var(--content-max-width);
   margin-inline: auto;
 }
+.page-chrome {
+  position: fixed;
+  left: 50%;
+  z-index: 40;
+  width: 90%;
+  max-width: var(--content-max-width);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.page-chrome > * {
+  pointer-events: auto;
+}
 
 /* Apple-style continuous corners (squircles), where the browser supports them. */
 @supports (corner-shape: squircle) {
@@ -257,7 +269,11 @@ html { scroll-behavior: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-motion] { --unit-delay: var(--motion-start-delay, var(--motion-delay)); }
-  [data-motion="motion-body"] { --unit-name: motion-body; --unit-duration: var(--motion-body); }
+  [data-motion="motion-body"] {
+    --unit-name: motion-body;
+    --unit-duration: var(--motion-body);
+    --unit-ease: var(--motion-text-ease);
+  }
   [data-motion="motion-reveal"] { --unit-name: motion-reveal-mask; --unit-duration: var(--motion-reveal); }
   [data-motion="motion-typewriter"] {
     --unit-duration: calc(var(--motion-character) * var(--motion-characters));
@@ -286,12 +302,12 @@ html { scroll-behavior: auto; }
     animation: motion-typewriter var(--unit-duration) var(--typing-steps) var(--unit-delay) backwards;
   }
   [data-motion-masked]:not(:focus-within) .motion-heading-line {
-    animation: motion-mask-rise var(--motion-mask) var(--motion-ease) calc(var(--unit-delay) + var(--mask-index) * var(--motion-mask-stagger)) both;
+    animation: motion-mask-rise var(--motion-mask) var(--motion-text-ease) calc(var(--unit-delay) + var(--mask-index) * var(--motion-mask-stagger)) both;
   }
   [data-motion-masked]:focus-within > [data-motion-overlay] { display: none; }
 
   [data-motion-state="play"] {
-    animation: var(--unit-name, none) var(--unit-duration, 0ms) var(--motion-ease) var(--unit-delay) backwards;
+    animation: var(--unit-name, none) var(--unit-duration, 0ms) var(--unit-ease, var(--motion-ease)) var(--unit-delay) backwards;
   }
   [data-motion-line][data-motion-state="pending"] { border-color: transparent; }
   [data-motion-line][data-motion-state="play"]::before {
@@ -498,8 +514,8 @@ html { scroll-behavior: auto; }
   animation: sheet-fade-out 260ms ease-in both;
 }
 .sheet-panel {
-  animation: sheet-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+    animation: sheet-rise 400ms var(--motion-ease) both;
+  }
 .sheet-backdrop[data-state="closed"] .sheet-panel {
   animation: sheet-drop 280ms cubic-bezier(0.4, 0, 1, 1) both;
 }
@@ -694,12 +710,13 @@ html.lenis, html.lenis body { height: auto; }
 .metric-counter > span { grid-area: 1 / 1; }
 .metric-counter-reserve { visibility: hidden; }
 
-/* Icon controls share the badge geometry and color-only pill feedback. */
+/* Icon controls match card badges visually and retain a 44px touch target. */
 .icon-control {
+  position: relative;
   display: inline-flex;
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: calc(var(--spacing) * 9);
+  height: calc(var(--spacing) * 9);
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-icon);
@@ -707,13 +724,23 @@ html.lenis, html.lenis body { height: auto; }
   color: var(--foreground);
   transition: background-color var(--motion-button) var(--motion-interaction-ease);
 }
+.icon-control::after {
+  position: absolute;
+  inset: -4px;
+  content: "";
+}
 .icon-control:hover { background-color: color-mix(in srgb, var(--foreground) 10%, var(--surface)); }
+.section-menu-trigger {
+  width: auto;
+  min-width: calc(var(--spacing) * 9);
+  flex-shrink: 1;
+}
 /* Page-level cards use surface; inset blocks on these cards use background. */
 .project-preview-metrics .card-static { background-color: var(--surface); }
 .light :is(.card-surface, .card-static, .card-hover, .image-card) {
   background-color: var(--surface);
 }
 .light :is(.card-surface, .card-static, .card-hover, .image-card)
-  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .card-icon, .project-card-icon, .icon-control) {
+  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .card-icon, .icon-control) {
   background-color: var(--background);
 }

@@ -22,10 +22,10 @@
 }
 
 .light {
-  --background: #eaeaea;
+  --background: #e0e0e0;
   --foreground: #000000;
   --muted: #606060;
-  --surface: #e0e0e0;
+  --surface: #eaeaea;
   --border: #c4c4c4;
   --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
   --blue: #0066cc;
@@ -124,23 +124,24 @@
 
 /* Shared entrances and preserved interaction timings. */
 :root {
-  --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-text-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-micro: 150ms;
   --motion-fast: 250ms;
-  --motion-mask: 900ms;
+  --motion-mask: 1100ms;
   --motion-mask-travel: 1.1;
-  --motion-mask-stagger: 100ms;
-  --motion-body: 400ms;
+  --motion-mask-stagger: 120ms;
+  --motion-body: 500ms;
   --motion-body-rise: 16px;
   --motion-character: 40ms;
-  --motion-reveal: 400ms;
+  --motion-reveal: 500ms;
   --motion-reveal-rise: 20px;
   --motion-line: 400ms;
-  --motion-delay: 350ms;
+  --motion-delay: 400ms;
   --motion-stagger: 150ms;
   --motion-stage-gap: 275ms;
   --motion-caption-delay: 150ms;
-  --motion-viewport-inset: 12%;
+  --motion-viewport-inset: 16%;
   --motion-stage-opening: 0ms;
   --motion-stage-heading: 275ms;
   --motion-stage-body: 550ms;

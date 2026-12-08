@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-    { media: "(prefers-color-scheme: light)", color: "#eaeaea" },
+    { media: "(prefers-color-scheme: light)", color: "#e0e0e0" },
   ],
 }
 
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <div className="fixed right-4 top-4 z-40 md:right-6 md:top-6">
+          <div className="page-chrome top-1 flex items-center justify-end md:top-6">
             <ThemeToggle />
           </div>
           <ScrollToTop />

@@ -7,7 +7,7 @@ import { MotionHeading } from "@/components/site/motion-content"
 /** Shared by the homepage and every Next Project section. */
 export function ProjectPreview({ project, titleId, motionScope = "home.work" }: { project: ProjectSummary; titleId?: string; motionScope?: string }) {
   return (
-    <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card card-hover flex w-full min-w-0 flex-col gap-7 rounded-lg border p-5 lg:p-6">
+    <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card card-hover flex w-full min-w-0 flex-col gap-7 rounded-lg border p-4 lg:p-5">
       <Link
         href={project.href}
         data-motion="motion-reveal"
@@ -17,9 +17,9 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
         data-cursor="View project"
         className="project-preview relative block aspect-[3/2] w-full min-w-0 overflow-hidden rounded-lg"
       >
-        <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1024px) 750px, (min-width: 889px) 758px, calc(90vw - 42px)" className="project-preview-image object-cover" />
+        <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1024px) 760px, (min-width: 889px) 768px, calc(90vw - 32px)" className="project-preview-image object-cover" />
       </Link>
-      <div className="flex min-w-0 flex-col gap-3 px-3">
+      <div className="flex min-w-0 flex-col gap-3 p-1 sm:p-3">
         <MotionHeading as="h3" id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-display [overflow-wrap:anywhere]">
           <Link href={project.href} data-cursor="View project">{project.title}</Link>
         </MotionHeading>

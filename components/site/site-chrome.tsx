@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useId, useRef, useState } from "react"
-import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight"
+import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft"
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown"
 
 export type RailSection = { id: string; name: string }
@@ -56,9 +56,9 @@ function BackButton() {
       aria-label="Portfolio"
       title="Portfolio"
       data-cursor="Portfolio"
-      className="icon-control fixed left-4 top-4 z-40 md:left-6 md:top-6"
+      className="icon-control"
     >
-      <ArrowRight weight="regular" className="size-4" aria-hidden="true" />
+      <ArrowLeft weight="regular" className="size-4" aria-hidden="true" />
       <span className="sr-only">Portfolio</span>
     </Link>
   )
@@ -241,13 +241,13 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
   if (!current) return null
 
   return (
-    <div ref={rootRef} className="relative min-w-0 flex-1">
+    <div ref={rootRef} className="relative min-w-0">
       <button
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="btn-secondary flex h-10 max-w-full items-center gap-2 rounded-md border px-3 text-caption text-muted transition-colors hover:text-foreground"
+        className="icon-control section-menu-trigger max-w-full gap-2 px-3 text-caption text-muted hover:text-foreground"
       >
         <span className="sr-only">Current section: </span>
         <span className="truncate">{current.name}</span>
@@ -261,7 +261,7 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
         id={menuId}
         aria-label="Sections"
         hidden={!open}
-        className="card-surface modal-card absolute bottom-12 left-0 w-64 max-w-[calc(100vw-2rem)] rounded-md p-2"
+        className="card-surface modal-card absolute left-0 top-12 w-64 max-w-[calc(100vw-2rem)] rounded-md p-2"
       >
         <ul className="flex flex-col">
           {sections.map((section) => (
@@ -293,8 +293,8 @@ export function SiteChrome({ sections, back = false }: { sections: RailSection[]
 
   return (
     <>
-      {back ? <BackButton /> : null}
-      <div className="fixed bottom-4 left-4 z-40 max-w-[calc(100vw-2rem)] lg:hidden">
+      <div className="page-chrome top-1 flex items-center gap-2 lg:hidden">
+        {back ? <BackButton /> : null}
         <MobileSectionMenu sections={sections} active={active} />
       </div>
       <DesktopRail sections={sections} active={active} />
