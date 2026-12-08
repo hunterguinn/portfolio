@@ -119,32 +119,32 @@
 
 /* Shared entrances and preserved interaction timings. */
 :root {
-  --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --motion-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --motion-micro: 150ms;
   --motion-fast: 250ms;
-  --motion-mask: 1000ms;
+  --motion-mask: 650ms;
   --motion-mask-travel: 1.1;
-  --motion-mask-stagger: 120ms;
-  --motion-body: 800ms;
+  --motion-mask-stagger: 100ms;
+  --motion-body: 450ms;
   --motion-body-rise: 16px;
-  --motion-character: 35ms;
-  --motion-card-entrance: 900ms;
+  --motion-character: 25ms;
+  --motion-card-entrance: 600ms;
   --motion-card-rise: 24px;
   --motion-card-scale: 0.90;
   --motion-subtle-scale: 0.97;
-  --motion-media: 1200ms;
-  --motion-image: 1400ms;
+  --motion-media: 800ms;
+  --motion-image: 900ms;
   --motion-media-scale: 1.08;
-  --motion-line: 900ms;
+  --motion-line: 500ms;
   --motion-delay: 200ms;
-  --motion-stagger: 150ms;
-  --motion-caption-delay: 350ms;
+  --motion-stagger: 125ms;
+  --motion-stage-gap: 100ms;
+  --motion-caption-delay: 150ms;
   --motion-viewport-inset: 12%;
-  --motion-stage-divider: 0ms;
-  --motion-stage-eyebrow: 150ms;
-  --motion-stage-heading: 350ms;
-  --motion-stage-body: 600ms;
-  --motion-stage-content: 850ms;
+  --motion-stage-opening: 0ms;
+  --motion-stage-heading: 200ms;
+  --motion-stage-body: 450ms;
+  --motion-stage-secondary: 650ms;
   --motion-hover-ease: cubic-bezier(0.33, 1, 0.68, 1);
   --motion-interaction-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-card: 400ms;

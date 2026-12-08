@@ -16,13 +16,42 @@ const stages = {
   "motion-card": "content",
   "motion-media-curtain": "content",
 } as const
-const stageOrder = ["divider", "eyebrow", "heading", "body", "content", "caption"] as const
-type Stage = typeof stageOrder[number]
+const stageOrder = ["divider", "eyebrow", "cover", "heading", "body", "metadata", "details", "tools", "content", "actions", "caption"] as const
+ type Stage = typeof stageOrder[number]
+type Timeline = { anchor: number; lastStart: number; lastStage: Stage }
+
+const phase: Record<Stage, "opening" | "heading" | "body" | "secondary"> = {
+  divider: "opening",
+  eyebrow: "opening",
+  cover: "opening",
+  heading: "heading",
+  body: "body",
+  metadata: "secondary",
+  details: "secondary",
+  tools: "secondary",
+  content: "secondary",
+  actions: "secondary",
+  caption: "secondary",
+}
+
+function milliseconds(tokens: CSSStyleDeclaration, property: string) {
+  const value = tokens.getPropertyValue(property).trim()
+  return Number.parseFloat(value) * (value.endsWith("ms") ? 1 : 1000)
+}
+
+function inDocumentOrder(a: HTMLElement, b: HTMLElement) {
+  const relation = a.compareDocumentPosition(b)
+  if (relation & Node.DOCUMENT_POSITION_FOLLOWING) return -1
+  if (relation & Node.DOCUMENT_POSITION_PRECEDING) return 1
+  return 0
+}
 
 function rootBounds(root: Root) {
-  if (!root) return { top: 0, bottom: window.innerHeight }
-  const top = root.getBoundingClientRect().top + root.clientTop
-  return { top, bottom: top + root.clientHeight }
+  const scroller = root ?? document.scrollingElement
+  const top = root ? root.getBoundingClientRect().top + root.clientTop : 0
+  const height = root ? root.clientHeight : window.innerHeight
+  const atEnd = scroller ? scroller.scrollTop + height >= scroller.scrollHeight - 1 : false
+  return { top, bottom: top + height, atEnd }
 }
 
 function mountHeadingMask(heading: HTMLElement, onComplete: () => void) {
@@ -69,10 +98,17 @@ export function MotionReveal() {
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const inset = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--motion-viewport-inset")) / 100
+    const tokens = getComputedStyle(document.documentElement)
+    const inset = Number.parseFloat(tokens.getPropertyValue("--motion-viewport-inset")) / 100
+    const base = milliseconds(tokens, "--motion-delay")
+    const stagger = milliseconds(tokens, "--motion-stagger")
+    const gap = milliseconds(tokens, "--motion-stage-gap")
+    const captionGap = milliseconds(tokens, "--motion-caption-delay")
+    const offsets = Object.fromEntries(stageOrder.map((stage) => [stage, milliseconds(tokens, `--motion-stage-${phase[stage]}`)])) as Record<Stage, number>
     const seen = new WeakSet<HTMLElement>()
-    const active = new Set<HTMLElement>()
+    const active = new Map<HTMLElement, { start: number; stage: Stage }>()
     const pending = new Map<HTMLElement, { root: Root; group: HTMLElement; stage: Stage }>()
+    const timelines = new WeakMap<HTMLElement, Timeline>()
     const roots = new Map<Root, { position: number; jump: boolean; cleanup: () => void }>()
     let frame = 0
     let restore = Boolean(location.hash) || window.scrollY > window.innerHeight * inset
@@ -81,8 +117,7 @@ export function MotionReveal() {
     function clear(element: HTMLElement) {
       active.delete(element)
       element.removeAttribute("data-motion-state")
-      element.style.removeProperty("--motion-group-offset")
-      element.style.removeProperty("--motion-index")
+      element.style.removeProperty("--motion-start-delay")
       if (element.hasAttribute("data-motion-masked")) {
         element.removeAttribute("data-motion-masked")
         element.querySelector(":scope > [data-motion-overlay]")?.replaceChildren()
@@ -95,7 +130,7 @@ export function MotionReveal() {
       clear(element)
     }
 
-    function play(element: HTMLElement, offset: string, index: number) {
+    function play(element: HTMLElement, stage: Stage, start: number, now: number) {
       if (element.matches(":focus-within")) return skip(element)
       if (element.dataset.motion === "motion-mask-rise") {
         if (!mountHeadingMask(element, () => clear(element))) return skip(element)
@@ -103,21 +138,21 @@ export function MotionReveal() {
       }
       pending.delete(element)
       seen.add(element)
-      active.add(element)
-      element.style.setProperty("--motion-group-offset", offset)
-      element.style.setProperty("--motion-index", String(index))
+      active.set(element, { start, stage })
+      element.style.setProperty("--motion-start-delay", `${Math.max(0, start - now)}ms`)
       element.dataset.motionState = "play"
     }
 
-    function flush() {
+    function flush(now: number) {
       frame = 0
       const bounds = new Map<Root, ReturnType<typeof rootBounds>>()
       for (const root of roots.keys()) bounds.set(root, rootBounds(root))
-      const batches = new Map<HTMLElement, { element: HTMLElement; stage: Stage; ready: boolean }[]>()
+      const batches = new Map<HTMLElement, { element: HTMLElement; stage: Stage }[]>()
       const skipped: HTMLElement[] = []
+      const deferred: HTMLElement[] = []
 
       for (const [element, { group, root, stage }] of pending) {
-        const { top, bottom } = bounds.get(root)!
+        const { top, bottom, atEnd } = bounds.get(root)!
         const height = bottom - top
         const rect = element.getBoundingClientRect()
         if (!rect.height || !height) continue
@@ -127,43 +162,56 @@ export function MotionReveal() {
           skipped.push(element)
           continue
         }
-        if (visible <= 0) continue
-        const ready = rect.top <= bottom - height * inset && visible >= Math.min((end - rect.top) / 2, height * inset)
-        if (!batches.has(group)) batches.set(group, [])
-        batches.get(group)!.push({ element, stage, ready })
+        if (visible <= 0 || (!atEnd && (rect.top > bottom - height * inset || visible < Math.min((end - rect.top) / 2, height * inset)))) continue
+        const batch = batches.get(group) ?? []
+        batch.push({ element, stage })
+        batches.set(group, batch)
       }
 
-      for (const element of active) {
+      for (const [element, { start, stage }] of active) {
         const root = element.closest<HTMLElement>(rootSelector)
         const view = bounds.get(root)
         if (!view) continue
-        if (restore && !root) skipped.push(element)
-        else if (roots.get(root)?.jump) {
-          const rect = element.getBoundingClientRect()
-          if (rect.bottom <= view.top || rect.top >= view.bottom) skipped.push(element)
-        }
+        const rect = element.getBoundingClientRect()
+        const end = stage === "divider" ? rect.top + 1 : rect.bottom
+        if ((restore && !root) || end <= view.top || (roots.get(root)?.jump && rect.top >= view.bottom)) skipped.push(element)
+        else if (now < start && rect.top >= view.bottom) deferred.push(element)
       }
       skipped.forEach(skip)
+      for (const element of deferred) {
+        clear(element)
+        seen.delete(element)
+        register(element)
+      }
       restore = false
       for (const entry of roots.values()) entry.jump = false
 
-      for (const members of batches.values()) {
-        if (!members.some(({ ready }) => ready)) continue
-        members.sort((a, b) => a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1)
-        const present = new Set(members.map(({ stage }) => stage))
-        const offsets = new Map<Stage, string>()
-        const intervals = ["0ms"]
-        stageOrder.forEach((stage, index) => {
-          if (!present.has(stage)) return
-          if (stage === "caption") intervals.push("var(--motion-caption-delay)")
-          else if (offsets.size) intervals.push(`var(--motion-stage-${stage}) - var(--motion-stage-${stageOrder[index - 1]})`)
-          offsets.set(stage, `calc(${intervals.join(" + ")})`)
-        })
-        let contentIndex = 0
-        const lastContentIndex = Math.max(0, members.filter(({ stage }) => stage === "content").length - 1)
+      for (const [group, members] of [...batches].sort(([a], [b]) => inDocumentOrder(a, b))) {
+        members.sort((a, b) => stageOrder.indexOf(a.stage) - stageOrder.indexOf(b.stage) || inDocumentOrder(a.element, b.element))
+        const firstStage = members[0].stage
+        let timeline = timelines.get(group)
+        if (!timeline || timeline.lastStart < now) {
+          let firstStart = now + base
+          const root = group.closest(rootSelector)
+          let parent = group.parentElement?.closest<HTMLElement>(groupSelector)
+          while (parent && parent.closest(rootSelector) === root) {
+            const parentTimeline = timelines.get(parent)
+            if (parentTimeline && parentTimeline.lastStart >= now) {
+              const separation = firstStage === "caption" ? captionGap : Math.max(gap, offsets[firstStage] - offsets[parentTimeline.lastStage])
+              firstStart = Math.max(firstStart, parentTimeline.lastStart + separation)
+            }
+            parent = parent.parentElement?.closest<HTMLElement>(groupSelector)
+          }
+          timeline = { anchor: firstStart - offsets[firstStage], lastStart: -Infinity, lastStage: firstStage }
+          timelines.set(group, timeline)
+        }
+        // Schedule only eligible members; later viewport entries append without retiming existing entrances.
         for (const { element, stage } of members) {
-          const index = stage === "content" ? contentIndex++ : stage === "caption" ? lastContentIndex : 0
-          play(element, offsets.get(stage)!, index)
+          const separation = stage === timeline.lastStage ? stagger : stage === "caption" ? captionGap : gap
+          const start = Math.max(now, timeline.anchor + offsets[stage], timeline.lastStart + separation)
+          timeline.lastStage = stage
+          timeline.lastStart = start
+          play(element, stage, start, now)
         }
       }
     }
@@ -180,7 +228,7 @@ export function MotionReveal() {
         const next = position()
         if (Math.abs(next - entry.position) > (root?.clientHeight ?? window.innerHeight) / 2) entry.jump = true
         entry.position = next
-        if (pending.size || (entry.jump && active.size)) schedule()
+        if (pending.size || active.size) schedule()
       }
       const entry = { position: position(), jump: false, cleanup: () => scroller.removeEventListener("scroll", onScroll) }
       roots.set(root, entry)
@@ -189,7 +237,8 @@ export function MotionReveal() {
 
     function register(element: HTMLElement) {
       if (seen.has(element) || pending.has(element)) return
-      const stage = element.hasAttribute("data-motion-caption") ? "caption" : stages[element.dataset.motion as keyof typeof stages]
+      const authored = element.dataset.motionStage as Stage | undefined
+      const stage = authored && stageOrder.includes(authored) ? authored : element.hasAttribute("data-motion-caption") ? "caption" : stages[element.dataset.motion as keyof typeof stages]
       if (!stage) return
       if (preference.matches || element.parentElement?.closest('[data-motion="motion-card"], [data-motion="motion-media-curtain"]')) {
         seen.add(element)
@@ -215,7 +264,7 @@ export function MotionReveal() {
         record.addedNodes.forEach((node) => { if (node instanceof HTMLElement) collect(node) })
       }
       if (!changed) return
-      for (const element of [...pending.keys(), ...active]) if (!element.isConnected) skip(element)
+      for (const element of [...pending.keys(), ...active.keys()]) if (!element.isConnected) skip(element)
       for (const [root, entry] of roots) {
         if (!root || root.isConnected) continue
         entry.cleanup()
@@ -232,12 +281,12 @@ export function MotionReveal() {
       }
     }
     const onPreference = () => {
-      if (preference.matches) [...pending.keys(), ...active].forEach(skip)
+      if (preference.matches) [...pending.keys(), ...active.keys()].forEach(skip)
     }
     const onRestore = () => { restore = true; schedule() }
     const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) onRestore() }
     const clearMasks = () => {
-      for (const element of active) if (element.hasAttribute("data-motion-masked")) clear(element)
+      for (const element of active.keys()) if (element.hasAttribute("data-motion-masked")) clear(element)
     }
     const onResize = () => {
       if (window.innerWidth !== viewportWidth) {
@@ -276,7 +325,7 @@ export function MotionReveal() {
       layout.disconnect()
       cancelAnimationFrame(frame)
       roots.forEach(({ cleanup }) => cleanup())
-      ;[...pending.keys(), ...active].forEach(clear)
+      ;[...pending.keys(), ...active.keys()].forEach(clear)
       window.removeEventListener("resize", onResize)
       window.removeEventListener("hashchange", onRestore)
       window.removeEventListener("pageshow", onPageShow)

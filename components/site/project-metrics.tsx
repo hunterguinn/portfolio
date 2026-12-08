@@ -19,7 +19,7 @@ export function MetricValue({ metric }: { metric: Metric }) {
 /** The project-preview metrics, shared without changing their existing treatment. */
 export function ProjectMetrics({ metrics, spaciousBottom = false }: { metrics: Metric[]; spaciousBottom?: boolean }) {
   return (
-    <dl data-motion-group="home.article.metrics" className="grid gap-3 sm:grid-cols-2">
+    <dl className="grid gap-3 sm:grid-cols-2">
       {metrics.map((metric) => (
         <div
           key={metric.label}

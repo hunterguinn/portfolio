@@ -264,7 +264,7 @@
 .motion-heading-copy { position: absolute; inset: calc(-1 * var(--mask-top)) 0.18em auto; }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-motion] { --unit-delay: calc(var(--motion-delay) + var(--motion-group-offset, 0ms) + var(--motion-index, 0) * var(--motion-stagger)); }
+  [data-motion] { --unit-delay: var(--motion-start-delay, var(--motion-delay)); }
   [data-motion="motion-body"] { --unit-name: motion-body; --unit-duration: var(--motion-body); }
   [data-motion="motion-card"] {
     --unit-name: motion-card;

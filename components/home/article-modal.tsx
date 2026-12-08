@@ -30,9 +30,9 @@ function ArticleBlockView({ block }: { block: ArticleBlock }) {
       return <ArticleList items={block.items} />
     case "metrics":
       return (
-        <div className="space-y-2">
+        <div data-motion-group="home.article.metrics" className="space-y-2">
           <ProjectMetrics metrics={block.metrics} />
-          {block.note ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{block.note}</p> : null}
+          {block.note ? <p data-motion="motion-body" data-motion-caption data-motion-id="home.article.metric-note" className="text-body text-muted">{block.note}</p> : null}
         </div>
       )
     case "callout":

@@ -72,23 +72,24 @@ Rules:
 
 ### Motion
 
-Content entrance tokens live in `styles/tokens.css`. Reusable keyframes and data-attribute styles live in `app/globals.css`. All physical entrances use `--motion-ease` (`cubic-bezier(0.33, 1, 0.68, 1)`); typing uses discrete steps. Hover, focus, navigation, dialogs, and demo controls retain their separate interaction timings.
+Content entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in `app/globals.css`. Physical entrances use `--motion-ease` (`cubic-bezier(0.25, 0.46, 0.45, 0.94)`); typing uses discrete steps. Hover, focus, navigation, dialogs, and demo controls keep their own timings.
 
 | Role | Variant | Timing and behavior |
 | --- | --- | --- |
-| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1,000ms per line. Inert copies rise from 110% of their line window to rest, with actual `overflow: hidden` clipping and a `--motion-mask-stagger` of 120ms. Semantic text stays in the original layout. |
-| Body copy | `motion-body` | `--motion-body`: 800ms. Each paragraph fades from 0 to 1 while rising 16px (`--motion-body-rise`); inline emphasis is static. |
-| Eyebrow | `motion-typewriter` / `MotionLabel` | `--motion-character`: 35ms per character. The label reserves its full width and the caret disappears on completion. |
-| Card or interactive panel | `motion-card` | `--motion-card-entrance`: 900ms. Fade and rise 24px (`--motion-card-rise`), scaling 0.90 → 1.00, or 0.97 → 1.00 with `data-motion-size="large"`. Child text is part of the surface, not a second entrance. |
-| Media curtain and settle | `motion-media-curtain`, with `data-motion-part="media-inner"` | The curtain opens over 1,200ms (`--motion-media`) in the authored direction; image scale settles from 1.08 → 1.00 over 1,400ms (`--motion-image`) on the same clock. |
-| Divider | `motion-line-draw` | `--motion-line`: 900ms, left to right for section dividers and top to bottom for callouts. Only the border animates. |
-| Caption | `motion-body` with `data-motion-caption` | Same 800ms body reveal, beginning 350ms (`--motion-caption-delay`) after the final media or card entrance in its visible group. |
+| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 650ms per line, with `--motion-mask-stagger` (100ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
+| Body copy | `motion-body` | `--motion-body`: 450ms. Copy fades in while rising 16px (`--motion-body-rise`); inline emphasis is static. |
+| Eyebrow | `motion-typewriter` / `MotionLabel` | `--motion-character`: 25ms per character. The label reserves its full width and the caret disappears on completion. |
+| Card or interactive panel | `motion-card` | `--motion-card-entrance`: 600ms. The surface fades and rises 24px, scaling from 0.90 (0.97 with `data-motion-size="large"`) to 1. Child text has no second entrance. |
+| Media curtain and settle | `motion-media-curtain`, with `data-motion-part="media-inner"` | Curtain: 800ms (`--motion-media`). Image settle: 900ms (`--motion-image`), from 1.08 to 1 on the same clock. |
+| Divider | `motion-line-draw` | `--motion-line`: 500ms. Only the border draws: horizontally on sections and vertically on callouts. |
+| Caption | `motion-body` with `data-motion-caption` | Same 450ms body reveal; starts at least 150ms (`--motion-caption-delay`) after the preceding visible beat. |
 
 #### Group choreography and viewport
 
-- Mark logical groups with `data-motion-group`. From the group trigger, there is a shared 200ms base delay (`--motion-delay`), then the `--motion-stage-*` offsets: divider **0ms**, eyebrow **150ms**, heading **350ms**, body **600ms**, content **850ms**. Missing stages and their lead-in are omitted. Content siblings in the same viewport batch stagger by 150ms (`--motion-stagger`) in DOM order. Stages overlap instead of waiting on preceding animation ends.
-- `MotionReveal` starts a group when an eligible member reaches 12% inside the viewport and at least half its height (capped at the 12% inset) is visible. A divider uses its own edge rather than the full section height. Visible siblings join that timeline; below-fold members wait for their own batch. Give long sections explicit subgroups such as a project preview, a heading with its opening prose, or a figure. The same calculation applies to the page and to an article's scroll container (`data-motion-root`).
-- Each entrance plays once per page visit. Jumped-past, focused, anchor/restored, and reduced-motion content is shown without waiting. Mouse-wheel and touch flings still reveal newly visible content. Without JavaScript, content is visible in its final state. Do not put entrance targets inside a moving card or curtain; the only animated media child is the intentional image-settle layer.
+- Each `data-motion-group` owns a timeline. The default viewport starts are **200ms** for the opening (divider or eyebrow), **400ms** for the heading, **650ms** for body copy, and **850ms** for secondary content: `--motion-delay` plus phase offsets of **0 / 200 / 450 / 650ms**. Missing leading stages are omitted. Related siblings stagger **125ms** in reading order; distinct stages sharing the same offset get at least **100ms** of separation. Entrances overlap without waiting for earlier animations to finish.
+- `data-motion-stage` changes the position without changing the effect: use `cover` before a project title; `metadata`, `details`, and `tools` for later text and controls; and `actions` after metrics or other supporting cards. When a divider and eyebrow are both visible, the divider starts first. Nested figures, prose groups, and project previews follow the queued lead-in of their parent group when they enter together.
+- `MotionReveal` only schedules targets at least 12% inside their scroll viewport and at least halfway visible (capped at the inset). Dividers use their top edge, and reaching the end of a scroller allows its remaining visible content to reveal. Below-fold members wait for their own entry; if their group still has queued beats they append without changing earlier start times. A later scroll into a settled group starts the next visible portion with the base delay. The page and article scroll root use the same rules.
+- Entrances play once per visit. Skipped, keyboard-focused, anchor/restored, and reduced-motion content remains immediately readable. Without JavaScript, content is visible in its final state. Do not nest reveal targets inside a moving card or curtain; the deliberate media image settle is the exception.
 
 #### Motion IDs and component assignments
 
@@ -97,12 +98,12 @@ Content entrance tokens live in `styles/tokens.css`. Reusable keyframes and data
 | `Hero` | `home.hero.label`, `.current-label`, and `.tools-label` type; `.name` masks; `.headline`, `.current`, and `.period` use body motion; `.tool` uses cards. |
 | `SectionShell`, `SectionEyebrow`, `SectionTitle`, `SectionIntro` | `{work,ai,testimonials,contact,next-project}.divider` and `project.chapter.divider` draw. `home.work.*`, `home.articles.*`, `home.testimonials.*`, and `global.contact.*` use `.eyebrow`, `.heading`, and, where present, `.intro` or `.copy` in semantic order. |
 | `AiSection`, `TestimonialsSection`, `ContactSection` | `home.articles.card`, `home.testimonials.card`, and `global.contact.link` stagger; `global.contact.copyright` uses body motion. |
-| `ProjectPreview` | `{home.work,project.next}.project-cover` and `.project-image` pair curtain and settle; `.project-title` masks, `.project-description` uses body motion, and `.project-metric` staggers. Tags and actions keep their ordinary interactions. |
+| `ProjectPreview` | `{home.work,project.next}.project-cover` and `.project-image` pair curtain and settle, followed by `.project-title`, `.project-description`, staggered `.project-metric` cards, and `.project-actions` (tags and CTA). Hover and focus on the individual controls are unchanged. |
 | `CaseStudyPage`, `Blocks`, `Paragraph` | `project.overview.eyebrow` and `.metadata-label` type, `.title` masks, `.description` and `.metadata` use body motion. `project.chapter.number` types; `project.chapter.heading`, `project.outcome.heading`, and `project.content.heading` mask; `project.content.prose` reveals one paragraph at a time. `project.next.eyebrow` types. |
 | `Cards`, `Metrics`, `TestimonialQuote` | `project.content.card`, `project.outcome.metric`, and `project.outcome.quote` use the card entrance. Metrics display their final values. |
 | `Figure`, `FigureFrame`, `MediaSlot` | `{project,home.article}.figure` scopes `.title`, `.curtain`, `.comparison`, `.image`, `.caption`, `.interactive`, and `.fallback`. `project.figure.application-step`, `.transfer-step`, and `.research-card` are cards; `.transfer-caption` is delayed body copy. |
 | `Callout` | `{project,home.article}.callout.border` draws, `.copy` and `.attribution` use body motion. |
-| `ArticleContentSection`, `ProjectMetrics`, `ContextualPromptDemo` | `home.article.content-heading`, `.content-intro`, `.content-prose`, `.metric`, and `.demo.{prompt,source,validation,review,caption}` use the same roles inside the article scroll root. |
+| `ArticleContentSection`, `ProjectMetrics`, `ContextualPromptDemo` | `home.article.content-heading`, `.content-intro`, `.content-prose`, `.metric`, `.metric-note`, and `.demo.{prompt,source,validation,review,caption}` use the same roles inside the article scroll root. |
 
 ## Reuse in Vercel v0
 
