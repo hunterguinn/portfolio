@@ -60,7 +60,7 @@ html { scroll-behavior: auto; }
   --modal-max-width: 43.75rem;
 }
 .page-band[class*="border-t-"] {
-  border-top-color: var(--surface);
+  border-top-color: var(--border);
 }
 .page-container {
   box-sizing: border-box;
@@ -561,7 +561,7 @@ html { scroll-behavior: auto; }
   border-color: var(--border);
 }
 .modal-close {
-  @apply relative -mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full text-muted transition-colors;
+  @apply relative -mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-icon bg-surface text-muted transition-colors;
 }
 .modal-close::after {
   content: "";
@@ -693,3 +693,26 @@ html.lenis, html.lenis body { height: auto; }
 .metric-counter { display: inline-grid; white-space: nowrap; }
 .metric-counter > span { grid-area: 1 / 1; }
 .metric-counter-reserve { visibility: hidden; }
+
+/* Icon controls share the badge geometry and color-only pill feedback. */
+.icon-control {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-icon);
+  background-color: var(--surface);
+  color: var(--foreground);
+  transition: background-color var(--motion-button) var(--motion-interaction-ease);
+}
+.icon-control:hover { background-color: color-mix(in srgb, var(--foreground) 10%, var(--surface)); }
+/* Separate parent fills from their inset surface cards and badges. */
+.light :is(.project-preview-card, #ai .card-hover, #testimonials .card-static) {
+  background-color: var(--background);
+}
+.project-preview-metrics .card-static,
+.light :is(.card-icon, .project-card-icon) {
+  background-color: var(--surface);
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useId, useRef, useState } from "react"
-import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft"
+import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight"
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown"
 
 export type RailSection = { id: string; name: string }
@@ -53,10 +53,13 @@ function BackButton() {
   return (
     <Link
       href="/"
-      className="btn-secondary fixed left-4 top-4 z-40 inline-flex h-9 items-center gap-2 rounded-full border border-transparent pl-3 pr-4 text-caption md:left-6 md:top-6"
+      aria-label="Portfolio"
+      title="Portfolio"
+      data-cursor="Portfolio"
+      className="icon-control fixed left-4 top-4 z-40 md:left-6 md:top-6"
     >
-      <ArrowLeft weight="regular" className="size-4" aria-hidden="true" />
-      Portfolio
+      <ArrowRight weight="regular" className="size-4" aria-hidden="true" />
+      <span className="sr-only">Portfolio</span>
     </Link>
   )
 }

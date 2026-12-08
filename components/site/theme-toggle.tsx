@@ -22,7 +22,7 @@ export function ThemeToggle() {
       title={label}
       data-cursor={label}
       onClick={() => setTheme(nextTheme)}
-      className="inline-flex size-8 shrink-0 items-center justify-center rounded-icon bg-foreground text-background transition-colors hover:bg-foreground/80"
+      className="icon-control"
     >
       <Icon weight="regular" className="size-4" aria-hidden="true" />
     </button>

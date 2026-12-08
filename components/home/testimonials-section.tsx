@@ -16,7 +16,7 @@ export function TestimonialsSection() {
         {testimonials.items.map((item, index) => (
           <li key={`${item.name}-${index}`} data-motion="motion-reveal" data-motion-id="home.testimonials.card">
             <div className="card-static group flex h-full flex-col justify-between gap-10 rounded-lg border p-5 md:p-6">
-              <span className="card-icon inline-flex size-8 items-center justify-center self-start rounded-md bg-surface text-muted transition-colors duration-200 group-hover:text-foreground">
+              <span className="card-icon inline-flex size-9 items-center justify-center self-start rounded-icon bg-surface text-muted transition-colors duration-200 group-hover:text-foreground">
                 <Quotes weight="regular" className="size-4" aria-hidden="true" />
               </span>
               <figure className="flex flex-col gap-6">

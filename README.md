@@ -28,10 +28,10 @@ The palette has **12 color tokens**, down from 25. Each is used by a component o
 | Utility / variable | Dark | Light |
 | --- | --- | --- |
 | `bg-background` / `--background` | #0a0a0a | #ebebef |
-| `bg-surface` / `--surface` | #1a1a1a | #f5f5f7 |
+| `bg-surface` / `--surface` | #14141A | #EAEAED |
 | `text-foreground` / `--foreground` | #f0f0f0 | #1d1d1f |
 | `text-muted` / `--muted` | #6a6a6a | #606060 |
-| `border-border` / `--border` | #202020 | #d2d2d7 |
+| `border-border` / `--border` | #202020 | #C4C4CC |
 | `--overlay-white` | #ffffff | #ffffff |
 | `--overlay-black` | #000000 | #000000 |
 | `bg-media-canvas` / `--media-canvas` | #ecebe7 | #ecebe7 |
@@ -60,13 +60,13 @@ The small intentional visual changes are unified muted text/button hover in ligh
 
 | Token / Tailwind utility | Radius | Use for |
 | --- | --- | --- |
-| `radius-md` / `rounded-md` | 1.5rem (24px) | Small cards, inputs, metric tiles, menu items, icon buttons and badges |
+| `radius-md` / `rounded-md` | 1.5rem (24px) | Cards, inputs, metric tiles, and menu items |
 | `radius-lg` / `rounded-lg` | 1.5rem (24px) | Larger cards, modals, figures, and image-level containers (project covers, media frames) |
 | `radius-full` / `rounded-full` | fully rounded | Only for circles and pills that must stay round: avatars, status dots, buttons, tags, toasts |
 
 Rules:
 
-- Pick the radius by size: 16px for small cards, 24px for larger cards and image-level containers. Never add arbitrary values such as `rounded-[20px]`, and do not reintroduce `xs`, `sm`, `xl`, `2xl`, `3xl`, `4xl`, or `icon` tokens; they are removed from `styles/tokens.css`.
+- Use the shared card radius for card surfaces. Icon badges and icon controls use `radius-icon` (12px); keep their dimensions at 36px.
 - Nested rounded elements use the same token as their parent, or `rounded-md` inside a `rounded-lg` parent.
 - Continuous corners (squircles) and pill behavior are applied by the site stylesheet.
 
@@ -97,7 +97,7 @@ Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in
 | `Hero` | `home.hero.label` and `.tools-label` type; `.name` masks; `.headline` and `.current` use body motion; `.tools` reveals the tool list as one unit. |
 | `SectionShell`, `SectionEyebrow`, `SectionTitle`, `SectionIntro` | `{work,ai,testimonials,contact,next-project}.divider` and `project.chapter.divider` draw. `home.work.*`, `home.articles.*`, `home.testimonials.*`, and `global.contact.*` use `.eyebrow`, `.heading`, and, where present, `.intro` or grouped `.copy` in semantic order. |
 | `AiSection`, `TestimonialsSection`, `ContactSection` | `home.articles.card`, `home.testimonials.card`, and `global.contact.link` reveal as sibling surfaces; `global.contact.copy` groups the supporting copy and copyright. |
-| `ProjectPreview` | `{home.work,project.next}.project-cover` uses the shared vertical mask, followed by `.project-title`, `.project-description`, staggered `.project-metric` surfaces, and `.project-actions` (tags and CTA). Hover and focus on individual controls are unchanged. |
+| `ProjectPreview` | `{home.work,project.next}.project-cover` uses the shared vertical mask, followed by `.project-title`, `.project-description`, staggered `.project-metric` surfaces (two metrics and year/status). The image and title retain project navigation. |
 | `CaseStudyPage`, `Blocks`, `Paragraph` | `project.overview.eyebrow` and `project.chapter.number` type; `.title`, `.chapter.heading`, `.outcome.heading`, and `.content.heading` mask; `.description`, grouped `.metadata`, and grouped `.content.prose` use body motion. `project.next.eyebrow` types. |
 | `Cards`, `Metrics`, `TestimonialQuote` | `project.content.card`, `project.outcome.metric`, and `project.outcome.quote` use the shared clipped reveal. Metrics display their final values. |
 | `Figure`, `FigureFrame`, `MediaSlot` | `{project,home.article}.figure` scopes `.title`, `.media`, `.comparison`, `.caption`, `.interactive`, and `.fallback`. `project.figure.application-step`, `.transfer-step`, and `.research-card` use the clipped reveal; `.transfer-caption` uses body motion. |
@@ -130,7 +130,7 @@ The homepage list is defined by `HOME_SECTIONS` and points to `intro`, `work`, `
 
 ### Reading width and preview insets
 
-The shared `--content-max-width` is **800px**. All content below a project preview image—including title, description, metrics, tags, and CTA—has an additional 12px horizontal inset, shared by homepage and Next Project previews.
+The shared `--content-max-width` is **800px**. All content below a project preview image—including title, description, and metrics—has an additional 12px horizontal inset, shared by homepage and Next Project previews.
 
 ### Smooth scrolling
 
@@ -158,3 +158,11 @@ Same-page anchors use Lenis with the target's existing scroll margin, hash/histo
 | `--motion-counter-ease-power` | 3 |
 
 Each counter independently samples its duration and delay, starting after its metric surface's scheduled reveal. Cubic ease-out (`1 - (1 - t)^power`) settles gradually. Prefixes, suffixes, decimal precision, grouping, and percentages stay intact. An invisible final-value copy reserves space, tabular digits stabilize increments, and assistive technology receives a single final value rather than repeated announcements.
+
+### Preview metadata and icon controls
+
+Homepage and Next Project previews have a three-column row at the existing `md` breakpoint: two animated metrics plus a static year/status card (2027: In development; 2026 and 2025: Shipped). Tiles use surface fill, 20px horizontal / 16px vertical padding, and a 2px internal gap. The previous tags and primary CTA are removed; both the image and title link to the project.
+
+Surface is #14141A in dark mode and #EAEAED in light mode. The light border token is #C4C4CC, shared by dividers, outlines, and inactive rail marks. Light-mode preview, article, and testimonial parent cards use background fill to distinguish their inset surface tiles and badges.
+
+Icon badges and icon controls use 36px dimensions and a 12px radius. The theme toggle and icon-only Portfolio return link share `icon-control` with surface fill and color-only hover feedback. The return link uses Phosphor ArrowRight and keeps an accessible Portfolio label. Avatars and status dots retain their circular geometry.

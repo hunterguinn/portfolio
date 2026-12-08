@@ -32,11 +32,11 @@ export function OrderScreen({ aspect }: { aspect: string }) {
               <p className="truncate text-caption text-muted">{item.note || money.format(item.price)}</p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              <span className="flex size-6 items-center justify-center rounded-full border" aria-hidden="true">
+              <span className="flex size-9 items-center justify-center rounded-icon border bg-surface" aria-hidden="true">
                 <Minus weight="regular" className="size-3" />
               </span>
               <span className="w-4 text-center text-caption tabular-nums">{item.qty}</span>
-              <span className="flex size-6 items-center justify-center rounded-full border" aria-hidden="true">
+              <span className="flex size-9 items-center justify-center rounded-icon border bg-surface" aria-hidden="true">
                 <Plus weight="regular" className="size-3" />
               </span>
             </div>
