@@ -498,8 +498,8 @@ html { scroll-behavior: auto; }
   animation: sheet-fade-out 260ms ease-in both;
 }
 .sheet-panel {
-  animation: sheet-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+    animation: sheet-rise 400ms var(--motion-ease) both;
+  }
 .sheet-backdrop[data-state="closed"] .sheet-panel {
   animation: sheet-drop 280ms cubic-bezier(0.4, 0, 1, 1) both;
 }
@@ -694,12 +694,13 @@ html.lenis, html.lenis body { height: auto; }
 .metric-counter > span { grid-area: 1 / 1; }
 .metric-counter-reserve { visibility: hidden; }
 
-/* Icon controls share the badge geometry and color-only pill feedback. */
+/* Icon controls match card badges visually and retain a 44px touch target. */
 .icon-control {
+  position: relative;
   display: inline-flex;
   flex-shrink: 0;
-  width: calc(var(--spacing) * 11);
-  height: calc(var(--spacing) * 11);
+  width: calc(var(--spacing) * 9);
+  height: calc(var(--spacing) * 9);
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-icon);
@@ -707,10 +708,15 @@ html.lenis, html.lenis body { height: auto; }
   color: var(--foreground);
   transition: background-color var(--motion-button) var(--motion-interaction-ease);
 }
+.icon-control::after {
+  position: absolute;
+  inset: -4px;
+  content: "";
+}
 .icon-control:hover { background-color: color-mix(in srgb, var(--foreground) 10%, var(--surface)); }
 .section-menu-trigger {
   width: auto;
-  min-width: calc(var(--spacing) * 11);
+  min-width: calc(var(--spacing) * 9);
   flex-shrink: 1;
 }
 /* Page-level cards use surface; inset blocks on these cards use background. */

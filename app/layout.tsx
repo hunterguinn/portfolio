@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <div className="fixed right-4 top-4 z-40 md:right-6 md:top-6">
+          <div className="fixed right-1 top-1 z-40 md:right-6 md:top-6">
             <ThemeToggle />
           </div>
           <ScrollToTop />

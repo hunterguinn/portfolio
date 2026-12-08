@@ -66,26 +66,26 @@ The small intentional visual changes are unified muted text/button hover in ligh
 
 Rules:
 
-- Use the shared card radius for card surfaces. Icon badges and icon controls use `radius-icon` (12px); keep their dimensions at 36px.
+- Use the shared card radius for card surfaces. Icon badges and icon controls use `radius-icon` (12px) and a 36px visible container. Icon controls keep a 44px touch target.
 - Nested rounded elements use the same token as their parent, or `rounded-md` inside a `rounded-lg` parent.
 - Continuous corners (squircles) and pill behavior are applied by the site stylesheet.
 
 ### Motion
 
-Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in `app/globals.css`. Entrances use `--motion-ease` (`cubic-bezier(0.33, 1, 0.68, 1)`). Hover, focus, navigation, dialogs, and demo controls retain their responsive interaction timings.
+Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in `app/globals.css`. Content entrances, masked reveals, and slide-up panels use `--motion-ease` (`cubic-bezier(0.4, 0, 0.2, 1)`) for a smoother start and gradual settle. Hover, focus, navigation, and demo controls retain their responsive interaction timings.
 
 | Role | Variant | Timing and behavior |
 | --- | --- | --- |
-| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 900ms per line, with `--motion-mask-stagger` (100ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
-| Body copy | `motion-body` | `--motion-body`: 400ms. The complete paragraph or related copy group fades in while rising 16px (`--motion-body-rise`). |
+| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1100ms per line, with `--motion-mask-stagger` (120ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
+| Body copy | `motion-body` | `--motion-body`: 500ms. The complete paragraph or related copy group fades in while rising 16px (`--motion-body-rise`). |
 | Eyebrow | `motion-typewriter` / `MotionLabel` | `--motion-character`: 40ms per character. The label reserves its full width and the caret disappears on completion. |
-| Cards, imagery, and supporting surfaces | `motion-reveal` | `--motion-reveal`: 400ms. A clipped vertical mask travels upward with a 20px rise; there is no entrance scaling or curtain layer. Animate the surface as one unit, not its child text. |
+| Cards, imagery, and supporting surfaces | `motion-reveal` | `--motion-reveal`: 500ms. A clipped vertical mask travels upward with a 20px rise; there is no entrance scaling or curtain layer. Animate the surface as one unit, not its child text. |
 | Divider | `motion-line-draw` | `--motion-line`: 400ms. Only the border draws: horizontally on sections and vertically on callouts. |
-| Caption | `motion-body` with `data-motion-caption` | Same 400ms body reveal; starts at least 150ms (`--motion-caption-delay`) after the preceding visible beat. |
+| Caption | `motion-body` with `data-motion-caption` | Same 500ms body reveal; starts at least 150ms (`--motion-caption-delay`) after the preceding visible beat. |
 
 #### Group choreography and viewport
 
-- `MotionReveal` waits **350ms** after a target enters its viewport trigger area. A target must be at least 12% inside the scroll viewport and at least halfway visible (capped at the inset); dividers use their leading edge. Reaching the end of a scroller allows remaining visible content to reveal. The page and article scroll root use the same rules.
+- `MotionReveal` waits **400ms** after a target enters its viewport trigger area. A target must be at least 16% inside the scroll viewport and at least halfway visible (capped at the inset); dividers use their leading edge. Reaching the end of a scroller allows remaining visible content to reveal. The page and article scroll root use the same rules.
 - Each `data-motion-group` owns a timeline. The default stages are **0ms** for opening dividers and eyebrows, **275ms** for headings, **550ms** for body copy, and **825ms** for supporting content. Related siblings stagger **150ms** in natural reading order; primary stages are separated by **275ms** and can overlap while earlier effects finish.
 - `data-motion-stage` changes position without changing the effect: use `cover` before a project title, `metadata` and `details` for supporting information, and `actions` after metrics or other content. Missing stages are omitted. Use one `motion-body` wrapper around related paragraphs or metadata instead of animating each line or child independently. Keep prominent eyebrows and primary headings as individual targets. Do not nest reveal targets inside an already animated card, media frame, or text group.
 - Entrances play once per visit. Skipped, keyboard-focused, anchor/restored, and reduced-motion content remains immediately readable. Without JavaScript, content is visible in its final state.
@@ -126,7 +126,7 @@ Apply `font-sans` to the root/body and select `.dark` or `.light` on the root (o
 
 `components/site/site-chrome.tsx` provides the shared section navigation. At desktop widths (1024px and above), it renders a fixed, vertically centered rail whose 16px inactive and 24px active marks expand with cursor proximity; section labels appear on hover and keyboard focus. Below desktop, the same section list is available through a compact, keyboard-accessible menu. Both use the page's section IDs and update the active location while scrolling. Anchor scrolling is smooth unless the visitor requests reduced motion.
 
-The homepage list is defined by `HOME_SECTIONS` and points to `intro`, `work`, `ai`, `testimonials`, and `contact`. Case-study lists are derived from each study's overview, chapter, next-project, and contact sections. The project rail also keeps a Portfolio link for returning home. The theme toggle remains an independent upper-right control in `app/layout.tsx`.
+The homepage list is defined by `HOME_SECTIONS` and points to `intro`, `work`, `ai`, `testimonials`, and `contact`. Case-study lists are derived from each study's overview, chapter, next-project, and contact sections. The project rail also keeps a Portfolio link for returning home. The theme toggle remains an independent upper-right control in `app/layout.tsx`. On compact screens, the fixed section menu and theme toggle sit 4px from the top and side edges; their 36px visible icon containers match project-card badges, with expanded 44px touch targets.
 
 ### Reading width and preview insets
 
