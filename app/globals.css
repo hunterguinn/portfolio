@@ -219,7 +219,7 @@ html { scroll-behavior: auto; }
   to { opacity: 1; translate: 0 0; }
 }
 @keyframes motion-mask-rise {
-  from { translate: 0 calc(-1 * var(--mask-height) * var(--motion-mask-travel)); }
+  from { translate: 0 calc(var(--mask-height) * var(--motion-mask-travel)); }
   to { translate: 0 0; }
 }
 @keyframes motion-typewriter {
@@ -231,7 +231,7 @@ html { scroll-behavior: auto; }
   to { inset-inline-start: 100%; opacity: 1; }
 }
 @keyframes motion-reveal-mask {
-  from { clip-path: inset(0 0 100%); translate: 0 calc(-1 * var(--motion-reveal-rise)); }
+  from { clip-path: inset(100% 0 0); translate: 0 var(--motion-reveal-rise); }
   to { clip-path: inset(0); translate: 0 0; }
 }
 @keyframes motion-line-draw {
@@ -285,7 +285,7 @@ html { scroll-behavior: auto; }
   [data-motion-state="pending"][data-motion="motion-body"]:not(:focus-within) { opacity: 0; }
   [data-motion-state="pending"][data-motion="motion-reveal"]:not(:focus-within) {
     clip-path: inset(0 0 100%);
-    translate: 0 calc(-1 * var(--motion-reveal-rise));
+    translate: 0 var(--motion-reveal-rise);
   }
   [data-motion="motion-typewriter"][data-motion-state="pending"] > [data-motion-typing] { clip-path: inset(-0.18em 100% -0.18em 0); }
   [data-motion="motion-typewriter"][data-motion-state="play"]::after {
@@ -773,4 +773,12 @@ html.lenis, html.lenis body { height: auto; }
 .project-preview-card:focus-within > .preview-border-trace path { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) {
   .preview-border-trace path { transition: none; }
+}
+
+/* Desktop corner controls are larger; small-screen geometry stays unchanged. */
+@media (min-width: 64rem) {
+  :is(.chrome-back, .chrome-theme) .icon-control {
+    width: 40px;
+    height: 40px;
+  }
 }

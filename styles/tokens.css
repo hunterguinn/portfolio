@@ -128,13 +128,13 @@
   --motion-text-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-micro: 150ms;
   --motion-fast: 250ms;
-  --motion-mask: 1650ms;
+  --motion-mask: 1100ms;
   --motion-mask-travel: 1.65;
   --motion-mask-stagger: 250ms;
   --motion-body: 500ms;
   --motion-body-rise: 16px;
   --motion-character: 40ms;
-  --motion-reveal: 750ms;
+  --motion-reveal: 500ms;
   --motion-reveal-rise: 30px;
   --motion-line: 800ms;
   --motion-delay: 400ms;
@@ -188,7 +188,7 @@
 :root {
   --motion-heading-gap: 500ms;
   --motion-sequence-cap: 2500ms;
-  --motion-border-trace: 1000ms;
+  --motion-border-trace: 600ms;
   --motion-border-trace-ease: cubic-bezier(0.4, 0, 0.6, 1);
   --motion-border-trace-width: 1px;
 }

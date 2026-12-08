@@ -76,10 +76,10 @@ Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in
 
 | Role | Variant | Timing and behavior |
 | --- | --- | --- |
-| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1650ms per line, with `--motion-mask-stagger` (250ms) between lines. Inert copies descend through clipped line windows; semantic text keeps its native wrapping. |
+| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1100ms per line, with `--motion-mask-stagger` (250ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
 | Body copy | `motion-body` | `--motion-body`: 500ms. The complete paragraph or related copy group fades in while rising 16px (`--motion-body-rise`). |
 | Eyebrow | `motion-typewriter` / `MotionLabel` | `--motion-character`: 40ms per character. The label reserves its full width and the caret disappears on completion. |
-| Cards, imagery, and supporting surfaces | `motion-reveal` | `--motion-reveal`: 750ms. A clipped vertical mask travels downward from a 30px offset above its final position; there is no entrance scaling or curtain layer. Animate the surface as one unit, not its child text. |
+| Cards, imagery, and supporting surfaces | `motion-reveal` | `--motion-reveal`: 500ms. A clipped vertical mask travels upward from a 30px offset below its final position; there is no entrance scaling or curtain layer. Animate the surface as one unit, not its child text. |
 | Divider | `motion-line-draw` | `--motion-line`: 800ms. Only the border draws: horizontally on sections and vertically on callouts. |
 | Caption | `motion-body` with `data-motion-caption` | Same 500ms body reveal; starts at least 150ms (`--motion-caption-delay`) after the preceding visible beat. |
 
@@ -169,13 +169,13 @@ Icon badges and icon controls use 36px dimensions and a 12px radius. The theme t
 
 ### Reading width, chrome, and reveal refinements
 
-The shared content maximum is **780px**. Below `lg`, chrome remains aligned with the reading column. From `lg` (1024px), the theme and Portfolio controls sit 24px from the right and left viewport edges respectively. The Portfolio return control is visible on project pages at both sizes. Rail marks are 3px thick.
+The shared content maximum is **780px**. Below `lg`, chrome remains aligned with the reading column. From `lg` (1024px), the 40×40px theme and Portfolio controls sit 24px from the right and left viewport edges respectively. The Portfolio return control is visible on project pages at both sizes. Rail marks are 3px thick.
 
 SectionEyebrow dots use a 16px blur with a 2px glow spread in dark mode; light mode removes the shadow entirely.
 
 #### Mask and divider timing
 
-Text mask duration (`--motion-mask`) is 1650ms, and clipped surface duration (`--motion-reveal`) is 750ms: both increase the preceding durations by 50%. Masks move **downward** into place from above the clipping boundary. Text travel (`--motion-mask-travel`) is 1.65 line heights; surface travel (`--motion-reveal-rise`) is 30px, both 50% farther. Body fades, typewriter effects, easing curves, viewport thresholds, trigger delays, and existing hover effects are unchanged. Divider duration (`--motion-line`) is 800ms.
+Text mask duration (`--motion-mask`) is 1100ms, and clipped surface duration (`--motion-reveal`) is 500ms: restoring their timings from before the 50% slowdown. Masks move **upward** into place from below the clipping boundary. Text travel (`--motion-mask-travel`) is 1.65 line heights; surface travel (`--motion-reveal-rise`) is 30px, both 50% farther. Body fades, typewriter effects, easing curves, viewport thresholds, trigger delays, and existing hover effects are unchanged. Divider duration (`--motion-line`) is 800ms.
 
 #### Hierarchical pacing
 
@@ -187,7 +187,7 @@ Related siblings and masked lines stagger by 250ms (`--motion-stagger`, `--motio
 
 | Token | Value |
 | --- | --- |
-| `--motion-border-trace` | 1000ms |
+| `--motion-border-trace` | 600ms |
 | `--motion-border-trace-ease` | cubic-bezier(0.4, 0, 0.6, 1) |
 | `--motion-border-trace-width` | 1px |
 
