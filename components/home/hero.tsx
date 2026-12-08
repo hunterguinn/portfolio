@@ -22,21 +22,23 @@ export function Hero() {
               <p data-motion="motion-body" data-motion-id="home.hero.headline" className="text-body text-muted">{home.headline}</p>
             </div>
             <dl className="flex flex-col gap-2">
-              <dt className="text-eyebrow text-muted"><MotionLabel text="Currently" motionId="home.hero.current-label" stage="metadata" /></dt>
-              <dd data-motion="motion-body" data-motion-stage="details" data-motion-id="home.hero.current" className="flex flex-col gap-1">
-                <span className="text-body">{home.current.role}</span>
-                <span className="text-body text-muted">{home.current.company}</span>
-              </dd>
-              <dd data-motion="motion-body" data-motion-stage="details" data-motion-id="home.hero.period" className="text-eyebrow normal-case text-muted">{home.current.period}</dd>
+              <div data-motion="motion-body" data-motion-stage="details" data-motion-id="home.hero.current" className="flex flex-col gap-2">
+                <dt className="text-eyebrow text-muted">Currently</dt>
+                <dd className="flex flex-col gap-1">
+                  <span className="text-body">{home.current.role}</span>
+                  <span className="text-body text-muted">{home.current.company}</span>
+                </dd>
+                <dd className="text-eyebrow normal-case text-muted">{home.current.period}</dd>
+              </div>
             </dl>
           </div>
 
           <dl className="flex flex-col gap-3 md:w-[9.375rem] md:shrink-0 md:pt-16">
             <dt className="text-eyebrow text-muted"><MotionLabel text="Tools" motionId="home.hero.tools-label" stage="tools" /></dt>
             <dd>
-              <ul className="flex flex-wrap gap-2">
+              <ul data-motion="motion-reveal" data-motion-id="home.hero.tools" className="flex flex-wrap gap-2">
                 {home.stack.map((tool) => (
-                  <li key={tool.name} data-motion="motion-card" data-motion-size="large" data-motion-id="home.hero.tool" className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-muted">
+                  <li key={tool.name} className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-muted">
                     {tool.name}
                   </li>
                 ))}

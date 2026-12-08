@@ -11,7 +11,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
     <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card card-hover flex w-full min-w-0 flex-col gap-7 rounded-lg border p-5 lg:p-6">
       <Link
         href={project.href}
-        data-motion="motion-media-curtain"
+        data-motion="motion-reveal"
         data-motion-stage="cover"
         data-motion-id={`${motionScope}.project-cover`}
         aria-label={`View project: ${project.title}`}
@@ -23,8 +23,6 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
           alt={project.cover.alt}
           fill
           sizes="(min-width: 1024px) 850px, (min-width: 1000px) 860px, calc(90vw - 42px)"
-          data-motion-part="media-inner"
-          data-motion-id={`${motionScope}.project-image`}
           className="project-preview-image object-cover"
         />
       </Link>
@@ -36,7 +34,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
         <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="text-body text-muted">{project.description}</p>
         <dl className="project-preview-metrics mt-1 hidden grid-cols-2 gap-3 md:grid">
           {project.metrics.map((metric) => (
-            <div key={metric.label} data-motion="motion-card" data-motion-size="large" data-motion-id={`${motionScope}.project-metric`} className="card-static flex flex-col gap-1 rounded-lg bg-surface p-5">
+            <div key={metric.label} data-motion="motion-reveal" data-motion-id={`${motionScope}.project-metric`} className="card-static flex flex-col gap-1 rounded-lg bg-surface p-5">
               <dt className="text-body tabular-nums">
                 <MetricValue metric={metric} />
               </dt>
@@ -46,7 +44,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
         </dl>
       </div>
 
-      <div data-motion="motion-card" data-motion-stage="actions" data-motion-size="large" data-motion-id={`${motionScope}.project-actions`} className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div data-motion="motion-reveal" data-motion-stage="actions" data-motion-id={`${motionScope}.project-actions`} className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-3">
           <span className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-muted">Shipped</span>
           <span className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-muted">{project.category}</span>

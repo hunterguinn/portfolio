@@ -25,7 +25,7 @@ function ArticleList({ items }: { items: string[] }) {
 function ArticleBlockView({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "p":
-      return <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{block.text}</p>
+      return <p className="text-body text-muted">{block.text}</p>
     case "list":
       return <ArticleList items={block.items} />
     case "metrics":
@@ -42,6 +42,26 @@ function ArticleBlockView({ block }: { block: ArticleBlock }) {
   }
 }
 
+function ArticleBlocks({ blocks }: { blocks: ArticleBlock[] }) {
+  const groups: { prose: boolean; blocks: ArticleBlock[] }[] = []
+  for (const block of blocks) {
+    const prose = block.type === "p" || block.type === "list"
+    const last = groups.at(-1)
+    if (prose && last?.prose) last.blocks.push(block)
+    else groups.push({ prose, blocks: [block] })
+  }
+
+  return (
+    <>
+      {groups.map((group, groupIndex) => group.prose ? (
+        <div key={groupIndex} data-motion="motion-body" data-motion-id="home.article.content-prose" className="flex flex-col gap-6">
+          {group.blocks.map((block, index) => <ArticleBlockView key={index} block={block} />)}
+        </div>
+      ) : group.blocks.map((block, index) => <ArticleBlockView key={`${groupIndex}-${index}`} block={block} />))}
+    </>
+  )
+}
+
 const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" })
 
 function formatDate(iso: string) {
@@ -54,7 +74,7 @@ function ArticleFooter({ meta }: { meta: ArticleMeta }) {
     { label: "Last updated", value: <time dateTime={meta.updated}>{formatDate(meta.updated)}</time> },
   ]
   return (
-    <footer className="flex flex-col gap-6 border-b pb-6">
+    <footer data-motion="motion-body" data-motion-id="home.article.metadata" className="flex flex-col gap-6 border-b pb-6">
       <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {details.map((detail) => (
           <div key={detail.label} className="flex flex-col gap-2">
@@ -80,18 +100,20 @@ function ArticleContentSection({ section }: { section: ArticleSection }) {
       {section.heading ? (
         <div className="flex flex-col gap-2">
           <MotionHeading as="h3" motionId="home.article.content-heading" className="text-body font-medium text-foreground">{section.heading}</MotionHeading>
-          <p data-motion="motion-body" data-motion-id="home.article.content-intro" className="text-body text-muted">{paragraphs[0]}</p>
+          <div data-motion="motion-body" data-motion-id="home.article.content-intro">
+            <p className="text-body text-muted">{paragraphs[0]}</p>
+          </div>
         </div>
       ) : null}
       {prose.length || section.items || section.conclusion ? (
-        <div className="flex flex-col gap-6">
-          {prose.map((paragraph, index) => <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{paragraph}</p>)}
+        <div data-motion="motion-body" data-motion-id="home.article.content-prose" className="flex flex-col gap-6">
+          {prose.map((paragraph, index) => <p key={index} className="text-body text-muted">{paragraph}</p>)}
           {section.items ? <ArticleList items={section.items} /> : null}
-          {section.conclusion ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{section.conclusion}</p> : null}
+          {section.conclusion ? <p className="text-body text-muted">{section.conclusion}</p> : null}
         </div>
       ) : null}
       {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
-      {section.blocks?.map((block, index) => <ArticleBlockView key={index} block={block} />)}
+      {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}
     </section>
   )
 }

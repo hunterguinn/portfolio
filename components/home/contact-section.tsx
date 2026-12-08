@@ -27,15 +27,15 @@ export function ContactSection() {
         </SectionTitle>
       </SectionHeader>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-6">
-        <div className="flex flex-col gap-4">
-          <p data-motion="motion-body" data-motion-id="global.contact.copy" className="text-body text-muted">
+        <div data-motion="motion-body" data-motion-id="global.contact.copy" className="flex flex-col gap-4">
+          <p className="text-body text-muted">
             Always interested in new opportunities, collaborations, and conversations about technology and design.
           </p>
-          <p data-motion="motion-body" data-motion-id="global.contact.copyright" className="text-caption text-muted">{site.copyright}</p>
+          <p className="text-caption text-muted">{site.copyright}</p>
         </div>
         <ul className="grid grid-cols-2 gap-3">
           {links.map((link) => (
-            <li key={link.label} data-motion="motion-card" data-motion-id="global.contact.link" className="flex">
+            <li key={link.label} data-motion="motion-reveal" data-motion-id="global.contact.link" className="flex">
               <a
                 href={link.href}
                 target="_blank"

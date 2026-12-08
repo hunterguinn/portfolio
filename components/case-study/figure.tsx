@@ -30,7 +30,7 @@ export function FigureFrame({
 
   return (
     <figure data-motion-group={motionScope} className="flex flex-col gap-4">
-      {animatePanel ? <div data-motion="motion-card" data-motion-size="large" data-motion-id={`${motionScope}.interactive`}>{children}</div> : children}
+      {animatePanel ? <div data-motion="motion-reveal" data-motion-id={`${motionScope}.interactive`}>{children}</div> : children}
       {showCaption ? (
         <figcaption data-motion="motion-body" data-motion-caption data-motion-id={`${motionScope}.caption`} className="flex flex-wrap items-center justify-end gap-2">
           {showCaptionText && captionText ? <p className="w-full text-caption text-muted">{captionText}</p> : null}
@@ -47,8 +47,8 @@ export function MediaSlot({ slot, motionScope = "project.figure" }: { slot: Medi
     const contain = slot.fit === "contain"
     return (
       <div
-        data-motion="motion-media-curtain"
-        data-motion-id={`${motionScope}.curtain`}
+        data-motion="motion-reveal"
+        data-motion-id={`${motionScope}.media`}
         className="image-card pill-hover relative overflow-hidden rounded-lg border"
         style={style}
       >
@@ -59,8 +59,6 @@ export function MediaSlot({ slot, motionScope = "project.figure" }: { slot: Medi
           sizes="(min-width: 1024px) 60vw, 100vw"
           // The image optimizer fetches without the visitor's session cookie, so protected media loads directly.
           unoptimized={slot.src.startsWith("/media/")}
-          data-motion-part="media-inner"
-          data-motion-id={`${motionScope}.image`}
           className={contain ? "object-contain p-5 md:p-8" : "object-cover object-top"}
         />
       </div>
@@ -76,8 +74,7 @@ export function MediaSlot({ slot, motionScope = "project.figure" }: { slot: Medi
         playsInline
         preload="metadata"
         aria-label={slot.alt}
-        data-motion="motion-card"
-        data-motion-size="large"
+        data-motion="motion-reveal"
         data-motion-id={`${motionScope}.interactive`}
         className="w-full rounded-lg bg-surface object-cover"
         style={style}
@@ -86,15 +83,14 @@ export function MediaSlot({ slot, motionScope = "project.figure" }: { slot: Medi
   }
 
   if (slot.fallback === "order-screen") {
-    return <div data-motion="motion-card" data-motion-size="large" data-motion-id={`${motionScope}.interactive`}><OrderScreen aspect={slot.aspect} /></div>
+    return <div data-motion="motion-reveal" data-motion-id={`${motionScope}.interactive`}><OrderScreen aspect={slot.aspect} /></div>
   }
 
   const Icon = slot.kind === "video" ? FilmStrip : ImageIcon
   return (
     <div
       role="img"
-      data-motion="motion-card"
-      data-motion-size="large"
+      data-motion="motion-reveal"
       data-motion-id={`${motionScope}.fallback`}
       aria-label={`Placeholder for ${slot.kind}: ${slot.placeholder}`}
       className="image-card pill-hover flex flex-col items-center justify-center gap-3 rounded-lg p-4 text-center lg:p-6"
@@ -117,7 +113,7 @@ export function Figure({ figure, motionScope = "project.figure" }: { figure: Fig
         const span = (figure.layout === "three-over-two" && index >= 3) || figure.layout === "two-column" ? "lg:col-span-3" : "lg:col-span-2"
         return (
           <div key={slot.placeholder} className={`min-w-0 ${span}`}>
-            <div data-motion={slot.src ? "motion-media-curtain" : undefined} data-motion-id={slot.src ? `${motionScope}.comparison` : undefined} data-motion-direction="inline" className="overflow-hidden">
+            <div data-motion={slot.src ? "motion-reveal" : undefined} data-motion-id={slot.src ? `${motionScope}.comparison` : undefined} className="overflow-hidden">
             {slot.src ? (
               // Native srcSet preserves session cookies while selecting pre-compressed sizes.
               <img
@@ -129,8 +125,6 @@ export function Figure({ figure, motionScope = "project.figure" }: { figure: Fig
                 sizes={`(min-width: 1024px) ${(figure.layout === "three-over-two" && index >= 3) || figure.layout === "two-column" ? 405 : 262}px, (min-width: 1000px) 834px, calc(90vw - 66px)`}
                 loading="lazy"
                 decoding="async"
-                data-motion-part="media-inner"
-                data-motion-id={`${motionScope}.image`}
                 className="h-auto w-full"
               />
             ) : <MediaSlot slot={slot} motionScope={motionScope} />}

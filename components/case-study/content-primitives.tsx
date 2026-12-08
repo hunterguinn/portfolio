@@ -73,7 +73,7 @@ function emphasize(text: string) {
 }
 
 export function Paragraph({ children }: { children: React.ReactNode }) {
-  return <p data-motion="motion-body" data-motion-id="project.content.prose" className="text-body text-muted">{typeof children === "string" ? emphasize(children) : children}</p>
+  return <p className="text-body text-muted">{typeof children === "string" ? emphasize(children) : children}</p>
 }
 
 export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }) {
@@ -89,7 +89,7 @@ export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }
           <li
             key={`${card.title}-${index}`}
             style={{ "--tone": tone } as React.CSSProperties}
-            data-motion="motion-card"
+            data-motion="motion-reveal"
             data-motion-id="project.content.card"
             className="card-surface flex flex-col justify-between gap-3 rounded-lg p-5 md:gap-7 lg:gap-10 lg:p-6"
           >
@@ -143,7 +143,7 @@ export function TestimonialQuote({
   }
 
   return (
-    <figure data-motion="motion-card" data-motion-size="large" data-motion-id="project.outcome.quote" className="flex h-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
+    <figure data-motion="motion-reveal" data-motion-id="project.outcome.quote" className="flex h-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
       <div className="flex flex-col gap-5">
         {compact ? <Quotes weight="regular" className="size-5 text-muted" aria-hidden="true" /> : null}
         <blockquote>
@@ -167,7 +167,7 @@ export function Metrics({ metrics }: { metrics: Metric[] }) {
   return (
     <dl data-motion-group="project.outcome.metrics" className="grid gap-3 md:grid-cols-3">
       {metrics.map((metric, index) => (
-        <div key={`${metric.label}-${index}`} data-motion="motion-card" data-motion-size="large" data-motion-id="project.outcome.metric" className="card-surface flex flex-col-reverse gap-3 rounded-lg p-5 md:p-6">
+        <div key={`${metric.label}-${index}`} data-motion="motion-reveal" data-motion-id="project.outcome.metric" className="card-surface flex flex-col-reverse gap-3 rounded-lg p-5 md:p-6">
           <dt className="flex flex-wrap items-center gap-2 text-caption text-muted">
             {metric.label}
             {metric.value === null ? (

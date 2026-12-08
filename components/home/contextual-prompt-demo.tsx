@@ -86,7 +86,7 @@ export function ContextualPromptDemo() {
         <h4 id={titleId} className="text-body font-medium">Extending designs with contextual prompts</h4>
         <p className="text-caption text-muted">Existing screen + written requirements + explicit constraints</p>
       </div>
-      <div data-motion="motion-card" data-motion-size="large" data-motion-id="home.article.demo.prompt" className="space-y-2 rounded-md border bg-surface p-4">
+      <div data-motion="motion-reveal" data-motion-id="home.article.demo.prompt" className="space-y-2 rounded-md border bg-surface p-4">
         <p className="text-eyebrow text-muted">Contextual prompt</p>
         <blockquote className="text-caption">
           “Using the selected investment screen, create an insufficient buying power validation state and an order review screen. Reuse existing components, preserve the visual hierarchy, and only modify elements necessary to support each scenario.”
@@ -97,8 +97,7 @@ export function ContextualPromptDemo() {
           <section
             key={screen.label}
             aria-labelledby={`${titleId}-${index}`}
-            data-motion="motion-card"
-            data-motion-size="large"
+            data-motion="motion-reveal"
             data-motion-id={`home.article.demo.${screen.id}`}
             className="mx-auto flex w-full min-w-0 max-w-xs flex-col gap-3 @2xl:max-w-none"
           >

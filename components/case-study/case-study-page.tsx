@@ -12,8 +12,8 @@ import { MotionHeading, MotionLabel } from "@/components/site/motion-content"
 function MetaList({ title, items }: { title: string; items: string[] }) {
   return (
     <div className="flex flex-col gap-2">
-      <dt className="text-eyebrow text-muted"><MotionLabel text={title} motionId="project.overview.metadata-label" stage="metadata" /></dt>
-      <dd data-motion="motion-body" data-motion-stage="details" data-motion-id="project.overview.metadata">
+      <dt className="text-eyebrow text-muted">{title}</dt>
+      <dd>
         <ul className="flex flex-col gap-1 text-caption">
           {items.map((item) => (
             <li key={item}>{item}</li>
@@ -79,7 +79,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
               {study.intro}
             </p>
           </div>
-          <dl className="grid gap-6 sm:grid-cols-2">
+          <dl data-motion="motion-body" data-motion-stage="details" data-motion-id="project.overview.metadata" className="grid gap-6 sm:grid-cols-2">
             <MetaList title="The Team" items={study.team} />
             <MetaList title="The Timeline" items={study.timeline} />
           </dl>

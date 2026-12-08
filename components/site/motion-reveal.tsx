@@ -13,8 +13,7 @@ const stages = {
   "motion-typewriter": "eyebrow",
   "motion-mask-rise": "heading",
   "motion-body": "body",
-  "motion-card": "content",
-  "motion-media-curtain": "content",
+  "motion-reveal": "content",
 } as const
 const stageOrder = ["divider", "eyebrow", "cover", "heading", "body", "metadata", "details", "tools", "content", "actions", "caption"] as const
  type Stage = typeof stageOrder[number]
@@ -240,7 +239,7 @@ export function MotionReveal() {
       const authored = element.dataset.motionStage as Stage | undefined
       const stage = authored && stageOrder.includes(authored) ? authored : element.hasAttribute("data-motion-caption") ? "caption" : stages[element.dataset.motion as keyof typeof stages]
       if (!stage) return
-      if (preference.matches || element.parentElement?.closest('[data-motion="motion-card"], [data-motion="motion-media-curtain"]')) {
+      if (preference.matches || element.parentElement?.closest('[data-motion="motion-reveal"]')) {
         seen.add(element)
         return
       }
@@ -298,12 +297,10 @@ export function MotionReveal() {
     const onEnd = (event: AnimationEvent) => {
       const element = event.target
       if (!(element instanceof HTMLElement) || event.pseudoElement) return
-      if (event.animationName === "motion-media-inner" || event.animationName === "motion-typewriter") {
+      if (event.animationName === "motion-typewriter") {
         const owner = element.closest<HTMLElement>(target)
         if (owner && active.has(owner)) clear(owner)
       } else if (active.has(element)) {
-        // Keep the image animation alive after the frame has finished opening.
-        if (event.animationName === "motion-media-curtain" && element.querySelector('[data-motion-part="media-inner"]')) return
         clear(element)
       }
     }

@@ -100,8 +100,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
           return (
             <li
               key={step.step}
-              data-motion="motion-card"
-              data-motion-size="large"
+              data-motion="motion-reveal"
               data-motion-id="project.figure.transfer-step"
               className={`min-w-0 flex flex-col gap-3 lg:gap-4 p-5 md:p-6 ${
                 inactive ? "opacity-60" : "opacity-100"

@@ -117,7 +117,7 @@ export function Blocks({ blocks, heading, inheritLead = false }: { blocks: Block
       {leadsWithProse ? (
         <div className="flex min-w-0 flex-col gap-3 lg:gap-5">
           {heading}
-          <div className={blockStack}>
+          <div data-motion="motion-body" data-motion-id="project.content.prose" className={blockStack}>
             {groups[0].blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}
@@ -126,7 +126,7 @@ export function Blocks({ blocks, heading, inheritLead = false }: { blocks: Block
       ) : null}
       {rest.map((group, groupIndex) =>
         group.prose ? (
-          <div key={groupIndex} data-motion-group={inheritLead && groupIndex === 0 ? undefined : "project.content.prose"} className={blockStack}>
+          <div key={groupIndex} data-motion-group={inheritLead && groupIndex === 0 ? undefined : "project.content.prose"} data-motion="motion-body" data-motion-id="project.content.prose" className={blockStack}>
             {group.blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}

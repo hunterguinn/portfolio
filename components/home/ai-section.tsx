@@ -44,7 +44,7 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
   const Icon = articleIcons[card.icon]
 
   return (
-    <li data-motion="motion-card" data-motion-id="home.articles.card" className="flex">
+    <li data-motion="motion-reveal" data-motion-id="home.articles.card" className="flex">
       <button
         type="button"
         onClick={(event) => onOpen(card.articleTitle, event.currentTarget)}

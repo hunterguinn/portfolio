@@ -23,8 +23,7 @@ export function ProjectMetrics({ metrics, spaciousBottom = false }: { metrics: M
       {metrics.map((metric) => (
         <div
           key={metric.label}
-          data-motion="motion-card"
-          data-motion-size="large"
+          data-motion="motion-reveal"
           data-motion-id="home.article.metric"
           className={`card-static flex flex-col-reverse gap-1 rounded-md border p-4 lg:px-6 lg:pt-5 ${spaciousBottom ? "lg:pb-6" : "lg:pb-5"}`}
         >
