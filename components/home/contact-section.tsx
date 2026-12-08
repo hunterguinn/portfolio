@@ -12,8 +12,8 @@ export function ContactSection() {
   return (
     <SectionShell id="contact" className="gap-12 md:gap-12">
       <SectionHeader>
-        <SectionEyebrow>Contact</SectionEyebrow>
-        <SectionTitle id="contact">
+        <SectionEyebrow motionId="global.contact.eyebrow">Contact</SectionEyebrow>
+        <SectionTitle id="contact" motionId="global.contact.heading">
           <a
             href={`mailto:${site.email}`}
             data-cursor="Go to link"
@@ -27,15 +27,15 @@ export function ContactSection() {
         </SectionTitle>
       </SectionHeader>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-6">
-        <div className="flex flex-col gap-4">
-          <p data-reveal="" className="text-body text-muted">
+        <div data-motion="motion-body" data-motion-id="global.contact.copy" className="flex flex-col gap-4">
+          <p className="text-body text-muted">
             Always interested in new opportunities, collaborations, and conversations about technology and design.
           </p>
           <p className="text-caption text-muted">{site.copyright}</p>
         </div>
         <ul className="grid grid-cols-2 gap-3">
           {links.map((link) => (
-            <li key={link.label} data-reveal="" className="flex">
+            <li key={link.label} data-motion="motion-reveal" data-motion-id="global.contact.link" className="flex">
               <a
                 href={link.href}
                 target="_blank"

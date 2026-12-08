@@ -44,7 +44,7 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
   const Icon = articleIcons[card.icon]
 
   return (
-    <li data-reveal="" className="flex">
+    <li data-motion="motion-reveal" data-motion-id="home.articles.card" className="flex">
       <button
         type="button"
         onClick={(event) => onOpen(card.articleTitle, event.currentTarget)}
@@ -80,9 +80,9 @@ export function AiSection() {
   return (
     <SectionShell id="ai">
       <SectionHeader>
-        <SectionEyebrow>{ai.label}</SectionEyebrow>
-        <SectionTitle id="ai">{ai.title}</SectionTitle>
-        <SectionIntro>{ai.intro}</SectionIntro>
+        <SectionEyebrow motionId="home.articles.eyebrow">{ai.label}</SectionEyebrow>
+        <SectionTitle id="ai" motionId="home.articles.heading">{ai.title}</SectionTitle>
+        <SectionIntro motionId="home.articles.intro">{ai.intro}</SectionIntro>
       </SectionHeader>
       <ul className="grid gap-3 sm:grid-cols-2">
         {ai.cards.map((card) => (

@@ -4,9 +4,10 @@ import { home } from "@/lib/content/home"
 import { nextProject } from "@/lib/content/site"
 import { ProjectPreview } from "@/components/site/project-preview"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
-import { SiteChrome, ProjectSectionNav, type SectionLink } from "@/components/site/site-chrome"
+import { SiteChrome, type RailSection } from "@/components/site/site-chrome"
 import { Blocks, numberFiguresInSection } from "./block-renderer"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
+import { MotionHeading, MotionLabel } from "@/components/site/motion-content"
 
 function MetaList({ title, items }: { title: string; items: string[] }) {
   return (
@@ -47,20 +48,17 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   const next = nextProject[study.slug]
   const nextSummary = home.work.projects.find((project) => project.href === next.href)
   const chapters = resolveChapters(study)
-  const navigationSections: SectionLink[] = [
+  const navigationSections: RailSection[] = [
     { id: "overview", name: "Overview" },
     ...chapters.map((chapter) => ({ id: chapter.id, name: chapter.name })),
-    { id: "next-project", name: "Next project" },
-    { id: "contact", name: "Let's connect" },
+    { id: "next-project", name: "Next Project" },
+    { id: "contact", name: "Contact" },
   ]
 
   return (
     <>
-      <SiteChrome sections={navigationSections} />
+      <SiteChrome sections={navigationSections} back />
       <div className="project-layout">
-      <aside className="project-navigation-rail">
-        <ProjectSectionNav sections={navigationSections} />
-      </aside>
       <article className="case-study min-w-0">
         <SectionShell
           id="overview"
@@ -68,21 +66,17 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           className="opening-section flex flex-col justify-center"
         >
           <div className="flex flex-col gap-4 md:gap-6">
-            <p data-intro="fade" className="text-eyebrow text-muted">
-              {study.eyebrow}
+            <p className="text-eyebrow text-muted">
+              <MotionLabel text={study.eyebrow} motionId="project.overview.eyebrow" />
             </p>
-            <h1 id="overview-title" data-intro="" data-intro-step="1" className="text-display">
+            <MotionHeading as="h1" id="overview-title" motionId="project.overview.title" className="text-display">
               {study.title}
-            </h1>
-            <p data-intro="" data-intro-step="2" className="text-body text-muted">
+            </MotionHeading>
+            <p data-motion="motion-body" data-motion-id="project.overview.description" className="text-body text-muted">
               {study.intro}
             </p>
           </div>
-          <dl
-            data-intro=""
-            data-intro-step="3"
-            className="grid gap-6 sm:grid-cols-2"
-          >
+          <dl data-motion="motion-body" data-motion-stage="details" data-motion-id="project.overview.metadata" className="grid gap-6 sm:grid-cols-2">
             <MetaList title="The Team" items={study.team} />
             <MetaList title="The Timeline" items={study.timeline} />
           </dl>
@@ -91,24 +85,25 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 
         <div className="flex flex-col gap-28 md:gap-40 lg:gap-48">
         {chapters.map((chapter, chapterIndex) => (
-          <SectionShell key={chapter.id} id={chapter.id}>
-            <div data-reveal="" className="flex flex-col gap-4">
-              <SectionEyebrow>{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
-              <SectionTitle id={chapter.id}>{chapter.name}</SectionTitle>
+          <SectionShell key={chapter.id} id={chapter.id} dividerMotionId="project.chapter.divider">
+            <div className="flex flex-col gap-4">
+              <SectionEyebrow motionId="project.chapter.number">{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
+              <SectionTitle id={chapter.id} motionId={chapter.id === "the-result" ? "project.outcome.heading" : "project.chapter.heading"}>{chapter.name}</SectionTitle>
             </div>
             <div className="flex flex-col gap-subsection lg:gap-subsection-lg">
               {chapter.sections.map((section, sectionIndex) => (
                 <Blocks
                   key={section.id}
+                  inheritLead={sectionIndex === 0 && section.title === chapter.name}
                   blocks={numberFiguresInSection(
                     section.blocks,
                     study.sections.findIndex((studySection) => studySection.id === section.id) + 1,
                   )}
                   heading={
                     section.title !== chapter.name ? (
-                      <h3 id={sectionIndex === 0 ? undefined : section.id} className="text-heading">
+                      <MotionHeading as="h3" id={sectionIndex === 0 ? undefined : section.id} motionId="project.content.heading" className="text-heading">
                         {section.title}
-                      </h3>
+                      </MotionHeading>
                     ) : undefined
                   }
                 />
@@ -118,9 +113,9 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
         ))}
 
         <SectionShell id="next-project">
-          <div data-reveal="" className="flex flex-col gap-4 md:gap-6">
-            <SectionEyebrow>Next project</SectionEyebrow>
-            {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" /> : null}
+          <div className="flex flex-col gap-4 md:gap-6">
+            <SectionEyebrow motionId="project.next.eyebrow">Next project</SectionEyebrow>
+            {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" motionScope="project.next" /> : null}
           </div>
         </SectionShell>
         <ContactSection />

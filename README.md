@@ -4,7 +4,7 @@ Next.js 16 / React 19 / Tailwind CSS 4. Install with `pnpm install --frozen-lock
 
 ## Design system
 
-[`styles/tokens.css`](styles/tokens.css) is the shared source for exactly four token categories: typography, colors, spacing, and border radius. [`app/globals.css`](app/globals.css) imports it and retains the site's layout, interactions, and animation rules. Each color role has one theme variable and one matching Tailwind utility name.
+[`styles/tokens.css`](styles/tokens.css) is the shared source for five token categories: typography, colors, spacing, border radius, and motion. [`app/globals.css`](app/globals.css) imports it and retains the site's layout, interactions, and animation rules. Each color role has one theme variable and one matching Tailwind utility name.
 
 ### Typography
 
@@ -46,7 +46,7 @@ The small intentional visual changes are unified muted text/button hover in ligh
 
 ### Spacing
 
-`--spacing: 0.25rem` is the 4px base at the default root size. Tailwind's numeric utilities derive from it: `p-1` = 4px, `gap-3` = 12px, `px-5` = 20px, `gap-7` = 28px, and `gap-x-42` = 168px. Use whole-number multiples for layout padding, margins, and gaps.
+`--spacing: 0.25rem` is the 4px base at the default root size. Tailwind's numeric utilities derive from it: `p-1` = 4px, `gap-3` = 12px, `gap-7` = 28px, and `gap-x-42` = 168px. Use whole-number multiples for layout padding, margins, and gaps.
 
 | Semantic spacing | Value | Usage |
 | --- | --- | --- |
@@ -72,33 +72,37 @@ Rules:
 
 ### Motion
 
-All motion uses the shared tokens in `styles/tokens.css`; `components/site/motion-reveal.tsx` mirrors the trigger offset and stagger values.
+Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in `app/globals.css`. Entrances use `--motion-ease` (`cubic-bezier(0.33, 1, 0.68, 1)`). Hover, focus, navigation, dialogs, and demo controls retain their responsive interaction timings.
 
-| Token | Value | Use |
+| Role | Variant | Timing and behavior |
 | --- | --- | --- |
-| `--motion-ease` | cubic-bezier(0.22, 1, 0.36, 1) | Every reveal and movement |
-| `--motion-intro` / `--motion-intro-step` | 1,100ms / 110ms | Page introduction groups and the gap between them |
-| `--motion-reveal` | 900ms | In-view text and card reveals |
-| `--motion-media` | 1,200ms | Figure and cover reveals, including the inner image settle |
-| `--motion-caption-delay` | 240ms | Caption follows its image |
-| `--motion-distance` / `--motion-distance-media` | 1.5rem / 2rem | Text and card rise / media rise |
-| `--motion-media-scale` | 1.05 | Image starts slightly enlarged inside its clipped frame and settles to 1 |
-| `--motion-stagger` / `--motion-stagger-cap` | 120ms / 360ms | Reading-order stagger and its maximum delay |
-| `--motion-trigger-offset` | 48px | Reveal when the leading edge passes 48px inside the viewport |
-| `--motion-card` | 400ms | Card border and background changes |
-| `--motion-card-lift-duration` / `--motion-card-lift` | 350ms / -0.125rem | Shared card hover lift |
-| `--motion-cover-hover` / `--motion-cover-hover-scale` | 600ms / 1.035 | Clipped project cover zoom on hover |
-| `--motion-arrow` / `--motion-arrow-distance` | 250ms / 0.25rem | Arrow travel on hover |
-| `--motion-button` | 250ms | Button background and border transitions |
+| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 900ms per line, with `--motion-mask-stagger` (100ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
+| Body copy | `motion-body` | `--motion-body`: 400ms. The complete paragraph or related copy group fades in while rising 16px (`--motion-body-rise`). |
+| Eyebrow | `motion-typewriter` / `MotionLabel` | `--motion-character`: 40ms per character. The label reserves its full width and the caret disappears on completion. |
+| Cards, imagery, and supporting surfaces | `motion-reveal` | `--motion-reveal`: 400ms. A clipped vertical mask travels upward with a 20px rise; there is no entrance scaling or curtain layer. Animate the surface as one unit, not its child text. |
+| Divider | `motion-line-draw` | `--motion-line`: 400ms. Only the border draws: horizontally on sections and vertically on callouts. |
+| Caption | `motion-body` with `data-motion-caption` | Same 400ms body reveal; starts at least 150ms (`--motion-caption-delay`) after the preceding visible beat. |
 
-Rules:
+#### Group choreography and viewport
 
-- Mark a meaningful content unit with `data-reveal` (`""` text and cards, `"media"` figures and covers, `"fade"` small labels). Reveal a heading with its prose, a card, a figure with its caption, or a metric row. Never animate single paragraphs, lines or icons, or wrap a whole long section.
-- Units entering together stagger in reading order: heading, then intro, then cards. Media wrap their image in `.media-settle` so it eases from 1.05 to 1 within the clipped frame; captions follow 240ms later.
-- Units reveal once per page visit and never fade out. Content already on screen at load is never hidden; units skipped by fast scrolling appear instantly.
-- Only the page introduction uses `data-intro` with `data-intro-step` 1–4 (name, statement, role, tools; 110ms apart, settled in about 1.5s). Persistent controls are never part of it.
-- Hover feedback only on interactive elements and only for fine pointers: cards (`.card-surface`, `.card-static`, `.card-hover`) lift 2px using `transform` so they compose with the entrance `translate`; `.arrow-nudge` and `.arrow-nudge-diagonal` travel 4px; `.cover-zoom` uses `scale` so it composes with the entrance settle. All card lifts share the same duration and distance tokens.
-- No bounce or overshoot. No blur, rotation, parallax, animated gradients, floating or looping decoration, typewriter or word-by-word effects, or count-up numbers. Reduced-motion users get no movement.
+- `MotionReveal` waits **350ms** after a target enters its viewport trigger area. A target must be at least 12% inside the scroll viewport and at least halfway visible (capped at the inset); dividers use their leading edge. Reaching the end of a scroller allows remaining visible content to reveal. The page and article scroll root use the same rules.
+- Each `data-motion-group` owns a timeline. The default stages are **0ms** for opening dividers and eyebrows, **275ms** for headings, **550ms** for body copy, and **825ms** for supporting content. Related siblings stagger **150ms** in natural reading order; primary stages are separated by **275ms** and can overlap while earlier effects finish.
+- `data-motion-stage` changes position without changing the effect: use `cover` before a project title, `metadata` and `details` for supporting information, and `actions` after metrics or other content. Missing stages are omitted. Use one `motion-body` wrapper around related paragraphs or metadata instead of animating each line or child independently. Keep prominent eyebrows and primary headings as individual targets. Do not nest reveal targets inside an already animated card, media frame, or text group.
+- Entrances play once per visit. Skipped, keyboard-focused, anchor/restored, and reduced-motion content remains immediately readable. Without JavaScript, content is visible in its final state.
+
+#### Motion IDs and component assignments
+
+| Components | `data-motion-id` assignments |
+| --- | --- |
+| `Hero` | `home.hero.label` and `.tools-label` type; `.name` masks; `.headline` and `.current` use body motion; `.tools` reveals the tool list as one unit. |
+| `SectionShell`, `SectionEyebrow`, `SectionTitle`, `SectionIntro` | `{work,ai,testimonials,contact,next-project}.divider` and `project.chapter.divider` draw. `home.work.*`, `home.articles.*`, `home.testimonials.*`, and `global.contact.*` use `.eyebrow`, `.heading`, and, where present, `.intro` or grouped `.copy` in semantic order. |
+| `AiSection`, `TestimonialsSection`, `ContactSection` | `home.articles.card`, `home.testimonials.card`, and `global.contact.link` reveal as sibling surfaces; `global.contact.copy` groups the supporting copy and copyright. |
+| `ProjectPreview` | `{home.work,project.next}.project-cover` uses the shared vertical mask, followed by `.project-title`, `.project-description`, staggered `.project-metric` surfaces, and `.project-actions` (tags and CTA). Hover and focus on individual controls are unchanged. |
+| `CaseStudyPage`, `Blocks`, `Paragraph` | `project.overview.eyebrow` and `project.chapter.number` type; `.title`, `.chapter.heading`, `.outcome.heading`, and `.content.heading` mask; `.description`, grouped `.metadata`, and grouped `.content.prose` use body motion. `project.next.eyebrow` types. |
+| `Cards`, `Metrics`, `TestimonialQuote` | `project.content.card`, `project.outcome.metric`, and `project.outcome.quote` use the shared clipped reveal. Metrics display their final values. |
+| `Figure`, `FigureFrame`, `MediaSlot` | `{project,home.article}.figure` scopes `.title`, `.media`, `.comparison`, `.caption`, `.interactive`, and `.fallback`. `project.figure.application-step`, `.transfer-step`, and `.research-card` use the clipped reveal; `.transfer-caption` uses body motion. |
+| `Callout` | `{project,home.article}.callout.border` draws; `.copy` reveals the quote and attribution as one body group. |
+| `ArticleContentSection`, `ProjectMetrics`, `ContextualPromptDemo` | `home.article.metadata`, `.content-heading`, `.content-intro`, `.content-prose`, `.metric`, `.metric-note`, and `.demo.{prompt,source,validation,review,caption}` use the same roles inside the article scroll root. |
 
 ## Reuse in Vercel v0
 
@@ -118,34 +122,8 @@ Apply `font-sans` to the root/body and select `.dark` or `.light` on the root (o
 </article>
 ```
 
-The token file is independent of Next.js and requires no dependencies beyond the existing Tailwind v4 setup. Site-specific animation and layout classes remain in `app/globals.css`.
+## Section navigation
 
-## Icons
+`components/site/site-chrome.tsx` provides the shared section navigation. At desktop widths (1024px and above), it renders a fixed, vertically centered rail whose 16px inactive and 24px active marks expand with cursor proximity; section labels appear on hover and keyboard focus. Below desktop, the same section list is available through a compact, keyboard-accessible menu. Both use the page's section IDs and update the active location while scrolling. Anchor scrolling is smooth unless the visitor requests reduced motion.
 
-All UI icons use `@phosphor-icons/react` with explicit `weight="regular"`, default `currentColor`, and the existing Tailwind `size-*` classes. Lucide has been removed. Tool logos, images, custom cursor graphics, and illustrations remain intact.
-
-Use direct SSR imports in Server Components and direct CSR imports in Client Components:
-
-```tsx
-import { CaretRight } from "@phosphor-icons/react/dist/ssr/CaretRight"
-// In a "use client" file: @phosphor-icons/react/dist/csr/CaretRight
-
-<CaretRight weight="regular" className="size-4 text-muted" aria-hidden="true" />
-```
-
-Keep icon weight explicit and preserve the accessible label on the surrounding control. Do not override stroke width or add alternative weights.
-
-## Validation of the migration
-
-- `pnpm build` passes, including TypeScript and static generation of all four routes.
-- Before/after browser comparisons cover `/`, `/merrill`, `/pos`, and `/unified` in dark and light mode at 390px, 768px, and 1440px (24 scenarios). All return HTTP 200, with no browser runtime errors and identical icon dimensions, text metrics, and rendered text/background/border colors.
-- Theme persistence, email clipboard confirmation, anchor links, project navigation, arrow hover animation, page curtain transitions, and synchronized transfer controls were checked in Chrome.
-- Content and image/logo files are unchanged. Existing page-level horizontal overflow on `/merrill` and `/pos` at 390px is present in both the source and migrated versions and is outside this styling migration.
-
-The 16px `text-body` role uses regular (400) weight across pages. Card title-to-description gaps increase by 4px at the large breakpoint; smaller breakpoint gaps are retained.
-
-Project-page metric values use the 16px body size at medium (500) weight, including metrics in Next project previews.
-
-The shared content maximum is 900px. Project content is centered at the same width as the homepage. From 1440px, an absolutely positioned 192px rail sits 32px outside the reading column and holds viewport-centered sticky section links. Narrower screens use the existing section menu. Project subsection gaps use `subsection` (96px) and `subsection-lg` (128px). Project card icon badges use 36px dimensions and the `radius-icon` token (12px).
-
-Global navigation is a persistent floating segmented bar centered 12px from the top. Its 8px padding and 20px outer radius nest evenly around 32px-high controls with 12px inner radii. Home, Work, Articles, and Testimonials reveal titles on active, hovered, and keyboard-focused states, with 8px icon-to-label spacing and a literal trailing space. Labels use a smooth 520ms transition with restrained overshoot; reduced-motion mode disables the movement. Link gaps are 4px on small screens and 8px on larger screens. A Contact email link uses the same address as the footer, followed by a single theme button showing the current theme's Sun or Moon icon. On small screens these utilities occupy a second row. The bar stays visible during scrolling, and explicit homepage section links work across routes.
+The homepage list is defined by `HOME_SECTIONS` and points to `intro`, `work`, `ai`, `testimonials`, and `contact`. Case-study lists are derived from each study's overview, chapter, next-project, and contact sections. The project rail also keeps a Portfolio link for returning home. The theme toggle remains an independent upper-right control in `app/layout.tsx`.

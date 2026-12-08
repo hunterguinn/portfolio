@@ -6,7 +6,7 @@ function Chip({ children }: { children: React.ReactNode }) {
 
 function Stage({ label, title, children }: { label: string; title: string; children: React.ReactNode }) {
   return (
-    <div className="card-surface flex flex-col gap-4 rounded-lg p-5 lg:p-6">
+    <div data-motion="motion-reveal" data-motion-id="project.figure.application-step" className="card-surface flex flex-col gap-4 rounded-lg p-5 lg:p-6">
       <div className="flex flex-col gap-title-desc lg:gap-1.5">
         <p className="text-eyebrow text-muted">{label}</p>
         <h3 className="text-body font-medium">{title}</h3>
@@ -54,7 +54,7 @@ export function ApplicationFlow({
       <Connector />
       <div className="grid gap-4 lg:grid-cols-3">
         {paths.map((path) => (
-          <div key={path.label} className="flex flex-col gap-4 card-surface rounded-lg p-5 lg:p-6">
+          <div key={path.label} data-motion="motion-reveal" data-motion-id="project.figure.application-step" className="flex flex-col gap-4 card-surface rounded-lg p-5 lg:p-6">
             <div className="flex flex-col gap-title-desc lg:gap-1.5">
               <p className="text-eyebrow text-muted">Product path</p>
               <h3 className="text-body font-medium">{path.label}</h3>

@@ -95,7 +95,7 @@ export function numberFiguresInSection(blocks: Block[], sectionNumber: number): 
 
 const blockStack = "flex min-w-0 flex-col gap-8 md:gap-10"
 
-/** Consecutive paragraphs reveal as one readable group; every other block is its own reveal unit. */
+/** Preserve the spacing between prose runs and other blocks. */
 function groupBlocks(blocks: Block[]) {
   const groups: { prose: boolean; blocks: Block[] }[] = []
   for (const block of blocks) {
@@ -106,18 +106,18 @@ function groupBlocks(blocks: Block[]) {
   return groups
 }
 
-/** Renders a section's blocks. An optional heading reveals together with the prose that follows it. */
-export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.ReactNode }) {
+/** Renders a section's blocks. An optional heading shares a timeline with its opening prose. */
+export function Blocks({ blocks, heading, inheritLead = false }: { blocks: Block[]; heading?: React.ReactNode; inheritLead?: boolean }) {
   const groups = groupBlocks(blocks)
   const leadsWithProse = Boolean(heading) && groups[0]?.prose
   const rest = leadsWithProse ? groups.slice(1) : groups
 
   const body = (
-    <div className={blockStack}>
+    <div data-motion-group={leadsWithProse ? "project.content.lead" : undefined} className={blockStack}>
       {leadsWithProse ? (
-        <div data-reveal="" className="flex min-w-0 flex-col gap-3 lg:gap-5">
+        <div className="flex min-w-0 flex-col gap-3 lg:gap-5">
           {heading}
-          <div className={blockStack}>
+          <div data-motion="motion-body" data-motion-id="project.content.prose" className={blockStack}>
             {groups[0].blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}
@@ -126,7 +126,7 @@ export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.R
       ) : null}
       {rest.map((group, groupIndex) =>
         group.prose ? (
-          <div key={groupIndex} data-reveal="" className={blockStack}>
+          <div key={groupIndex} data-motion-group={inheritLead && groupIndex === 0 ? undefined : "project.content.prose"} data-motion="motion-body" data-motion-id="project.content.prose" className={blockStack}>
             {group.blocks.map((block, index) => (
               <BlockView key={index} block={block} />
             ))}
@@ -140,8 +140,8 @@ export function Blocks({ blocks, heading }: { blocks: Block[]; heading?: React.R
 
   if (!heading || leadsWithProse) return body
   return (
-    <div className="flex min-w-0 flex-col gap-3 lg:gap-5">
-      <div data-reveal="">{heading}</div>
+    <div data-motion-group="project.content.lead" className="flex min-w-0 flex-col gap-3 lg:gap-5">
+      <div>{heading}</div>
       {body}
     </div>
   )
@@ -174,7 +174,7 @@ function BlockView({ block }: { block: Block }) {
       )
     case "transfer-steps":
       return (
-        <FigureFrame meta={block.figure} kind="visual">
+        <FigureFrame meta={block.figure} kind="visual" separateItems>
           <TransferSteps steps={block.steps} />
         </FigureFrame>
       )
@@ -192,7 +192,7 @@ function BlockView({ block }: { block: Block }) {
       )
     case "application-flow":
       return (
-        <FigureFrame meta={block.figure} kind="visual">
+        <FigureFrame meta={block.figure} kind="visual" separateItems>
           <ApplicationFlow {...block} />
         </FigureFrame>
       )

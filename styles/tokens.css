@@ -1,4 +1,4 @@
-/* Design system: colors, typography, spacing, and border radius only.
+/* Design system: colors, typography, spacing, border radius, and motion.
  * Import after tailwindcss in v0 / any Tailwind CSS v4 project. */
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -45,22 +45,27 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --leading-default: 1.55;
+  --tracking-hero: -0.06em;
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.02em;
+  --tracking-body: -0.02em;
+  --tracking-eyebrow: 0em;
   --text-display: var(--font-size-display);
   --text-display--font-weight: var(--font-weight-medium);
   --text-display--line-height: 1.2;
-  --text-display--letter-spacing: 0em;
+  --text-display--letter-spacing: var(--tracking-display);
   --text-hero: var(--font-size-hero);
   --text-hero--font-weight: var(--font-weight-medium);
   --text-hero--line-height: 1.2;
-  --text-hero--letter-spacing: 0em;
+  --text-hero--letter-spacing: var(--tracking-hero);
   --text-heading: var(--font-size-heading);
   --text-heading--font-weight: var(--font-weight-medium);
   --text-heading--line-height: 1.2;
-  --text-heading--letter-spacing: 0em;
+  --text-heading--letter-spacing: var(--tracking-heading);
   --text-body: 1rem;
   --text-body--font-weight: var(--font-weight-normal);
   --text-body--line-height: 1.5;
-  --text-body--letter-spacing: 0em;
+  --text-body--letter-spacing: var(--tracking-body);
   --text-caption: 0.875rem;
   --text-caption--font-weight: var(--font-weight-normal);
   --text-caption--line-height: 1.5;
@@ -117,35 +122,39 @@
   }
 }
 
-/*
- * Motion. One language for every reveal and interaction; components/site/motion-reveal.tsx mirrors
- * the trigger offset and stagger values. Long, smooth settles; no bounce, blur, rotation, parallax,
- * count-ups or loops.
- */
+/* Shared entrances and preserved interaction timings. */
 :root {
-  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --motion-intro: 1100ms;
-  --motion-intro-step: 110ms;
-  --motion-reveal: 900ms;
-  --motion-media: 1200ms;
-  --motion-caption-delay: 240ms;
-  --motion-distance: 1.5rem;
-  --motion-distance-media: 2rem;
-  --motion-media-scale: 1.05;
-  --motion-stagger: 120ms;
-  --motion-stagger-cap: 360ms;
-  --motion-trigger-offset: 48px;
+  --motion-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --motion-micro: 150ms;
+  --motion-fast: 250ms;
+  --motion-mask: 900ms;
+  --motion-mask-travel: 1.1;
+  --motion-mask-stagger: 100ms;
+  --motion-body: 400ms;
+  --motion-body-rise: 16px;
+  --motion-character: 40ms;
+  --motion-reveal: 400ms;
+  --motion-reveal-rise: 20px;
+  --motion-line: 400ms;
+  --motion-delay: 350ms;
+  --motion-stagger: 150ms;
+  --motion-stage-gap: 275ms;
+  --motion-caption-delay: 150ms;
+  --motion-viewport-inset: 12%;
+  --motion-stage-opening: 0ms;
+  --motion-stage-heading: 275ms;
+  --motion-stage-body: 550ms;
+  --motion-stage-secondary: 825ms;
   --motion-hover-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --motion-interaction-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-card: 400ms;
   --motion-card-lift-duration: 350ms;
   --motion-card-lift: -0.125rem;
   --motion-cover-hover: 400ms;
   --motion-cover-hover-scale: 1.035;
-  --motion-arrow: 250ms;
+  --motion-arrow: var(--motion-fast);
   --motion-arrow-distance: 0.25rem;
-  --motion-button: 250ms;
-  --motion-navigation: 520ms;
-  --motion-navigation-ease: cubic-bezier(0.22, 1.08, 0.36, 1);
+  --motion-button: var(--motion-fast);
 }
 
 @utility text-strong {

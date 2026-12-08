@@ -100,6 +100,8 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
           return (
             <li
               key={step.step}
+              data-motion="motion-reveal"
+              data-motion-id="project.figure.transfer-step"
               className={`min-w-0 flex flex-col gap-3 lg:gap-4 p-5 md:p-6 ${
                 inactive ? "opacity-60" : "opacity-100"
               }`}
@@ -128,7 +130,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
           )
         })}
       </ol>
-      <p className="text-caption text-muted">
+      <p data-motion="motion-body" data-motion-caption data-motion-id="project.figure.transfer-caption" className="text-caption text-muted">
         <span className="text-foreground">API Success:</span> Required account and asset data is returned.
         {" | "}<span className="text-foreground">Partial Data:</span> Missing account details are requested from the client.
         {" | "}<span className="text-foreground">API Failure:</span> Clients enter unavailable information manually.

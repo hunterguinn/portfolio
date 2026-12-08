@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useRef, type RefObject } from "react"
+import { useId } from "react"
 import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight"
 import { Warning } from "@phosphor-icons/react/dist/csr/Warning"
 
@@ -72,47 +72,21 @@ function ReviewScreen() {
 }
 
 const screens = [
-  { label: "Source design", delay: undefined },
-  { label: "Validation state", delay: "calc(var(--motion-stagger-cap) * 2)" },
-  { label: "Review state", delay: "calc(var(--motion-stagger-cap) * 2 + var(--motion-stagger))" },
+  { label: "Source design", id: "source" },
+  { label: "Validation state", id: "validation" },
+  { label: "Review state", id: "review" },
 ] as const
 
-export function ContextualPromptDemo({ scrollRootRef }: { scrollRootRef: RefObject<HTMLElement | null> }) {
-  const figureRef = useRef<HTMLElement>(null)
+export function ContextualPromptDemo() {
   const titleId = useId()
 
-  useEffect(() => {
-    const figure = figureRef.current
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    if (!figure || reducedMotion.matches || !("IntersectionObserver" in window)) return
-
-    const stages = figure.querySelectorAll<HTMLElement>("[data-demo-stage]")
-    stages.forEach((stage) => stage.setAttribute("data-pending", ""))
-    const reveal = () => {
-      stages.forEach((stage) => stage.removeAttribute("data-pending"))
-      observer.disconnect()
-    }
-    const offset = getComputedStyle(document.documentElement).getPropertyValue("--motion-trigger-offset").trim()
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) reveal()
-    }, { root: scrollRootRef.current, rootMargin: `0px 0px -${offset || "0px"} 0px` })
-    observer.observe(figure)
-    const onMotionChange = () => { if (reducedMotion.matches) reveal() }
-    reducedMotion.addEventListener("change", onMotionChange)
-
-    return () => {
-      observer.disconnect()
-      reducedMotion.removeEventListener("change", onMotionChange)
-    }
-  }, [scrollRootRef])
-
   return (
-    <figure ref={figureRef} aria-labelledby={titleId} className="@container flex min-w-0 flex-col gap-4 py-4">
+    <figure data-motion-group="home.article.demo" aria-labelledby={titleId} className="@container flex min-w-0 flex-col gap-4 py-4">
       <div className="space-y-2">
         <h4 id={titleId} className="text-body font-medium">Extending designs with contextual prompts</h4>
         <p className="text-caption text-muted">Existing screen + written requirements + explicit constraints</p>
       </div>
-      <div data-demo-stage="prompt" data-reveal="fade" style={{ transitionDelay: "var(--motion-stagger-cap)" }} className="space-y-2 rounded-md border bg-surface p-4">
+      <div data-motion="motion-reveal" data-motion-id="home.article.demo.prompt" className="space-y-2 rounded-md border bg-surface p-4">
         <p className="text-eyebrow text-muted">Contextual prompt</p>
         <blockquote className="text-caption">
           “Using the selected investment screen, create an insufficient buying power validation state and an order review screen. Reuse existing components, preserve the visual hierarchy, and only modify elements necessary to support each scenario.”
@@ -123,9 +97,8 @@ export function ContextualPromptDemo({ scrollRootRef }: { scrollRootRef: RefObje
           <section
             key={screen.label}
             aria-labelledby={`${titleId}-${index}`}
-            data-demo-stage={index === 0 ? "source" : "result"}
-            data-reveal=""
-            style={{ transitionDelay: screen.delay }}
+            data-motion="motion-reveal"
+            data-motion-id={`home.article.demo.${screen.id}`}
             className="mx-auto flex w-full min-w-0 max-w-xs flex-col gap-3 @2xl:max-w-none"
           >
             <div className="flex items-center gap-2">
@@ -138,7 +111,7 @@ export function ContextualPromptDemo({ scrollRootRef }: { scrollRootRef: RefObje
           </section>
         ))}
       </div>
-      <figcaption className="space-y-2 text-caption text-muted">
+      <figcaption data-motion="motion-body" data-motion-caption data-motion-id="home.article.demo.caption" className="space-y-2 text-caption text-muted">
         <p>An illustrative example of how contextual prompts can extend an existing design into additional application states while preserving its underlying components and visual structure.</p>
         <p>All financial values are illustrative. Static demonstration only; no trading functionality or live Figma integration.</p>
       </figcaption>
