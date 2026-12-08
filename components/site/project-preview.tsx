@@ -1,3 +1,4 @@
+import { PreviewBorderTrace } from "./preview-border-trace"
 import Image from "next/image"
 import Link from "next/link"
 import { MetricValue } from "@/components/site/project-metrics"
@@ -7,7 +8,8 @@ import { MotionHeading } from "@/components/site/motion-content"
 /** Shared by the homepage and every Next Project section. */
 export function ProjectPreview({ project, titleId, motionScope = "home.work" }: { project: ProjectSummary; titleId?: string; motionScope?: string }) {
   return (
-    <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card card-hover flex w-full min-w-0 flex-col gap-7 rounded-lg border p-4 lg:p-5">
+    <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card relative card-hover flex w-full min-w-0 flex-col gap-7 rounded-lg border p-4 lg:p-5">
+      <PreviewBorderTrace />
       <Link
         href={project.href}
         data-motion="motion-reveal"
@@ -20,7 +22,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
         <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1024px) 760px, (min-width: 889px) 768px, calc(90vw - 32px)" className="project-preview-image object-cover" />
       </Link>
       <div className="flex min-w-0 flex-col gap-3 p-1 sm:p-3">
-        <MotionHeading as="h3" id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-display [overflow-wrap:anywhere]">
+        <MotionHeading as="h3" id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading md:text-display [overflow-wrap:anywhere]">
           <Link href={project.href} data-cursor="View project">{project.title}</Link>
         </MotionHeading>
         <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="text-body text-muted">{project.description}</p>

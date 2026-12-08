@@ -200,7 +200,7 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
                     lineRefs.current[index] = element
                   }}
                   aria-hidden="true"
-                  className={`block h-0.5 w-4 rounded-full transition-colors duration-300 ${
+                  className={`block h-[3px] w-4 rounded-full transition-colors duration-300 ${
                     current ? "bg-foreground" : "bg-border group-hover:bg-muted group-focus-visible:bg-muted"
                   }`}
                 />
@@ -297,6 +297,7 @@ export function SiteChrome({ sections, back = false }: { sections: RailSection[]
         {back ? <BackButton /> : null}
         <MobileSectionMenu sections={sections} active={active} />
       </div>
+      {back ? <div className="page-chrome chrome-back top-6 hidden lg:flex"><BackButton /></div> : null}
       <DesktopRail sections={sections} active={active} />
     </>
   )

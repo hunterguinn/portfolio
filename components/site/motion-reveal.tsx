@@ -102,6 +102,8 @@ export function MotionReveal() {
     const base = milliseconds(tokens, "--motion-delay")
     const stagger = milliseconds(tokens, "--motion-stagger")
     const gap = milliseconds(tokens, "--motion-stage-gap")
+    const headingGap = milliseconds(tokens, "--motion-heading-gap")
+    const cap = milliseconds(tokens, "--motion-sequence-cap")
     const captionGap = milliseconds(tokens, "--motion-caption-delay")
     const offsets = Object.fromEntries(stageOrder.map((stage) => [stage, milliseconds(tokens, `--motion-stage-${phase[stage]}`)])) as Record<Stage, number>
     const seen = new WeakSet<HTMLElement>()
@@ -208,8 +210,8 @@ export function MotionReveal() {
         }
         // Schedule only eligible members; later viewport entries append without retiming existing entrances.
         for (const { element, stage } of members) {
-          const separation = stage === timeline.lastStage ? stagger : stage === "caption" ? captionGap : gap
-          const start = Math.max(now, timeline.anchor + offsets[stage], timeline.lastStart + separation)
+          const separation = stage === timeline.lastStage ? stagger : stage === "caption" ? captionGap : (phase[stage] !== phase[timeline.lastStage] && (phase[stage] === "heading" || phase[stage] === "body") ? headingGap : gap)
+          const start = Math.min(now + base + cap, Math.max(now, timeline.anchor + offsets[stage], timeline.lastStart + separation))
           timeline.lastStage = stage
           timeline.lastStart = start
           play(element, stage, start, now)

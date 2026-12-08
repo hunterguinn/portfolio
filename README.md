@@ -72,21 +72,21 @@ Rules:
 
 ### Motion
 
-Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in `app/globals.css`. Text entrances and masked heading rises use `--motion-text-ease` (`cubic-bezier(0.22, 1, 0.36, 1)`) so they glide into place and settle gradually. Other content reveals and slide-up panels retain `--motion-ease` (`cubic-bezier(0.4, 0, 0.2, 1)`); durations, delays, and sequencing are unchanged. Hover, focus, navigation, and demo controls retain their responsive interaction timings.
+Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in `app/globals.css`. Text entrances and masked heading rises use `--motion-text-ease` (`cubic-bezier(0.22, 1, 0.36, 1)`) so they glide into place and settle gradually. Other content reveals and slide-up panels retain `--motion-ease` (`cubic-bezier(0.4, 0, 0.2, 1)`); non-mask durations and initial trigger delays are unchanged. Hover, focus, navigation, and demo controls retain their responsive interaction timings.
 
 | Role | Variant | Timing and behavior |
 | --- | --- | --- |
-| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1100ms per line, with `--motion-mask-stagger` (120ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
+| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1650ms per line, with `--motion-mask-stagger` (250ms) between lines. Inert copies descend through clipped line windows; semantic text keeps its native wrapping. |
 | Body copy | `motion-body` | `--motion-body`: 500ms. The complete paragraph or related copy group fades in while rising 16px (`--motion-body-rise`). |
 | Eyebrow | `motion-typewriter` / `MotionLabel` | `--motion-character`: 40ms per character. The label reserves its full width and the caret disappears on completion. |
-| Cards, imagery, and supporting surfaces | `motion-reveal` | `--motion-reveal`: 500ms. A clipped vertical mask travels upward with a 20px rise; there is no entrance scaling or curtain layer. Animate the surface as one unit, not its child text. |
-| Divider | `motion-line-draw` | `--motion-line`: 400ms. Only the border draws: horizontally on sections and vertically on callouts. |
+| Cards, imagery, and supporting surfaces | `motion-reveal` | `--motion-reveal`: 750ms. A clipped vertical mask travels downward from a 30px offset above its final position; there is no entrance scaling or curtain layer. Animate the surface as one unit, not its child text. |
+| Divider | `motion-line-draw` | `--motion-line`: 800ms. Only the border draws: horizontally on sections and vertically on callouts. |
 | Caption | `motion-body` with `data-motion-caption` | Same 500ms body reveal; starts at least 150ms (`--motion-caption-delay`) after the preceding visible beat. |
 
 #### Group choreography and viewport
 
 - `MotionReveal` waits **400ms** after a target enters its viewport trigger area. A target must be at least 16% inside the scroll viewport and at least halfway visible (capped at the inset); dividers use their leading edge. Reaching the end of a scroller allows remaining visible content to reveal. The page and article scroll root use the same rules.
-- Each `data-motion-group` owns a timeline. The default stages are **0ms** for opening dividers and eyebrows, **275ms** for headings, **550ms** for body copy, and **825ms** for supporting content. Related siblings stagger **150ms** in natural reading order; primary stages are separated by **275ms** and can overlap while earlier effects finish.
+- Each `data-motion-group` owns a timeline. The default stages are **0ms** for opening dividers and eyebrows, **500ms** for headings, **1000ms** for body copy, and **1400ms** for supporting content. Related siblings stagger **250ms** in natural reading order; primary stages are separated by **400ms**, with **500ms** between heading/body phases, and can overlap while earlier effects finish.
 - `data-motion-stage` changes position without changing the effect: use `cover` before a project title, `metadata` and `details` for supporting information, and `actions` after metrics or other content. Missing stages are omitted. Use one `motion-body` wrapper around related paragraphs or metadata instead of animating each line or child independently. Keep prominent eyebrows and primary headings as individual targets. Do not nest reveal targets inside an already animated card, media frame, or text group.
 - Entrances play once per visit. Skipped, keyboard-focused, anchor/restored, and reduced-motion content remains immediately readable. Without JavaScript, content is visible in its final state.
 
@@ -130,7 +130,7 @@ The homepage list is defined by `HOME_SECTIONS` and points to `intro`, `work`, `
 
 ### Reading width and preview insets
 
-The shared `--content-max-width` is **800px**. All content below a project preview image—including title, description, and metrics—has an additional 12px horizontal inset, shared by homepage and Next Project previews.
+The shared `--content-max-width` is **780px**. All content below a project preview image—including title, description, and metrics—has an additional 12px horizontal inset, shared by homepage and Next Project previews.
 
 ### Smooth scrolling
 
@@ -166,3 +166,29 @@ Homepage and Next Project previews have a three-column row at the existing `md` 
 Surface is #141414 in dark mode and #E0E0E0 in light mode. The light border token is #C4C4C4, shared by dividers, outlines, and inactive rail marks. In light mode, the page uses background (#EAEAEA), top-level cards use surface (#E0E0E0), and inset cards, blocks, and icon badges inside those cards use background (#EAEAEA). Standalone icon controls use surface.
 
 Icon badges and icon controls use 36px dimensions and a 12px radius. The theme toggle and icon-only Portfolio return link share `icon-control` with surface fill and color-only hover feedback. The return link uses Phosphor ArrowRight and keeps an accessible Portfolio label. Avatars and status dots retain their circular geometry.
+
+### Reading width, chrome, and reveal refinements
+
+The shared content maximum is **780px**. Below `lg`, chrome remains aligned with the reading column. From `lg` (1024px), the theme and Portfolio controls sit 24px from the right and left viewport edges respectively. The Portfolio return control is visible on project pages at both sizes. Rail marks are 3px thick.
+
+SectionEyebrow dots use a 16px blur with a 2px glow spread in dark mode; light mode removes the shadow entirely.
+
+#### Mask and divider timing
+
+Text mask duration (`--motion-mask`) is 1650ms, and clipped surface duration (`--motion-reveal`) is 750ms: both increase the preceding durations by 50%. Masks move **downward** into place from above the clipping boundary. Text travel (`--motion-mask-travel`) is 1.65 line heights; surface travel (`--motion-reveal-rise`) is 30px, both 50% farther. Body fades, typewriter effects, easing curves, viewport thresholds, trigger delays, and existing hover effects are unchanged. Divider duration (`--motion-line`) is 800ms.
+
+#### Hierarchical pacing
+
+Related siblings and masked lines stagger by 250ms (`--motion-stagger`, `--motion-mask-stagger`). Primary content groups use 400ms separation (`--motion-stage-gap`); heading/body phase changes use 500ms (`--motion-heading-gap`). Stage offsets are opening 0ms, heading 500ms, body 1000ms, and supporting content 1400ms. Caption-specific spacing is retained. Newly eligible batches cap their scheduled lead at the initial trigger delay plus `--motion-sequence-cap` (2500ms), allowing large groups to overlap rather than accumulate long waits. Existing reveal thresholds and once-per-visit behavior remain intact.
+
+#### Project preview border tracing
+
+`PreviewBorderTrace` is reused inside the shared ProjectPreview for homepage and Next Project cards. Two SVG paths start at top center, follow opposite half-perimeters, and meet at bottom center. ResizeObserver updates the geometry to the card's measured dimensions and radius, with cubic corners matching the browser's round/squircle treatment. The overlay leaves the default border, layout, and card interactions intact.
+
+| Token | Value |
+| --- | --- |
+| `--motion-border-trace` | 1000ms |
+| `--motion-border-trace-ease` | cubic-bezier(0.4, 0, 0.6, 1) |
+| `--motion-border-trace-width` | 1px |
+
+The stroke uses `muted`: lighter in dark mode and darker in light mode. Normalized path lengths animate stroke-dashoffset between 1 and 0. Hover exit reverses from the current transition progress; keyboard focus within the card also reveals the trace. Reduced-motion mode switches states immediately. Preview titles use text-heading below md and text-display from md.

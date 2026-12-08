@@ -56,7 +56,7 @@ html { scroll-behavior: auto; }
 
 /* One centered reading column; its responsive width creates the horizontal gutters. */
 :root {
-  --content-max-width: 800px;
+  --content-max-width: 780px;
   --modal-max-width: 43.75rem;
 }
 .page-band[class*="border-t-"] {
@@ -219,7 +219,7 @@ html { scroll-behavior: auto; }
   to { opacity: 1; translate: 0 0; }
 }
 @keyframes motion-mask-rise {
-  from { translate: 0 calc(var(--mask-height) * var(--motion-mask-travel)); }
+  from { translate: 0 calc(-1 * var(--mask-height) * var(--motion-mask-travel)); }
   to { translate: 0 0; }
 }
 @keyframes motion-typewriter {
@@ -231,7 +231,7 @@ html { scroll-behavior: auto; }
   to { inset-inline-start: 100%; opacity: 1; }
 }
 @keyframes motion-reveal-mask {
-  from { clip-path: inset(100% 0 0); translate: 0 var(--motion-reveal-rise); }
+  from { clip-path: inset(0 0 100%); translate: 0 calc(-1 * var(--motion-reveal-rise)); }
   to { clip-path: inset(0); translate: 0 0; }
 }
 @keyframes motion-line-draw {
@@ -284,8 +284,8 @@ html { scroll-behavior: auto; }
   :is([data-motion="motion-mask-rise"][data-motion-state="pending"], [data-motion-masked]):not(:focus-within) > [data-motion-source],
   [data-motion-state="pending"][data-motion="motion-body"]:not(:focus-within) { opacity: 0; }
   [data-motion-state="pending"][data-motion="motion-reveal"]:not(:focus-within) {
-    clip-path: inset(100% 0 0);
-    translate: 0 var(--motion-reveal-rise);
+    clip-path: inset(0 0 100%);
+    translate: 0 calc(-1 * var(--motion-reveal-rise));
   }
   [data-motion="motion-typewriter"][data-motion-state="pending"] > [data-motion-typing] { clip-path: inset(-0.18em 100% -0.18em 0); }
   [data-motion="motion-typewriter"][data-motion-state="play"]::after {
@@ -376,7 +376,7 @@ html { scroll-behavior: auto; }
 .section-eyebrow-dot {
   margin-inline-end: calc(var(--spacing) * 2);
   background-color: var(--foreground);
-  box-shadow: 0 0 0.5rem color-mix(in srgb, var(--foreground) 70%, transparent);
+  box-shadow: 0 0 1rem 0.125rem color-mix(in srgb, var(--foreground) 70%, transparent);
 }
 /* Toast */
 .toast {
@@ -743,4 +743,34 @@ html.lenis, html.lenis body { height: auto; }
 .light :is(.card-surface, .card-static, .card-hover, .image-card)
   :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .card-icon, .icon-control) {
   background-color: var(--background);
+}
+
+.light .section-eyebrow-dot { box-shadow: none; }
+@media (min-width: 64rem) {
+  .page-chrome.chrome-theme { left: auto; right: 24px; width: auto; max-width: none; transform: none; }
+  .page-chrome.chrome-back { left: 24px; right: auto; width: auto; max-width: none; transform: none; }
+}
+.preview-border-trace {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: var(--motion-border-trace-width);
+}
+.preview-border-trace path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--motion-border-trace) var(--motion-border-trace-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-preview-card:hover > .preview-border-trace path { stroke-dashoffset: 0; }
+}
+.project-preview-card:focus-within > .preview-border-trace path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .preview-border-trace path { transition: none; }
 }
