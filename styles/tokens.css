@@ -125,6 +125,7 @@
 /* Shared entrances and preserved interaction timings. */
 :root {
   --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-text-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-micro: 150ms;
   --motion-fast: 250ms;
   --motion-mask: 1100ms;

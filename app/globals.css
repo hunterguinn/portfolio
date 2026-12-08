@@ -68,6 +68,18 @@ html { scroll-behavior: auto; }
   max-width: var(--content-max-width);
   margin-inline: auto;
 }
+.page-chrome {
+  position: fixed;
+  left: 50%;
+  z-index: 40;
+  width: 90%;
+  max-width: var(--content-max-width);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.page-chrome > * {
+  pointer-events: auto;
+}
 
 /* Apple-style continuous corners (squircles), where the browser supports them. */
 @supports (corner-shape: squircle) {
@@ -257,7 +269,11 @@ html { scroll-behavior: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-motion] { --unit-delay: var(--motion-start-delay, var(--motion-delay)); }
-  [data-motion="motion-body"] { --unit-name: motion-body; --unit-duration: var(--motion-body); }
+  [data-motion="motion-body"] {
+    --unit-name: motion-body;
+    --unit-duration: var(--motion-body);
+    --unit-ease: var(--motion-text-ease);
+  }
   [data-motion="motion-reveal"] { --unit-name: motion-reveal-mask; --unit-duration: var(--motion-reveal); }
   [data-motion="motion-typewriter"] {
     --unit-duration: calc(var(--motion-character) * var(--motion-characters));
@@ -286,12 +302,12 @@ html { scroll-behavior: auto; }
     animation: motion-typewriter var(--unit-duration) var(--typing-steps) var(--unit-delay) backwards;
   }
   [data-motion-masked]:not(:focus-within) .motion-heading-line {
-    animation: motion-mask-rise var(--motion-mask) var(--motion-ease) calc(var(--unit-delay) + var(--mask-index) * var(--motion-mask-stagger)) both;
+    animation: motion-mask-rise var(--motion-mask) var(--motion-text-ease) calc(var(--unit-delay) + var(--mask-index) * var(--motion-mask-stagger)) both;
   }
   [data-motion-masked]:focus-within > [data-motion-overlay] { display: none; }
 
   [data-motion-state="play"] {
-    animation: var(--unit-name, none) var(--unit-duration, 0ms) var(--motion-ease) var(--unit-delay) backwards;
+    animation: var(--unit-name, none) var(--unit-duration, 0ms) var(--unit-ease, var(--motion-ease)) var(--unit-delay) backwards;
   }
   [data-motion-line][data-motion-state="pending"] { border-color: transparent; }
   [data-motion-line][data-motion-state="play"]::before {

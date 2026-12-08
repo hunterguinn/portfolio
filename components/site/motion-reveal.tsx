@@ -111,7 +111,6 @@ export function MotionReveal() {
     const roots = new Map<Root, { position: number; jump: boolean; cleanup: () => void }>()
     let frame = 0
     let restore = Boolean(location.hash) || window.scrollY > window.innerHeight * inset
-    let viewportWidth = window.innerWidth
 
     function clear(element: HTMLElement) {
       active.delete(element)
@@ -287,16 +286,7 @@ export function MotionReveal() {
     }
     const onRestore = () => { restore = true; schedule() }
     const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) onRestore() }
-    const clearMasks = () => {
-      for (const element of active.keys()) if (element.hasAttribute("data-motion-masked")) clear(element)
-    }
-    const onResize = () => {
-      if (window.innerWidth !== viewportWidth) {
-        clearMasks()
-        viewportWidth = window.innerWidth
-      }
-      schedule()
-    }
+    const onResize = () => schedule()
     const onEnd = (event: AnimationEvent) => {
       const element = event.target
       if (!(element instanceof HTMLElement) || event.pseudoElement) return
@@ -315,7 +305,6 @@ export function MotionReveal() {
     window.addEventListener("resize", onResize)
     window.addEventListener("hashchange", onRestore)
     window.addEventListener("pageshow", onPageShow)
-    document.fonts.addEventListener("loadingdone", clearMasks)
     document.addEventListener("focusin", showOnFocus)
     document.addEventListener("animationend", onEnd)
     preference.addEventListener("change", onPreference)
@@ -329,7 +318,6 @@ export function MotionReveal() {
       window.removeEventListener("resize", onResize)
       window.removeEventListener("hashchange", onRestore)
       window.removeEventListener("pageshow", onPageShow)
-      document.fonts.removeEventListener("loadingdone", clearMasks)
       document.removeEventListener("focusin", showOnFocus)
       document.removeEventListener("animationend", onEnd)
       preference.removeEventListener("change", onPreference)

@@ -72,7 +72,7 @@ Rules:
 
 ### Motion
 
-Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in `app/globals.css`. Content entrances, masked reveals, and slide-up panels use `--motion-ease` (`cubic-bezier(0.4, 0, 0.2, 1)`) for a smoother start and gradual settle. Hover, focus, navigation, and demo controls retain their responsive interaction timings.
+Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in `app/globals.css`. Text entrances and masked heading rises use `--motion-text-ease` (`cubic-bezier(0.22, 1, 0.36, 1)`) so they glide into place and settle gradually. Other content reveals and slide-up panels retain `--motion-ease` (`cubic-bezier(0.4, 0, 0.2, 1)`); durations, delays, and sequencing are unchanged. Hover, focus, navigation, and demo controls retain their responsive interaction timings.
 
 | Role | Variant | Timing and behavior |
 | --- | --- | --- |
