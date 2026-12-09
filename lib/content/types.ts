@@ -82,7 +82,7 @@ export type Metric = {
   sourceValue?: string
 }
 
-export type Testimonial = { quote: string; name: string; role: string }
+export type Testimonial = { quote: string; name: string; role: string; highlight?: string }
 
 export type StackTool = { name: string; src: string }
 

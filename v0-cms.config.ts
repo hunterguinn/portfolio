@@ -18,6 +18,13 @@ const projectCopySchema = z.object({
   metrics: z.array(metricCopySchema),
 })
 
+const testimonialSchema = z.object({
+  quote: fields.textarea(),
+  highlight: fields.text().optional(),
+  name: fields.text(),
+  role: fields.text(),
+})
+
 export default defineConfig({
   collections: {
     homepage: defineCollection({
@@ -29,6 +36,11 @@ export default defineConfig({
         headline: fields.textarea(),
         aiIntro: fields.textarea(),
         projects: z.array(projectCopySchema),
+        testimonials: z.object({
+          label: fields.text(),
+          title: fields.text(),
+          items: z.array(testimonialSchema),
+        }),
       }),
     }),
   },

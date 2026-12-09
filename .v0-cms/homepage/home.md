@@ -32,4 +32,23 @@ projects:
           to: 50
           suffix: "%"
       - label: SMB clients served
+testimonials:
+  label: Articles
+  title: Ideas on design, AI, and collaboration
+  items:
+    - quote: >-
+        If I just fix the file, the designer gets a working layout. If we talk through why it works, they have a way to diagnose the next one.
+      highlight: why it works
+      name: Upskilling other designers
+      role: 2 min read
+    - quote: >-
+        Where can AI speed up design work, and where do we still need to slow down and make a judgment?
+      highlight: make a judgment
+      name: Leading our Figma AI Transition
+      role: 2 min read
+    - quote: >-
+        Influence isn’t getting my design picked. It’s helping the team understand the options well enough to make a better decision, even if it isn’t the one I came in recommending.
+      highlight: better decision
+      name: How I influence product decisions as a designer
+      role: 2 min read
 ---

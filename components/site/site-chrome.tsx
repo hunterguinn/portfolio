@@ -11,7 +11,7 @@ export const HOME_SECTIONS: RailSection[] = [
   { id: "intro", name: "Intro" },
   { id: "work", name: "Selected Work" },
   { id: "ai", name: "Articles" },
-  { id: "testimonials", name: "Testimonials" },
+  { id: "testimonials", name: "Writing" },
   { id: "contact", name: "Contact" },
 ]
 

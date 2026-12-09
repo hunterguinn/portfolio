@@ -25,5 +25,6 @@ export async function getHomeContent() {
     headline: copy.headline,
     work: { ...home.work, projects },
     ai: { ...home.ai, intro: copy.aiIntro },
+    testimonials: copy.testimonials,
   }
 }
