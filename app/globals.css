@@ -788,6 +788,11 @@ html.lenis, html.lenis body { height: auto; }
   animation: highlight-draw var(--motion-highlight-duration) var(--motion-highlight-ease)
     calc(var(--highlight-index) * var(--motion-highlight-duration)) forwards;
 }
+@media (max-width: 47.999rem) {
+  .dark :is(.card-surface, .card-static, .card-hover) {
+    background-color: var(--surface);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .highlight-line { transform: scaleX(1); }
   .animated-highlight[data-draw="true"] .highlight-line { animation: none; }

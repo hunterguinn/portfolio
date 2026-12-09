@@ -25,6 +25,11 @@ const testimonialSchema = z.object({
   role: fields.text(),
 })
 
+const articleSectionSchema = z.object({
+  heading: fields.text().optional(),
+  body: fields.textarea(),
+})
+
 export default defineConfig({
   collections: {
     homepage: defineCollection({
@@ -41,6 +46,19 @@ export default defineConfig({
           title: fields.text(),
           items: z.array(testimonialSchema),
         }),
+      }),
+    }),
+    articles: defineCollection({
+      label: "Articles",
+      body: false,
+      titleField: "title",
+      schema: z.object({
+        title: fields.text(),
+        author: fields.text(),
+        published: fields.date(),
+        updated: fields.date(),
+        tags: fields.tags(),
+        sections: z.array(articleSectionSchema),
       }),
     }),
   },

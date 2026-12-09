@@ -45,7 +45,7 @@ testimonials:
         Where can AI speed up design work, and where do we still need to slow down and make a judgment?
       highlight: make a judgment
       name: Leading our Figma AI Transition
-      role: 2 min read
+      role: 4 min read
     - quote: >-
         Influence isn’t getting my design picked. It’s helping the team understand the options well enough to make a better decision, even if it isn’t the one I came in recommending.
       highlight: better decision

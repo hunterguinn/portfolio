@@ -1,5 +1,5 @@
 import { PreviewBorderTrace } from "./preview-border-trace"
-import { CaretRight } from "@phosphor-icons/react/dist/ssr/CaretRight"
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight"
 import Image from "next/image"
 import Link from "next/link"
 import { MetricValue } from "@/components/site/project-metrics"
@@ -9,7 +9,7 @@ import { MotionHeading } from "@/components/site/motion-content"
 /** Shared by the homepage and every Next Project section. */
 export function ProjectPreview({ project, titleId, motionScope = "home.work" }: { project: ProjectSummary; titleId?: string; motionScope?: string }) {
   return (
-    <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card relative card-hover flex w-full min-w-0 flex-col gap-7 rounded-lg border p-4 lg:p-5">
+    <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card relative card-hover flex w-full min-w-0 flex-col gap-5 rounded-lg border p-3 md:gap-7 md:p-4 lg:p-5">
       <PreviewBorderTrace />
       <Link href={project.href} className="project-preview-link absolute inset-0 z-10 rounded-lg" aria-label={`View project: ${project.title}`} />
       <div
@@ -37,7 +37,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
             <dd className="text-caption text-muted">{project.year === "2027" ? "In development" : "Shipped"}</dd>
           </div>
         </dl>
-        <span className="project-preview-cta btn btn-primary ml-auto mt-3 text-caption" aria-hidden="true">View project <CaretRight weight="regular" className="size-4" /></span>
+        <span className="project-preview-cta btn btn-primary ml-auto text-caption" aria-hidden="true">View project <ArrowRight weight="regular" className="size-4" aria-hidden="true" /></span>
       </div>
     </div>
   )

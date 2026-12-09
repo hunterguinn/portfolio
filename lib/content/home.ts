@@ -132,29 +132,9 @@ export const home = {
       {
         body: "Supporting designers as they strengthen their Figma skills, adopt more consistent practices, and discover opportunities to improve their workflows.",
         icon: "sparkle",
-        articleTitle: "Leading Figma AI Adoption",
-        articleContent: [
-          {
-            heading: "Structuring the learning experience",
-            body: "Since adopting Figma AI, I’ve led learning sessions across our design organization to help designers, researchers, and content strategists connect emerging capabilities to everyday product work.\n\nThe sessions covered the canvas AI agent, AI-assisted prototyping, design-to-code workflows, and plugin creation. I focused on where these capabilities could reduce repetitive work, accelerate exploration, and support product delivery—not simply how to use a new feature.\n\nI structured the sessions around three stages of the product design process: discovery, design, and delivery.\n\nTo support hands-on learning, I created a shared Figma playground with prepared screens where participants could experiment with prompts, compare approaches, and learn alongside one another. This gave people with different levels of experience a low-risk environment to ask questions and develop their own judgment about where AI could be useful.",
-          },
-          {
-            heading: "Building repeatable practices",
-            body: "The quality of AI-generated output depends heavily on the context and guidance it receives. I demonstrated practical techniques for making prompts more specific and keeping the resulting designs aligned with our existing work:",
-            items: [
-              "Attach written requirements and reference relevant designs.",
-              "Identify which frames to use, what to change, and what must remain unchanged.",
-              "Establish layout direction through simple wireframes.",
-              "Reference existing design system components rather than generating new ones.",
-            ],
-            conclusion: "I emphasized reviewing the output against those instructions. A plausible-looking screen still needs to be evaluated for consistency, completeness, and whether it addresses the intended scenario. To make these practices repeatable, I distributed shared instructions, prepared examples, and prompt templates tailored to our organization’s work.",
-          },
-          {
-            heading: "Applying AI with judgment",
-            body: "For delivery, I demonstrated how contextual prompts could extend an existing design into interactive prototypes, validation states, and recovery paths.\n\nThese examples focused on the behavior between screens: what changes when a client enters an unexpected value, encounters an error, or needs to review a decision before continuing.\n\nThe most valuable application of AI isn’t automating every design task. It’s recognizing which tasks can be accelerated and which decisions still require human judgment.\n\nI see AI as a way to spend less time producing design artifacts and more time evaluating solutions, challenging requirements, and making informed product decisions.\n\nMy role in leading this work is to help people build both practical capability and the judgment to use it thoughtfully. The opportunity is to reach meaningful design milestones sooner without compromising the quality of the thinking behind them.",
-          },
-        ],
-        meta: { author: "Hunter Guinn", published: "2026-10-06", updated: "2026-11-18", tags: ["Figma AI", "Learning", "Mentorship"] },
+        articleTitle: "Leading our Figma AI Transition",
+        articleContent: [],
+        meta: { author: "Hunter Guinn", published: "2026-10-06", updated: "2026-12-09", tags: ["Figma AI", "Learning", "Mentorship"] },
       },
       {
         body: "Strengthening Figma skills, component practices, and shared workflows to help designers work more consistently and effectively across teams.",
