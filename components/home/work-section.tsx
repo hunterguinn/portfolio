@@ -16,7 +16,7 @@ function ProjectEntry({ project }: { project: ProjectSummary }) {
   )
 }
 
-export function WorkSection() {
+export function WorkSection({ projects }: { projects: ProjectSummary[] }) {
   return (
     <SectionShell id="work">
       <SectionHeader>
@@ -24,7 +24,7 @@ export function WorkSection() {
         <SectionTitle id="work" motionId="home.work.heading">{home.work.title}</SectionTitle>
       </SectionHeader>
       <div className="flex flex-col gap-10 md:gap-24">
-        {home.work.projects.map((project) => (
+        {projects.map((project) => (
           <ProjectEntry key={project.slug} project={project} />
         ))}
       </div>

@@ -1,5 +1,4 @@
 import { AnimatedHighlight } from "@/components/site/animated-highlight"
-import { Quotes } from "@phosphor-icons/react/dist/ssr/Quotes"
 import { home } from "@/lib/content/home"
 import { SectionHeader, SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
@@ -19,10 +18,7 @@ export function TestimonialsSection() {
           const position = item.quote.indexOf(word)
           return (
           <li key={`${item.name}-${index}`} data-motion="motion-reveal" data-motion-id="home.testimonials.card">
-            <div className="card-static group flex w-full h-full flex-col justify-between gap-10 rounded-lg border p-5 md:p-6">
-              <span className="card-icon inline-flex size-9 items-center justify-center self-start rounded-icon bg-surface text-muted transition-colors duration-200 group-hover:text-foreground">
-                <Quotes weight="regular" className="size-4" aria-hidden="true" />
-              </span>
+            <div className="card-static flex w-full h-full flex-col rounded-lg border p-5 md:p-6">
               <figure className="flex flex-col gap-6">
                 <blockquote>
                   <p className="text-heading font-normal text-muted transition-colors duration-200">{`“${item.quote.slice(0, position)}`}<AnimatedHighlight>{word}</AnimatedHighlight>{`${item.quote.slice(position + word.length)}”`}</p>

@@ -6,7 +6,7 @@ import { MotionHeading, MotionLabel } from "@/components/site/motion-content"
 
 const portfolioLabel = "Portfolio / 2027"
 
-export function Hero() {
+export function Hero({ headline }: { headline: string }) {
   return (
     <section id="intro" aria-labelledby="intro-title" data-motion-group="home.hero" className="page-band">
       <div className="page-container opening-section flex flex-col justify-center">
@@ -19,7 +19,7 @@ export function Hero() {
               <MotionHeading as="h1" id="intro-title" motionId="home.hero.name" className="text-hero whitespace-nowrap">
                 {site.name}
               </MotionHeading>
-              <p data-motion="motion-body" data-motion-id="home.hero.headline" className="text-body text-muted">{home.headline}</p>
+              <p data-motion="motion-body" data-motion-id="home.hero.headline" className="text-body text-muted">{headline}</p>
             </div>
             <dl className="flex flex-col gap-2">
               <div data-motion="motion-body" data-motion-stage="details" data-motion-id="home.hero.current" className="flex flex-col gap-2">
@@ -49,7 +49,7 @@ export function Hero() {
         <Link
           href="#work"
           aria-label="Continue to selected work"
-          className="opening-caret absolute left-1/2 -translate-x-1/2 flex size-9 items-center justify-center rounded-icon bg-surface text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          className="opening-caret absolute left-1/2 -translate-x-1/2 flex size-9 items-center justify-center text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         >
           <CaretDown weight="regular" className="size-5" aria-hidden="true" />
         </Link>

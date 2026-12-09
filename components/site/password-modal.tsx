@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useId, useRef } from "react"
 import { X } from "@phosphor-icons/react/dist/csr/X"
+import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight"
 import { Warning } from "@phosphor-icons/react/dist/ssr/Warning"
 import { unlockProjects, type UnlockState } from "@/app/actions/unlock-projects"
 import type { ProtectedProjectPath } from "@/lib/auth/protected-routes"
@@ -132,6 +133,7 @@ export function PasswordModal({ next, onClose, returnFocusTo, preview }: Passwor
             className="btn btn-primary text-caption disabled:opacity-60"
           >
             {pending ? "Checking" : "Enter"}
+            <ArrowRight weight="regular" className="size-4" aria-hidden="true" />
           </button>
         </div>
       </form>

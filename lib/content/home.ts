@@ -5,7 +5,7 @@ import type { AiCard, ProjectSummary, StackTool, Testimonial } from "./types"
 
 export const home = {
   headline:
-    "I design digital experiences that simplify complexity, challenge assumptions, and make meaningful improvements to the way people interact with products and services.",
+    "Designing banking and investing experiences that simplify complexity, challenge assumptions, and improving the way people interact with products.",
   greeting: "Hey, I'm Hunter 👋",
   current: {
     role: "Vice President, Product Designer",
@@ -32,7 +32,7 @@ export const home = {
         category: "Native app",
         year: "2027",
         description:
-          "I helped redesign how clients move investments into Merrill, simplifying external account connections, asset selection, and complex transfer requirements into a more manageable digital experience.",
+          "Redesigned how clients move investments into Merrill, handling new account type transfers, missing API data, and high security transfers.",
         team: ["Product Design (Lead) • Digital Product • Investment Operations • Engineers • API Tech Team"],
         cover: {
           src: merrillCover,
@@ -46,9 +46,9 @@ export const home = {
         },
         metrics: [
           {
-            value: "$19B",
-            label: "Annual net client flows",
-            counter: { to: 19, prefix: "$", suffix: "B" },
+            value: "$80B+",
+            label: "Assets moved annually",
+            counter: { to: 80, prefix: "$", suffix: "B+" },
           },
           {
             value: "4M+",
@@ -64,7 +64,7 @@ export const home = {
         category: "Responsive web",
         year: "2026",
         description:
-          "Following a vendor exit, I helped bring a critical point-of-sale platform in-house, establishing reusable design patterns across payment devices while supporting business continuity for merchants.",
+          "Brought an external software in-house, establishing design patterns across payment devices and protecting business continuity for merchants.",
         team: ["Product Design (Lead) • Merchant Services • Product Management • Engineers • Platform Architecture"],
         cover: {
           src: posCover,
@@ -79,12 +79,12 @@ export const home = {
         metrics: [
           {
             value: "16.6B",
-            label: "Annual payment transactions processed",
+            label: "Annual transactions",
             counter: { to: 16.6, suffix: "B", decimals: 1 },
           },
           {
             value: "700K",
-            label: "Merchant locations served",
+            label: "Merchants served",
             counter: { to: 700, suffix: "K" },
           },
         ],
@@ -96,7 +96,7 @@ export const home = {
         category: "Responsive web",
         year: "2025",
         description:
-          "I helped consolidate applications for business checking, credit cards, and payment services into a single experience, balancing simpler onboarding with complex eligibility, risk, and compliance requirements.",
+          "Developed a multi-product application, balancing simpler onboarding with complex eligibility, risk, and compliance requirements.",
         team: ["Product Design (Lead) · Product Management · Small Business CXO · Risk & KYC • Sales"],
         cover: {
           src: unifiedCover,
@@ -110,13 +110,13 @@ export const home = {
         },
         metrics: [
           {
-            value: "8-in-1",
-            label: "Multi-product experience",
-            counter: { to: 8, suffix: "-in-1" },
+            value: "50%",
+            label: "Reduced submission time",
+            counter: { to: 50, suffix: "%" },
           },
           {
             value: "3.4M+",
-            label: "Small business clients served",
+            label: "SMB clients served",
             counter: { to: 3.4, suffix: "M+", decimals: 1 },
           },
         ],
@@ -127,7 +127,7 @@ export const home = {
     title: "Scaling design through AI",
     label: "Recently",
     intro:
-      "At Bank of America, I'm leading Figma AI enablement through hands-on learning sessions, designer mentorship, and practical tooling. Alongside this work, I'm exploring how AI-assisted prototyping, reusable components, and automation can improve the way teams design, communicate, and build products.",
+      "I'm currently leading our Figma AI enablement through hands-on learning sessions and design mentorship across the organization. I'm also exploring how AI-assisted prototyping, reusable components, and automation can improve the way we design, communicate, and build products.",
     cards: [
       {
         body: "Supporting designers as they strengthen their Figma skills, adopt more consistent practices, and discover opportunities to improve their workflows.",

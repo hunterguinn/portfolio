@@ -37,7 +37,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
             <dd className="text-caption text-muted">{project.year === "2027" ? "In development" : "Shipped"}</dd>
           </div>
         </dl>
-        <span className="btn btn-primary ml-auto mt-3 inline-flex md:hidden" aria-hidden="true">View project <CaretRight weight="regular" className="size-4" /></span>
+        <span className="project-preview-cta btn btn-primary ml-auto mt-3 text-caption" aria-hidden="true">View project <CaretRight weight="regular" className="size-4" /></span>
       </div>
     </div>
   )

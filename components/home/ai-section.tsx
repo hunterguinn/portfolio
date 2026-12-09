@@ -73,7 +73,7 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
   )
 }
 
-export function AiSection() {
+export function AiSection({ intro }: { intro: string }) {
   const { ai } = home
   const [open, setOpen] = useState<{ card: AiCard; trigger: HTMLElement } | null>(null)
 
@@ -82,7 +82,7 @@ export function AiSection() {
       <SectionHeader>
         <SectionEyebrow motionId="home.articles.eyebrow">{ai.label}</SectionEyebrow>
         <SectionTitle id="ai" motionId="home.articles.heading">{ai.title}</SectionTitle>
-        <SectionIntro motionId="home.articles.intro">{ai.intro}</SectionIntro>
+        <SectionIntro motionId="home.articles.intro">{intro}</SectionIntro>
       </SectionHeader>
       <ul className="grid gap-3 sm:grid-cols-2">
         {ai.cards.map((card) => (

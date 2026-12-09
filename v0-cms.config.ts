@@ -1,0 +1,35 @@
+import { z } from "zod"
+import { defineCollection, defineConfig, fields } from "v0-cms/config"
+
+const metricCopySchema = z.object({
+  value: fields.text().optional(),
+  label: fields.text().optional(),
+  counter: z.object({
+    to: z.number(),
+    prefix: z.string().optional(),
+    suffix: z.string().optional(),
+    decimals: z.number().int().nonnegative().optional(),
+  }).optional(),
+})
+
+const projectCopySchema = z.object({
+  slug: z.enum(["merrill", "pos", "unified"]),
+  description: fields.textarea().optional(),
+  metrics: z.array(metricCopySchema),
+})
+
+export default defineConfig({
+  collections: {
+    homepage: defineCollection({
+      label: "Homepage",
+      body: false,
+      titleField: "title",
+      schema: z.object({
+        title: fields.text(),
+        headline: fields.textarea(),
+        aiIntro: fields.textarea(),
+        projects: z.array(projectCopySchema),
+      }),
+    }),
+  },
+})
