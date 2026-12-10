@@ -115,7 +115,7 @@ export type ArticleMeta = {
 
 export type AiCard = {
   icon: "sparkle" | "graduation-cap" | "cursor-click"
-  readMinutes: number
+  cardTitle: string
   articleTitle: string
   articleContent: ArticleSection[]
   meta: ArticleMeta

@@ -5,7 +5,6 @@ import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
 import { GraduationCap } from "@phosphor-icons/react/dist/csr/GraduationCap"
 import { CursorClick } from "@phosphor-icons/react/dist/csr/CursorClick"
 import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight"
-import { Clock } from "@phosphor-icons/react/dist/csr/Clock"
 import { home } from "@/lib/content/home"
 import type { AiCard } from "@/lib/content/types"
 import { SectionHeader, SectionIntro, SectionShell, SectionTitle } from "@/components/site/section-shell"
@@ -34,16 +33,10 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
           <Icon weight="regular" className="size-4" aria-hidden="true" />
         </span>
         <span className="flex w-full flex-col gap-4">
-          <span className="text-body font-medium">{card.articleTitle}</span>
-          <span className="flex w-full flex-col items-start gap-1 text-caption">
-            <span className="inline-flex items-center gap-2 whitespace-nowrap text-muted">
-              <Clock weight="regular" className="size-4 shrink-0" aria-hidden="true" />
-              {card.readMinutes} min read
-            </span>
-            <span className="inline-flex items-center gap-1 whitespace-nowrap text-foreground">
-              Read more
-              <ArrowRight weight="regular" className="arrow-nudge size-3.5" aria-hidden="true" />
-            </span>
+          <span className="text-body font-medium">{card.cardTitle}</span>
+          <span className="inline-flex items-center gap-1 whitespace-nowrap text-caption text-foreground">
+            Read more
+            <ArrowRight weight="regular" className="arrow-nudge size-3.5" aria-hidden="true" />
           </span>
         </span>
       </button>

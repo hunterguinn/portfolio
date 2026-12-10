@@ -62,6 +62,7 @@ export default defineConfig({
       titleField: "title",
       schema: z.object({
         title: fields.text(),
+        cardTitle: fields.text().optional(),
         readMinutes: z.number().int().positive(),
         author: fields.text(),
         published: fields.date(),

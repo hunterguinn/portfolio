@@ -178,10 +178,6 @@ html { scroll-behavior: auto; }
   padding: 0.75rem 1.5rem;
   font-weight: 500;
 }
-.project-preview-cta { display: inline-flex; }
-@media (min-width: 64rem) {
-  .project-preview-cta { display: none; }
-}
 
 /* Zoom only the cover image; the card frame, caption, and layout stay still. */
 @media (prefers-reduced-motion: no-preference) {
@@ -713,6 +709,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 /* Page-level cards use surface; inset blocks on these cards use background. */
 .project-preview-metrics .card-static { background-color: var(--surface); }
+.project-preview-secondary { color: color-mix(in srgb, var(--muted) 78%, var(--foreground)); }
 .light :is(.card-surface, .card-static, .card-hover, .image-card) {
   background-color: var(--surface);
 }
@@ -744,9 +741,9 @@ html.lenis, html.lenis body { height: auto; }
   transition: stroke-dashoffset var(--motion-border-trace) var(--motion-border-trace-ease);
 }
 @media (hover: hover) and (pointer: fine) {
-  .project-preview-card:hover > .preview-border-trace path { stroke-dashoffset: 0; }
+  .project-preview-card:hover .preview-border-trace path { stroke-dashoffset: 0; }
 }
-.project-preview-card:focus-within > .preview-border-trace path { stroke-dashoffset: 0; }
+.project-preview-card:focus-within .preview-border-trace path { stroke-dashoffset: 0; }
 @media (prefers-reduced-motion: reduce) {
   .preview-border-trace path { transition: none; }
 }

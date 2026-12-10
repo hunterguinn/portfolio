@@ -20,7 +20,7 @@ export function TestimonialsSection({
           const position = highlight ? item.quote.indexOf(highlight) : -1
           return (
             <li key={`${item.name}-${index}`} data-motion="motion-reveal" data-motion-id="home.testimonials.card">
-              <div className="card-static flex h-full w-full flex-col gap-10 rounded-lg border p-5 text-[color:color-mix(in_srgb,var(--muted)_74%,var(--foreground))] md:p-6">
+              <div className="card-static flex h-full w-full flex-col justify-between gap-10 rounded-lg border p-5 text-[color:color-mix(in_srgb,var(--muted)_74%,var(--foreground))] md:p-6">
                 <blockquote>
                   <p className="text-body transition-colors duration-200">
                     “

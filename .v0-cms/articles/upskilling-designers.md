@@ -1,5 +1,6 @@
 ---
 title: Upskilling other designers
+cardTitle: Upskilling the design organization
 readMinutes: 2
 author: Hunter Guinn
 published: '2026-09-15'
