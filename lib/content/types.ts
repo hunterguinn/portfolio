@@ -99,6 +99,7 @@ export type ArticleSection = {
   body: string
   items?: string[]
   conclusion?: string
+  image?: { src: string; alt: string; width: number; height: number }
   demonstration?: "contextual-prompt"
   blocks?: ArticleBlock[]
 }
@@ -113,9 +114,8 @@ export type ArticleMeta = {
 }
 
 export type AiCard = {
-  icon: "sparkle" | "graduation-cap" | "cursor-click" | "stack"
-  /** Null marks unfinished copy, rendered as a labelled placeholder. */
-  body: string | null
+  icon: "sparkle" | "graduation-cap" | "cursor-click"
+  readMinutes: number
   articleTitle: string
   articleContent: ArticleSection[]
   meta: ArticleMeta

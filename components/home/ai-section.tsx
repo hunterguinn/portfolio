@@ -4,7 +4,6 @@ import { useState } from "react"
 import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
 import { GraduationCap } from "@phosphor-icons/react/dist/csr/GraduationCap"
 import { CursorClick } from "@phosphor-icons/react/dist/csr/CursorClick"
-import { Stack } from "@phosphor-icons/react/dist/csr/Stack"
 import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight"
 import { Clock } from "@phosphor-icons/react/dist/csr/Clock"
 import { home } from "@/lib/content/home"
@@ -17,28 +16,7 @@ const articleIcons = {
   sparkle: Sparkle,
   "graduation-cap": GraduationCap,
   "cursor-click": CursorClick,
-  stack: Stack,
 } satisfies Record<AiCard["icon"], typeof Sparkle>
-
-const WORDS_PER_MINUTE = 200
-
-function readMinutes(card: AiCard) {
-  const words = card.articleContent
-    .flatMap((section) => [
-      section.heading, section.body, ...(section.items ?? []), section.conclusion,
-      ...(section.blocks ?? []).flatMap((block) => {
-        switch (block.type) {
-          case "p": return [block.text]
-          case "list": return block.items
-          case "callout": return [block.text, block.attribution]
-          case "metrics": return [block.note, ...block.metrics.map((metric) => `${metric.value ?? ""} ${metric.label}`)]
-          case "figure": return [block.figure.title, block.figure.caption]
-        }
-      }),
-    ])
-    .filter(Boolean).join(" ").split(/\s+/).length
-  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE))
-}
 
 function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, trigger: HTMLElement) => void }) {
   const Icon = articleIcons[card.icon]
@@ -60,7 +38,7 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
           <span className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 text-caption">
             <span className="inline-flex items-center gap-2 whitespace-nowrap text-muted">
               <Clock weight="regular" className="size-4 shrink-0" aria-hidden="true" />
-              {readMinutes(card)} min read
+              {card.readMinutes} min read
             </span>
             <span className="inline-flex items-center gap-2 whitespace-nowrap text-foreground">
               Read more
@@ -84,7 +62,7 @@ export function AiSection({ intro, cards }: { intro: string; cards: AiCard[] }) 
         <SectionTitle id="ai" motionId="home.articles.heading">{ai.title}</SectionTitle>
         <SectionIntro motionId="home.articles.intro">{intro}</SectionIntro>
       </SectionHeader>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid gap-3 md:grid-cols-3">
         {cards.map((card) => (
           <AiCardView key={card.articleTitle} card={card} onOpen={(_, trigger) => setOpen({ card, trigger })} />
         ))}

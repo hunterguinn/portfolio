@@ -12,7 +12,7 @@ Geist is the primary text family for navigation, controls, body copy, and figure
 
 | Class | Size | Weight | Line height | Letter spacing |
 | --- | --- | --- | --- | --- |
-| `text-hero` | 52px; 44px below `md` | 500 | 1.2 | -0.06em |
+| `text-hero` | 58px; 44px below `md` | 500 | 1.2 | -0.06em |
 | `text-display` | 36px at every breakpoint | 500 | 1.2 | -0.04em |
 | `text-heading` | 26px | 500 | 1.2 | 0em |
 | `text-body` | 16px | 400 | 1.5 | 0em |

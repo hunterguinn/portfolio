@@ -28,6 +28,14 @@ const testimonialSchema = z.object({
 const articleSectionSchema = z.object({
   heading: fields.text().optional(),
   body: fields.textarea(),
+  items: z.array(fields.text()).optional(),
+  conclusion: fields.textarea().optional(),
+  image: z.object({
+    src: fields.image(),
+    alt: fields.text(),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+  }).optional(),
 })
 
 export default defineConfig({
@@ -54,6 +62,7 @@ export default defineConfig({
       titleField: "title",
       schema: z.object({
         title: fields.text(),
+        readMinutes: z.number().int().positive(),
         author: fields.text(),
         published: fields.date(),
         updated: fields.date(),

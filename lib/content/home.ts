@@ -1,7 +1,7 @@
 import merrillCover from "@/assets/homepage/merrill.png"
 import posCover from "@/assets/homepage/point-of-sale.png"
 import unifiedCover from "@/assets/homepage/unified.png"
-import type { AiCard, ProjectSummary, StackTool } from "./types"
+import type { ProjectSummary, StackTool } from "./types"
 
 export const home = {
   headline:
@@ -128,74 +128,6 @@ export const home = {
     label: "Recently",
     intro:
       "I'm currently leading our Figma AI enablement through hands-on learning sessions and design mentorship across the organization. I'm also exploring how AI-assisted prototyping, reusable components, and automation can improve the way we design, communicate, and build products.",
-    cards: [
-      {
-        body: "Supporting designers as they strengthen their Figma skills, adopt more consistent practices, and discover opportunities to improve their workflows.",
-        icon: "sparkle",
-        articleTitle: "Leading our Figma AI Transition",
-        articleContent: [],
-        meta: { author: "Hunter Guinn", published: "2026-10-06", updated: "2026-12-09", tags: ["Figma AI", "Learning", "Mentorship"] },
-      },
-      {
-        body: "Strengthening Figma skills, component practices, and shared workflows to help designers work more consistently and effectively across teams.",
-        icon: "graduation-cap",
-        articleTitle: "Helping designers grow",
-        articleContent: [
-          {
-            heading: "Starting with everyday design problems",
-            body: "Alongside leading our Figma AI transition, I host monthly training sessions where designers can explore tooling topics, ask questions, and troubleshoot challenges in their current work.\n\nThe sessions focus on problems designers encounter regularly: layouts that break when content changes, uncertainty about how to configure a component, or repetitive tasks that could be handled more efficiently. These questions give the learning a practical purpose and help connect technical concepts to familiar situations.",
-          },
-          {
-            heading: "Teaching the reasoning behind the technique",
-            body: "My approach emphasizes understanding why something works, alongside knowing how to do it.\n\nFor example, a layout might look right until a label gets longer or the screen gets smaller. I use situations like these to explain how sizing and layout settings work together, helping designers identify the cause of a problem rather than repeatedly adjusting individual elements.\n\nI also connect design-tool concepts to how interfaces are built. Understanding these relationships helps designers make more deliberate decisions about structure, responsiveness, and reuse.",
-          },
-          {
-            heading: "Supporting different experience levels",
-            body: "I structure sessions around foundational and advanced topics so designers can participate at different stages of their development.\n\nFoundational sessions cover layout, responsive sizing, component usage, and file organization. Advanced sessions explore component properties, variables, prototyping logic, and more complex interface patterns.\n\nThe open Q&A format gives people room to bring their own questions. Someone building confidence with auto layout can get support with the fundamentals, while a more experienced designer can work through a complex component or workflow challenge.",
-          },
-        ],
-        meta: { author: "Hunter Guinn", published: "2026-09-15", updated: "2026-11-04", tags: ["Figma", "Design Systems", "Craft"] },
-      },
-      {
-        body: "Building interactive prototypes that bring complex workflows, application states, and design decisions to life beyond static mockups.",
-        icon: "cursor-click",
-        articleTitle: "AI-powered prototypes",
-        articleContent: [
-          {
-            heading: "Beyond the ideal flow",
-            body: "A screen can look finished while important questions are still open. What happens when data arrives late? If a request fails, can someone retry without losing their work? Does the same flow work for people with different permissions or account types?\n\nThese are common questions in financial products, and they’re hard to answer by reviewing screens one at a time. I use prototypes to show how those conditions affect what people can see, do, and recover from.",
-          },
-          {
-            heading: "Making product decisions testable",
-            body: "I use AI-assisted development to build HTML and JavaScript prototypes that respond to inputs, business rules, and simulated system responses. A team can walk through a flow, trigger an error, and see which information carries over when they try again.\n\nBuilding the prototype also exposes gaps in the requirements. A rule like “let the user retry” still leaves a design decision: should retrying repeat the entire step or just the part that failed? Working through that behavior gives design, product, and engineering something concrete to discuss before implementation.",
-          },
-          {
-            heading: "Choosing the right level of fidelity",
-            body: "I use Figma to explore layouts, compare directions, and collaborate. I move into code when the decision depends on how an experience changes over time or across conditions.\n\nI pair the prototype with requirements and component references so teammates can trace what they see back to the decisions behind it. I also document the process and share reusable resources so other designers can apply it to their own work.",
-          },
-        ],
-        meta: { author: "Hunter Guinn", published: "2026-08-11", updated: "2026-10-27", tags: ["Prototyping", "Workflows", "Interaction"] },
-      },
-      {
-        body: "Exploring how shared tokens, reusable components, and AI-assisted tooling can connect design decisions with implementation.",
-        icon: "stack",
-        articleTitle: "Building scalable products",
-        articleContent: [
-          {
-            heading: "Start with what repeats",
-            body: "When I start a project, I look for decisions the team will make repeatedly. Which actions need the same treatment? Which layouts share a structure? Where does the experience need to vary?\n\nThose questions help me decide what belongs in the system. The goal is to give designers and engineers a shared starting point so they can spend more time on the decisions specific to each feature.",
-          },
-          {
-            heading: "Build the foundation",
-            body: "I define recurring choices for typography, color, spacing, and corner radius as shared tokens. For example, a form can use one spacing token between a label and its input. If that spacing changes, the team can update it in one place and see which layouts use it.\n\nI apply the same thinking to components. For a form field, I define how it handles helper text, errors, and disabled states. Documenting those details gives designers and engineers a shared reference for how the component looks and behaves.",
-          },
-          {
-            heading: "Make the system easier to extend",
-            body: "As a product grows, I use new work to test where the system holds up and where it needs to evolve. When a new workflow needs a variation, I check whether an existing component can support it and whether other workflows would benefit from the same change.\n\nThat’s what makes a design system valuable to me. It carries decisions forward, so each project can build on what the team has already learned.",
-          },
-        ],
-        meta: { author: "Hunter Guinn", published: "2026-11-02", updated: "2026-11-24", tags: ["Design Systems", "Code", "AI"] },
-      },
-    ] satisfies AiCard[],
+
   },
 }

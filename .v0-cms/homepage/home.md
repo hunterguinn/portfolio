@@ -33,22 +33,27 @@ projects:
           suffix: "%"
       - label: SMB clients served
 testimonials:
-  label: Articles
-  title: Ideas on design, AI, and collaboration
+  label: Testimonials
+  title: Hear it from others
   items:
     - quote: >-
-        If I just fix the file, the designer gets a working layout. If we talk through why it works, they have a way to diagnose the next one.
-      highlight: why it works
-      name: Upskilling other designers
-      role: 2 min read
+        Hunter is an exceptional design leader and educator. His learning and development sessions have raised design skills across the organization.
+      highlight: exceptional
+      name: Natasha McMichael
+      role: Digital Executive, Bank of America
     - quote: >-
-        Where can AI speed up design work, and where do we still need to slow down and make a judgment?
-      highlight: make a judgment
-      name: Leading our Figma AI Transition
-      role: 4 min read
+        Hunter took the lead the Figma routine, identifying the needs of the team and creating opportunities for designers to continuously learn, collaborate, and deepen their expertise.
+      highlight: expertise
+      name: Elsy Lao
+      role: Design Leadership, Bank of America
     - quote: >-
-        Influence isn’t getting my design picked. It’s helping the team understand the options well enough to make a better decision, even if it isn’t the one I came in recommending.
-      highlight: better decision
-      name: How I influence product decisions as a designer
-      role: 2 min read
+        Hunter's direction helped all associated teams get to final requirements, make decisions, and deliver so much faster than they possibly could have in any other circumstance.
+      highlight: faster
+      name: Nate Ernst
+      role: Senior Design Principal, Bank of America
+    - quote: >-
+        Hunter demonstrates leadership with a diverse range of stakeholders. He is the most sought-after and productive member of the team.
+      highlight: leadership
+      name: Hunter Priester
+      role: Design Director, Wells Fargo
 ---

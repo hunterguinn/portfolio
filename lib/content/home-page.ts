@@ -1,16 +1,35 @@
 import { cms } from "@/lib/cms"
 import { home } from "@/lib/content/home"
+import type { AiCard } from "@/lib/content/types"
+
+const articleCards = [
+  { slug: "figma-ai", icon: "sparkle" },
+  { slug: "upskilling-designers", icon: "graduation-cap" },
+  { slug: "influencing-product-decisions", icon: "cursor-click" },
+] satisfies { slug: string; icon: AiCard["icon"] }[]
+
+async function getArticleCard({ slug, icon }: (typeof articleCards)[number]): Promise<AiCard> {
+  const entry = await cms.getEntry("articles", slug)
+  if (!entry) throw new Error(`Missing CMS entry: .v0-cms/articles/${slug}.md`)
+
+  const { title, readMinutes, sections, author, published, updated, tags } = entry.data
+  return {
+    icon,
+    readMinutes,
+    articleTitle: title,
+    articleContent: sections,
+    meta: { author, published, updated, tags },
+  }
+}
 
 export async function getHomeContent() {
-  const [entry, figmaAiArticle] = await Promise.all([
+  const [entry, cards] = await Promise.all([
     cms.getEntry("homepage", "home"),
-    cms.getEntry("articles", "figma-ai"),
+    Promise.all(articleCards.map(getArticleCard)),
   ])
   if (!entry) throw new Error("Missing CMS entry: .v0-cms/homepage/home.md")
-  if (!figmaAiArticle) throw new Error("Missing CMS entry: .v0-cms/articles/figma-ai.md")
 
   const copy = entry.data
-  const article = figmaAiArticle.data
   const projects = home.work.projects.map((project) => {
     const projectCopy = copy.projects.find((item) => item.slug === project.slug)
     if (!projectCopy) return project
@@ -32,17 +51,7 @@ export async function getHomeContent() {
     ai: {
       ...home.ai,
       intro: copy.aiIntro,
-      cards: home.ai.cards.map((card, index) => index === 0 ? {
-        ...card,
-        articleTitle: article.title,
-        articleContent: article.sections,
-        meta: {
-          author: article.author,
-          published: article.published,
-          updated: article.updated,
-          tags: article.tags,
-        },
-      } : card),
+      cards,
     },
     testimonials: copy.testimonials,
   }

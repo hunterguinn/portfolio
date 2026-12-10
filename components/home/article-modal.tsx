@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
+import Image from "next/image"
 import { X } from "@phosphor-icons/react/dist/csr/X"
 import { useModalBehavior } from "@/components/site/use-modal-behavior"
 import type { ArticleBlock, ArticleMeta, ArticleSection } from "@/lib/content/types"
@@ -85,7 +86,7 @@ function ArticleFooter({ meta }: { meta: ArticleMeta }) {
       </dl>
       <ul className="flex flex-wrap gap-2">
         {meta.tags.map((tag) => (
-          <li key={tag} className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-muted">{tag}</li>
+          <li key={tag} className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-foreground">{tag}</li>
         ))}
       </ul>
     </footer>
@@ -111,6 +112,9 @@ function ArticleContentSection({ section }: { section: ArticleSection }) {
           {section.items ? <ArticleList items={section.items} /> : null}
           {section.conclusion ? <p className="text-body text-muted">{section.conclusion}</p> : null}
         </div>
+      ) : null}
+      {section.image ? (
+        <Image {...section.image} sizes="(max-width: 48rem) 90vw, 40rem" className="block h-auto w-full rounded-sm border" />
       ) : null}
       {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
       {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}
