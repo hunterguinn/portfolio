@@ -114,7 +114,7 @@ function ArticleContentSection({ section }: { section: ArticleSection }) {
         </div>
       ) : null}
       {section.image ? (
-        <Image {...section.image} sizes="(max-width: 48rem) 90vw, 40rem" className="block h-auto w-full rounded-sm border" />
+        <Image {...section.image} sizes="(min-width: 945px) 800px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
       ) : null}
       {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
       {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}

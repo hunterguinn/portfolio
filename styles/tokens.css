@@ -118,7 +118,7 @@
 }
 @media (min-width: 48rem) {
   :root {
-    --font-size-hero: 3.625rem;
+    --font-size-hero: 3.25rem;
   }
 }
 
@@ -188,7 +188,7 @@
 :root {
   --motion-heading-gap: 500ms;
   --motion-sequence-cap: 2500ms;
-  --motion-border-trace: 600ms;
+  --motion-border-trace: 500ms;
   --motion-border-trace-ease: cubic-bezier(0.4, 0, 0.6, 1);
   --motion-border-trace-width: 1px;
 }

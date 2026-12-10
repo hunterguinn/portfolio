@@ -18,7 +18,7 @@ function ProjectEntry({ project }: { project: ProjectSummary }) {
 
 export function WorkSection({ projects }: { projects: ProjectSummary[] }) {
   return (
-    <SectionShell id="work" className="[--content-max-width:900px]">
+    <SectionShell id="work">
       <SectionHeader>
         <SectionEyebrow motionId="home.work.eyebrow">{home.work.label}</SectionEyebrow>
         <SectionTitle id="work" motionId="home.work.heading">{home.work.title}</SectionTitle>

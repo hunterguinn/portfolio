@@ -10,16 +10,15 @@ import { MotionHeading } from "@/components/site/motion-content"
 export function ProjectPreview({ project, titleId, motionScope = "home.work" }: { project: ProjectSummary; titleId?: string; motionScope?: string }) {
   return (
     <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card relative flex w-full min-w-0 flex-col gap-5 md:flex-row md:items-center md:gap-8">
-      <Link href={project.href} className="project-preview-link absolute inset-0 z-10 rounded-lg" aria-label={`View project: ${project.title}`} />
-      <div className="relative w-full rounded-lg border p-3 md:w-2/5 md:shrink-0">
+      <div className="relative w-auto min-w-0 rounded-lg border p-3 md:w-2/5 md:shrink-0">
         <PreviewBorderTrace />
         <div
           data-motion="motion-reveal"
           data-motion-stage="cover"
           data-motion-id={`${motionScope}.project-cover`}
-          className="project-preview relative aspect-[3/2] w-full overflow-hidden rounded-lg"
+          className="project-preview overflow-hidden rounded-lg"
         >
-          <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(min-width: 1000px) 334px, (min-width: 768px) calc(36vw - 26px), calc(90vw - 26px)" className="project-preview-image object-cover" />
+          <Image src={project.cover.src} alt={project.cover.alt} sizes="(min-width: 945px) 314px, (min-width: 768px) calc(36vw - 26px), calc(90vw - 26px)" className="project-preview-image block h-auto w-full" />
         </div>
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
@@ -35,7 +34,9 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
             </div>
           ))}
         </dl>
-        <span className="btn btn-primary self-end text-caption md:mt-2 md:self-start" aria-hidden="true">View project <ArrowRight weight="regular" className="size-4" aria-hidden="true" /></span>
+        <Link href={project.href} className="project-preview-link btn btn-primary self-end text-caption md:mt-2 md:self-start" aria-label={`View project: ${project.title}`}>
+          View project <ArrowRight weight="regular" className="size-4" aria-hidden="true" />
+        </Link>
       </div>
     </div>
   )
