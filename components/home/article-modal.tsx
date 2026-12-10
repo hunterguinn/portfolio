@@ -180,11 +180,14 @@ export function ArticleModal({
             <X weight="regular" className="size-4" aria-hidden="true" />
           </button>
         </div>
-        <div data-motion-root className="flex min-h-0 flex-col gap-8 overflow-y-auto overscroll-contain">
+        <div data-motion-root className="flex min-h-0 flex-col gap-12 overflow-y-auto overscroll-contain">
           <ArticleFooter meta={meta} />
           {content.map((section, index) => (
             <ArticleContentSection key={`${section.heading ?? "intro"}-${index}`} section={section} />
           ))}
+          <button type="button" onClick={requestClose} className="btn btn-secondary self-start">
+            Close
+          </button>
         </div>
       </div>
     </div>,
