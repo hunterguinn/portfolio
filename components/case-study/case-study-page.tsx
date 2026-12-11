@@ -1,6 +1,6 @@
 import { ContactSection } from "@/components/home/contact-section"
 import type { CaseStudy, Section } from "@/lib/content/types"
-import { home } from "@/lib/content/home"
+import { getHomeContent } from "@/lib/content/home-page"
 import { nextProject } from "@/lib/content/site"
 import { ProjectPreview } from "@/components/site/project-preview"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
@@ -44,9 +44,10 @@ function resolveChapters(study: CaseStudy): ResolvedChapter[] {
   return chapters.filter((chapter) => chapter.sections.length > 0)
 }
 
-export function CaseStudyPage({ study }: { study: CaseStudy }) {
+export async function CaseStudyPage({ study }: { study: CaseStudy }) {
+  const content = await getHomeContent()
   const next = nextProject[study.slug]
-  const nextSummary = home.work.projects.find((project) => project.href === next.href)
+  const nextSummary = content.work.projects.find((project) => project.href === next.href)
   const chapters = resolveChapters(study)
   const navigationSections: RailSection[] = [
     { id: "overview", name: "Overview" },

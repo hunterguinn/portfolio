@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
+import Image from "next/image"
 import { X } from "@phosphor-icons/react/dist/csr/X"
 import { useModalBehavior } from "@/components/site/use-modal-behavior"
 import type { ArticleBlock, ArticleMeta, ArticleSection } from "@/lib/content/types"
@@ -85,7 +86,7 @@ function ArticleFooter({ meta }: { meta: ArticleMeta }) {
       </dl>
       <ul className="flex flex-wrap gap-2">
         {meta.tags.map((tag) => (
-          <li key={tag} className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-muted">{tag}</li>
+          <li key={tag} className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-foreground">{tag}</li>
         ))}
       </ul>
     </footer>
@@ -111,6 +112,9 @@ function ArticleContentSection({ section }: { section: ArticleSection }) {
           {section.items ? <ArticleList items={section.items} /> : null}
           {section.conclusion ? <p className="text-body text-muted">{section.conclusion}</p> : null}
         </div>
+      ) : null}
+      {section.image ? (
+        <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
       ) : null}
       {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
       {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}
@@ -176,11 +180,14 @@ export function ArticleModal({
             <X weight="regular" className="size-4" aria-hidden="true" />
           </button>
         </div>
-        <div data-motion-root className="flex min-h-0 flex-col gap-8 overflow-y-auto overscroll-contain">
+        <div data-motion-root className="flex min-h-0 flex-col gap-12 overflow-y-auto overscroll-contain">
           <ArticleFooter meta={meta} />
           {content.map((section, index) => (
             <ArticleContentSection key={`${section.heading ?? "intro"}-${index}`} section={section} />
           ))}
+          <button type="button" onClick={requestClose} className="btn btn-secondary self-start">
+            Close
+          </button>
         </div>
       </div>
     </div>,

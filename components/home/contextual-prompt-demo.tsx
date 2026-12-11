@@ -47,8 +47,9 @@ function PurchaseScreen({ validation = false }: { validation?: boolean }) {
 function StaticAction({ children, disabled = false }: { children: string; disabled?: boolean }) {
   return (
     <div className="mt-auto pt-4">
-      <span className={`btn-primary flex justify-center rounded-full px-4 py-2 text-caption font-medium ${disabled ? "opacity-50" : ""}`}>
+      <span className={`btn btn-primary w-full text-caption ${disabled ? "opacity-50" : ""}`}>
         {children}
+        <ArrowRight weight="regular" className="size-4" aria-hidden="true" />
         {disabled ? <span className="sr-only"> (disabled)</span> : null}
       </span>
     </div>

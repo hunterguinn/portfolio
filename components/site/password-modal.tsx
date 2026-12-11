@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useId, useRef } from "react"
 import { X } from "@phosphor-icons/react/dist/csr/X"
+import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight"
 import { Warning } from "@phosphor-icons/react/dist/ssr/Warning"
 import { unlockProjects, type UnlockState } from "@/app/actions/unlock-projects"
 import type { ProtectedProjectPath } from "@/lib/auth/protected-routes"
@@ -56,7 +57,7 @@ export function PasswordModal({ next, onClose, returnFocusTo, preview }: Passwor
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="modal-panel flex max-h-[calc(100dvh-2rem)] flex-col gap-4 overflow-y-auto p-5! md:p-7!"
+        className="modal-panel password-modal flex max-h-[calc(100dvh-2rem)] flex-col gap-4 overflow-y-auto p-5! md:p-7!"
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id={titleId} className="text-heading">Protected Page</h2>
@@ -132,6 +133,7 @@ export function PasswordModal({ next, onClose, returnFocusTo, preview }: Passwor
             className="btn btn-primary text-caption disabled:opacity-60"
           >
             {pending ? "Checking" : "Enter"}
+            <ArrowRight weight="regular" className="size-4" aria-hidden="true" />
           </button>
         </div>
       </form>

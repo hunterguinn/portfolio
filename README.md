@@ -12,7 +12,7 @@ Geist is the primary text family for navigation, controls, body copy, and figure
 
 | Class | Size | Weight | Line height | Letter spacing |
 | --- | --- | --- | --- | --- |
-| `text-hero` | 52px; 44px below `md` | 500 | 1.2 | -0.06em |
+| `text-hero` | 44px below `md`; 52px from `md` (48rem) | 500 | 1.2 | -0.06em |
 | `text-display` | 36px at every breakpoint | 500 | 1.2 | -0.04em |
 | `text-heading` | 26px | 500 | 1.2 | 0em |
 | `text-body` | 16px | 400 | 1.5 | 0em |
@@ -97,7 +97,7 @@ Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in
 | `Hero` | `home.hero.label` and `.tools-label` type; `.name` masks; `.headline` and `.current` use body motion; `.tools` reveals the tool list as one unit. |
 | `SectionShell`, `SectionEyebrow`, `SectionTitle`, `SectionIntro` | `{work,ai,testimonials,contact,next-project}.divider` and `project.chapter.divider` draw. `home.work.*`, `home.articles.*`, `home.testimonials.*`, and `global.contact.*` use `.eyebrow`, `.heading`, and, where present, `.intro` or grouped `.copy` in semantic order. |
 | `AiSection`, `TestimonialsSection`, `ContactSection` | `home.articles.card`, `home.testimonials.card`, and `global.contact.link` reveal as sibling surfaces; `global.contact.copy` groups the supporting copy and copyright. |
-| `ProjectPreview` | `{home.work,project.next}.project-cover` uses the shared vertical mask, followed by `.project-title`, `.project-description`, staggered `.project-metric` surfaces (two metrics and year/status). One full-card link provides project navigation. |
+| `ProjectPreview` | `{home.work,project.next}.project-cover` uses the shared vertical mask, followed by `.project-title`, `.project-description`, two staggered `.project-metric` surfaces (when visible), and the primary “View project” link (`.project-action`) in the `actions` stage using the same vertical mask. |
 | `CaseStudyPage`, `Blocks`, `Paragraph` | `project.overview.eyebrow` and `project.chapter.number` type; `.title`, `.chapter.heading`, `.outcome.heading`, and `.content.heading` mask; `.description`, grouped `.metadata`, and grouped `.content.prose` use body motion. `project.next.eyebrow` types. |
 | `Cards`, `Metrics`, `TestimonialQuote` | `project.content.card`, `project.outcome.metric`, and `project.outcome.quote` use the shared clipped reveal. Metrics display their final values. |
 | `Figure`, `FigureFrame`, `MediaSlot` | `{project,home.article}.figure` scopes `.title`, `.media`, `.comparison`, `.caption`, `.interactive`, and `.fallback`. `project.figure.application-step`, `.transfer-step`, and `.research-card` use the clipped reveal; `.transfer-caption` uses body motion. |
@@ -128,9 +128,9 @@ Apply `font-sans` to the root/body and select `.dark` or `.light` on the root (o
 
 The homepage list is defined by `HOME_SECTIONS` and points to `intro`, `work`, `ai`, `testimonials`, and `contact`. Case-study lists are derived from each study's overview, chapter, next-project, and contact sections. The project rail also keeps a Portfolio link for returning home. The theme toggle remains an independent upper-right control in `app/layout.tsx`. On compact screens, the fixed section menu and theme toggle sit 4px from the top and side edges; their 36px visible icon containers match project-card badges, with expanded 44px touch targets.
 
-### Reading width and preview insets
+### Reading width and project covers
 
-The shared `--content-max-width` is **780px**. All content below a project preview image—including title, description, and metrics—has an additional 12px horizontal inset, shared by homepage and Next Project previews.
+The shared `--content-max-width` is **860px** for page content and article panels. Only the password protection modal is capped at **700px**. Homepage project previews pair a 4px-padded, auto-width cover frame with a details column of equal width from `md`, and use `text-caption` (14px) for descriptions. Next Project covers keep their 40% desktop width. Both layouts stack below `md` and preserve the source image aspect ratios.
 
 ### Smooth scrolling
 
@@ -161,7 +161,7 @@ Each counter independently samples its duration and delay, starting after its me
 
 ### Preview metadata and icon controls
 
-Homepage and Next Project previews have a three-column row at the existing `md` breakpoint: two animated metrics plus a static year/status card (2027: In development; 2026 and 2025: Shipped). Tiles use surface fill, 20px horizontal / 16px vertical padding, and a 2px internal gap. The previous tags and primary CTA are removed; the entire card links to the project.
+Homepage and Next Project previews show two animated metric tiles side by side from `md`. Tiles use surface fill, 20px horizontal / 16px vertical padding, and a 2px internal gap.
 
 Surface is #141414 in dark mode and #E0E0E0 in light mode. The light border token is #C4C4C4, shared by dividers, outlines, and inactive rail marks. In light mode, the page uses background (#EAEAEA), top-level cards use surface (#E0E0E0), and inset cards, blocks, and icon badges inside those cards use background (#EAEAEA). Standalone icon controls use surface.
 
@@ -169,7 +169,7 @@ Icon badges and icon controls use 36px dimensions and a 12px radius. The theme t
 
 ### Reading width, chrome, and reveal refinements
 
-The shared content maximum is **780px**. Below `lg`, chrome remains aligned with the reading column. From `lg` (1024px), the 40×40px theme and Portfolio controls sit 24px from the right and left viewport edges respectively. The Portfolio return control is visible on project pages at both sizes. Rail marks are 3px thick.
+Below `lg`, chrome shares the **860px** cap and remains aligned with the reading column. From `lg` (1024px), the 40×40px theme and Portfolio controls sit 24px from the right and left viewport edges respectively. The Portfolio return control is visible on project pages at both sizes. Rail marks are 3px thick.
 
 SectionEyebrow dots use a 16px blur with a 2px glow spread in dark mode; light mode removes the shadow entirely.
 
@@ -183,11 +183,11 @@ Related siblings and masked lines stagger by 250ms (`--motion-stagger`, `--motio
 
 #### Project preview border tracing
 
-`PreviewBorderTrace` is reused inside the shared ProjectPreview for homepage and Next Project cards. Two SVG paths start at top center, follow opposite half-perimeters, and meet at bottom center. ResizeObserver updates the geometry to the card's measured dimensions and radius, with cubic corners matching the browser's round/squircle treatment. The overlay leaves the default border, layout, and card interactions intact.
+`PreviewBorderTrace` is reused inside the shared ProjectPreview for homepage and Next Project cards. Two SVG paths start at top center, follow opposite half-perimeters, and meet at bottom center. ResizeObserver updates the geometry to the cover frame's measured dimensions and radius, with cubic corners matching the browser's round/squircle treatment. The overlay leaves the default border, layout, and card interactions intact.
 
 | Token | Value |
 | --- | --- |
-| `--motion-border-trace` | 600ms |
+| `--motion-border-trace` | 500ms |
 | `--motion-border-trace-ease` | cubic-bezier(0.4, 0, 0.6, 1) |
 | `--motion-border-trace-width` | 1px |
 
@@ -199,7 +199,7 @@ In light mode, lighter surface cards and standalone icon controls retain a 1px s
 
 The custom cursor stays a dot over interactive elements; hover labels, arrows, and pill morphing are removed. Native text-entry cursors remain available. On press, the dot scales to 45%.
 
-ProjectPreview has one accessible full-card link, preserving native link behavior and keyboard focus. Below md, a primary-style “View project” label with a right caret appears at the bottom right, activating the same full-card link without nested interactive elements. Cover zoom and border tracing also respond to card hover/focus.
+The primary “View project” link is the only interactive element in each preview. Hovering the preview or focusing the link still zooms the cover and traces its frame; the cover, title, and metrics do not activate navigation.
 
 Testimonials stack full-width with an 8px gap; quote text uses text-heading (26px). One word in each quote is wrapped in the reusable AnimatedHighlight component: exceptional, expertise, faster, and leadership.
 
