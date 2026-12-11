@@ -58,6 +58,9 @@ html { scroll-behavior: auto; }
 :root {
   --content-max-width: 860px;
 }
+main#main {
+  padding-block: calc(var(--spacing) * 15);
+}
 .page-band[class*="border-t-"] {
   border-top-color: var(--border);
 }
@@ -174,7 +177,7 @@ html { scroll-behavior: auto; }
   justify-content: center;
   gap: 0.5rem;
   border-radius: 62.5rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 2rem;
   font-weight: 500;
 }
 
@@ -564,6 +567,13 @@ html { scroll-behavior: auto; }
   background-color: var(--surface);
   color: var(--foreground);
 }
+.article-modal-close {
+  color: var(--foreground);
+}
+.article-modal-close:hover,
+.article-modal-close:focus-visible {
+  background-color: color-mix(in srgb, var(--foreground) 10%, var(--surface));
+}
 
 /* Project card surfaces stay distinct from the page. */
 .case-study {
@@ -664,10 +674,6 @@ html { scroll-behavior: auto; }
 }
 
 /* Surface badges need an outline where light-mode cards share their fill. */
-.light .card-icon {
-  background-color: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--border);
-}
 
 /* Keep the project reading column centered independently of fixed navigation. */
 .project-layout {
@@ -716,10 +722,11 @@ html.lenis, html.lenis body { height: auto; }
 .light :is(.card-surface, .card-static, .card-hover, .image-card) {
   background-color: var(--surface);
 }
-.light :is(.card-surface, .card-static, .card-hover, .image-card)
-  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .card-icon, .icon-control) {
+  .light :is(.card-surface, .card-static, .card-hover, .image-card)
+  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .icon-control) {
   background-color: var(--background);
 }
+
 
 .light .section-eyebrow-dot { box-shadow: none; }
 @media (min-width: 64rem) {
@@ -795,16 +802,23 @@ html.lenis, html.lenis body { height: auto; }
     background-color: var(--surface);
   }
 
-  .opening-section {
-    padding-top: calc(var(--spacing) * 20);
-  }
-
   .btn {
-    padding: 0.5rem 1rem;
+    padding-block: 0.5rem;
   }
 
-  .card-icon {
-    background-color: var(--background);
+  .article-modal-backdrop {
+    justify-content: flex-start;
+  }
+
+  .article-modal-panel {
+    width: 100dvw;
+    max-width: 100dvw;
+    flex-shrink: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 1.25rem;
+    border: 0;
+    border-radius: 0;
   }
 
   :is(.chrome-theme, .page-chrome) > .icon-control {

@@ -29,10 +29,10 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
         data-cursor="Read more"
         className="card-hover group flex min-w-0 w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left md:gap-10 md:p-6 lg:gap-15"
       >
-        <span className="card-icon inline-flex size-9 items-center justify-center self-start rounded-icon bg-surface text-muted transition-colors duration-200 group-hover:text-foreground group-focus-visible:text-foreground">
+        <span className="card-icon inline-flex size-9 items-center justify-center self-start rounded-icon bg-blue/16 text-blue transition-colors duration-200 group-hover:text-foreground group-focus-visible:text-foreground">
           <Icon weight="regular" className="size-4" aria-hidden="true" />
         </span>
-        <span className="flex w-full flex-col gap-4">
+        <span className="flex w-full flex-col gap-3">
           <span className="text-body font-medium">{card.cardTitle}</span>
           <span className="inline-flex items-center gap-1 whitespace-nowrap text-caption text-[color:color-mix(in_srgb,var(--muted)_74%,var(--foreground))] transition-colors duration-200 group-hover:text-foreground group-focus-visible:text-foreground">
             Read more

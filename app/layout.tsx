@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <ScrollToTop />
           <SmoothScroll />
-          <main id="main" className="pb-20">{children}</main>
+          <main id="main">{children}</main>
           <MotionReveal />
           <ProjectAccessGate />
           <ToastHost />

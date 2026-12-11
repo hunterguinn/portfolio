@@ -13,6 +13,8 @@ import { Scales } from "@phosphor-icons/react/dist/csr/Scales"
 import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
 import { UsersThree } from "@phosphor-icons/react/dist/csr/UsersThree"
 import { X } from "@phosphor-icons/react/dist/csr/X"
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/csr/EnvelopeSimple"
+import { site } from "@/lib/content/site"
 import { useModalBehavior } from "@/components/site/use-modal-behavior"
 import type { ArticleBlock, ArticleMeta, ArticleSection } from "@/lib/content/types"
 import { ProjectMetrics } from "@/components/site/project-metrics"
@@ -105,7 +107,7 @@ function ArticleContent({ title, titleId, meta, content, onClose }: {
     <>
       <header className="flex shrink-0 items-start justify-between gap-4">
         <h2 id={titleId} className="text-heading font-medium">{title}</h2>
-        <button type="button" onClick={onClose} aria-label="Close article" className="modal-close">
+        <button type="button" onClick={onClose} aria-label="Close article" className="icon-control modal-close article-modal-close">
           <X weight="regular" className="size-4" aria-hidden="true" />
         </button>
       </header>
@@ -147,9 +149,14 @@ function ArticleContent({ title, titleId, meta, content, onClose }: {
             {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}
           </Fragment>
         ))}
-        <button type="button" onClick={onClose} className="btn btn-secondary mt-6 self-start">
-          Close
-        </button>
+        <div className="grid grid-cols-2 gap-3 border-t pt-6">
+          <button type="button" onClick={onClose} className="btn btn-secondary text-caption">
+            Back
+          </button>
+          <a href={`mailto:${site.email}`} className="btn btn-primary text-caption">
+            Contact me <EnvelopeSimple weight="regular" className="size-4" aria-hidden="true" />
+          </a>
+        </div>
       </article>
     </>
   )
@@ -188,7 +195,7 @@ export function ArticleModal({
   return createPortal(
     <div
       data-state={closing ? "closed" : "open"}
-      className="sheet-backdrop fixed inset-0 z-50 flex items-center justify-center"
+      className="sheet-backdrop article-modal-backdrop fixed inset-0 z-50 flex items-center justify-center"
       onClick={requestClose}
     >
       <div
@@ -198,7 +205,7 @@ export function ArticleModal({
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
-        className="sheet-panel modal-panel flex max-h-[calc(100dvh-2rem)] flex-col gap-8 outline-none"
+        className="sheet-panel modal-panel article-modal-panel flex max-h-[calc(100dvh-2rem)] flex-col gap-8 outline-none"
       >
         <ArticleContent title={title} titleId={titleId} meta={meta} content={content} onClose={requestClose} />
       </div>

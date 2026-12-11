@@ -32,7 +32,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work", la
           {cover}
         </div>
       )}
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
         <MotionHeading as="h3" id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading md:text-display [overflow-wrap:anywhere]">
           {project.title}
         </MotionHeading>

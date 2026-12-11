@@ -194,8 +194,8 @@
 }
 
 :root {
-  --motion-highlight-delay: 600ms;
-  --motion-highlight-duration: 1400ms;
+  --motion-highlight-delay: 1000ms;
+  --motion-highlight-duration: 500ms;
   --motion-highlight-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --highlight-fill: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --highlight-fill: color-mix(in srgb, var(--yellow) 10%, transparent);
 }
