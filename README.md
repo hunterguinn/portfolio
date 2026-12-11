@@ -76,7 +76,7 @@ Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in
 
 | Role | Variant | Timing and behavior |
 | --- | --- | --- |
-| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1100ms per line, with `--motion-mask-stagger` (250ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
+| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1000ms per line, with `--motion-mask-stagger` (200ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
 | Body copy | `motion-body` | `--motion-body`: 500ms. The complete paragraph or related copy group fades in while rising 16px (`--motion-body-rise`). |
 | Eyebrow | `motion-typewriter` / `MotionLabel` | `--motion-character`: 80ms per character. The label reserves its full width and the caret disappears on completion. |
 | Cards, imagery, and supporting surfaces | `motion-reveal` | `--motion-reveal`: 500ms. A clipped vertical mask travels upward from a 30px offset below its final position; there is no entrance scaling or curtain layer. Animate the surface as one unit, not its child text. |
@@ -85,8 +85,8 @@ Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in
 
 #### Group choreography and viewport
 
-- `MotionReveal` waits **400ms** after a target enters its viewport trigger area. A target must be at least 16% inside the scroll viewport and at least halfway visible (capped at the inset); dividers use their leading edge. Reaching the end of a scroller allows remaining visible content to reveal. The page and article scroll root use the same rules.
-- Each `data-motion-group` owns a timeline. The default stages are **0ms** for opening dividers and eyebrows, **500ms** for headings, **1000ms** for body copy, and **1400ms** for supporting content. Related siblings stagger **250ms** in natural reading order; primary stages are separated by **400ms**, with **500ms** between heading/body phases, and can overlap while earlier effects finish.
+- `MotionReveal` waits **300ms** after a target enters its viewport trigger area. A target must be at least 16% inside the scroll viewport and at least halfway visible (capped at the inset); dividers use their leading edge. Reaching the end of a scroller allows remaining visible content to reveal. The page and article scroll root use the same rules.
+- Each `data-motion-group` owns a timeline. The default stages are **0ms** for opening dividers and eyebrows, **300ms** for headings, **500ms** for body copy, and **800ms** for supporting content. Related siblings stagger **200ms** in natural reading order; primary stages are separated by **300ms**, with **300ms** between heading/body phases, and can overlap while earlier effects finish.
 - `data-motion-stage` changes position without changing the effect: use `cover` before a project title, `metadata` and `details` for supporting information, and `actions` after metrics or other content. Missing stages are omitted. Use one `motion-body` wrapper around related paragraphs or metadata instead of animating each line or child independently. Keep prominent eyebrows and primary headings as individual targets. Do not nest reveal targets inside an already animated card, media frame, or text group.
 - Entrances play once per visit. Skipped, keyboard-focused, anchor/restored, and reduced-motion content remains immediately readable. Without JavaScript, content is visible in its final state.
 
@@ -175,11 +175,11 @@ SectionEyebrow dots use a 16px blur with a 2px glow spread in dark mode; light m
 
 #### Mask and divider timing
 
-Text mask duration (`--motion-mask`) is 1100ms, and clipped surface duration (`--motion-reveal`) is 500ms: restoring their timings from before the 50% slowdown. Masks move **upward** into place from below the clipping boundary. Text travel (`--motion-mask-travel`) is 1.65 line heights; surface travel (`--motion-reveal-rise`) is 30px, both 50% farther. Body fades, typewriter effects, easing curves, viewport thresholds, trigger delays, and existing hover effects are unchanged. Divider duration (`--motion-line`) is 800ms.
+Text mask duration (`--motion-mask`) is 1000ms, and clipped surface duration (`--motion-reveal`) is 500ms. Masks move **upward** into place from below the clipping boundary. Text travel (`--motion-mask-travel`) is 1.65 line heights; surface travel (`--motion-reveal-rise`) is 30px, both 50% farther. Body fades, typewriter effects, easing curves, viewport thresholds, trigger delays, and existing hover effects are unchanged. Divider duration (`--motion-line`) is 800ms.
 
 #### Hierarchical pacing
 
-Related siblings and masked lines stagger by 250ms (`--motion-stagger`, `--motion-mask-stagger`). Primary content groups use 400ms separation (`--motion-stage-gap`); heading/body phase changes use 500ms (`--motion-heading-gap`). Stage offsets are opening 0ms, heading 500ms, body 1000ms, and supporting content 1400ms. Caption-specific spacing is retained. Newly eligible batches cap their scheduled lead at the initial trigger delay plus `--motion-sequence-cap` (2500ms), allowing large groups to overlap rather than accumulate long waits. Existing reveal thresholds and once-per-visit behavior remain intact.
+Related siblings and masked lines stagger by 200ms (`--motion-stagger`, `--motion-mask-stagger`). Primary content groups use 300ms separation (`--motion-stage-gap`); heading/body phase changes use 300ms (`--motion-heading-gap`). Stage offsets are opening 0ms, heading 300ms, body 500ms, and supporting content 800ms. Caption-specific spacing is retained. Newly eligible batches cap their scheduled lead at the initial trigger delay (300ms) plus `--motion-sequence-cap` (1200ms), allowing large groups to overlap rather than accumulate long waits. Existing reveal thresholds and once-per-visit behavior remain intact.
 
 #### Project preview border tracing
 

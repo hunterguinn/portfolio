@@ -128,24 +128,24 @@
   --motion-text-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-micro: 150ms;
   --motion-fast: 250ms;
-  --motion-mask: 1100ms;
+  --motion-mask: 1000ms;
   --motion-mask-travel: 1.65;
-  --motion-mask-stagger: 250ms;
+  --motion-mask-stagger: 200ms;
   --motion-body: 500ms;
   --motion-body-rise: 16px;
   --motion-character: 80ms;
   --motion-reveal: 500ms;
   --motion-reveal-rise: 30px;
   --motion-line: 800ms;
-  --motion-delay: 400ms;
-  --motion-stagger: 250ms;
-  --motion-stage-gap: 400ms;
+  --motion-delay: 300ms;
+  --motion-stagger: 200ms;
+  --motion-stage-gap: 300ms;
   --motion-caption-delay: 150ms;
   --motion-viewport-inset: 16%;
   --motion-stage-opening: 0ms;
-  --motion-stage-heading: 500ms;
-  --motion-stage-body: 1000ms;
-  --motion-stage-secondary: 1400ms;
+  --motion-stage-heading: 300ms;
+  --motion-stage-body: 500ms;
+  --motion-stage-secondary: 800ms;
   --motion-hover-ease: cubic-bezier(0.33, 1, 0.68, 1);
   --motion-interaction-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-card: 400ms;
@@ -186,8 +186,8 @@
 }
 
 :root {
-  --motion-heading-gap: 500ms;
-  --motion-sequence-cap: 2500ms;
+  --motion-heading-gap: 300ms;
+  --motion-sequence-cap: 1200ms;
   --motion-border-trace: 500ms;
   --motion-border-trace-ease: cubic-bezier(0.4, 0, 0.6, 1);
   --motion-border-trace-width: 1px;
