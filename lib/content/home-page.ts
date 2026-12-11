@@ -12,13 +12,13 @@ async function getArticleCard({ slug, icon }: (typeof articleCards)[number]): Pr
   const entry = await cms.getEntry("articles", slug)
   if (!entry) throw new Error(`Missing CMS entry: .v0-cms/articles/${slug}.md`)
 
-  const { title, cardTitle, sections, author, published, updated, tags } = entry.data
+  const { title, cardTitle, sections, author, published, updated, tags, readMinutes } = entry.data
   return {
     icon,
     cardTitle: cardTitle || title,
     articleTitle: title,
     articleContent: sections,
-    meta: { author, published, updated, tags },
+    meta: { author, published, updated, tags, readMinutes },
   }
 }
 

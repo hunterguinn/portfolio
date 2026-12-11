@@ -111,6 +111,7 @@ export type ArticleMeta = {
   /** ISO date (YYYY-MM-DD). */
   updated: string
   tags: string[]
+  readMinutes: number
 }
 
 export type AiCard = {

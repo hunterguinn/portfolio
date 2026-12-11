@@ -548,7 +548,8 @@ html { scroll-behavior: auto; }
   border-color: var(--border);
 }
 .modal-panel.password-modal {
-  max-width: 700px;
+  @apply p-6;
+  max-width: 500px;
 }
 .modal-close {
   @apply relative -mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-icon bg-surface text-muted transition-colors;
@@ -646,7 +647,7 @@ html { scroll-behavior: auto; }
 /* Center opening content independently of its absolutely positioned continuation control. */
 .opening-section {
   position: relative;
-  height: min(100svh, 800px);
+  height: min(94svh, 800px);
   max-height: 800px;
   padding-bottom: 0;
 }
@@ -736,6 +737,11 @@ html.lenis, html.lenis body { height: auto; }
   fill: none;
   stroke: var(--muted);
   stroke-width: var(--motion-border-trace-width);
+}
+.project-preview > .preview-border-trace {
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .preview-border-trace path {
   stroke-dasharray: 1;

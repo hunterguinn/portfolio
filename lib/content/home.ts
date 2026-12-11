@@ -126,8 +126,5 @@ export const home = {
   ai: {
     title: "Scaling design through AI",
     label: "Recently",
-    intro:
-      "I'm currently leading our Figma AI enablement through hands-on learning sessions and design mentorship across the organization. I'm also exploring how AI-assisted prototyping, reusable components, and automation can improve the way we design, communicate, and build products.",
-
   },
 }

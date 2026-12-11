@@ -10,14 +10,13 @@ import { ProjectMetrics } from "@/components/site/project-metrics"
 import { Callout } from "@/components/site/callout"
 import { Figure } from "@/components/case-study/figure"
 import { ContextualPromptDemo } from "./contextual-prompt-demo"
-import { MotionHeading } from "@/components/site/motion-content"
 
 /** Matches the longest exit animation (`sheet-drop`) in globals.css. */
 const EXIT_MS = 280
 
 function ArticleList({ items }: { items: string[] }) {
   return (
-    <ul className="list-disc space-y-2 pl-5 text-body text-muted">
+    <ul className="list-disc space-y-2 pl-5 text-body">
       {items.map((item) => <li key={item}>{item}</li>)}
     </ul>
   )
@@ -26,14 +25,14 @@ function ArticleList({ items }: { items: string[] }) {
 function ArticleBlockView({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "p":
-      return <p className="text-body text-muted">{block.text}</p>
+      return <p className="text-body">{block.text}</p>
     case "list":
       return <ArticleList items={block.items} />
     case "metrics":
       return (
         <div data-motion-group="home.article.metrics" className="space-y-2">
           <ProjectMetrics metrics={block.metrics} />
-          {block.note ? <p data-motion="motion-body" data-motion-caption data-motion-id="home.article.metric-note" className="text-body text-muted">{block.note}</p> : null}
+          {block.note ? <p data-motion="motion-body" data-motion-caption data-motion-id="home.article.metric-note" className="text-body">{block.note}</p> : null}
         </div>
       )
     case "callout":
@@ -69,56 +68,44 @@ function formatDate(iso: string) {
   return dateFormat.format(new Date(`${iso}T00:00:00Z`))
 }
 
-function ArticleFooter({ meta }: { meta: ArticleMeta }) {
+function ArticleContent({ meta, content }: { meta: ArticleMeta; content: ArticleSection[] }) {
   const details = [
     { label: "Author", value: meta.author },
     { label: "Last updated", value: <time dateTime={meta.updated}>{formatDate(meta.updated)}</time> },
+    { label: "Article length", value: `${meta.readMinutes} minute read` },
   ]
   return (
-    <footer data-motion="motion-body" data-motion-id="home.article.metadata" className="flex flex-col gap-6 border-b pb-6">
-      <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {details.map((detail) => (
-          <div key={detail.label} className="flex flex-col gap-2">
-            <dt className="text-eyebrow text-muted">{detail.label}</dt>
-            <dd className="text-body text-foreground">{detail.value}</dd>
+    <article className="flex flex-col gap-12 text-foreground">
+      <header data-motion="motion-body" data-motion-id="home.article.metadata" className="flex flex-col gap-6 border-b pb-6">
+        <dl className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {details.map((detail) => (
+            <div key={detail.label} className="flex flex-col gap-2">
+              <dt className="text-eyebrow font-mono text-foreground/65">{detail.label}</dt>
+              <dd className="text-body">{detail.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul className="flex flex-wrap gap-2">
+          {meta.tags.map((tag) => (
+            <li key={tag} className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-foreground">{tag}</li>
+          ))}
+        </ul>
+      </header>
+      {content.map((section, sectionIndex) => (
+        <div key={sectionIndex} data-motion-group="home.article.section" className="flex flex-col gap-6">
+          <div data-motion="motion-body" data-motion-id="home.article.content-prose" className="flex flex-col gap-6">
+            {section.body.split("\n\n").map((paragraph, index) => <p key={index} className="text-body">{paragraph}</p>)}
+            {section.items ? <ArticleList items={section.items} /> : null}
+            {section.conclusion ? <p className="text-body">{section.conclusion}</p> : null}
           </div>
-        ))}
-      </dl>
-      <ul className="flex flex-wrap gap-2">
-        {meta.tags.map((tag) => (
-          <li key={tag} className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-foreground">{tag}</li>
-        ))}
-      </ul>
-    </footer>
-  )
-}
-
-function ArticleContentSection({ section }: { section: ArticleSection }) {
-  const paragraphs = section.body.split("\n\n")
-  const prose = section.heading ? paragraphs.slice(1) : paragraphs
-  return (
-    <section data-motion-group="home.article.section" className="flex flex-col gap-6">
-      {section.heading ? (
-        <div className="flex flex-col gap-2">
-          <MotionHeading as="h3" motionId="home.article.content-heading" className="text-body font-medium text-foreground">{section.heading}</MotionHeading>
-          <div data-motion="motion-body" data-motion-id="home.article.content-intro">
-            <p className="text-body text-muted">{paragraphs[0]}</p>
-          </div>
+          {section.image ? (
+            <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
+          ) : null}
+          {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
+          {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}
         </div>
-      ) : null}
-      {prose.length || section.items || section.conclusion ? (
-        <div data-motion="motion-body" data-motion-id="home.article.content-prose" className="flex flex-col gap-6">
-          {prose.map((paragraph, index) => <p key={index} className="text-body text-muted">{paragraph}</p>)}
-          {section.items ? <ArticleList items={section.items} /> : null}
-          {section.conclusion ? <p className="text-body text-muted">{section.conclusion}</p> : null}
-        </div>
-      ) : null}
-      {section.image ? (
-        <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
-      ) : null}
-      {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
-      {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}
-    </section>
+      ))}
+    </article>
   )
 }
 
@@ -181,10 +168,7 @@ export function ArticleModal({
           </button>
         </div>
         <div data-motion-root className="flex min-h-0 flex-col gap-12 overflow-y-auto overscroll-contain">
-          <ArticleFooter meta={meta} />
-          {content.map((section, index) => (
-            <ArticleContentSection key={`${section.heading ?? "intro"}-${index}`} section={section} />
-          ))}
+          <ArticleContent meta={meta} content={content} />
           <button type="button" onClick={requestClose} className="btn btn-secondary self-start">
             Close
           </button>
