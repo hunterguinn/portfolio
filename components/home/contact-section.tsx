@@ -10,7 +10,7 @@ const links = [
 
 export function ContactSection() {
   return (
-    <SectionShell id="contact" className="gap-12 md:gap-12">
+    <SectionShell id="contact" className="page-end gap-12 md:gap-12">
       <SectionHeader>
         <SectionEyebrow motionId="global.contact.eyebrow">Contact</SectionEyebrow>
         <SectionTitle id="contact" motionId="global.contact.heading">

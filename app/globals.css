@@ -58,9 +58,6 @@ html { scroll-behavior: auto; }
 :root {
   --content-max-width: 860px;
 }
-main#main {
-  padding-block: calc(var(--spacing) * 15);
-}
 .page-band[class*="border-t-"] {
   border-top-color: var(--border);
 }
@@ -654,12 +651,16 @@ main#main {
   line-height: var(--text-body--line-height);
 }
 
-/* Center opening content independently of its absolutely positioned continuation control. */
+/* Keep page-edge spacing on the opening and closing sections, not the main wrapper. */
 .opening-section {
   position: relative;
   height: min(94svh, 800px);
   max-height: 800px;
+  padding-top: calc(var(--spacing) * 15);
   padding-bottom: 0;
+}
+.page-end {
+  padding-bottom: calc(var(--spacing) * 15);
 }
 .opening-caret {
   position: absolute;
