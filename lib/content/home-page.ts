@@ -1,8 +1,32 @@
 import { cms } from "@/lib/cms"
 import { home } from "@/lib/content/home"
+import type { AiCard } from "@/lib/content/types"
+
+const articleCards = [
+  { slug: "figma-ai", icon: "sparkle" },
+  { slug: "upskilling-designers", icon: "graduation-cap" },
+  { slug: "influencing-product-decisions", icon: "cursor-click" },
+] satisfies { slug: string; icon: AiCard["icon"] }[]
+
+async function getArticleCard({ slug, icon }: (typeof articleCards)[number]): Promise<AiCard> {
+  const entry = await cms.getEntry("articles", slug)
+  if (!entry) throw new Error(`Missing CMS entry: .v0-cms/articles/${slug}.md`)
+
+  const { title, cardTitle, sections, author, published, updated, tags } = entry.data
+  return {
+    icon,
+    cardTitle: cardTitle || title,
+    articleTitle: title,
+    articleContent: sections,
+    meta: { author, published, updated, tags },
+  }
+}
 
 export async function getHomeContent() {
-  const entry = await cms.getEntry("homepage", "home")
+  const [entry, cards] = await Promise.all([
+    cms.getEntry("homepage", "home"),
+    Promise.all(articleCards.map(getArticleCard)),
+  ])
   if (!entry) throw new Error("Missing CMS entry: .v0-cms/homepage/home.md")
 
   const copy = entry.data
@@ -24,6 +48,11 @@ export async function getHomeContent() {
     ...home,
     headline: copy.headline,
     work: { ...home.work, projects },
-    ai: { ...home.ai, intro: copy.aiIntro },
+    ai: {
+      ...home.ai,
+      intro: copy.aiIntro,
+      cards,
+    },
+    testimonials: copy.testimonials,
   }
 }

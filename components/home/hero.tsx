@@ -3,6 +3,7 @@ import { CaretDown } from "@phosphor-icons/react/dist/ssr/CaretDown"
 import { home } from "@/lib/content/home"
 import { site } from "@/lib/content/site"
 import { MotionHeading, MotionLabel } from "@/components/site/motion-content"
+import { SectionEyebrow } from "@/components/site/section-eyebrow"
 
 const portfolioLabel = "Portfolio / 2027"
 
@@ -13,22 +14,20 @@ export function Hero({ headline }: { headline: string }) {
         <div className="grid w-full gap-10 md:grid-cols-[minmax(0,1fr)_9.375rem] md:gap-20">
           <div className="flex min-w-0 flex-col gap-12">
             <div className="flex flex-col gap-4">
-              <p className="text-eyebrow text-muted">
-                <MotionLabel text={portfolioLabel} motionId="home.hero.label" />
-              </p>
+              <SectionEyebrow motionId="home.hero.label" variant="portfolio">{portfolioLabel}</SectionEyebrow>
               <MotionHeading as="h1" id="intro-title" motionId="home.hero.name" className="text-hero whitespace-nowrap">
                 {site.name}
               </MotionHeading>
               <p data-motion="motion-body" data-motion-id="home.hero.headline" className="text-body text-muted">{headline}</p>
             </div>
             <dl className="flex flex-col gap-2">
-              <div data-motion="motion-body" data-motion-stage="details" data-motion-id="home.hero.current" className="flex flex-col gap-2">
+              <div data-motion="motion-body" data-motion-stage="details" data-motion-id="home.hero.current" className="flex flex-col gap-4">
                 <dt className="text-eyebrow text-muted">Currently</dt>
                 <dd className="flex flex-col gap-1">
                   <span className="text-body">{home.current.role}</span>
                   <span className="text-body text-muted">{home.current.company}</span>
+                  <span className="text-eyebrow normal-case text-muted">{home.current.period}</span>
                 </dd>
-                <dd className="text-eyebrow normal-case text-muted">{home.current.period}</dd>
               </div>
             </dl>
           </div>
@@ -38,7 +37,7 @@ export function Hero({ headline }: { headline: string }) {
             <dd>
               <ul data-motion="motion-reveal" data-motion-id="home.hero.tools" className="flex flex-wrap gap-2">
                 {home.stack.map((tool) => (
-                  <li key={tool.name} className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-muted">
+                  <li key={tool.name} className="tag-pill pill-hover rounded-full border px-3 py-1 text-caption text-foreground">
                     {tool.name}
                   </li>
                 ))}

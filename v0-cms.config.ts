@@ -18,6 +18,26 @@ const projectCopySchema = z.object({
   metrics: z.array(metricCopySchema),
 })
 
+const testimonialSchema = z.object({
+  quote: fields.textarea(),
+  highlight: fields.text().optional(),
+  name: fields.text(),
+  role: fields.text(),
+})
+
+const articleSectionSchema = z.object({
+  heading: fields.text().optional(),
+  body: fields.textarea(),
+  items: z.array(fields.text()).optional(),
+  conclusion: fields.textarea().optional(),
+  image: z.object({
+    src: fields.image(),
+    alt: fields.text(),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+  }).optional(),
+})
+
 export default defineConfig({
   collections: {
     homepage: defineCollection({
@@ -29,6 +49,26 @@ export default defineConfig({
         headline: fields.textarea(),
         aiIntro: fields.textarea(),
         projects: z.array(projectCopySchema),
+        testimonials: z.object({
+          label: fields.text(),
+          title: fields.text(),
+          items: z.array(testimonialSchema),
+        }),
+      }),
+    }),
+    articles: defineCollection({
+      label: "Articles",
+      body: false,
+      titleField: "title",
+      schema: z.object({
+        title: fields.text(),
+        cardTitle: fields.text().optional(),
+        readMinutes: z.number().int().positive(),
+        author: fields.text(),
+        published: fields.date(),
+        updated: fields.date(),
+        tags: fields.tags(),
+        sections: z.array(articleSectionSchema),
       }),
     }),
   },
