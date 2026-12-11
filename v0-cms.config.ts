@@ -38,6 +38,16 @@ const articleSectionSchema = z.object({
   }).optional(),
 })
 
+const articleTagSchema = z.object({
+  label: fields.text(),
+  icon: z.enum([
+    "sparkle", "file-text", "flow-arrow", "layout", "code",
+    "chalkboard-teacher", "pencil-simple", "users-three", "scales",
+  ]),
+})
+
+export type ArticleTag = z.infer<typeof articleTagSchema>
+
 export default defineConfig({
   collections: {
     homepage: defineCollection({
@@ -67,7 +77,7 @@ export default defineConfig({
         author: fields.text(),
         published: fields.date(),
         updated: fields.date(),
-        tags: fields.tags(),
+        tags: z.array(articleTagSchema),
         sections: z.array(articleSectionSchema),
       }),
     }),

@@ -6,9 +6,12 @@ author: Hunter Guinn
 published: '2026-08-11'
 updated: '2026-10-27'
 tags:
-  - Product Design
-  - Collaboration
-  - Decision-making
+  - label: Early concept sketches
+    icon: pencil-simple
+  - label: Feasibility with partners
+    icon: users-three
+  - label: Product trade-off analysis
+    icon: scales
 sections:
   - heading: Bring concepts early and revisit them as the team learns
     body: |-

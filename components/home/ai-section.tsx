@@ -34,7 +34,7 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
         </span>
         <span className="flex w-full flex-col gap-4">
           <span className="text-body font-medium">{card.cardTitle}</span>
-          <span className="inline-flex items-center gap-1 whitespace-nowrap text-caption text-foreground">
+          <span className="inline-flex items-center gap-1 whitespace-nowrap text-caption text-[color:color-mix(in_srgb,var(--muted)_74%,var(--foreground))] transition-colors duration-200 group-hover:text-foreground group-focus-visible:text-foreground">
             Read more
             <ArrowRight weight="regular" className="arrow-nudge size-3.5" aria-hidden="true" />
           </span>

@@ -6,9 +6,12 @@ author: Hunter Guinn
 published: '2026-10-06'
 updated: '2026-12-09'
 tags:
-  - Figma AI
-  - Learning
-  - Mentorship
+  - label: Figma AI training labs
+    icon: sparkle
+  - label: Canvas Agent briefs
+    icon: file-text
+  - label: Verifying prototype flows
+    icon: flow-arrow
 sections:
   - heading: Establish where AI adds value
     body: >-

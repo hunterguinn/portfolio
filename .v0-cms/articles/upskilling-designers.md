@@ -6,9 +6,12 @@ author: Hunter Guinn
 published: '2026-09-15'
 updated: '2026-11-04'
 tags:
-  - Figma
-  - Design Systems
-  - Craft
+  - label: Auto Layout and Flexbox
+    icon: layout
+  - label: Developer-ready handoffs
+    icon: code
+  - label: Design office hours
+    icon: chalkboard-teacher
 sections:
   - heading: How I teach designers to think beyond the Figma file
     body: >-

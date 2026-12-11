@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image"
+import type { ArticleTag } from "@/v0-cms.config"
 
 /**
  * Content model for the portfolio. Every figure slot keeps its expected asset
@@ -110,7 +111,7 @@ export type ArticleMeta = {
   published: string
   /** ISO date (YYYY-MM-DD). */
   updated: string
-  tags: string[]
+  tags: ArticleTag[]
   readMinutes: number
 }
 
