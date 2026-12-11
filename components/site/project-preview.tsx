@@ -25,7 +25,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work", la
   )
 
   return (
-    <div data-motion-group={`${motionScope}.project-card`} className={`project-preview-card relative flex w-full min-w-0 flex-col gap-5 md:items-center md:gap-8 ${balanced ? "md:grid md:grid-cols-2" : "md:flex-row"}`}>
+    <div data-motion-group={`${motionScope}.project-card`} className={`project-preview-card relative flex w-full min-w-0 flex-col gap-4 md:items-center md:gap-8 ${balanced ? "md:grid md:grid-cols-2" : "md:flex-row"}`}>
       {balanced ? cover : (
         <div className="relative w-auto min-w-0 rounded-lg border p-3 md:w-2/5 md:shrink-0">
           <PreviewBorderTrace />

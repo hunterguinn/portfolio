@@ -794,6 +794,23 @@ html.lenis, html.lenis body { height: auto; }
   .dark :is(.card-surface, .card-static, .card-hover) {
     background-color: var(--surface);
   }
+
+  .opening-section {
+    padding-top: calc(var(--spacing) * 20);
+  }
+
+  .btn {
+    padding: 0.5rem 1rem;
+  }
+
+  .card-icon {
+    background-color: var(--background);
+  }
+
+  :is(.chrome-theme, .page-chrome) > .icon-control {
+    width: calc(var(--spacing) * 9);
+    height: calc(var(--spacing) * 9);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .highlight-line { transform: scaleX(1); }

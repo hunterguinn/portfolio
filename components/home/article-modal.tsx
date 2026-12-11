@@ -71,12 +71,6 @@ function ArticleBlocks({ blocks }: { blocks: ArticleBlock[] }) {
   )
 }
 
-const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" })
-
-function formatDate(iso: string) {
-  return dateFormat.format(new Date(`${iso}T00:00:00Z`))
-}
-
 const tagIcons = {
   sparkle: Sparkle,
   "file-text": FileText,
@@ -88,6 +82,12 @@ const tagIcons = {
   "users-three": UsersThree,
   scales: Scales,
 } satisfies Record<ArticleMeta["tags"][number]["icon"], typeof Sparkle>
+
+const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" })
+
+function formatDate(iso: string) {
+  return dateFormat.format(new Date(`${iso}T00:00:00Z`))
+}
 
 function ArticleContent({ title, titleId, meta, content, onClose }: {
   title: string
@@ -111,7 +111,7 @@ function ArticleContent({ title, titleId, meta, content, onClose }: {
       </header>
       <article data-motion-root className="flex min-h-0 flex-col gap-6 overflow-y-auto overscroll-contain text-foreground">
         <header data-motion="motion-body" data-motion-id="home.article.metadata" className="flex flex-col gap-6 border-b pb-6">
-          <dl className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <dl className="hidden grid-cols-1 gap-6 md:grid md:grid-cols-3">
             {details.map((detail) => (
               <div key={detail.label} className="flex flex-col gap-1">
                 <dt className="text-eyebrow font-mono text-foreground/65">{detail.label}</dt>
