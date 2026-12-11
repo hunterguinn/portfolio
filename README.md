@@ -35,10 +35,10 @@ The palette has **12 color tokens**, down from 25. Each is used by a component o
 | `--overlay-white` | #ffffff | #ffffff |
 | `--overlay-black` | #000000 | #000000 |
 | `bg-media-canvas` / `--media-canvas` | #ecebe7 | #ecebe7 |
-| `text-blue` / `--blue` | #66b3ff | #0066cc |
-| `text-red` / `--red` | #ff6961 | #c22b32 |
-| `text-yellow` / `--yellow` | #ffd60a | #805b00 |
-| `text-green` / `--green` | #5ddb7d | #1a7336 |
+| `text-blue` / `--blue` | #0A84FF | #0066CC |
+| `text-red` / `--red` | #FF453A | #D70015 |
+| `text-yellow` / `--yellow` | #FFD60A | #946200 |
+| `text-green` / `--green` | #30D158 | #248A3D |
 
 The small intentional visual changes are unified muted text/button hover in light mode, quote hover using foreground in dark mode, and the article sheet using the shared dark grays (#6a6a6a text and #121212 hover surface) instead of near-duplicates. Background, surface, raised surface, and border remain distinct to retain depth. Fixed white/black overlays and the warm media canvas retain their separate roles. The toast shadow uses the existing black overlay token rather than the disabled Tailwind default `black` color.
 

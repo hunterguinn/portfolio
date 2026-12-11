@@ -14,10 +14,10 @@
   --surface: #141414;
   --border: #202020;
   --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
-  --blue: #66b3ff;
-  --red: #ff6961;
+  --blue: #0a84ff;
+  --red: #ff453a;
   --yellow: #ffd60a;
-  --green: #5ddb7d;
+  --green: #30d158;
   color-scheme: dark;
 }
 
@@ -29,9 +29,9 @@
   --border: #c4c4c4;
   --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
   --blue: #0066cc;
-  --red: #c22b32;
-  --yellow: #735300;
-  --green: #1a7336;
+  --red: #d70015;
+  --yellow: #946200;
+  --green: #248a3d;
   color-scheme: light;
 }
 
