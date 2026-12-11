@@ -56,7 +56,7 @@ html { scroll-behavior: auto; }
 
 /* One centered reading column; its responsive width creates the horizontal gutters. */
 :root {
-  --content-max-width: 850px;
+  --content-max-width: 860px;
 }
 .page-band[class*="border-t-"] {
   border-top-color: var(--border);
@@ -546,6 +546,9 @@ html { scroll-behavior: auto; }
   background-color: var(--background);
   color: var(--foreground);
   border-color: var(--border);
+}
+.modal-panel.password-modal {
+  max-width: 700px;
 }
 .modal-close {
   @apply relative -mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-icon bg-surface text-muted transition-colors;

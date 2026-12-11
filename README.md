@@ -97,7 +97,7 @@ Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in
 | `Hero` | `home.hero.label` and `.tools-label` type; `.name` masks; `.headline` and `.current` use body motion; `.tools` reveals the tool list as one unit. |
 | `SectionShell`, `SectionEyebrow`, `SectionTitle`, `SectionIntro` | `{work,ai,testimonials,contact,next-project}.divider` and `project.chapter.divider` draw. `home.work.*`, `home.articles.*`, `home.testimonials.*`, and `global.contact.*` use `.eyebrow`, `.heading`, and, where present, `.intro` or grouped `.copy` in semantic order. |
 | `AiSection`, `TestimonialsSection`, `ContactSection` | `home.articles.card`, `home.testimonials.card`, and `global.contact.link` reveal as sibling surfaces; `global.contact.copy` groups the supporting copy and copyright. |
-| `ProjectPreview` | `{home.work,project.next}.project-cover` uses the shared vertical mask, followed by `.project-title`, `.project-description`, two staggered `.project-metric` surfaces. The primary “View project” link provides project navigation. |
+| `ProjectPreview` | `{home.work,project.next}.project-cover` uses the shared vertical mask, followed by `.project-title`, `.project-description`, two staggered `.project-metric` surfaces (when visible), and the primary “View project” link (`.project-action`) in the `actions` stage using the same vertical mask. |
 | `CaseStudyPage`, `Blocks`, `Paragraph` | `project.overview.eyebrow` and `project.chapter.number` type; `.title`, `.chapter.heading`, `.outcome.heading`, and `.content.heading` mask; `.description`, grouped `.metadata`, and grouped `.content.prose` use body motion. `project.next.eyebrow` types. |
 | `Cards`, `Metrics`, `TestimonialQuote` | `project.content.card`, `project.outcome.metric`, and `project.outcome.quote` use the shared clipped reveal. Metrics display their final values. |
 | `Figure`, `FigureFrame`, `MediaSlot` | `{project,home.article}.figure` scopes `.title`, `.media`, `.comparison`, `.caption`, `.interactive`, and `.fallback`. `project.figure.application-step`, `.transfer-step`, and `.research-card` use the clipped reveal; `.transfer-caption` uses body motion. |
@@ -130,7 +130,7 @@ The homepage list is defined by `HOME_SECTIONS` and points to `intro`, `work`, `
 
 ### Reading width and project covers
 
-The shared `--content-max-width` is **850px** for page content and modal panels. Homepage and Next Project covers retain the aspect ratio of their source image. The cover frame is 40% of the preview width from `md`; below `md`, it uses auto width and stretches above the project details.
+The shared `--content-max-width` is **860px** for page content and article panels. Only the password protection modal is capped at **700px**. Homepage project previews pair a 4px-padded, auto-width cover frame with a details column of equal width from `md`, and use `text-caption` (14px) for descriptions. Next Project covers keep their 40% desktop width. Both layouts stack below `md` and preserve the source image aspect ratios.
 
 ### Smooth scrolling
 
@@ -169,7 +169,7 @@ Icon badges and icon controls use 36px dimensions and a 12px radius. The theme t
 
 ### Reading width, chrome, and reveal refinements
 
-Below `lg`, chrome shares the **850px** cap and remains aligned with the reading column. From `lg` (1024px), the 40×40px theme and Portfolio controls sit 24px from the right and left viewport edges respectively. The Portfolio return control is visible on project pages at both sizes. Rail marks are 3px thick.
+Below `lg`, chrome shares the **860px** cap and remains aligned with the reading column. From `lg` (1024px), the 40×40px theme and Portfolio controls sit 24px from the right and left viewport edges respectively. The Portfolio return control is visible on project pages at both sizes. Rail marks are 3px thick.
 
 SectionEyebrow dots use a 16px blur with a 2px glow spread in dark mode; light mode removes the shadow entirely.
 

@@ -10,7 +10,7 @@ function ProjectEntry({ project }: { project: ProjectSummary }) {
   return (
     <article aria-labelledby={titleId} className="min-w-0">
       <div>
-        <ProjectPreview project={project} titleId={titleId} />
+        <ProjectPreview project={project} titleId={titleId} layout="balanced" />
       </div>
     </article>
   )
