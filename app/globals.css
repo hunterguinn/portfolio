@@ -61,6 +61,9 @@ html { scroll-behavior: auto; }
 .page-band {
   padding-block: calc(var(--spacing) * 15);
 }
+.page-band:has(> .page-container.opening-section) {
+  padding-bottom: calc(var(--spacing) * 6);
+}
 .page-band[class*="border-t-"] {
   border-top-color: var(--border);
 }
@@ -828,4 +831,62 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .highlight-line { transform: scaleX(1); }
   .animated-highlight[data-draw="true"] .highlight-line { animation: none; }
+}
+
+html[data-theme-transitioning] body,
+html[data-theme-transitioning] body * {
+  transition: none !important;
+}
+
+.theme-toggle-icon {
+  view-transition-name: theme-toggle-icon;
+}
+
+::view-transition-group(root),
+::view-transition-group(theme-toggle-icon) {
+  animation-duration: 800ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-radial-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(theme-toggle-icon) {
+  animation: theme-icon-exit 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(theme-toggle-icon) {
+  animation: theme-icon-enter 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-radial-reveal {
+  from { clip-path: circle(0 at var(--theme-transition-x) var(--theme-transition-y)); }
+  to { clip-path: circle(200vmax at var(--theme-transition-x) var(--theme-transition-y)); }
+}
+
+@keyframes theme-icon-exit {
+  to { opacity: 0; transform: rotate(-90deg) scale(0.7); }
+}
+
+@keyframes theme-icon-enter {
+  from { opacity: 0; transform: rotate(90deg) scale(0.7); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-group(theme-toggle-icon),
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(theme-toggle-icon),
+  ::view-transition-new(theme-toggle-icon) {
+    animation-duration: 1ms !important;
+  }
 }

@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight"
 import { site } from "@/lib/content/site"
-import { SectionHeader, SectionShell, SectionTitle } from "@/components/site/section-shell"
+import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 
 const links = [
@@ -11,21 +11,19 @@ const links = [
 export function ContactSection() {
   return (
     <SectionShell id="contact" className="gap-12 md:gap-12">
-      <SectionHeader>
-        <SectionEyebrow motionId="global.contact.eyebrow">Contact</SectionEyebrow>
-        <SectionTitle id="contact" motionId="global.contact.heading">
-          <a
-            href={`mailto:${site.email}`}
-            data-cursor="Go to link"
-            className="group inline-flex items-center gap-3 transition-colors hover:text-muted"
-          >
-            {"Let's connect"}
-            <span className="arrow-nudge-diagonal inline-flex">
-              <ArrowUpRight weight="regular" className="size-6 shrink-0" aria-hidden="true" />
-            </span>
-          </a>
-        </SectionTitle>
-      </SectionHeader>
+      <SectionEyebrow motionId="global.contact.eyebrow">Contact</SectionEyebrow>
+      <SectionTitle id="contact" motionId="global.contact.heading">
+        <a
+          href={`mailto:${site.email}`}
+          data-cursor="Go to link"
+          className="group inline-flex items-center gap-3 transition-colors hover:text-muted"
+        >
+          {"Let's connect"}
+          <span className="arrow-nudge-diagonal inline-flex">
+            <ArrowUpRight weight="regular" className="size-6 shrink-0" aria-hidden="true" />
+          </span>
+        </a>
+      </SectionTitle>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-6">
         <div data-motion="motion-body" data-motion-id="global.contact.copy" className="flex flex-col gap-4">
           <p className="text-body text-muted">

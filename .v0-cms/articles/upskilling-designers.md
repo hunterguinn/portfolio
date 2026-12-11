@@ -6,11 +6,11 @@ author: Hunter Guinn
 published: '2026-09-15'
 updated: '2026-11-04'
 tags:
-  - label: Auto Layout and Flexbox
+  - label: Auto Layout
     icon: layout
-  - label: Developer-ready handoffs
+  - label: Dev handoffs
     icon: code
-  - label: Design office hours
+  - label: Office hours
     icon: chalkboard-teacher
 sections:
   - heading: How I teach designers to think beyond the Figma file

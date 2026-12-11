@@ -6,11 +6,11 @@ author: Hunter Guinn
 published: '2026-10-06'
 updated: '2026-12-09'
 tags:
-  - label: Figma AI training labs
+  - label: Training labs
     icon: sparkle
-  - label: Canvas Agent briefs
+  - label: AI briefs
     icon: file-text
-  - label: Verifying prototype flows
+  - label: Verify flows
     icon: flow-arrow
 sections:
   - heading: Establish where AI adds value
