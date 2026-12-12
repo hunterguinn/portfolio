@@ -20,6 +20,7 @@ import { Callout } from "@/components/site/callout"
 import { Cards } from "@/components/case-study/content-primitives"
 import { Figure } from "@/components/case-study/figure"
 import { ContextualPromptDemo } from "./contextual-prompt-demo"
+import { DesignLanguageMap } from "./design-language-map"
 
 /** Matches the longest exit animation (`sheet-drop`) in globals.css. */
 const EXIT_MS = 280
@@ -95,6 +96,7 @@ function ArticleCopy({ section }: { section: ArticleSection }) {
       ))}
       {section.items ? <ArticleList items={section.items} /> : null}
       {section.cards?.length ? <Cards cards={section.cards} columns={3} headingLevel={4} /> : null}
+      {section.languageMap?.length ? <DesignLanguageMap pairs={section.languageMap} /> : null}
       {section.conclusion ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{section.conclusion}</p> : null}
       {section.image ? (
         <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />

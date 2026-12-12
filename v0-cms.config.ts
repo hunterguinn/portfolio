@@ -30,12 +30,19 @@ const articleCardSchema = z.object({
   body: fields.textarea(),
 })
 
+const articleLanguagePairSchema = z.object({
+  concept: fields.text(),
+  translation: fields.text(),
+  explanation: fields.textarea(),
+})
+
 const articleSectionSchema = z.object({
   heading: fields.text().optional(),
   numbered: z.boolean().optional(),
   body: fields.textarea().optional(),
   items: z.array(fields.text()).optional(),
   cards: z.array(articleCardSchema).optional(),
+  languageMap: z.array(articleLanguagePairSchema).optional(),
   conclusion: fields.textarea().optional(),
   image: z.object({
     src: fields.image(),

@@ -94,6 +94,12 @@ export type ArticleBlock =
   | { type: "callout"; text: string; attribution?: string }
   | { type: "figure"; figure: FigureData }
 
+export type ArticleLanguagePair = {
+  concept: string
+  translation: string
+  explanation: string
+}
+
 export type ArticleSection = {
   heading?: string
   numbered?: boolean
@@ -101,6 +107,7 @@ export type ArticleSection = {
   body?: string
   items?: string[]
   cards?: Pick<Card, "title" | "body">[]
+  languageMap?: ArticleLanguagePair[]
   conclusion?: string
   image?: { src: string; alt: string; width: number; height: number }
   demonstration?: "contextual-prompt"
