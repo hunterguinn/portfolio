@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { AnimatedHighlight } from "@/components/site/animated-highlight"
 import { SectionHeader, SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
@@ -34,9 +35,22 @@ export function TestimonialsSection({
                     ”
                   </p>
                 </blockquote>
-                <div className="flex flex-col gap-0">
-                  <span className="text-body text-foreground">{item.name}</span>
-                  <span className="text-caption font-sans normal-case">{item.role}</span>
+                <div className="flex items-center gap-3">
+                  {item.avatar ? (
+                    <Image
+                      src={item.avatar}
+                      alt=""
+                      aria-hidden="true"
+                      width={36}
+                      height={36}
+                      sizes="36px"
+                      className="size-9 shrink-0 rounded-icon object-cover grayscale"
+                    />
+                  ) : null}
+                  <div className="flex flex-col gap-0">
+                    <span className="text-body text-foreground">{item.name}</span>
+                    <span className="text-caption font-sans normal-case">{item.role}</span>
+                  </div>
                 </div>
               </div>
             </li>

@@ -1,6 +1,17 @@
+import elsyAvatar from "@/assets/homepage/testimonials/elsy-avatar.webp"
+import hunterAvatar from "@/assets/homepage/testimonials/hunter-avatar.webp"
+import natashaAvatar from "@/assets/homepage/testimonials/natasha-avatar.webp"
+import nateAvatar from "@/assets/homepage/testimonials/nate-avatar.webp"
 import { cms } from "@/lib/cms"
 import { home } from "@/lib/content/home"
 import type { AiCard } from "@/lib/content/types"
+
+const testimonialAvatars = {
+  elsy: elsyAvatar,
+  nate: nateAvatar,
+  natasha: natashaAvatar,
+  hunter: hunterAvatar,
+}
 
 const articleCards = [
   { slug: "figma-ai", icon: "sparkle" },
@@ -53,6 +64,12 @@ export async function getHomeContent() {
       intro: copy.aiIntro,
       cards,
     },
-    testimonials: copy.testimonials,
+    testimonials: {
+      ...copy.testimonials,
+      items: copy.testimonials.items.map(({ avatar, ...item }) => ({
+        ...item,
+        ...(avatar ? { avatar: testimonialAvatars[avatar] } : {}),
+      })),
+    },
   }
 }

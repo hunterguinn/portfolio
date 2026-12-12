@@ -7,7 +7,7 @@ import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SiteChrome, type RailSection } from "@/components/site/site-chrome"
 import { Blocks, numberFiguresInSection } from "./block-renderer"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
-import { MotionHeading, MotionLabel } from "@/components/site/motion-content"
+import { MotionHeading } from "@/components/site/motion-content"
 
 function MetaList({ title, items }: { title: string; items: string[] }) {
   return (
@@ -67,10 +67,14 @@ export async function CaseStudyPage({ study }: { study: CaseStudy }) {
           className="opening-section flex flex-col justify-center"
         >
           <div className="flex flex-col gap-4 md:gap-6">
-            <p className="text-eyebrow text-muted">
-              <MotionLabel text={study.eyebrow} motionId="project.overview.eyebrow" />
-            </p>
-            <MotionHeading as="h1" id="overview-title" motionId="project.overview.title" className="text-hero">
+            <SectionEyebrow
+              motionId="project.overview.eyebrow"
+              variant="portfolio"
+              dotTone={study.slug === "merrill" ? "yellow" : "green"}
+            >
+              {study.eyebrow}
+            </SectionEyebrow>
+            <MotionHeading as="h1" id="overview-title" motionId="project.overview.title" className="text-display">
               {study.title}
             </MotionHeading>
             <p data-motion="motion-body" data-motion-id="project.overview.description" className="text-body text-muted">

@@ -23,6 +23,7 @@ const testimonialSchema = z.object({
   highlight: fields.text().optional(),
   name: fields.text(),
   role: fields.text(),
+  avatar: z.enum(["elsy", "nate", "natasha", "hunter"]).optional(),
 })
 
 const articleCardSchema = z.object({

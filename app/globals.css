@@ -384,6 +384,12 @@ html { scroll-behavior: auto; }
   --eyebrow-dot: var(--green);
   color: var(--muted);
 }
+.section-eyebrow-dot-green {
+  --eyebrow-dot: var(--green);
+}
+.section-eyebrow-dot-yellow {
+  --eyebrow-dot: var(--yellow);
+}
 .section-eyebrow-dot {
   display: inline-block;
   width: 0.375rem;
