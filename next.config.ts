@@ -2,6 +2,7 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
+    "/**": ["./.v0-cms/**/*.md"],
     "/media/[...path]": ["./private/media/**/*"],
   },
   async headers() {
