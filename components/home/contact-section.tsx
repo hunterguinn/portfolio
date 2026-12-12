@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight"
 import { site } from "@/lib/content/site"
-import { SectionShell, SectionTitle } from "@/components/site/section-shell"
+import { SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 
 const links = [
@@ -10,7 +10,16 @@ const links = [
 
 export function ContactSection() {
   return (
-    <SectionShell id="contact">
+    <div
+      id="contact"
+      role="region"
+      aria-labelledby="contact-title"
+      data-motion-group="contact"
+      data-motion="motion-line-draw"
+      data-motion-line="horizontal"
+      data-motion-id="contact.divider"
+      className="page-band page-container mx-auto flex w-full flex-col gap-10 border-t md:gap-12"
+    >
       <SectionEyebrow motionId="global.contact.eyebrow">Contact</SectionEyebrow>
       <SectionTitle id="contact" motionId="global.contact.heading">
         <a
@@ -54,6 +63,6 @@ export function ContactSection() {
           ))}
         </ul>
       </div>
-    </SectionShell>
+    </div>
   )
 }

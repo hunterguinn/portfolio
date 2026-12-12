@@ -8,7 +8,7 @@ import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight"
 import { Clock } from "@phosphor-icons/react/dist/csr/Clock"
 import { home } from "@/lib/content/home"
 import type { AiCard } from "@/lib/content/types"
-import { SectionIntro, SectionShell, SectionTitle } from "@/components/site/section-shell"
+import { SectionIntro, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import { ArticleModal } from "./article-modal"
 
@@ -35,8 +35,8 @@ function AiCardView({ card, onOpen }: { card: AiCard; onOpen: (title: string, tr
         </span>
         <span className="flex w-full flex-col gap-3">
           <span className="text-body font-medium">{card.cardTitle}</span>
-          <span className="flex w-full items-center justify-between gap-3 text-caption text-[color:color-mix(in_srgb,var(--muted)_74%,var(--foreground))] transition-colors duration-200 group-hover:text-foreground group-focus-visible:text-foreground">
-            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+          <span className="block w-full text-caption text-[color:color-mix(in_srgb,var(--muted)_74%,var(--foreground))] transition-colors duration-200 group-hover:text-foreground group-focus-visible:text-foreground">
+            <span className="mr-3 inline-flex items-center gap-1 whitespace-nowrap">
               <Clock weight="regular" className="size-3.5" aria-hidden="true" />
               {card.meta.readMinutes} min read
             </span>
@@ -56,7 +56,16 @@ export function AiSection({ intro, cards }: { intro: string; cards: AiCard[] }) 
   const [open, setOpen] = useState<{ card: AiCard; trigger: HTMLElement } | null>(null)
 
   return (
-    <SectionShell id="ai">
+    <div
+      id="ai"
+      role="region"
+      aria-labelledby="ai-title"
+      data-motion-group="ai"
+      data-motion="motion-line-draw"
+      data-motion-line="horizontal"
+      data-motion-id="ai.divider"
+      className="page-band page-container mx-auto flex w-full flex-col gap-10 border-t md:gap-12"
+    >
       <SectionEyebrow motionId="home.articles.eyebrow">{ai.label}</SectionEyebrow>
       <div className="flex flex-col gap-4">
         <SectionTitle id="ai" motionId="home.articles.heading">{ai.title}</SectionTitle>
@@ -68,6 +77,6 @@ export function AiSection({ intro, cards }: { intro: string; cards: AiCard[] }) 
         ))}
       </ul>
       {open ? <ArticleModal title={open.card.articleTitle} content={open.card.articleContent} meta={open.card.meta} returnFocusTo={open.trigger} onClose={() => setOpen(null)} /> : null}
-    </SectionShell>
+    </div>
   )
 }

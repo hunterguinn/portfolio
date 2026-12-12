@@ -15,7 +15,7 @@ tags:
 sections:
   - heading: Scaling design through AI
     body: >-
-      I led the Figma AI rollout across our Experience Design organization, hosting multi-day sessions paired with hands-on practice files so designers could test AI features. A core part of the curriculum was the new Canvas Agent, where I showed prompts to generate high-fidelity screens, explore alternative layouts, apply screen states and error handling, build rapid prototypes, and run batch edits.
+      I led the Figma AI rollout across our Experience Design organization, hosting multi-day sessions and hands-on practice files so designers could test AI features. A core part of the curriculum was the new Canvas Agent, where I showed prompts to generate high-fidelity screens, explore alternative layouts, apply screen states and error handling, build rapid prototypes, and run batch edits.
     image:
       src: /images/articles/figma-ai.png
       alt: Figma canvas showing AI-generated transfer screen error states alongside the Canvas Agent prompt and conversation.
