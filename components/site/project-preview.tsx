@@ -25,7 +25,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work", la
   )
 
   return (
-    <div data-motion-group={`${motionScope}.project-card`} className={`project-preview-card relative flex w-full min-w-0 flex-col gap-4 md:items-center md:gap-8 ${balanced ? "md:grid md:grid-cols-2" : "md:flex-row"}`}>
+    <div data-motion-group={`${motionScope}.project-card`} className={`project-preview-card relative flex w-full min-w-0 flex-col gap-4 text-2xl md:items-center md:gap-8 ${balanced ? "md:grid md:grid-cols-2" : "md:flex-row"}`}>
       {balanced ? cover : (
         <div className="relative w-auto min-w-0 rounded-lg border p-3 md:w-2/5 md:shrink-0">
           <PreviewBorderTrace />
@@ -37,7 +37,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work", la
           {project.title}
         </MotionHeading>
         <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="project-preview-secondary text-body">{project.description}</p>
-        <dl className="project-preview-metrics hidden grid-cols-2 gap-3 md:grid">
+        <dl className="project-preview-metrics hidden grid-cols-2 gap-3 py-1 md:grid">
           {project.metrics.map((metric) => (
             <div key={metric.label} data-motion="motion-reveal" data-motion-id={`${motionScope}.project-metric`} className={`card-static flex min-w-0 flex-col rounded-lg bg-surface px-5 py-5 ${balanced ? "gap-0" : "gap-0.5"}`}>
               <dt className="text-body tabular-nums"><MetricValue metric={metric} animate /></dt>

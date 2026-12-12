@@ -70,7 +70,7 @@ export async function CaseStudyPage({ study }: { study: CaseStudy }) {
             <p className="text-eyebrow text-muted">
               <MotionLabel text={study.eyebrow} motionId="project.overview.eyebrow" />
             </p>
-            <MotionHeading as="h1" id="overview-title" motionId="project.overview.title" className="text-display">
+            <MotionHeading as="h1" id="overview-title" motionId="project.overview.title" className="text-hero">
               {study.title}
             </MotionHeading>
             <p data-motion="motion-body" data-motion-id="project.overview.description" className="text-body text-muted">

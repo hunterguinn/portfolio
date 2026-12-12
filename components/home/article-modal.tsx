@@ -13,8 +13,6 @@ import { Scales } from "@phosphor-icons/react/dist/csr/Scales"
 import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
 import { UsersThree } from "@phosphor-icons/react/dist/csr/UsersThree"
 import { X } from "@phosphor-icons/react/dist/csr/X"
-import { EnvelopeSimple } from "@phosphor-icons/react/dist/csr/EnvelopeSimple"
-import { site } from "@/lib/content/site"
 import { useModalBehavior } from "@/components/site/use-modal-behavior"
 import type { ArticleBlock, ArticleMeta, ArticleSection } from "@/lib/content/types"
 import { ProjectMetrics } from "@/components/site/project-metrics"
@@ -85,15 +83,9 @@ const tagIcons = {
   scales: Scales,
 } satisfies Record<ArticleMeta["tags"][number]["icon"], typeof Sparkle>
 
-const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" })
-
-function formatDate(iso: string) {
-  return dateFormat.format(new Date(`${iso}T00:00:00Z`))
-}
-
-function ArticleSectionContent({ section }: { section: ArticleSection }) {
+function ArticleCopy({ section }: { section: ArticleSection }) {
   return (
-    <section className="flex flex-col gap-4">
+    <>
       {section.heading ? <h3 className="text-body font-medium text-foreground">{section.heading}</h3> : null}
       {section.body.split("\n\n").map((paragraph, index) => (
         <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">
@@ -107,7 +99,7 @@ function ArticleSectionContent({ section }: { section: ArticleSection }) {
       ) : null}
       {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
       {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}
-    </section>
+    </>
   )
 }
 
@@ -124,11 +116,11 @@ function ArticleSections({ content }: { content: ArticleSection[] }) {
       {groups.map((group, groupIndex) => group.numbered ? (
         <ol key={groupIndex} className="list-decimal space-y-6 pl-5 marker:text-foreground">
           {group.sections.map(({ section, index }) => (
-            <li key={index} className="pl-1"><ArticleSectionContent section={section} /></li>
+            <li key={index} className="flex flex-col gap-4 pl-1"><ArticleCopy section={section} /></li>
           ))}
         </ol>
       ) : group.sections.map(({ section, index }) => (
-        <ArticleSectionContent key={index} section={section} />
+        <Fragment key={index}><ArticleCopy section={section} /></Fragment>
       )))}
     </>
   )
@@ -141,11 +133,6 @@ function ArticleContent({ title, titleId, meta, content, onClose }: {
   content: ArticleSection[]
   onClose: () => void
 }) {
-  const details = [
-    { label: "Author", value: meta.author },
-    { label: "Last updated", value: <time dateTime={meta.updated}>{formatDate(meta.updated)}</time> },
-    { label: "Article length", value: `${meta.readMinutes} minute read` },
-  ]
   return (
     <>
       <header className="flex shrink-0 items-start justify-between gap-4">
@@ -155,36 +142,18 @@ function ArticleContent({ title, titleId, meta, content, onClose }: {
         </button>
       </header>
       <article data-motion-root className="flex min-h-0 flex-col gap-6 overflow-y-auto overscroll-contain text-foreground">
-        <header data-motion="motion-body" data-motion-id="home.article.metadata" className="flex flex-col gap-6 border-b pb-6">
-          <dl className="hidden grid-cols-1 gap-6 md:grid md:grid-cols-3">
-            {details.map((detail) => (
-              <div key={detail.label} className="flex flex-col gap-1">
-                <dt className="text-eyebrow font-mono text-foreground/65">{detail.label}</dt>
-                <dd className="text-body">{detail.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <ul className="flex flex-wrap gap-2">
-            {meta.tags.map(({ label, icon }) => {
-              const Icon = tagIcons[icon]
-              return (
-                <li key={label} className="tag-pill pill-hover gap-1.5 rounded-full border px-3 py-1 text-caption text-foreground">
-                  <Icon weight="fill" className="size-3.5 shrink-0" aria-hidden="true" />
-                  {label}
-                </li>
-              )
-            })}
-          </ul>
-        </header>
+        <ul className="flex flex-wrap gap-2">
+          {meta.tags.map(({ label, icon }) => {
+            const Icon = tagIcons[icon]
+            return (
+              <li key={label} className="tag-pill pill-hover gap-1.5 rounded-full border px-3 py-1 text-caption text-foreground">
+                <Icon weight="fill" className="size-3.5 shrink-0" aria-hidden="true" />
+                {label}
+              </li>
+            )
+          })}
+        </ul>
         <ArticleSections content={content} />
-        <div className="grid grid-cols-2 gap-3 border-t pt-6">
-          <button type="button" onClick={onClose} className="btn btn-secondary text-caption">
-            Back
-          </button>
-          <a href={`mailto:${site.email}`} className="btn btn-primary text-caption">
-            Contact me <EnvelopeSimple weight="regular" className="size-4" aria-hidden="true" />
-          </a>
-        </div>
       </article>
     </>
   )

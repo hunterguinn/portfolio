@@ -64,6 +64,11 @@ html { scroll-behavior: auto; }
 .page-band:has(> .page-container.opening-section) {
   padding-bottom: calc(var(--spacing) * 6);
 }
+@media (min-width: 48rem) {
+  .page-band:has(.opening-section) {
+    padding-top: 0;
+  }
+}
 .page-band[class*="border-t-"] {
   border-top-color: var(--border);
 }
@@ -183,7 +188,7 @@ html { scroll-behavior: auto; }
   justify-content: center;
   gap: 0.5rem;
   border-radius: 62.5rem;
-  padding: 0.5rem 1.5rem;
+  padding: 0.5rem 1.25rem;
   font-weight: 500;
 }
 
