@@ -14,10 +14,15 @@ export function AnimatedHighlight({ children }: { children: string }) {
     const element = root.current
     const source = text.current
     if (!element || !source) return
+    const owner = element.closest<HTMLElement>("[data-motion]")
     const preference = matchMedia("(prefers-reduced-motion: reduce)")
     let timer: ReturnType<typeof setTimeout> | undefined
+    let ownerCheckFrame = 0
     let started = false
     let visible = false
+    let visibleSince = 0
+    let ownerComplete = !owner || (!owner.hasAttribute("data-motion-state") && owner.hasAttribute("data-motion-start"))
+    let ownerSkipped = false
     const measure = () => {
       const origin = element.querySelector<HTMLElement>(".highlight-lines")!.getBoundingClientRect()
       const range = document.createRange()
@@ -30,38 +35,74 @@ export function AnimatedHighlight({ children }: { children: string }) {
       }))
       setLines(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next)
     }
-    const start = (immediate = false) => {
+    const draw = (immediate = false) => {
       if (started) return
       if (immediate) {
+        clearTimeout(timer)
+        timer = undefined
         started = true
         measure()
         setDraw(true)
         return
       }
+      if (!visible || !ownerComplete) return
+      clearTimeout(timer)
       const delay = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--motion-highlight-delay"))
+      const remaining = Math.max(0, delay - (performance.now() - visibleSince))
       timer = setTimeout(() => {
+        timer = undefined
+        if (started || !visible || !ownerComplete) return
         started = true
         measure()
         setDraw(true)
-      }, delay)
+      }, remaining)
+    }
+    const onMotionComplete = (event: Event) => {
+      const detail = (event as CustomEvent<{ element?: HTMLElement; skip?: boolean }>).detail
+      if (!owner || detail?.element !== owner) return
+      ownerComplete = true
+      ownerSkipped = Boolean(detail.skip)
+      if (visible) draw(ownerSkipped || preference.matches)
     }
     const visibility = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      if (visible) start(preference.matches)
-      else if (!started) clearTimeout(timer)
+      if (entry.isIntersecting && !visible) {
+        visible = true
+        visibleSince = performance.now()
+        draw(preference.matches || ownerSkipped)
+      } else if (!entry.isIntersecting && visible) {
+        visible = false
+        if (!started) {
+          clearTimeout(timer)
+          timer = undefined
+        }
+      }
     }, { threshold: 0.1 })
     const reduced = () => {
-      if (preference.matches && visible) start(true)
+      if (preference.matches && visible) draw(true)
     }
     const resize = new ResizeObserver(measure)
     resize.observe(element.parentElement ?? element)
     measure()
+    document.addEventListener("motion-complete", onMotionComplete)
     visibility.observe(element)
     preference.addEventListener("change", reduced)
+    if (owner && !ownerComplete) {
+      ownerCheckFrame = requestAnimationFrame(() => {
+        ownerCheckFrame = requestAnimationFrame(() => {
+          ownerCheckFrame = 0
+          if (!owner.hasAttribute("data-motion-state") && !owner.hasAttribute("data-motion-start")) {
+            ownerComplete = true
+            if (visible) draw(preference.matches)
+          }
+        })
+      })
+    }
     return () => {
       visibility.disconnect()
       resize.disconnect()
       clearTimeout(timer)
+      cancelAnimationFrame(ownerCheckFrame)
+      document.removeEventListener("motion-complete", onMotionComplete)
       preference.removeEventListener("change", reduced)
     }
   }, [children])

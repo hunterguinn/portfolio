@@ -848,7 +848,10 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .highlight-line { transform: scaleX(1); }
+  .highlight-line {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
   .animated-highlight[data-draw="true"] .highlight-line { animation: none; }
 }
 

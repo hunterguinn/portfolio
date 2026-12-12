@@ -205,13 +205,13 @@ Testimonials stack full-width with an 8px gap; quote text uses text-heading (26p
 
 ### Live text highlighting
 
-AnimatedHighlight measures text fragments with Range.getClientRects so wrapped text draws in natural line order. Each line draws left-to-right behind the text, retaining its completed state once per mount/page visit. The existing motion scheduler emits motion-complete after the owning entrance finishes; highlight drawing waits a further 600ms. Restored/skipped content and reduced-motion preferences reveal highlights immediately. ResizeObserver updates fragment geometry when wrapping changes without replaying the entrance.
+AnimatedHighlight measures text fragments with Range.getClientRects so wrapped text draws in natural line order. Each line is revealed left-to-right behind the text with a mask, retaining its completed state once per mount. The draw waits until the owning entrance emits motion-complete and begins 2,000ms after the word has remained in view; if the entrance finishes later, drawing starts as soon as it completes. Restored/skipped content and reduced-motion preferences reveal highlights immediately. ResizeObserver updates fragment geometry when wrapping changes without replaying the entrance.
 
 | Token | Value |
 | --- | --- |
-| --motion-highlight-delay | 600ms |
-| --motion-highlight-duration | 1400ms per line |
-| --motion-highlight-ease | cubic-bezier(0.4, 0, 0.2, 1) |
-| --highlight-fill | foreground at 12% opacity |
+| `--motion-highlight-delay` | 2,000ms after entering view |
+| `--motion-highlight-duration` | 500ms per line |
+| `--motion-highlight-ease` | cubic-bezier(0.4, 0, 0.2, 1) |
+| `--highlight-fill` | yellow at 20% opacity |
 
 Typewriter character timing is doubled to 80ms (--motion-character); other entrance effects retain their existing timing and behavior.
