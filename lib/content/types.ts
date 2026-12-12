@@ -98,8 +98,9 @@ export type ArticleSection = {
   heading?: string
   numbered?: boolean
   /** Separate paragraphs with a blank line. */
-  body: string
+  body?: string
   items?: string[]
+  cards?: Pick<Card, "title" | "body">[]
   conclusion?: string
   image?: { src: string; alt: string; width: number; height: number }
   demonstration?: "contextual-prompt"

@@ -25,11 +25,17 @@ const testimonialSchema = z.object({
   role: fields.text(),
 })
 
+const articleCardSchema = z.object({
+  title: fields.text(),
+  body: fields.textarea(),
+})
+
 const articleSectionSchema = z.object({
   heading: fields.text().optional(),
   numbered: z.boolean().optional(),
-  body: fields.textarea(),
+  body: fields.textarea().optional(),
   items: z.array(fields.text()).optional(),
+  cards: z.array(articleCardSchema).optional(),
   conclusion: fields.textarea().optional(),
   image: z.object({
     src: fields.image(),

@@ -70,8 +70,9 @@ export function Paragraph({ children }: { children: React.ReactNode }) {
   return <p className="text-body text-muted">{typeof children === "string" ? emphasize(children) : children}</p>
 }
 
-export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }) {
+export function Cards({ cards, columns = 3, headingLevel = 3 }: { cards: Card[]; columns?: 2 | 3; headingLevel?: 3 | 4 }) {
   const count = Math.min(columns, cards.length)
+  const Heading = headingLevel === 4 ? "h4" : "h3"
   const grid = count >= 3 ? "md:grid-cols-3" : count === 2 ? "md:grid-cols-2" : ""
   const spanOrphan = count === 2 && cards.length % 2 === 1 ? "md:last:col-span-2" : ""
   return (
@@ -91,7 +92,7 @@ export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }
               </span>
             ) : null}
             <div className="flex flex-col gap-title-desc md:gap-1 lg:gap-2">
-              <h3 className="text-body font-medium">{card.title}</h3>
+              <Heading className="text-body font-medium">{card.title}</Heading>
               <p className="text-caption text-muted">{card.body}</p>
             </div>
           </li>

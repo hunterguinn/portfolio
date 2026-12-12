@@ -17,6 +17,7 @@ import { useModalBehavior } from "@/components/site/use-modal-behavior"
 import type { ArticleBlock, ArticleMeta, ArticleSection } from "@/lib/content/types"
 import { ProjectMetrics } from "@/components/site/project-metrics"
 import { Callout } from "@/components/site/callout"
+import { Cards } from "@/components/case-study/content-primitives"
 import { Figure } from "@/components/case-study/figure"
 import { ContextualPromptDemo } from "./contextual-prompt-demo"
 
@@ -87,12 +88,13 @@ function ArticleCopy({ section }: { section: ArticleSection }) {
   return (
     <>
       {section.heading ? <h3 className="text-body font-medium text-foreground">{section.heading}</h3> : null}
-      {section.body.split("\n\n").map((paragraph, index) => (
+      {section.body?.split("\n\n").map((paragraph, index) => (
         <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">
           {paragraph}
         </p>
       ))}
       {section.items ? <ArticleList items={section.items} /> : null}
+      {section.cards?.length ? <Cards cards={section.cards} columns={3} headingLevel={4} /> : null}
       {section.conclusion ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{section.conclusion}</p> : null}
       {section.image ? (
         <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
