@@ -1,5 +1,5 @@
 import { AnimatedHighlight } from "@/components/site/animated-highlight"
-import { SectionHeader, SectionTitle } from "@/components/site/section-shell"
+import { SectionHeader, SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import type { Testimonial } from "@/lib/content/types"
 
@@ -9,16 +9,7 @@ export function TestimonialsSection({
   testimonials: { label: string; title: string; items: Testimonial[] }
 }) {
   return (
-    <div
-      id="testimonials"
-      role="region"
-      aria-labelledby="testimonials-title"
-      data-motion-group="testimonials"
-      data-motion="motion-line-draw"
-      data-motion-line="horizontal"
-      data-motion-id="testimonials.divider"
-      className="page-band page-container mx-auto flex w-full flex-col gap-10 border-t md:gap-12"
-    >
+    <SectionShell id="testimonials">
       <SectionHeader>
         <SectionEyebrow motionId="home.testimonials.eyebrow">{testimonials.label}</SectionEyebrow>
         <SectionTitle id="testimonials" motionId="home.testimonials.heading">{testimonials.title}</SectionTitle>
@@ -52,6 +43,6 @@ export function TestimonialsSection({
           )
         })}
       </ul>
-    </div>
+    </SectionShell>
   )
 }

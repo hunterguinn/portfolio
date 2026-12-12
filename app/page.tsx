@@ -13,10 +13,12 @@ export default async function HomePage() {
     <>
       <SiteChrome sections={HOME_SECTIONS} />
       <Hero headline={content.headline} />
-      <WorkSection projects={content.work.projects} />
-      <AiSection intro={content.ai.intro} cards={content.ai.cards} />
-      <TestimonialsSection testimonials={content.testimonials} />
-      <ContactSection />
+      <div className="flex flex-col gap-28 md:gap-40 lg:gap-48">
+        <WorkSection projects={content.work.projects} />
+        <AiSection intro={content.ai.intro} cards={content.ai.cards} />
+        <TestimonialsSection testimonials={content.testimonials} />
+        <ContactSection />
+      </div>
     </>
   )
 }

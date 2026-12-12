@@ -59,20 +59,17 @@ html { scroll-behavior: auto; }
   --content-max-width: 860px;
 }
 .page-band {
-  padding-block-start: calc(var(--spacing) * 15);
-  padding-block-end: calc(var(--spacing) * 20);
+  padding-block: calc(var(--spacing) * 15);
 }
-.page-band:has(> .page-container.opening-section),
-.page-band.opening-section {
-  padding-block-end: calc(var(--spacing) * 6);
+.page-band:has(> .page-container.opening-section) {
+  padding-bottom: calc(var(--spacing) * 6);
 }
 @media (min-width: 48rem) {
-  .page-band:has(.opening-section),
-  .page-band.opening-section {
-    padding-block-start: 0;
+  .page-band:has(.opening-section) {
+    padding-top: 0;
   }
 }
-.page-band[class*="border-t"] {
+.page-band[class*="border-t-"] {
   border-top-color: var(--border);
 }
 .page-container {
@@ -81,7 +78,7 @@ html { scroll-behavior: auto; }
   max-width: var(--content-max-width);
   margin-inline: auto;
 }
-#contact.page-container {
+#contact > .page-container {
   gap: calc(var(--spacing) * 6);
 }
 .page-chrome {
@@ -200,7 +197,7 @@ html { scroll-behavior: auto; }
   .project-preview-image {
     transition: transform var(--motion-cover-hover) var(--motion-interaction-ease);
   }
-  .project-preview-card:focus-visible .project-preview-image {
+  .project-preview-card:has(.project-preview-link:focus-visible) .project-preview-image {
     transform: scale(var(--motion-cover-hover-scale));
   }
 }
@@ -210,6 +207,24 @@ html { scroll-behavior: auto; }
   }
 }
 
+/* Caret circle: persistent on touch and small screens; on hover-capable desktops it pops up from below the clipped image. */
+.project-preview-caret {
+  transition: transform var(--motion-card) var(--motion-hover-ease);
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+  .project-preview-caret {
+    transform: translateY(calc(100% + var(--spacing) * 4));
+  }
+  .project-preview:hover .project-preview-caret,
+  .project-preview:focus-visible .project-preview-caret {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-preview-caret {
+    transition: none;
+  }
+}
 
 /* Without a viewport state, the server-rendered content is already in its final form. */
 @keyframes motion-body {
@@ -656,16 +671,6 @@ html { scroll-behavior: auto; }
   height: min(96svh, 800px);
   max-height: 800px;
 }
-.page-band.opening-section {
-  height: min(calc(96svh + 84px), 884px);
-  max-height: 884px;
-}
-@media (min-width: 48rem) {
-  .page-band.opening-section {
-    height: min(calc(96svh + 24px), 824px);
-    max-height: 824px;
-  }
-}
 .opening-caret {
   position: absolute;
   bottom: 32px;
@@ -750,6 +755,11 @@ html.lenis, html.lenis body { height: auto; }
   stroke: var(--muted);
   stroke-width: var(--motion-border-trace-width);
 }
+.project-preview > .preview-border-trace {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 .preview-border-trace path {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -781,7 +791,7 @@ html.lenis, html.lenis body { height: auto; }
   border-color: transparent;
   box-shadow: none;
 }
-.project-preview-card:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
+.project-preview-link:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
 .animated-highlight { position: relative; z-index: 0; }
 .highlight-lines { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .highlight-line {
