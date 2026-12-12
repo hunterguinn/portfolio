@@ -1,7 +1,7 @@
 "use client"
 
 import { useId, useState } from "react"
-import type { TransferRow, TransferRules } from "@/lib/content/types"
+import type { TransferRow, TransferRules } from "@/lib/content/study-schema"
 
 type RowState = { checked: boolean; amount: string }
 
@@ -17,13 +17,11 @@ function initialState(rows: TransferRow[]): RowState[] {
 export function TransferDemo({
   mode,
   rows,
-  initialStatus,
-  rules = {},
+  rules,
 }: {
   mode: "synchronized" | "amount-only"
   rows: TransferRow[]
-  initialStatus: string
-  rules?: TransferRules
+  rules: TransferRules
 }) {
   const baseId = useId()
   const [state, setState] = useState<RowState[]>(() => initialState(rows))
@@ -53,14 +51,11 @@ export function TransferDemo({
   const entered = state.filter((row) => toNumber(row.amount) > 0).length
   const missing = state.filter((row) => row.checked && toNumber(row.amount) === 0).length
 
-  let status = initialStatus
-  if (touched) {
-    status = synchronized
-      ? `${entered} of ${rows.length} securities have an amount entered`
-      : `${full} of ${rows.length} securities transferred in full`
-    if (synchronized && missing > 0) status += `, ${missing} selected without an amount`
-    if (!synchronized && entered < rows.length) status += `, ${rows.length - entered} excluded`
-  }
+  let status = synchronized
+    ? `${entered} of ${rows.length} securities have an amount entered`
+    : `${full} of ${rows.length} securities transferred in full`
+  if (synchronized && missing > 0) status += `, ${missing} selected without an amount`
+  if (!synchronized && entered < rows.length) status += `, ${rows.length - entered} excluded`
 
   return (
     <div className="card-static relative overflow-x-auto rounded-lg border">
@@ -109,7 +104,7 @@ export function TransferDemo({
                 ) : null}
                 <th
                   scope="row"
-                  className={`px-4 py-3 font-normal transition-opacity duration-300 motion-reduce:transition-none ${
+                  className={`px-4 py-3 font-normal transition-opacity duration-(--motion-control) motion-reduce:transition-none ${
                     excluded ? "opacity-50" : "opacity-100"
                   }`}
                 >

@@ -7,16 +7,9 @@ import { CheckCircle } from "@phosphor-icons/react/dist/csr/CheckCircle"
 import { WarningCircle } from "@phosphor-icons/react/dist/csr/WarningCircle"
 import { XCircle } from "@phosphor-icons/react/dist/csr/XCircle"
 import { User } from "@phosphor-icons/react/dist/csr/User"
+import type { CaseStudy } from "@/lib/content/study-schema"
 
-type Source = "api" | "you" | "conditional"
-
-type Step = {
-  step: string
-  title: string
-  requirement: "Required" | "Conditional"
-  items: { label: string; source: Source }[]
-}
-
+type Step = NonNullable<CaseStudy["steps"]>[number]
 type Scenario = "success" | "partial" | "failure"
 type Resolved = "api" | "you" | "requested"
 
@@ -28,7 +21,7 @@ const scenarios: { id: Scenario; label: string; Icon: typeof LinkIcon }[] = [
 
 function resolve(item: Step["items"][number], scenario: Scenario): Resolved {
   const { source } = item
-  if (scenario === "success" && item.label === "Full or partial transfer") return "api"
+  if (source === "api-on-success") return scenario === "success" ? "api" : "you"
   if (source === "you") return "you"
   if (source === "conditional") return scenario === "success" ? "api" : "requested"
   return scenario === "failure" ? "you" : "api"
@@ -43,7 +36,6 @@ const badge: Record<Resolved, { text: string; className: string; Icon?: typeof L
 export function TransferSteps({ steps }: { steps: Step[] }) {
   const [scenario, setScenario] = useState<Scenario>("success")
   const groupId = useId()
-  const availableSteps = Array.isArray(steps) ? steps : []
 
   const selectedIndex = scenarios.findIndex((option) => option.id === scenario)
 
@@ -68,7 +60,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
         <span id={`${groupId}-label`} className="sr-only">API scenario</span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-1 left-1 rounded-full bg-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-y-1 left-1 rounded-full bg-foreground transition-transform duration-(--motion-control) ease-(--motion-interaction-ease) motion-reduce:transition-none"
           style={{ width: "calc((100% - var(--spacing) * 2) / 3)", transform: `translateX(${selectedIndex * 100}%)` }}
         />
         {scenarios.map((option) => {
@@ -81,7 +73,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
               aria-checked={selected}
               tabIndex={selected ? 0 : -1}
               onClick={() => setScenario(option.id)}
-              className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-1 py-1 text-caption transition-colors duration-300 sm:px-4 motion-reduce:transition-none ${
+              className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-1 py-1 text-caption transition-colors duration-(--motion-control) sm:px-4 motion-reduce:transition-none ${
                 selected ? "text-background" : "text-muted hover:text-foreground"
               }`}
             >
@@ -93,8 +85,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
       </div>
 
       <ol className="image-card pill-hover grid divide-y overflow-hidden rounded-lg border lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-        {availableSteps.map((step) => {
-          const resolved = step.items.map((item) => resolve(item, scenario))
+        {steps.map((step) => {
           const inactive = scenario === "success" && step.requirement === "Conditional"
 
           return (
@@ -109,15 +100,16 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
               <span className="text-eyebrow text-muted tabular-nums">{`Step ${step.step}`}</span>
               <h3 className="text-body font-medium">{step.title}</h3>
               <ul className="flex flex-col divide-y">
-                {step.items.map((item, index) => {
-                  const state = badge[resolved[index]]
+                {step.items.map((item) => {
+                  const resolved = resolve(item, scenario)
+                  const state = badge[resolved]
                   return (
                     <li key={item.label} className="flex min-w-0 flex-col items-start gap-0.5 py-3 text-caption text-foreground">
-                      <span className={`min-w-0 flex-1 lg:flex-none ${resolved[index] === "api" ? "opacity-40" : ""}`}>
+                      <span className={`min-w-0 flex-1 lg:flex-none ${resolved === "api" ? "opacity-40" : ""}`}>
                         {item.label}
                       </span>
                       <span
-                        className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-eyebrow transition-colors duration-300 ${state.className}`}
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-eyebrow transition-colors duration-(--motion-control) ${state.className}`}
                       >
                         {state.text}
                         {state.Icon ? <state.Icon size={14} weight="regular" aria-hidden="true" /> : null}

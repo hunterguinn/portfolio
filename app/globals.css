@@ -55,9 +55,6 @@
 html { scroll-behavior: auto; }
 
 /* One centered reading column; its responsive width creates the horizontal gutters. */
-:root {
-  --content-max-width: 860px;
-}
 .page-band {
   padding-block: calc(var(--spacing) * 15);
 }
@@ -68,9 +65,6 @@ html { scroll-behavior: auto; }
   .page-band:has(.opening-section) {
     padding-top: 0;
   }
-}
-.page-band[class*="border-t-"] {
-  border-top-color: var(--border);
 }
 .page-container {
   box-sizing: border-box;
@@ -107,7 +101,7 @@ html { scroll-behavior: auto; }
 /* Cards sit on the surface colour and use the shared border token. */
 .card-surface {
   @apply border border-border;
-  background-color: color-mix(in srgb, var(--surface) 70%, var(--background));
+  background-color: var(--card-fill);
 }
 /* Cards lift on hover; pills keep their restrained color-only feedback. Every hover shares one curve. */
 .card-surface,
@@ -135,6 +129,7 @@ html { scroll-behavior: auto; }
     border-color: var(--border-hover);
     background-color: var(--surface);
   }
+  .light .card-surface:hover,
   .pill-hover:hover {
     border-color: var(--border-hover);
     background-color: var(--surface);
@@ -147,25 +142,10 @@ html { scroll-behavior: auto; }
   border-color: var(--foreground);
 }
 
-/* In light mode every card already rests on its hover fill; hover only changes the border. */
-.light :is(.card-surface, .card-static, .card-hover) {
-  background-color: var(--surface);
-}
-.light .card-surface {
-  border-color: var(--border);
-}
-@media (hover: hover) and (pointer: fine) {
-  .light .card-surface:hover {
-    border-color: var(--border-hover);
-  }
-}
 /* Primary buttons change fill on hover; secondary buttons are borderless surface pills. */
 .btn-primary {
   background-color: var(--foreground);
   color: var(--background);
-  transition:
-    background-color var(--motion-button) var(--motion-interaction-ease),
-    border-color var(--motion-button) var(--motion-interaction-ease);
 }
 .btn-primary:hover {
   background-color: var(--muted);
@@ -173,23 +153,22 @@ html { scroll-behavior: auto; }
 .btn-secondary {
   background-color: var(--surface);
   color: var(--foreground);
-  transition:
-    background-color var(--motion-button) var(--motion-interaction-ease),
-    border-color var(--motion-button) var(--motion-interaction-ease);
 }
 .btn-secondary:hover {
   background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
 }
-/* Standard button size shared by every primary and secondary pill (set by the password modal). */
 .btn {
+  transition:
+    background-color var(--motion-button) var(--motion-interaction-ease),
+    border-color var(--motion-button) var(--motion-interaction-ease);
   display: inline-flex;
   min-height: 2.25rem;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border-radius: 62.5rem;
-  padding: 0.5rem 1.25rem;
-  font-weight: 500;
+  gap: calc(var(--spacing) * 2);
+  border-radius: var(--radius-button);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
+  font-weight: var(--font-weight-medium);
 }
 
 /* Zoom only the cover image; the card frame, caption, and layout stay still. */
@@ -204,25 +183,6 @@ html { scroll-behavior: auto; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .project-preview-card:hover .project-preview-image {
     transform: scale(var(--motion-cover-hover-scale));
-  }
-}
-
-/* Caret circle: persistent on touch and small screens; on hover-capable desktops it pops up from below the clipped image. */
-.project-preview-caret {
-  transition: transform var(--motion-card) var(--motion-hover-ease);
-}
-@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
-  .project-preview-caret {
-    transform: translateY(calc(100% + var(--spacing) * 4));
-  }
-  .project-preview:hover .project-preview-caret,
-  .project-preview:focus-visible .project-preview-caret {
-    transform: translateY(0);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .project-preview-caret {
-    transition: none;
   }
 }
 
@@ -336,7 +296,6 @@ html { scroll-behavior: auto; }
   }
 }
 
-/* Link arrows travel 0.25rem in their direction over 250ms. */
 .arrow-nudge,
 .arrow-nudge-diagonal {
   transition: translate var(--motion-arrow) var(--motion-interaction-ease);
@@ -375,7 +334,6 @@ html { scroll-behavior: auto; }
   }
 }
 
-/* Section labels are static; the dot is a fixed marker, not an indicator. */
 .section-eyebrow {
   --eyebrow-dot: var(--foreground);
   color: var(--foreground);
@@ -400,19 +358,6 @@ html { scroll-behavior: auto; }
   background-color: var(--eyebrow-dot);
   box-shadow: 0 0 1rem 0.125rem color-mix(in srgb, var(--eyebrow-dot) 70%, transparent);
 }
-/* Toast */
-.toast {
-  opacity: 0;
-  transform: translateY(0.75rem);
-  transition:
-    opacity 250ms ease,
-    transform 250ms ease;
-}
-.toast[data-visible="true"] {
-  opacity: 1;
-  transform: none;
-}
-
 /* Custom cursor (fine pointers only, enabled by CustomCursor). */
 .has-custom-cursor,
 .has-custom-cursor * {
@@ -451,19 +396,15 @@ html { scroll-behavior: auto; }
   color: var(--background);
   transform: translate(-50%, -50%);
   transition:
-    width 420ms cubic-bezier(0.34, 1.4, 0.5, 1),
-    height 420ms cubic-bezier(0.34, 1.4, 0.5, 1),
-    padding 420ms cubic-bezier(0.34, 1.4, 0.5, 1),
-    background-color 200ms ease,
+    background-color var(--motion-feedback) ease,
     opacity var(--motion-micro) ease,
-    transform 160ms ease;
+    transform var(--motion-cursor-press) ease;
 }
 .cursor-root[data-pressed="true"] .cursor-shape {
   transform: translate(-50%, -50%) scale(0.45);
 }
 @media (prefers-reduced-motion: reduce) {
-  .cursor-shape,
-  .cursor-pill-label {
+  .cursor-shape {
     transition: none;
   }
 }
@@ -487,7 +428,7 @@ html { scroll-behavior: auto; }
   }
 }
 .gate-shake {
-  animation: gate-shake 360ms ease-in-out;
+  animation: gate-shake var(--motion-gate-shake) ease-in-out;
 }
 @media (prefers-reduced-motion: reduce) {
   .gate-shake {
@@ -498,17 +439,17 @@ html { scroll-behavior: auto; }
 /* Article sheet: slides up from below the viewport, dims the page, and slides back down on close. */
 .sheet-backdrop {
   background-color: color-mix(in srgb, var(--overlay-black) 60%, transparent);
-  animation: sheet-fade-in 320ms ease-out both;
+  animation: sheet-fade-in var(--motion-backdrop-in) ease-out both;
 }
 .sheet-backdrop[data-state="closed"] {
   pointer-events: none;
-  animation: sheet-fade-out 260ms ease-in both;
+  animation: sheet-fade-out var(--motion-backdrop-out) ease-in both;
 }
 .sheet-panel {
-    animation: sheet-rise 400ms var(--motion-ease) both;
-  }
+  animation: sheet-rise var(--motion-sheet-enter) var(--motion-ease) both;
+}
 .sheet-backdrop[data-state="closed"] .sheet-panel {
-  animation: sheet-drop 280ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation: sheet-drop var(--motion-sheet-exit) var(--motion-sheet-exit-ease) both;
 }
 @keyframes sheet-rise {
   from {
@@ -549,11 +490,11 @@ html { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   .sheet-backdrop,
   .sheet-panel {
-    animation: sheet-fade-in 200ms ease-out both;
+    animation: sheet-fade-in var(--motion-sheet-reduced) ease-out both;
   }
   .sheet-backdrop[data-state="closed"],
   .sheet-backdrop[data-state="closed"] .sheet-panel {
-    animation: sheet-fade-out 200ms ease-in both;
+    animation: sheet-fade-out var(--motion-sheet-reduced) ease-in both;
   }
 }
 
@@ -589,15 +530,12 @@ html { scroll-behavior: auto; }
 }
 .article-modal-close:hover,
 .article-modal-close:focus-visible {
-  background-color: color-mix(in srgb, var(--foreground) 10%, var(--surface));
+  background-color: var(--control-hover);
 }
 
 /* Project card surfaces stay distinct from the page. */
 .case-study {
-  --card-background: #010101;
-}
-.light .case-study {
-  --card-background: var(--surface);
+  --card-background: var(--case-card);
 }
 .case-study :is(.card-surface, .card-hover) {
   background-color: var(--card-background);
@@ -608,7 +546,6 @@ html { scroll-behavior: auto; }
     background-color: var(--surface);
   }
 }
-
 
 /* Native range semantics with one shared 1rem thumb geometry for ticks and labels. */
 .transfer-range {
@@ -658,38 +595,25 @@ html { scroll-behavior: auto; }
 /* Image panels share card colors and pill feedback, without a hover lift. */
 .image-card {
   border: 1px solid var(--border);
-  background-color: var(--card-background, color-mix(in srgb, var(--surface) 70%, var(--background)));
-}
-.light .image-card {
-  background-color: var(--surface);
-}
-
-/* Project metrics are the explicit medium-weight exception to regular body copy. */
-.case-study .metric-value {
-  font-size: var(--text-body);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--text-body--line-height);
+  background-color: var(--card-background, var(--card-fill));
 }
 
 /* Center opening content independently of its absolutely positioned continuation control. */
 .opening-section {
   position: relative;
   height: min(96svh, 800px);
-  max-height: 800px;
 }
 .opening-caret {
   position: absolute;
-  bottom: 32px;
+  bottom: calc(var(--spacing) * 8);
 }
 
-/* All project previews share body-sized medium metric values. */
+.case-study .metric-value,
 .project-preview-metrics .metric-value {
   font-size: var(--text-body);
   font-weight: var(--font-weight-medium);
   line-height: var(--text-body--line-height);
 }
-
-/* Surface badges need an outline where light-mode cards share their fill. */
 
 /* Keep the project reading column centered independently of fixed navigation. */
 .project-layout {
@@ -726,7 +650,7 @@ html.lenis, html.lenis body { height: auto; }
   inset: -4px;
   content: "";
 }
-.icon-control:hover { background-color: color-mix(in srgb, var(--foreground) 10%, var(--surface)); }
+.icon-control:hover { background-color: var(--control-hover); }
 .section-menu-trigger {
   width: auto;
   min-width: calc(var(--spacing) * 9);
@@ -734,15 +658,14 @@ html.lenis, html.lenis body { height: auto; }
 }
 /* Page-level cards use surface; inset blocks on these cards use background. */
 .project-preview-metrics .card-static { background-color: var(--surface); }
-.project-preview-secondary { color: color-mix(in srgb, var(--muted) 78%, var(--foreground)); }
+.project-preview-secondary { color: var(--preview-secondary); }
 .light :is(.card-surface, .card-static, .card-hover, .image-card) {
   background-color: var(--surface);
 }
-  .light :is(.card-surface, .card-static, .card-hover, .image-card)
+.light :is(.card-surface, .card-static, .card-hover, .image-card)
   :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .icon-control) {
   background-color: var(--background);
 }
-
 
 .light .section-eyebrow-dot { box-shadow: none; }
 @media (min-width: 64rem) {
@@ -751,20 +674,15 @@ html.lenis, html.lenis body { height: auto; }
 }
 .preview-border-trace {
   position: absolute;
-  inset: -1px;
-  width: calc(100% + 2px);
-  height: calc(100% + 2px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 1;
   overflow: visible;
   fill: none;
   stroke: var(--muted);
   stroke-width: var(--motion-border-trace-width);
-}
-.project-preview > .preview-border-trace {
-  inset: 0;
-  width: 100%;
-  height: 100%;
 }
 .preview-border-trace path {
   stroke-dasharray: 1;
@@ -829,10 +747,6 @@ html.lenis, html.lenis body { height: auto; }
     background-color: var(--surface);
   }
 
-  .btn {
-    padding-block: 0.5rem;
-  }
-
   .article-modal-backdrop {
     justify-content: flex-start;
   }
@@ -848,10 +762,6 @@ html.lenis, html.lenis body { height: auto; }
     border-radius: 0;
   }
 
-  :is(.chrome-theme, .page-chrome) > .icon-control {
-    width: calc(var(--spacing) * 9);
-    height: calc(var(--spacing) * 9);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .highlight-line {
@@ -872,8 +782,8 @@ html[data-theme-transitioning] body * {
 
 ::view-transition-group(root),
 ::view-transition-group(theme-toggle-icon) {
-  animation-duration: 800ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-duration: var(--motion-theme);
+  animation-timing-function: var(--motion-theme-ease);
 }
 
 ::view-transition-old(root) {
@@ -883,15 +793,15 @@ html[data-theme-transitioning] body * {
 
 ::view-transition-new(root) {
   z-index: 2;
-  animation: theme-radial-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: theme-radial-reveal var(--motion-theme) var(--motion-theme-ease) both;
 }
 
 ::view-transition-old(theme-toggle-icon) {
-  animation: theme-icon-exit 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: theme-icon-exit var(--motion-theme) var(--motion-theme-ease) both;
 }
 
 ::view-transition-new(theme-toggle-icon) {
-  animation: theme-icon-enter 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: theme-icon-enter var(--motion-theme) var(--motion-theme-ease) both;
 }
 
 @keyframes theme-radial-reveal {
@@ -915,6 +825,6 @@ html[data-theme-transitioning] body * {
   ::view-transition-new(root),
   ::view-transition-old(theme-toggle-icon),
   ::view-transition-new(theme-toggle-icon) {
-    animation-duration: 1ms !important;
+    animation-duration: var(--motion-theme-reduced) !important;
   }
 }

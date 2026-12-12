@@ -6,17 +6,13 @@ import { ThemeToggle } from "@/components/site/theme-toggle"
 import { CustomCursor } from "@/components/site/custom-cursor"
 import { ContextMenuGuard } from "@/components/site/context-menu-guard"
 import { MotionReveal } from "@/components/site/motion-reveal"
-import { ToastHost } from "@/components/site/toast"
+import { getProfile } from "@/lib/cms"
 import { ProjectAccessGate } from "@/components/site/project-access-gate"
 import "./globals.css"
 
-export const metadata: Metadata = {
-  title: {
-    default: "Hunter Guinn · Product Designer",
-    template: "%s · Hunter Guinn",
-  },
-  description:
-    "Hunter Guinn designs financial experiences that create clarity, build trust, and scale. Currently at Bank of America.",
+export async function generateMetadata(): Promise<Metadata> {
+  const { title, name, description } = await getProfile()
+  return { title: { default: title, template: `%s · ${name}` }, description }
 }
 
 export const viewport: Viewport = {
@@ -26,13 +22,14 @@ export const viewport: Viewport = {
   ],
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { email } = await getProfile()
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');history.scrollRestoration='manual'" }} />
+        <script dangerouslySetInnerHTML={{ __html: "history.scrollRestoration='manual'" }} />
       </head>
       <body>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="theme">
@@ -49,8 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SmoothScroll />
           <main id="main">{children}</main>
           <MotionReveal />
-          <ProjectAccessGate />
-          <ToastHost />
+          <ProjectAccessGate email={email} />
           <CustomCursor />
           <ContextMenuGuard />
         </ThemeProvider>

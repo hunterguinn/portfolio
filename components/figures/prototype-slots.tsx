@@ -1,15 +1,8 @@
+import type { CaseStudy } from "@/lib/content/study-schema"
 import { Pending } from "@/components/site/pending"
 import { MediaSlot } from "@/components/case-study/figure"
 
-export function PrototypeSlots({
-  title,
-  slots,
-  status,
-}: {
-  title: string
-  slots: { device: "Desktop" | "Mobile"; placeholder: string; aspect: string }[]
-  status: string
-}) {
+export function PrototypeSlots({ title, slots, status }: NonNullable<CaseStudy["prototype"]>) {
   return (
     <div className="flex flex-col gap-5">
       <h3 className="text-body font-medium">{title}</h3>

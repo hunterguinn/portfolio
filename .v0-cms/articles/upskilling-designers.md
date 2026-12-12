@@ -29,6 +29,8 @@ sections:
   - heading: Design to developer language
     body: >-
       To help designers speak the same language as engineering, I introduced simple, code-adjacent comparisons during training. This shift transformed how the team communicated at handoff. Saying “This card should grow when the description wraps” conveys clear intent without dictating implementation – leading to smoother collaboration with developers.
+    mapLabel: Figma → code
+    mapTitle: A shared language for clearer handoffs
     languageMap:
       - concept: Auto Layout
         translation: Flexbox

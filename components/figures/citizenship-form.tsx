@@ -1,11 +1,11 @@
 import { useId } from "react"
-import type { CitizenshipCopy } from "@/lib/content/types"
+import type { CaseStudy } from "@/lib/content/study-schema"
 
 const field =
   "w-full rounded-md border bg-background px-3 py-3 text-body read-only:text-foreground disabled:cursor-not-allowed disabled:text-muted"
 
 /** Read-only recreation of the citizenship step, shown as a figure. */
-export function CitizenshipForm({ copy }: { copy: CitizenshipCopy }) {
+export function CitizenshipForm({ copy }: { copy: NonNullable<CaseStudy["citizenship"]> }) {
   const id = useId()
 
   return (

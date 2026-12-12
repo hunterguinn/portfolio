@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 
 const TEXT_ENTRY =
   'input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="image"]):not([type="hidden"]), textarea, [contenteditable="true"]'
+
 export function CustomCursor() {
   const ref = useRef<HTMLDivElement>(null)
   const [enabled, setEnabled] = useState(false)
@@ -31,8 +32,7 @@ export function CustomCursor() {
     }
     const updateTarget = (target: Element | null) => {
       const isTextEntry = Boolean(target?.closest(TEXT_ENTRY))
-      el.dataset.hidden = isTextEntry ? "true" : "false"
-
+      el.dataset.hidden = String(isTextEntry)
     }
     const onScroll = () => updateTarget(document.elementFromPoint(x, y))
     const onMove = (event: PointerEvent) => {

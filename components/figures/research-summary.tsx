@@ -1,10 +1,6 @@
-export function ResearchSummary({
-  questions,
-  findings,
-}: {
-  questions: { title: string; items: string[] }
-  findings: { title: string; items: { text: string; status: "Confirmed" | "Unconfirmed" }[] }
-}) {
+import type { CaseStudy } from "@/lib/content/study-schema"
+
+export function ResearchSummary({ questions, findings }: NonNullable<CaseStudy["research"]>) {
   return (
     <div data-motion-group="project.figure.research" className="grid gap-3 lg:grid-cols-3">
       <section data-motion="motion-reveal" data-motion-id="project.figure.research-card" className="card-surface flex flex-col gap-5 rounded-lg p-5 md:p-6" aria-labelledby="research-questions">

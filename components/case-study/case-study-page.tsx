@@ -1,11 +1,10 @@
 import { ContactSection } from "@/components/home/contact-section"
-import type { CaseStudy, Section } from "@/lib/content/types"
-import { getHomeContent } from "@/lib/content/home-page"
-import { nextProject } from "@/lib/content/site"
+import type { CaseStudy } from "@/lib/content/study-schema"
+import { nextProject, type ProjectSlug } from "@/lib/auth/protected-routes"
 import { ProjectPreview } from "@/components/site/project-preview"
-import { SectionShell, SectionTitle } from "@/components/site/section-shell"
+import { SectionShell, SectionStack, SectionTitle } from "@/components/site/section-shell"
 import { SiteChrome, type RailSection } from "@/components/site/site-chrome"
-import { Blocks, numberFiguresInSection } from "./block-renderer"
+import { SectionContent } from "./block-renderer"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import { MotionHeading } from "@/components/site/motion-content"
 
@@ -24,31 +23,8 @@ function MetaList({ title, items }: { title: string; items: string[] }) {
   )
 }
 
-type ResolvedChapter = { id: string; name: string; sections: Section[] }
-
-function resolveChapters(study: CaseStudy): ResolvedChapter[] {
-  const byId = new Map(study.sections.map((section) => [section.id, section]))
-  const used = new Set<string>()
-  const chapters = study.chapters.map((chapter) => {
-    const sections = chapter.sections.flatMap((id) => {
-      const section = byId.get(id)
-      if (!section) return []
-      used.add(id)
-      return [section]
-    })
-    return { id: sections[0]?.id ?? chapter.name, name: chapter.name, sections }
-  })
-  for (const section of study.sections) {
-    if (!used.has(section.id)) chapters.push({ id: section.id, name: section.title, sections: [section] })
-  }
-  return chapters.filter((chapter) => chapter.sections.length > 0)
-}
-
-export async function CaseStudyPage({ study }: { study: CaseStudy }) {
-  const content = await getHomeContent()
-  const next = nextProject[study.slug]
-  const nextSummary = content.work.projects.find((project) => project.href === next.href)
-  const chapters = resolveChapters(study)
+export function CaseStudyPage({ slug, study }: { slug: ProjectSlug; study: CaseStudy }) {
+  const chapters = study.chapters.map(chapter => ({ ...chapter, id: chapter.sections[0].id }))
   const navigationSections: RailSection[] = [
     { id: "overview", name: "Overview" },
     ...chapters.map((chapter) => ({ id: chapter.id, name: chapter.name })),
@@ -59,8 +35,7 @@ export async function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
     <>
       <SiteChrome sections={navigationSections} back />
-      <div className="project-layout">
-      <article className="case-study min-w-0">
+      <article className="project-layout case-study min-w-0">
         <SectionShell
           id="overview"
           bordered={false}
@@ -70,7 +45,7 @@ export async function CaseStudyPage({ study }: { study: CaseStudy }) {
             <SectionEyebrow
               motionId="project.overview.eyebrow"
               variant="portfolio"
-              dotTone={study.slug === "merrill" ? "yellow" : "green"}
+              dotTone={slug === "merrill" ? "yellow" : "green"}
             >
               {study.eyebrow}
             </SectionEyebrow>
@@ -85,48 +60,38 @@ export async function CaseStudyPage({ study }: { study: CaseStudy }) {
             <MetaList title="The Team" items={study.team} />
             <MetaList title="The Timeline" items={study.timeline} />
           </dl>
-
         </SectionShell>
 
-        <div className="flex flex-col gap-28 md:gap-40 lg:gap-48">
-        {chapters.map((chapter, chapterIndex) => (
-          <SectionShell key={chapter.id} id={chapter.id} dividerMotionId="project.chapter.divider">
-            <div className="flex flex-col gap-4">
-              <SectionEyebrow motionId="project.chapter.number">{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
-              <SectionTitle id={chapter.id} motionId={chapter.id === "the-result" ? "project.outcome.heading" : "project.chapter.heading"}>{chapter.name}</SectionTitle>
-            </div>
-            <div className="flex flex-col gap-subsection lg:gap-subsection-lg">
-              {chapter.sections.map((section, sectionIndex) => (
-                <Blocks
-                  key={section.id}
-                  inheritLead={sectionIndex === 0 && section.title === chapter.name}
-                  blocks={numberFiguresInSection(
-                    section.blocks,
-                    study.sections.findIndex((studySection) => studySection.id === section.id) + 1,
-                  )}
-                  heading={
-                    section.title !== chapter.name ? (
-                      <MotionHeading as="h3" id={sectionIndex === 0 ? undefined : section.id} motionId="project.content.heading" className="text-heading">
-                        {section.title}
-                      </MotionHeading>
-                    ) : undefined
-                  }
-                />
-              ))}
+        <SectionStack>
+          {chapters.map((chapter, chapterIndex) => (
+            <SectionShell key={chapter.id} id={chapter.id} dividerMotionId="project.chapter.divider">
+              <div className="flex flex-col gap-4">
+                <SectionEyebrow motionId="project.chapter.number">{`Section ${String(chapterIndex + 1).padStart(2, "0")}`}</SectionEyebrow>
+                <SectionTitle id={chapter.id} motionId={chapter.id === "the-result" ? "project.outcome.heading" : "project.chapter.heading"}>{chapter.name}</SectionTitle>
+              </div>
+              <div className="flex flex-col gap-subsection lg:gap-subsection-lg">
+                {chapter.sections.map((section, sectionIndex) => (
+                  <SectionContent
+                    key={section.id}
+                    section={section}
+                    study={study}
+                    showTitle={section.title !== chapter.name}
+                    first={sectionIndex === 0}
+                  />
+                ))}
+              </div>
+            </SectionShell>
+          ))}
+
+          <SectionShell id="next-project">
+            <div className="flex flex-col gap-4 md:gap-6">
+              <SectionEyebrow motionId="project.next.eyebrow">Next project</SectionEyebrow>
+              <ProjectPreview slug={nextProject(slug)} next />
             </div>
           </SectionShell>
-        ))}
-
-        <SectionShell id="next-project">
-          <div className="flex flex-col gap-4 md:gap-6">
-            <SectionEyebrow motionId="project.next.eyebrow">Next project</SectionEyebrow>
-            {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" motionScope="project.next" layout="balanced" /> : null}
-          </div>
-        </SectionShell>
-        <ContactSection />
-        </div>
+          <ContactSection />
+        </SectionStack>
       </article>
-      </div>
     </>
   )
 }

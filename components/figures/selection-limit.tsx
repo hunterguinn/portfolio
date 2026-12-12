@@ -89,7 +89,7 @@ export function SelectionLimit({ limit }: { limit: number }) {
         </div>
       </fieldset>
 
-      <fieldset disabled={isFull} className={`flex min-w-0 flex-col gap-1 transition-opacity duration-300 motion-reduce:transition-none ${isFull ? "opacity-50" : "opacity-100"}`}>
+      <fieldset disabled={isFull} className={`flex min-w-0 flex-col gap-1 transition-opacity duration-(--motion-control) motion-reduce:transition-none ${isFull ? "opacity-50" : "opacity-100"}`}>
         <legend className="sr-only">Partial transfer asset count</legend>
         <label htmlFor={`${baseId}-selected`} className="flex flex-wrap items-baseline justify-between gap-2 text-body text-foreground">
           Assets in this partial transfer

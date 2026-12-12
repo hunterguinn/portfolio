@@ -1,4 +1,4 @@
-type Group = { label: string; title: string; items: string[] }
+import type { CaseStudy } from "@/lib/content/study-schema"
 
 function Chip({ children }: { children: React.ReactNode }) {
   return <li className="text-caption rounded-full border px-3 py-1">{children}</li>
@@ -20,17 +20,7 @@ function Connector() {
   return <div aria-hidden="true" className="h-6 w-px self-center bg-border" />
 }
 
-export function ApplicationFlow({
-  once,
-  selection,
-  paths,
-  review,
-}: {
-  once: Group
-  selection: { label: string; title: string; products: { name: string; count: number }[] }
-  paths: { label: string; items: string[]; appliesTo: string[] }[]
-  review: Group
-}) {
+export function ApplicationFlow({ once, selection, paths, review }: NonNullable<CaseStudy["application"]>) {
   return (
     <div className="flex flex-col">
       <Stage label={once.label} title={once.title}>
