@@ -50,6 +50,7 @@ const articleSectionSchema = z.object({
     width: z.number().int().positive(),
     height: z.number().int().positive(),
   }).optional(),
+  demonstration: z.enum(["contextual-prompt", "figma-ai-workflows"]).optional(),
 })
 
 const articleTagSchema = z.object({

@@ -21,6 +21,7 @@ import { Cards } from "@/components/case-study/content-primitives"
 import { Figure } from "@/components/case-study/figure"
 import { ContextualPromptDemo } from "./contextual-prompt-demo"
 import { DesignLanguageMap } from "./design-language-map"
+import { FigmaAiWorkflowVisual } from "./figma-ai-workflow-visual"
 
 /** Matches the longest exit animation (`sheet-drop`) in globals.css. */
 const EXIT_MS = 280
@@ -103,6 +104,9 @@ function ArticleCopy({ section }: { section: ArticleSection }) {
         </div>
       ) : null}
       {section.cards?.length ? <Cards cards={section.cards} columns={3} headingLevel={4} /> : null}
+      {section.demonstration === "figma-ai-workflows" && section.cards?.length ? (
+        <FigmaAiWorkflowVisual cards={section.cards} />
+      ) : null}
       {section.languageMap?.length ? <DesignLanguageMap pairs={section.languageMap} /> : null}
       {section.image ? (
         <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />

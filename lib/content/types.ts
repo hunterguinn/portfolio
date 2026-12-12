@@ -110,7 +110,7 @@ export type ArticleSection = {
   languageMap?: ArticleLanguagePair[]
   conclusion?: string
   image?: { src: string; alt: string; width: number; height: number }
-  demonstration?: "contextual-prompt"
+  demonstration?: "contextual-prompt" | "figma-ai-workflows"
   blocks?: ArticleBlock[]
 }
 
