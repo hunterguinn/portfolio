@@ -1,29 +1,42 @@
 ---
 title: Leading our Figma AI Transition
 cardTitle: Leading our Figma AI transition
-readMinutes: 2
+readMinutes: 4
 author: Hunter Guinn
 published: '2026-10-06'
-updated: '2026-12-09'
+updated: '2026-12-12'
 tags:
-  - Figma AI
-  - Learning
-  - Mentorship
+  - label: Figma AI
+    icon: sparkle
+  - label: Design systems
+    icon: layout
+  - label: Human judgment
+    icon: scales
 sections:
-  - heading: Establish where AI adds value
+  - heading: Scaling design through AI
     body: >-
-      At Bank of America, I led the development of training for key parts of our Experience Design team’s Figma AI rollout. I created a hands-on playground where designers could try the tools on familiar work, compare results, and decide what was worth using. I wanted the training to answer a practical question: Where can AI speed up design work, and where do we still need to slow down and make a judgment?
+      I led the Figma AI rollout across our Experience Design organization, hosting multi-day sessions paired with hands-on practice files so designers could test AI features. A core part of the curriculum was the new Canvas Agent, where I showed prompts to generate high-fidelity screens, explore alternative layouts, apply screen states and error handling, build rapid prototypes, and run batch edits.
     image:
       src: /images/articles/figma-ai.png
-      alt: Figma Canvas Agent beside Merrill transfer screens showing summary alerts and inline validation for missing or invalid information.
+      alt: Figma canvas showing AI-generated transfer screen error states alongside the Canvas Agent prompt and conversation.
       width: 1475
       height: 890
-  - heading: Give AI direction, not just instructions
-    body: |-
-      One of the clearest lessons came from testing Canvas Agent. I found that the quality of an AI-generated screen depended heavily on what I gave the agent to work with. A short requirements markdown file or rough wireframe greatly helped the agent produce a more useful starting point than asking it to design a screen from a broad description.
-
-      I brought the same distinction into the other exercises. In instant prototyping, AI could help wire an entire application flow with screen states, modals, flow, but we still had to verify where each action led and what happened when a client skipped a required step.
-  - heading: Automate the execution, not the judgment
+  - heading: Where the AI agent falls short
     body: >-
-      The point wasn’t to automate every design task. It was to spend less time assembling screens, wiring interactions, and applying repetitive edits so I could spend more time evaluating solutions, challenging assumptions, and making informed product decisions. As a design leader, I wanted to give the team a way to make that same call for themselves: what to delegate, what to verify, and what to keep in their hands.
+      I found that the quality of an AI-generated screen depended heavily on what I gave the agent to work with. A short requirements markdown file, reference to specific components, or a rough wireframe helped the agent generate a more useful output. Using it out of the box often produces generic layouts and interface friction. I focused on use cases where AI speed matters more than open-ended decisions.
+  - heading: Focusing on high ROI chores
+    cards:
+      - title: File Hygiene
+        body: >-
+          Since AI reads metadata and not visual intent, structural hygiene directly improves output. You could use the Canvas Agent to rename hundreds of frames, audit detached styles, or draft component usage docs.
+      - title: Design Exploration
+        body: >-
+          Generate quick, high-fidelity designs from a requirements doc or a simple wireframe to beat blank-page syndrome before building the winner properly.
+      - title: Handoff Support
+        body: >-
+          Use final screen designs and tell the agent to switch specific components to error states, or add error components manually and supply copy.
+    demonstration: figma-ai-workflows
+  - heading: Delegate the assembly, keep the judgment
+    body: >-
+      The goal of bringing Figma’s AI Agent into a design workflow isn't to automate every task. It's to spend less time assembling screens, wiring interactions, and applying repetitive edits – freeing up time to evaluate solutions, challenge assumptions, and make informed product decisions.
 ---

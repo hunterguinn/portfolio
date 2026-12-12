@@ -22,7 +22,7 @@ import { ArrowsLeftRight } from "@phosphor-icons/react/dist/ssr/ArrowsLeftRight"
 import { UserCheck } from "@phosphor-icons/react/dist/ssr/UserCheck"
 import { Users } from "@phosphor-icons/react/dist/ssr/Users"
 import type { Icon } from "@phosphor-icons/react"
-import type { Card, CardIcon, CardTone, Metric, Testimonial } from "@/lib/content/types"
+import type { Card, CardIcon, Metric, Testimonial } from "@/lib/content/types"
 import { Avatar } from "@/components/site/avatar"
 import { MetricValue } from "@/components/site/project-metrics"
 
@@ -53,12 +53,6 @@ const cardIcons: Record<CardIcon, Icon> = {
   "life-buoy": Lifebuoy,
 }
 
-const toneColors: Record<CardTone, string> = {
-  problem: "var(--red)",
-  approach: "var(--blue)",
-  solution: "var(--green)",
-}
-
 /** Words wrapped in single asterisks in case-study copy render in the primary foreground color. */
 function emphasize(text: string) {
   return text.split(/\*([^*]+)\*/).map((part, index) =>
@@ -76,30 +70,29 @@ export function Paragraph({ children }: { children: React.ReactNode }) {
   return <p className="text-body text-muted">{typeof children === "string" ? emphasize(children) : children}</p>
 }
 
-export function Cards({ cards, columns = 3 }: { cards: Card[]; columns?: 2 | 3 }) {
+export function Cards({ cards, columns = 3, headingLevel = 3 }: { cards: Card[]; columns?: 2 | 3; headingLevel?: 3 | 4 }) {
   const count = Math.min(columns, cards.length)
+  const Heading = headingLevel === 4 ? "h4" : "h3"
   const grid = count >= 3 ? "md:grid-cols-3" : count === 2 ? "md:grid-cols-2" : ""
   const spanOrphan = count === 2 && cards.length % 2 === 1 ? "md:last:col-span-2" : ""
   return (
     <ul data-motion-group="project.content.cards" className={`grid gap-3 ${grid} ${spanOrphan}`}>
       {cards.map((card, index) => {
-        const tone = toneColors[card.tone ?? "approach"]
         const Icon = card.icon ? cardIcons[card.icon] : null
         return (
           <li
             key={`${card.title}-${index}`}
-            style={{ "--tone": tone } as React.CSSProperties}
-            data-motion="motion-reveal"
+              data-motion="motion-reveal"
             data-motion-id="project.content.card"
             className="card-surface flex flex-col justify-between gap-3 rounded-lg p-5 md:gap-7 lg:gap-10 lg:p-6"
           >
             {Icon ? (
-              <span className="project-card-icon inline-flex size-9 items-center justify-center self-start rounded-icon bg-tone/16 text-tone">
+              <span className="project-card-icon inline-flex size-9 items-center justify-center self-start rounded-icon bg-blue/16 text-blue">
                 <Icon weight="regular" className="size-4" aria-hidden="true" />
               </span>
             ) : null}
             <div className="flex flex-col gap-title-desc md:gap-1 lg:gap-2">
-              <h3 className="text-body font-medium">{card.title}</h3>
+              <Heading className="text-body font-medium">{card.title}</Heading>
               <p className="text-caption text-muted">{card.body}</p>
             </div>
           </li>

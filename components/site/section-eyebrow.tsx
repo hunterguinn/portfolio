@@ -6,7 +6,7 @@ export function SectionEyebrow({ children, motionId, variant = "section" }: {
   variant?: "section" | "portfolio"
 }) {
   return (
-    <p className={variant === "portfolio" ? "text-eyebrow section-eyebrow section-eyebrow-portfolio" : "text-eyebrow section-eyebrow pt-16 lg:pt-24"}>
+    <p className={variant === "portfolio" ? "text-eyebrow section-eyebrow section-eyebrow-portfolio" : "text-eyebrow section-eyebrow"}>
       <span className="section-eyebrow-dot" aria-hidden="true" />
       {motionId ? <MotionLabel text={children} motionId={motionId} /> : children}
     </p>

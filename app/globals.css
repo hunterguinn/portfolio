@@ -58,6 +58,17 @@ html { scroll-behavior: auto; }
 :root {
   --content-max-width: 860px;
 }
+.page-band {
+  padding-block: calc(var(--spacing) * 15);
+}
+.page-band:has(> .page-container.opening-section) {
+  padding-bottom: calc(var(--spacing) * 6);
+}
+@media (min-width: 48rem) {
+  .page-band:has(.opening-section) {
+    padding-top: 0;
+  }
+}
 .page-band[class*="border-t-"] {
   border-top-color: var(--border);
 }
@@ -66,6 +77,9 @@ html { scroll-behavior: auto; }
   width: 90%;
   max-width: var(--content-max-width);
   margin-inline: auto;
+}
+#contact > .page-container {
+  gap: calc(var(--spacing) * 6);
 }
 .page-chrome {
   position: fixed;
@@ -174,7 +188,7 @@ html { scroll-behavior: auto; }
   justify-content: center;
   gap: 0.5rem;
   border-radius: 62.5rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.5rem 1.25rem;
   font-weight: 500;
 }
 
@@ -548,7 +562,8 @@ html { scroll-behavior: auto; }
   border-color: var(--border);
 }
 .modal-panel.password-modal {
-  max-width: 700px;
+  @apply p-6;
+  max-width: 500px;
 }
 .modal-close {
   @apply relative -mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-icon bg-surface text-muted transition-colors;
@@ -562,6 +577,13 @@ html { scroll-behavior: auto; }
 .modal-close:focus-visible {
   background-color: var(--surface);
   color: var(--foreground);
+}
+.article-modal-close {
+  color: var(--foreground);
+}
+.article-modal-close:hover,
+.article-modal-close:focus-visible {
+  background-color: color-mix(in srgb, var(--foreground) 10%, var(--surface));
 }
 
 /* Project card surfaces stay distinct from the page. */
@@ -646,9 +668,8 @@ html { scroll-behavior: auto; }
 /* Center opening content independently of its absolutely positioned continuation control. */
 .opening-section {
   position: relative;
-  height: min(100svh, 800px);
+  height: min(96svh, 800px);
   max-height: 800px;
-  padding-bottom: 0;
 }
 .opening-caret {
   position: absolute;
@@ -663,10 +684,6 @@ html { scroll-behavior: auto; }
 }
 
 /* Surface badges need an outline where light-mode cards share their fill. */
-.light .card-icon {
-  background-color: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--border);
-}
 
 /* Keep the project reading column centered independently of fixed navigation. */
 .project-layout {
@@ -715,10 +732,11 @@ html.lenis, html.lenis body { height: auto; }
 .light :is(.card-surface, .card-static, .card-hover, .image-card) {
   background-color: var(--surface);
 }
-.light :is(.card-surface, .card-static, .card-hover, .image-card)
-  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .card-icon, .icon-control) {
+  .light :is(.card-surface, .card-static, .card-hover, .image-card)
+  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .icon-control) {
   background-color: var(--background);
 }
+
 
 .light .section-eyebrow-dot { box-shadow: none; }
 @media (min-width: 64rem) {
@@ -736,6 +754,11 @@ html.lenis, html.lenis body { height: auto; }
   fill: none;
   stroke: var(--muted);
   stroke-width: var(--motion-border-trace-width);
+}
+.project-preview > .preview-border-trace {
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .preview-border-trace path {
   stroke-dasharray: 1;
@@ -774,12 +797,23 @@ html.lenis, html.lenis body { height: auto; }
 .highlight-line {
   position: absolute;
   background: var(--highlight-fill);
-  transform: scaleX(0);
-  transform-origin: left center;
+  -webkit-mask-image: linear-gradient(#000 0 0);
+  mask-image: linear-gradient(#000 0 0);
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 0% 100%;
+  mask-size: 0% 100%;
   rotate: -0.25deg;
   clip-path: polygon(0 20%, 7% 13%, 19% 16%, 32% 11%, 47% 14%, 62% 10%, 77% 14%, 92% 9%, 100% 17%, 98% 32%, 100% 46%, 97% 60%, 100% 75%, 96% 85%, 83% 90%, 68% 86%, 54% 92%, 39% 87%, 24% 92%, 11% 88%, 2% 94%, 4% 76%, 1% 61%, 3% 45%, 1% 31%);
 }
-@keyframes highlight-draw { to { transform: scaleX(1); } }
+@keyframes highlight-draw {
+  to {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+}
 .animated-highlight[data-draw="true"] .highlight-line {
   animation: highlight-draw var(--motion-highlight-duration) var(--motion-highlight-ease)
     calc(var(--highlight-index) * var(--motion-highlight-duration)) forwards;
@@ -788,8 +822,93 @@ html.lenis, html.lenis body { height: auto; }
   .dark :is(.card-surface, .card-static, .card-hover) {
     background-color: var(--surface);
   }
+
+  .btn {
+    padding-block: 0.5rem;
+  }
+
+  .article-modal-backdrop {
+    justify-content: flex-start;
+  }
+
+  .article-modal-panel {
+    width: 100dvw;
+    max-width: 100dvw;
+    flex-shrink: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 1.25rem;
+    border: 0;
+    border-radius: 0;
+  }
+
+  :is(.chrome-theme, .page-chrome) > .icon-control {
+    width: calc(var(--spacing) * 9);
+    height: calc(var(--spacing) * 9);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .highlight-line { transform: scaleX(1); }
+  .highlight-line {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
   .animated-highlight[data-draw="true"] .highlight-line { animation: none; }
+}
+
+html[data-theme-transitioning] body,
+html[data-theme-transitioning] body * {
+  transition: none !important;
+}
+
+.theme-toggle-icon {
+  view-transition-name: theme-toggle-icon;
+}
+
+::view-transition-group(root),
+::view-transition-group(theme-toggle-icon) {
+  animation-duration: 800ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-radial-reveal 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-old(theme-toggle-icon) {
+  animation: theme-icon-exit 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(theme-toggle-icon) {
+  animation: theme-icon-enter 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-radial-reveal {
+  from { clip-path: circle(0 at var(--theme-transition-x) var(--theme-transition-y)); }
+  to { clip-path: circle(200vmax at var(--theme-transition-x) var(--theme-transition-y)); }
+}
+
+@keyframes theme-icon-exit {
+  to { opacity: 0; transform: rotate(-90deg) scale(0.7); }
+}
+
+@keyframes theme-icon-enter {
+  from { opacity: 0; transform: rotate(90deg) scale(0.7); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-group(theme-toggle-icon),
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(theme-toggle-icon),
+  ::view-transition-new(theme-toggle-icon) {
+    animation-duration: 1ms !important;
+  }
 }

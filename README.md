@@ -35,10 +35,10 @@ The palette has **12 color tokens**, down from 25. Each is used by a component o
 | `--overlay-white` | #ffffff | #ffffff |
 | `--overlay-black` | #000000 | #000000 |
 | `bg-media-canvas` / `--media-canvas` | #ecebe7 | #ecebe7 |
-| `text-blue` / `--blue` | #66b3ff | #0066cc |
-| `text-red` / `--red` | #ff6961 | #c22b32 |
-| `text-yellow` / `--yellow` | #ffd60a | #805b00 |
-| `text-green` / `--green` | #5ddb7d | #1a7336 |
+| `text-blue` / `--blue` | #0A84FF | #0066CC |
+| `text-red` / `--red` | #FF453A | #D70015 |
+| `text-yellow` / `--yellow` | #FFD60A | #946200 |
+| `text-green` / `--green` | #30D158 | #248A3D |
 
 The small intentional visual changes are unified muted text/button hover in light mode, quote hover using foreground in dark mode, and the article sheet using the shared dark grays (#6a6a6a text and #121212 hover surface) instead of near-duplicates. Background, surface, raised surface, and border remain distinct to retain depth. Fixed white/black overlays and the warm media canvas retain their separate roles. The toast shadow uses the existing black overlay token rather than the disabled Tailwind default `black` color.
 
@@ -76,7 +76,7 @@ Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in
 
 | Role | Variant | Timing and behavior |
 | --- | --- | --- |
-| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1100ms per line, with `--motion-mask-stagger` (250ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
+| Heading | `motion-mask-rise` / `MotionHeading` | `--motion-mask`: 1000ms per line, with `--motion-mask-stagger` (200ms) between lines. Inert copies rise through clipped line windows; semantic text keeps its native wrapping. |
 | Body copy | `motion-body` | `--motion-body`: 500ms. The complete paragraph or related copy group fades in while rising 16px (`--motion-body-rise`). |
 | Eyebrow | `motion-typewriter` / `MotionLabel` | `--motion-character`: 80ms per character. The label reserves its full width and the caret disappears on completion. |
 | Cards, imagery, and supporting surfaces | `motion-reveal` | `--motion-reveal`: 500ms. A clipped vertical mask travels upward from a 30px offset below its final position; there is no entrance scaling or curtain layer. Animate the surface as one unit, not its child text. |
@@ -85,8 +85,8 @@ Entrance tokens live in `styles/tokens.css`; keyframes and reveal states live in
 
 #### Group choreography and viewport
 
-- `MotionReveal` waits **400ms** after a target enters its viewport trigger area. A target must be at least 16% inside the scroll viewport and at least halfway visible (capped at the inset); dividers use their leading edge. Reaching the end of a scroller allows remaining visible content to reveal. The page and article scroll root use the same rules.
-- Each `data-motion-group` owns a timeline. The default stages are **0ms** for opening dividers and eyebrows, **500ms** for headings, **1000ms** for body copy, and **1400ms** for supporting content. Related siblings stagger **250ms** in natural reading order; primary stages are separated by **400ms**, with **500ms** between heading/body phases, and can overlap while earlier effects finish.
+- `MotionReveal` waits **300ms** after a target enters its viewport trigger area. A target must be at least 16% inside the scroll viewport and at least halfway visible (capped at the inset); dividers use their leading edge. Reaching the end of a scroller allows remaining visible content to reveal. The page and article scroll root use the same rules.
+- Each `data-motion-group` owns a timeline. The default stages are **0ms** for opening dividers and eyebrows, **300ms** for headings, **500ms** for body copy, and **800ms** for supporting content. Related siblings stagger **200ms** in natural reading order; primary stages are separated by **300ms**, with **300ms** between heading/body phases, and can overlap while earlier effects finish.
 - `data-motion-stage` changes position without changing the effect: use `cover` before a project title, `metadata` and `details` for supporting information, and `actions` after metrics or other content. Missing stages are omitted. Use one `motion-body` wrapper around related paragraphs or metadata instead of animating each line or child independently. Keep prominent eyebrows and primary headings as individual targets. Do not nest reveal targets inside an already animated card, media frame, or text group.
 - Entrances play once per visit. Skipped, keyboard-focused, anchor/restored, and reduced-motion content remains immediately readable. Without JavaScript, content is visible in its final state.
 
@@ -175,11 +175,11 @@ SectionEyebrow dots use a 16px blur with a 2px glow spread in dark mode; light m
 
 #### Mask and divider timing
 
-Text mask duration (`--motion-mask`) is 1100ms, and clipped surface duration (`--motion-reveal`) is 500ms: restoring their timings from before the 50% slowdown. Masks move **upward** into place from below the clipping boundary. Text travel (`--motion-mask-travel`) is 1.65 line heights; surface travel (`--motion-reveal-rise`) is 30px, both 50% farther. Body fades, typewriter effects, easing curves, viewport thresholds, trigger delays, and existing hover effects are unchanged. Divider duration (`--motion-line`) is 800ms.
+Text mask duration (`--motion-mask`) is 1000ms, and clipped surface duration (`--motion-reveal`) is 500ms. Masks move **upward** into place from below the clipping boundary. Text travel (`--motion-mask-travel`) is 1.65 line heights; surface travel (`--motion-reveal-rise`) is 30px, both 50% farther. Body fades, typewriter effects, easing curves, viewport thresholds, trigger delays, and existing hover effects are unchanged. Divider duration (`--motion-line`) is 800ms.
 
 #### Hierarchical pacing
 
-Related siblings and masked lines stagger by 250ms (`--motion-stagger`, `--motion-mask-stagger`). Primary content groups use 400ms separation (`--motion-stage-gap`); heading/body phase changes use 500ms (`--motion-heading-gap`). Stage offsets are opening 0ms, heading 500ms, body 1000ms, and supporting content 1400ms. Caption-specific spacing is retained. Newly eligible batches cap their scheduled lead at the initial trigger delay plus `--motion-sequence-cap` (2500ms), allowing large groups to overlap rather than accumulate long waits. Existing reveal thresholds and once-per-visit behavior remain intact.
+Related siblings and masked lines stagger by 200ms (`--motion-stagger`, `--motion-mask-stagger`). Primary content groups use 300ms separation (`--motion-stage-gap`); heading/body phase changes use 300ms (`--motion-heading-gap`). Stage offsets are opening 0ms, heading 300ms, body 500ms, and supporting content 800ms. Caption-specific spacing is retained. Newly eligible batches cap their scheduled lead at the initial trigger delay (300ms) plus `--motion-sequence-cap` (1200ms), allowing large groups to overlap rather than accumulate long waits. Existing reveal thresholds and once-per-visit behavior remain intact.
 
 #### Project preview border tracing
 
@@ -205,13 +205,13 @@ Testimonials stack full-width with an 8px gap; quote text uses text-heading (26p
 
 ### Live text highlighting
 
-AnimatedHighlight measures text fragments with Range.getClientRects so wrapped text draws in natural line order. Each line draws left-to-right behind the text, retaining its completed state once per mount/page visit. The existing motion scheduler emits motion-complete after the owning entrance finishes; highlight drawing waits a further 600ms. Restored/skipped content and reduced-motion preferences reveal highlights immediately. ResizeObserver updates fragment geometry when wrapping changes without replaying the entrance.
+AnimatedHighlight measures text fragments with Range.getClientRects so wrapped text draws in natural line order. Each line is revealed left-to-right behind the text with a mask, retaining its completed state once per mount. The draw waits until the owning entrance emits motion-complete and begins 2,000ms after the word has remained in view; if the entrance finishes later, drawing starts as soon as it completes. Restored/skipped content and reduced-motion preferences reveal highlights immediately. ResizeObserver updates fragment geometry when wrapping changes without replaying the entrance.
 
 | Token | Value |
 | --- | --- |
-| --motion-highlight-delay | 600ms |
-| --motion-highlight-duration | 1400ms per line |
-| --motion-highlight-ease | cubic-bezier(0.4, 0, 0.2, 1) |
-| --highlight-fill | foreground at 12% opacity |
+| `--motion-highlight-delay` | 2,000ms after entering view |
+| `--motion-highlight-duration` | 500ms per line |
+| `--motion-highlight-ease` | cubic-bezier(0.4, 0, 0.2, 1) |
+| `--highlight-fill` | yellow at 20% opacity |
 
 Typewriter character timing is doubled to 80ms (--motion-character); other entrance effects retain their existing timing and behavior.

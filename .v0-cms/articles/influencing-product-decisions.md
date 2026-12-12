@@ -1,32 +1,63 @@
 ---
-title: How I influence product decisions as a designer
+title: 'Influence Isn’t Getting Your Design Picked: How Designers Shape Better Product Decisions'
 cardTitle: Influencing product decisions as a designer
-readMinutes: 2
+readMinutes: 3
 author: Hunter Guinn
 published: '2026-08-11'
-updated: '2026-10-27'
+updated: '2026-12-11'
 tags:
-  - Product Design
-  - Collaboration
-  - Decision-making
+  - label: Early concepts
+    icon: pencil-simple
+  - label: Partner feasibility
+    icon: users-three
+  - label: Product trade-offs
+    icon: scales
 sections:
-  - heading: Bring concepts early and revisit them as the team learns
-    body: |-
-      I don’t wait for someone to ask for a design if a rough concept could help the team make a decision. But I also don’t show up with a polished solution and expect everyone to agree. I try to bring just enough design into the conversation to make the options and trade-offs clear.
+  - heading: Design can shape product decisions early
+    body: >-
+      Some of the most important decisions about a product are made before a single screen is designed. What information do we need from a client? When should we ask for it? What happens if they’re ineligible?
 
-      I share work when there’s still time for feedback to change the direction. If we’re debating whether to ask for information up front or later in a flow, I’d rather sketch both options than keep discussing them in the abstract.
+      These decisions shape the entire experience, yet teams often make them without seeing how they’ll play out.
 
-      Then I bring the work back when something changes: we learn more about the client, the business clarifies a requirement, or engineering identifies a constraint. I don’t share every iteration. I share when there’s a specific question the team can help answer.
-  - heading: Be a partner, not a substitute for one
-    body: |-
-      I bring different questions to different partners. With product, I ask what we’re trying to solve now and what can wait. With line-of-business partners, I ask which requirements are fixed and where there’s room to change the experience. With developers, I walk through how the design should behave and ask what’s feasible before we commit to a direction.
+      That’s where I believe design can have some of its greatest influence.
+  - heading: Find friction before requirements are finalized
+    body: >-
+      When design begins after requirements are finalized, opportunities to influence the product become more limited.
 
-      Those conversations should change the design. If a developer tells me we won’t have the data a screen depends on, I can show what the client would see without it and recommend a fallback. That moves the work forward without asking design to make the technical decision.
-  - heading: Own the recommendation, not every decision
-    body: |-
-      Staying in my lane doesn’t mean staying quiet. If a requirement is likely to confuse clients or add an unnecessary step, I’ll say so. I’ll show the consequence, recommend an alternative, and explain what we’d give up by taking it.
+      Teams may spend weeks discussing how a process should work, only to discover that it’s unnecessarily complicated once they see it on screen. Business requirements might conflict with one another, technical limitations might prevent an interaction from working as expected, or a seemingly simple request might introduce several additional steps for the client.
 
-      I also try to be explicit about what I need from the conversation: feedback, a feasibility check, or a decision. That distinction makes it easier for people to contribute without treating a concept as a commitment.
+      By that point, timelines have been established, development estimates have been made, and changing direction becomes more difficult.
 
-      Influence isn’t getting my design picked. It’s helping the team understand the options well enough to make a better decision, even if it isn’t the one I came in recommending.
+      Many of these issues could have been identified earlier with a few simple design explorations.
+  - heading: Explore solutions while requirements are still being defined
+    body: >-
+      I start exploring solutions while requirements are still being defined. My goal at this stage is to give the team something tangible to discuss.
+
+      For example, if we’re debating whether to collect information upfront or progressively throughout an application, I might mock up both approaches.
+
+      Seeing both options makes it easier to discuss how much effort we’re asking of the client, when we can determine eligibility, and what happens if they’re unable to continue.
+
+      The level of detail depends on the decision we’re trying to make. Sometimes a rough wireframe is enough. Other times, an interactive prototype helps uncover issues that static screens can’t communicate.
+  - heading: Bring specific questions to each partner
+    body: 'Once there’s something tangible to review, I bring specific questions to each partner.'
+    items:
+      - 'Product partners — What are we trying to accomplish, and what can wait until a future release?'
+      - 'Business partners — Which requirements are mandatory, and where do we have flexibility?'
+      - 'Engineering partners — What can our systems support, and what limitations should we account for?'
+  - heading: Use the answers to reshape the design
+    body: >-
+      The answers often change the direction of the design.
+
+      If an engineer identifies that certain information won’t be available when a client reaches a particular screen, I explore how the experience could work without it. If a business requirement adds unnecessary complexity, I show its impact and propose an alternative that meets the same objective.
+
+      Each exploration gives the team a clearer understanding of what’s possible and what trade-offs are involved.
+  - heading: Share work when a decision needs to be made
+    body: >-
+      Knowing when to share work is just as important as knowing what to share. I bring designs back to the team when new information changes the experience, a constraint needs to be addressed, or a decision needs to be made.
+
+      I also make it clear whether I’m looking for feedback, confirming feasibility, or asking the team to commit to a direction.
+
+      Sometimes the team moves forward with my recommendation. Other times, a partner introduces a consideration that leads us toward a better solution.
+  - heading: Measure influence by the decisions we make
+    body: 'I measure my influence as a designer by how much I’ve helped the team understand its options and make a more informed product decision.'
 ---

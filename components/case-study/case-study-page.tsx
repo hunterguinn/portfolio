@@ -70,7 +70,7 @@ export async function CaseStudyPage({ study }: { study: CaseStudy }) {
             <p className="text-eyebrow text-muted">
               <MotionLabel text={study.eyebrow} motionId="project.overview.eyebrow" />
             </p>
-            <MotionHeading as="h1" id="overview-title" motionId="project.overview.title" className="text-display">
+            <MotionHeading as="h1" id="overview-title" motionId="project.overview.title" className="text-hero">
               {study.title}
             </MotionHeading>
             <p data-motion="motion-body" data-motion-id="project.overview.description" className="text-body text-muted">
@@ -116,7 +116,7 @@ export async function CaseStudyPage({ study }: { study: CaseStudy }) {
         <SectionShell id="next-project">
           <div className="flex flex-col gap-4 md:gap-6">
             <SectionEyebrow motionId="project.next.eyebrow">Next project</SectionEyebrow>
-            {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" motionScope="project.next" /> : null}
+            {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" motionScope="project.next" layout="balanced" /> : null}
           </div>
         </SectionShell>
         <ContactSection />

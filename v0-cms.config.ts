@@ -25,10 +25,24 @@ const testimonialSchema = z.object({
   role: fields.text(),
 })
 
+const articleCardSchema = z.object({
+  title: fields.text(),
+  body: fields.textarea(),
+})
+
+const articleLanguagePairSchema = z.object({
+  concept: fields.text(),
+  translation: fields.text(),
+  explanation: fields.textarea(),
+})
+
 const articleSectionSchema = z.object({
   heading: fields.text().optional(),
-  body: fields.textarea(),
+  numbered: z.boolean().optional(),
+  body: fields.textarea().optional(),
   items: z.array(fields.text()).optional(),
+  cards: z.array(articleCardSchema).optional(),
+  languageMap: z.array(articleLanguagePairSchema).optional(),
   conclusion: fields.textarea().optional(),
   image: z.object({
     src: fields.image(),
@@ -36,7 +50,18 @@ const articleSectionSchema = z.object({
     width: z.number().int().positive(),
     height: z.number().int().positive(),
   }).optional(),
+  demonstration: z.enum(["contextual-prompt", "figma-ai-workflows"]).optional(),
 })
+
+const articleTagSchema = z.object({
+  label: fields.text(),
+  icon: z.enum([
+    "sparkle", "file-text", "flow-arrow", "layout", "code",
+    "chalkboard-teacher", "pencil-simple", "users-three", "scales",
+  ]),
+})
+
+export type ArticleTag = z.infer<typeof articleTagSchema>
 
 export default defineConfig({
   collections: {
@@ -67,7 +92,7 @@ export default defineConfig({
         author: fields.text(),
         published: fields.date(),
         updated: fields.date(),
-        tags: fields.tags(),
+        tags: z.array(articleTagSchema),
         sections: z.array(articleSectionSchema),
       }),
     }),

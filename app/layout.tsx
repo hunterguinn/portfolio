@@ -42,12 +42,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <div className="page-chrome chrome-theme top-1 flex items-center justify-end md:top-6">
+          <div className="page-chrome chrome-theme top-6 flex items-center justify-end">
             <ThemeToggle />
           </div>
           <ScrollToTop />
           <SmoothScroll />
-          <main id="main" className="pb-20">{children}</main>
+          <main id="main">{children}</main>
           <MotionReveal />
           <ProjectAccessGate />
           <ToastHost />

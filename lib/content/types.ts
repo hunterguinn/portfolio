@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image"
+import type { ArticleTag } from "@/v0-cms.config"
 
 /**
  * Content model for the portfolio. Every figure slot keeps its expected asset
@@ -93,14 +94,23 @@ export type ArticleBlock =
   | { type: "callout"; text: string; attribution?: string }
   | { type: "figure"; figure: FigureData }
 
+export type ArticleLanguagePair = {
+  concept: string
+  translation: string
+  explanation: string
+}
+
 export type ArticleSection = {
   heading?: string
+  numbered?: boolean
   /** Separate paragraphs with a blank line. */
-  body: string
+  body?: string
   items?: string[]
+  cards?: Pick<Card, "title" | "body">[]
+  languageMap?: ArticleLanguagePair[]
   conclusion?: string
   image?: { src: string; alt: string; width: number; height: number }
-  demonstration?: "contextual-prompt"
+  demonstration?: "contextual-prompt" | "figma-ai-workflows"
   blocks?: ArticleBlock[]
 }
 
@@ -110,7 +120,8 @@ export type ArticleMeta = {
   published: string
   /** ISO date (YYYY-MM-DD). */
   updated: string
-  tags: string[]
+  tags: ArticleTag[]
+  readMinutes: number
 }
 
 export type AiCard = {
