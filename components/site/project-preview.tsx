@@ -11,12 +11,14 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
   const coverSizes = "(min-width: 956px) 376px, (min-width: 768px) calc(40.5vw - 11px), calc(90vw - 48px)"
 
   return (
-    <div
+    <Link
+      href={project.href}
+      aria-label={`View project: ${project.title}`}
       data-motion-group={`${motionScope}.project-card`}
-      className="project-preview-card card-hover relative flex w-full min-w-0 flex-col gap-4 rounded-lg border bg-background p-3 text-2xl md:flex-row md:items-center md:gap-8"
+      className="project-preview-card card-hover group relative flex w-full min-w-0 flex-col gap-4 rounded-lg border bg-background p-3 text-2xl md:flex-row md:items-center md:gap-8"
     >
-      <div className="order-last flex min-w-0 flex-1 flex-col gap-2 p-3 md:order-first">
-        <MotionHeading as="h3" id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading md:text-display [overflow-wrap:anywhere]">
+      <div className="order-last flex min-w-0 flex-1 flex-col gap-2 p-5 md:order-first">
+        <MotionHeading as="h3" id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading [overflow-wrap:anywhere]">
           {project.title}
         </MotionHeading>
         <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="project-preview-secondary text-body">{project.description}</p>
@@ -28,16 +30,6 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
             </div>
           ))}
         </dl>
-        <Link
-          href={project.href}
-          data-motion="motion-reveal"
-          data-motion-stage="actions"
-          data-motion-id={`${motionScope}.project-action`}
-          className="project-preview-link btn btn-primary self-end text-caption md:mt-2 md:self-start"
-          aria-label={`View project: ${project.title}`}
-        >
-          View project <ArrowRight weight="regular" className="size-4" aria-hidden="true" />
-        </Link>
       </div>
       <div
         data-motion="motion-reveal"
@@ -46,8 +38,11 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work" }: 
         className="project-preview relative order-first w-full min-w-0 overflow-hidden rounded-lg md:order-last md:w-[45%] md:shrink-0"
       >
         <Image src={project.cover.src} alt={project.cover.alt} sizes={coverSizes} className="project-preview-image block h-auto w-full" />
+        <span aria-hidden="true" className="project-preview-caret absolute bottom-4 right-4 z-10 flex size-12 items-center justify-center rounded-icon bg-background text-foreground opacity-50">
+          <ArrowRight weight="regular" className="size-6" />
+        </span>
       </div>
       <PreviewBorderTrace />
-    </div>
+    </Link>
   )
 }

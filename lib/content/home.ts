@@ -32,7 +32,7 @@ export const home = {
         category: "Native app",
         year: "2027",
         description:
-          "Redesigned how clients move investments into Merrill, handling new account type transfers, missing API data, and high security transfers.",
+          "Redesigned how clients move investments into Merrill, handling new account types and high asset transfers.",
         team: ["Product Design (Lead) • Digital Product • Investment Operations • Engineers • API Tech Team"],
         cover: {
           src: merrillCover,
@@ -64,7 +64,7 @@ export const home = {
         category: "Responsive web",
         year: "2026",
         description:
-          "Brought an external software in-house, establishing design patterns across payment devices and protecting business continuity for merchants.",
+          "Brought an external software in-house, protecting business continuity for merchants.",
         team: ["Product Design (Lead) • Merchant Services • Product Management • Engineers • Platform Architecture"],
         cover: {
           src: posCover,
@@ -96,7 +96,7 @@ export const home = {
         category: "Responsive web",
         year: "2025",
         description:
-          "Developed a multi-product application, balancing simpler onboarding with complex eligibility, risk, and compliance requirements.",
+          "Developed a multi-product application, balancing simpler onboarding with eligibility, risk, and compliance requirements.",
         team: ["Product Design (Lead) · Product Management · Small Business CXO · Risk & KYC • Sales"],
         cover: {
           src: unifiedCover,

@@ -7,7 +7,7 @@ aiIntro: >-
 projects:
   - slug: merrill
     description: >-
-      Redesigned how clients move investments into Merrill, handling new account type transfers, missing API data, and high security transfers.
+      Redesigned how clients move investments into Merrill, handling new account types and high asset transfers.
     metrics:
       - value: "$80B+"
         label: Assets moved annually
@@ -18,13 +18,13 @@ projects:
       - {}
   - slug: pos
     description: >-
-      Brought an external software in-house, establishing design patterns across payment devices and protecting business continuity for merchants.
+      Brought an external software in-house, protecting business continuity for merchants.
     metrics:
       - label: Annual transactions
       - label: Merchants served
   - slug: unified
     description: >-
-      Developed a multi-product application, balancing simpler onboarding with complex eligibility, risk, and compliance requirements.
+      Developed a multi-product application, balancing simpler onboarding with eligibility, risk, and compliance requirements.
     metrics:
       - value: 50%
         label: Reduced submission time
