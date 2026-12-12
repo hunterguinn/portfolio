@@ -27,7 +27,7 @@ const EXIT_MS = 280
 
 function ArticleList({ items }: { items: string[] }) {
   return (
-    <ul className="list-disc space-y-2 pl-5 text-body">
+    <ul className="list-disc space-y-2 pl-5 text-body text-muted">
       {items.map((item) => <li key={item}>{item}</li>)}
     </ul>
   )
@@ -36,14 +36,14 @@ function ArticleList({ items }: { items: string[] }) {
 function ArticleBlockView({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "p":
-      return <p className="text-body">{block.text}</p>
+      return <p className="text-body text-muted">{block.text}</p>
     case "list":
       return <ArticleList items={block.items} />
     case "metrics":
       return (
         <div data-motion-group="home.article.metrics" className="space-y-2">
           <ProjectMetrics metrics={block.metrics} />
-          {block.note ? <p data-motion="motion-body" data-motion-caption data-motion-id="home.article.metric-note" className="text-body">{block.note}</p> : null}
+          {block.note ? <p data-motion="motion-body" data-motion-caption data-motion-id="home.article.metric-note" className="text-body text-muted">{block.note}</p> : null}
         </div>
       )
     case "callout":
@@ -91,6 +91,49 @@ function formatDate(iso: string) {
   return dateFormat.format(new Date(`${iso}T00:00:00Z`))
 }
 
+function ArticleSectionContent({ section }: { section: ArticleSection }) {
+  return (
+    <section className="flex flex-col gap-4">
+      {section.heading ? <h3 className="text-body font-medium text-foreground">{section.heading}</h3> : null}
+      {section.body.split("\n\n").map((paragraph, index) => (
+        <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">
+          {paragraph}
+        </p>
+      ))}
+      {section.items ? <ArticleList items={section.items} /> : null}
+      {section.conclusion ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{section.conclusion}</p> : null}
+      {section.image ? (
+        <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
+      ) : null}
+      {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
+      {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}
+    </section>
+  )
+}
+
+function ArticleSections({ content }: { content: ArticleSection[] }) {
+  const groups: { numbered: boolean; sections: { section: ArticleSection; index: number }[] }[] = []
+  content.forEach((section, index) => {
+    const lastGroup = groups.at(-1)
+    if (section.numbered && lastGroup?.numbered) lastGroup.sections.push({ section, index })
+    else groups.push({ numbered: section.numbered ?? false, sections: [{ section, index }] })
+  })
+
+  return (
+    <>
+      {groups.map((group, groupIndex) => group.numbered ? (
+        <ol key={groupIndex} className="list-decimal space-y-6 pl-5 marker:text-foreground">
+          {group.sections.map(({ section, index }) => (
+            <li key={index} className="pl-1"><ArticleSectionContent section={section} /></li>
+          ))}
+        </ol>
+      ) : group.sections.map(({ section, index }) => (
+        <ArticleSectionContent key={index} section={section} />
+      )))}
+    </>
+  )
+}
+
 function ArticleContent({ title, titleId, meta, content, onClose }: {
   title: string
   titleId: string
@@ -133,22 +176,7 @@ function ArticleContent({ title, titleId, meta, content, onClose }: {
             })}
           </ul>
         </header>
-        {content.map((section, sectionIndex) => (
-          <Fragment key={sectionIndex}>
-            {section.body.split("\n\n").map((paragraph, index) => (
-              <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className={index === 0 ? "mt-6 text-body" : "text-body"}>
-                {paragraph}
-              </p>
-            ))}
-            {section.items ? <ArticleList items={section.items} /> : null}
-            {section.conclusion ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body">{section.conclusion}</p> : null}
-            {section.image ? (
-              <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
-            ) : null}
-            {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
-            {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}
-          </Fragment>
-        ))}
+        <ArticleSections content={content} />
         <div className="grid grid-cols-2 gap-3 border-t pt-6">
           <button type="button" onClick={onClose} className="btn btn-secondary text-caption">
             Back

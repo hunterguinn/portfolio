@@ -96,6 +96,7 @@ export type ArticleBlock =
 
 export type ArticleSection = {
   heading?: string
+  numbered?: boolean
   /** Separate paragraphs with a blank line. */
   body: string
   items?: string[]

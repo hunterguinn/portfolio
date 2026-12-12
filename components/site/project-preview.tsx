@@ -39,7 +39,7 @@ export function ProjectPreview({ project, titleId, motionScope = "home.work", la
         <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="project-preview-secondary text-body">{project.description}</p>
         <dl className="project-preview-metrics hidden grid-cols-2 gap-3 md:grid">
           {project.metrics.map((metric) => (
-            <div key={metric.label} data-motion="motion-reveal" data-motion-id={`${motionScope}.project-metric`} className={`card-static flex min-w-0 flex-col rounded-lg bg-surface px-5 py-4 ${balanced ? "gap-0" : "gap-0.5"}`}>
+            <div key={metric.label} data-motion="motion-reveal" data-motion-id={`${motionScope}.project-metric`} className={`card-static flex min-w-0 flex-col rounded-lg bg-surface px-5 py-5 ${balanced ? "gap-0" : "gap-0.5"}`}>
               <dt className="text-body tabular-nums"><MetricValue metric={metric} animate /></dt>
               <dd className="project-preview-secondary text-caption">{metric.label}</dd>
             </div>

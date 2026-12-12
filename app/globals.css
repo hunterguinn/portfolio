@@ -73,6 +73,9 @@ html { scroll-behavior: auto; }
   max-width: var(--content-max-width);
   margin-inline: auto;
 }
+#contact > .page-container {
+  gap: calc(var(--spacing) * 6);
+}
 .page-chrome {
   position: fixed;
   left: 50%;
@@ -180,7 +183,7 @@ html { scroll-behavior: auto; }
   justify-content: center;
   gap: 0.5rem;
   border-radius: 62.5rem;
-  padding: 0.75rem 2rem;
+  padding: 0.5rem 1.5rem;
   font-weight: 500;
 }
 
@@ -660,7 +663,7 @@ html { scroll-behavior: auto; }
 /* Center opening content independently of its absolutely positioned continuation control. */
 .opening-section {
   position: relative;
-  height: min(94svh, 800px);
+  height: min(96svh, 800px);
   max-height: 800px;
 }
 .opening-caret {

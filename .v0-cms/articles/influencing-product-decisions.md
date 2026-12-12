@@ -1,10 +1,10 @@
 ---
 title: How I influence product decisions as a designer
 cardTitle: Influencing product decisions as a designer
-readMinutes: 2
+readMinutes: 3
 author: Hunter Guinn
 published: '2026-08-11'
-updated: '2026-10-27'
+updated: '2026-12-11'
 tags:
   - label: Early concepts
     icon: pencil-simple
@@ -13,23 +13,34 @@ tags:
   - label: Product trade-offs
     icon: scales
 sections:
-  - heading: Bring concepts early and revisit them as the team learns
+  - heading: Make design visible before the direction is locked
+    body: >-
+      When design stays hidden until requirements are locked, product teams run into predictable friction:
+    items:
+      - 'Abstract debates stall momentum: Teams spend hours talking in circles about edge cases or user flows without a shared visual reference to react to.'
+      - 'Polished mocks shut down collaboration: Showing high-fidelity screens too late makes stakeholders treat a concept like a final commitment—leading to defensive reviews instead of productive problem-solving.'
+      - 'Late technical surprises force rework: Discovering data gaps or engineering constraints after a design is “finished” wastes time and compromises the user experience.'
+  - heading: Share rough concepts early—and only when a question needs answering
+    numbered: true
     body: |-
-      I don’t wait for someone to ask for a design if a rough concept could help the team make a decision. But I also don’t show up with a polished solution and expect everyone to agree. I try to bring just enough design into the conversation to make the options and trade-offs clear.
+      I don’t wait to be asked for a design if a quick sketch can help the team decide. If we are debating whether to collect information up front or later in a flow, I would rather mock up both options than keep debating them in the abstract.
 
-      I share work when there’s still time for feedback to change the direction. If we’re debating whether to ask for information up front or later in a flow, I’d rather sketch both options than keep discussing them in the abstract.
-
-      Then I bring the work back when something changes: we learn more about the client, the business clarifies a requirement, or engineering identifies a constraint. I don’t share every iteration. I share when there’s a specific question the team can help answer.
-  - heading: Be a partner, not a substitute for one
-    body: |-
-      I bring different questions to different partners. With product, I ask what we’re trying to solve now and what can wait. With line-of-business partners, I ask which requirements are fixed and where there’s room to change the experience. With developers, I walk through how the design should behave and ask what’s feasible before we commit to a direction.
-
-      Those conversations should change the design. If a developer tells me we won’t have the data a screen depends on, I can show what the client would see without it and recommend a fallback. That moves the work forward without asking design to make the technical decision.
-  - heading: Own the recommendation, not every decision
-    body: |-
-      Staying in my lane doesn’t mean staying quiet. If a requirement is likely to confuse clients or add an unnecessary step, I’ll say so. I’ll show the consequence, recommend an alternative, and explain what we’d give up by taking it.
-
-      I also try to be explicit about what I need from the conversation: feedback, a feasibility check, or a decision. That distinction makes it easier for people to contribute without treating a concept as a commitment.
-
-      Influence isn’t getting my design picked. It’s helping the team understand the options well enough to make a better decision, even if it isn’t the one I came in recommending.
+      At the same time, I don’t share every minor iteration. I bring work back into the room when something meaningful shifts—new client insights, clarified business rules, or technical constraints—and when there is a specific question the team can help answer.
+  - heading: Tailor questions to each cross-functional partner
+    numbered: true
+    body: >-
+      Different partners hold different pieces of the puzzle, so I bring targeted questions to each conversation:
+    items:
+      - 'With Product: What are we trying to solve right now, and what can wait?'
+      - 'With Line-of-Business Partners: Which requirements are truly fixed, and where do we have room to improve the experience?'
+      - 'With Developers: Here is how this should behave—what is feasible before we commit to this direction?'
+    conclusion: Those conversations actively reshape the design. If a developer flags that critical data won't be available on a screen, I mock up what the client will actually see without it and recommend a fallback—keeping momentum alive without forcing design to make technical calls.
+  - heading: Surface product trade-offs without overstepping
+    numbered: true
+    body: Staying in my lane doesn’t mean staying quiet. If a business requirement is likely to confuse clients or add unnecessary friction, I speak up. Instead of simply pushing back, I visualize the consequence for the user, propose a clearer alternative, and lay out what we would give up by taking it.
+  - heading: Be explicit about what the room needs to do
+    numbered: true
+    body: Before sharing work, I state clearly what I need from the conversation—whether it is directional feedback, a feasibility check, or a final decision. Making that distinction lowers the stakes, invites honest input, and prevents people from treating an early exploration like a rigid commitment.
+  - heading: 'The bottom line: Clarity drives better outcomes'
+    body: Bringing design into product conversations early isn’t about controlling the roadmap—it is about reducing guesswork. By pairing low-ego concepts with sharp partner questions and honest trade-offs, designers turn abstract debates into informed decisions that serve both the user and the business.
 ---

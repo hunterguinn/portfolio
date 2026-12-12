@@ -116,7 +116,7 @@ export async function CaseStudyPage({ study }: { study: CaseStudy }) {
         <SectionShell id="next-project">
           <div className="flex flex-col gap-4 md:gap-6">
             <SectionEyebrow motionId="project.next.eyebrow">Next project</SectionEyebrow>
-            {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" motionScope="project.next" /> : null}
+            {nextSummary ? <ProjectPreview project={nextSummary} titleId="next-project-title" motionScope="project.next" layout="balanced" /> : null}
           </div>
         </SectionShell>
         <ContactSection />

@@ -27,6 +27,7 @@ const testimonialSchema = z.object({
 
 const articleSectionSchema = z.object({
   heading: fields.text().optional(),
+  numbered: z.boolean().optional(),
   body: fields.textarea(),
   items: z.array(fields.text()).optional(),
   conclusion: fields.textarea().optional(),
