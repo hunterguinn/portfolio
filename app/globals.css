@@ -797,12 +797,23 @@ html.lenis, html.lenis body { height: auto; }
 .highlight-line {
   position: absolute;
   background: var(--highlight-fill);
-  transform: scaleX(0);
-  transform-origin: left center;
+  -webkit-mask-image: linear-gradient(#000 0 0);
+  mask-image: linear-gradient(#000 0 0);
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 0% 100%;
+  mask-size: 0% 100%;
   rotate: -0.25deg;
   clip-path: polygon(0 20%, 7% 13%, 19% 16%, 32% 11%, 47% 14%, 62% 10%, 77% 14%, 92% 9%, 100% 17%, 98% 32%, 100% 46%, 97% 60%, 100% 75%, 96% 85%, 83% 90%, 68% 86%, 54% 92%, 39% 87%, 24% 92%, 11% 88%, 2% 94%, 4% 76%, 1% 61%, 3% 45%, 1% 31%);
 }
-@keyframes highlight-draw { to { transform: scaleX(1); } }
+@keyframes highlight-draw {
+  to {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+}
 .animated-highlight[data-draw="true"] .highlight-line {
   animation: highlight-draw var(--motion-highlight-duration) var(--motion-highlight-ease)
     calc(var(--highlight-index) * var(--motion-highlight-duration)) forwards;

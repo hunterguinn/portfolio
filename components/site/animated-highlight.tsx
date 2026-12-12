@@ -17,43 +17,51 @@ export function AnimatedHighlight({ children }: { children: string }) {
     const preference = matchMedia("(prefers-reduced-motion: reduce)")
     let timer: ReturnType<typeof setTimeout> | undefined
     let started = false
+    let visible = false
     const measure = () => {
       const origin = element.querySelector<HTMLElement>(".highlight-lines")!.getBoundingClientRect()
       const range = document.createRange()
       range.selectNodeContents(source)
       const next = Array.from(range.getClientRects()).filter(r => r.width && r.height).map(r => ({
-        left: r.left - origin.left, top: r.top - origin.top, width: r.width, height: r.height,
+        left: r.left - origin.left - 4,
+        top: r.top - origin.top,
+        width: r.width + 8,
+        height: r.height,
       }))
       setLines(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next)
     }
     const start = (immediate = false) => {
       if (started) return
-      started = true
+      if (immediate) {
+        started = true
+        measure()
+        setDraw(true)
+        return
+      }
       const delay = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--motion-highlight-delay"))
-      timer = setTimeout(() => { measure(); setDraw(true) }, immediate ? 0 : delay)
+      timer = setTimeout(() => {
+        started = true
+        measure()
+        setDraw(true)
+      }, delay)
     }
-    const complete = (event: Event) => {
-      const detail = (event as CustomEvent<{ element: HTMLElement; skip?: boolean }>).detail
-      if (detail.element.contains(element)) start(Boolean(detail.skip) || preference.matches)
-    }
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible) start(preference.matches)
+      else if (!started) clearTimeout(timer)
+    }, { threshold: 0.1 })
     const reduced = () => {
-      if (preference.matches) { clearTimeout(timer); started = true; measure(); setDraw(true) }
+      if (preference.matches && visible) start(true)
     }
-    const observer = new ResizeObserver(measure)
-    observer.observe(element.parentElement ?? element)
+    const resize = new ResizeObserver(measure)
+    resize.observe(element.parentElement ?? element)
     measure()
-    document.addEventListener("motion-complete", complete)
+    visibility.observe(element)
     preference.addEventListener("change", reduced)
-    // Effects may mount after a restored or already-complete entrance.
-    const frame = requestAnimationFrame(() => {
-      if (preference.matches) start(true)
-      else if (!element.closest("[data-motion]")?.hasAttribute("data-motion-state")) start()
-    })
     return () => {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
+      visibility.disconnect()
+      resize.disconnect()
       clearTimeout(timer)
-      document.removeEventListener("motion-complete", complete)
       preference.removeEventListener("change", reduced)
     }
   }, [children])

@@ -27,7 +27,7 @@ const EXIT_MS = 280
 
 function ArticleList({ items }: { items: string[] }) {
   return (
-    <ul className="list-disc space-y-2 pl-5 text-body text-muted">
+    <ul className="flex flex-col list-disc gap-2 pl-5 text-body text-muted">
       {items.map((item) => <li key={item}>{item}</li>)}
     </ul>
   )
@@ -65,7 +65,7 @@ function ArticleBlocks({ blocks }: { blocks: ArticleBlock[] }) {
   return (
     <>
       {groups.map((group, groupIndex) => group.prose ? (
-        <div key={groupIndex} data-motion="motion-body" data-motion-id="home.article.content-prose" className="flex flex-col gap-6">
+        <div key={groupIndex} data-motion="motion-body" data-motion-id="home.article.content-prose" className="flex flex-col gap-2">
           {group.blocks.map((block, index) => <ArticleBlockView key={index} block={block} />)}
         </div>
       ) : group.blocks.map((block, index) => <ArticleBlockView key={`${groupIndex}-${index}`} block={block} />))}
@@ -86,24 +86,30 @@ const tagIcons = {
 } satisfies Record<ArticleMeta["tags"][number]["icon"], typeof Sparkle>
 
 function ArticleCopy({ section }: { section: ArticleSection }) {
+  const hasCopy = Boolean(section.heading || section.body || section.items || section.conclusion)
+
   return (
-    <>
-      {section.heading ? <h3 className="text-body font-medium text-foreground">{section.heading}</h3> : null}
-      {section.body?.split("\n\n").map((paragraph, index) => (
-        <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">
-          {paragraph}
-        </p>
-      ))}
-      {section.items ? <ArticleList items={section.items} /> : null}
+    <div className="flex flex-col gap-8">
+      {hasCopy ? (
+        <div className="flex flex-col gap-2">
+          {section.heading ? <h3 className="text-body font-medium text-foreground">{section.heading}</h3> : null}
+          {section.body?.split("\n\n").map((paragraph, index) => (
+            <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">
+              {paragraph}
+            </p>
+          ))}
+          {section.items ? <ArticleList items={section.items} /> : null}
+          {section.conclusion ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{section.conclusion}</p> : null}
+        </div>
+      ) : null}
       {section.cards?.length ? <Cards cards={section.cards} columns={3} headingLevel={4} /> : null}
       {section.languageMap?.length ? <DesignLanguageMap pairs={section.languageMap} /> : null}
-      {section.conclusion ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{section.conclusion}</p> : null}
       {section.image ? (
         <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
       ) : null}
       {section.demonstration === "contextual-prompt" ? <ContextualPromptDemo /> : null}
       {section.blocks?.length ? <ArticleBlocks blocks={section.blocks} /> : null}
-    </>
+    </div>
   )
 }
 
@@ -118,9 +124,9 @@ function ArticleSections({ content }: { content: ArticleSection[] }) {
   return (
     <>
       {groups.map((group, groupIndex) => group.numbered ? (
-        <ol key={groupIndex} className="list-decimal space-y-6 pl-5 marker:text-foreground">
+        <ol key={groupIndex} className="flex flex-col list-decimal gap-8 pl-5 marker:text-foreground">
           {group.sections.map(({ section, index }) => (
-            <li key={index} className="flex flex-col gap-4 pl-1"><ArticleCopy section={section} /></li>
+            <li key={index} className="pl-1"><ArticleCopy section={section} /></li>
           ))}
         </ol>
       ) : group.sections.map(({ section, index }) => (
@@ -145,7 +151,7 @@ function ArticleContent({ title, titleId, meta, content, onClose }: {
           <X weight="regular" className="size-4" aria-hidden="true" />
         </button>
       </header>
-      <article data-motion-root className="flex min-h-0 flex-col gap-6 overflow-y-auto overscroll-contain text-foreground">
+      <article data-motion-root className="flex min-h-0 flex-col gap-8 overflow-y-auto overscroll-contain text-foreground">
         <ul className="flex flex-wrap gap-2">
           {meta.tags.map(({ label, icon }) => {
             const Icon = tagIcons[icon]
