@@ -710,7 +710,11 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .metric-counter { display: inline-grid; white-space: nowrap; }
 .metric-counter > span { grid-area: 1 / 1; }
-.metric-counter-reserve { visibility: hidden; }
+.metric-counter-reserve,
+.metric-counter-number-reserve { visibility: hidden; }
+.metric-counter-display { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.metric-counter-number { display: inline-grid; flex: none; }
+.metric-counter-number > span { grid-area: 1 / 1; }
 
 /* Icon controls match card badges visually and retain a 44px touch target. */
 .icon-control {

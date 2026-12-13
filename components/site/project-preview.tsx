@@ -41,7 +41,7 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
         <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="project-preview-secondary text-body">{project.description}</p>
         <dl className="project-preview-metrics hidden grid-cols-2 gap-3 py-1 md:grid">
           {project.metrics.map((metric) => (
-            <div key={metric.label} data-motion="motion-reveal" data-motion-id={`${motionScope}.project-metric`} className="card-static flex min-w-0 flex-col gap-0 rounded-lg bg-surface p-5">
+            <div key={metric.label} data-motion="motion-reveal" data-motion-stagger="metric" data-motion-id={`${motionScope}.project-metric`} className="card-static flex min-w-0 flex-col gap-0 rounded-lg bg-surface p-5">
               <dt className="text-body tabular-nums"><MetricValue value={metric.value} animate /></dt>
               <dd className="project-preview-secondary text-caption">{metric.label}</dd>
             </div>

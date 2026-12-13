@@ -182,10 +182,8 @@
   --scroll-lerp: 0.1;
   --scroll-wheel-multiplier: 1;
   --motion-counter-duration-min: 2000ms;
-  --motion-counter-duration-max: 4000ms;
-  --motion-counter-delay-min: 100ms;
-  --motion-counter-delay-max: 250ms;
-  --motion-counter-ease-power: 3;
+  --motion-counter-duration-max: 3000ms;
+  --motion-counter-stagger: 120ms;
 
   --motion-heading-gap: 300ms;
   --motion-sequence-cap: 1200ms;
