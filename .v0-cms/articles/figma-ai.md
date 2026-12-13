@@ -2,6 +2,7 @@
 title: Leading our Figma AI Transition
 cardTitle: Leading our Figma AI transition
 readMinutes: 4
+cardYear: 2027
 author: Hunter Guinn
 published: '2026-10-06'
 updated: '2026-12-12'

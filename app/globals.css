@@ -332,26 +332,28 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
   }
 }
 
-.directional-icon { display: inline-grid; flex: none; }
-.directional-icon > svg { grid-area: 1 / 1; }
-.directional-icon > :last-child { opacity: 0; }
+.directional-icon {
+  display: inline-grid;
+  flex: none;
+  overflow: hidden;
+}
+.directional-icon[data-size="small"] { inline-size: 0.875rem; block-size: 0.875rem; }
+.directional-icon[data-size="medium"] { inline-size: 1rem; block-size: 1rem; }
+.directional-icon[data-size="large"] { inline-size: 1.5rem; block-size: 1.5rem; }
+.directional-icon-track {
+  display: flex;
+  grid-area: 1 / 1;
+  width: max-content;
+  height: 100%;
+  align-items: center;
+  transform: translate3d(-50%, 0, 0);
+}
+.directional-icon[data-direction="left"] .directional-icon-track { transform: translate3d(0, 0, 0); }
+.directional-icon-track > svg { display: block; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .directional-icon {
-    --arrow-x: var(--motion-arrow-distance);
-    --arrow-y: 0px;
-    clip-path: inset(-1px);
-  }
-  .directional-icon[data-direction="left"] { --arrow-x: calc(-1 * var(--motion-arrow-distance)); }
-  .directional-icon[data-direction="diagonal"] {
-    --arrow-x: calc(var(--motion-arrow-distance) * 0.8);
-    --arrow-y: calc(var(--motion-arrow-distance) * -0.8);
-  }
-  .directional-icon > svg { transition: translate var(--motion-arrow) var(--motion-interaction-ease), opacity var(--motion-arrow) var(--motion-interaction-ease); }
-  .directional-icon > :first-child { translate: var(--arrow-out-x, 0) var(--arrow-out-y, 0); opacity: var(--arrow-out-opacity, 1); }
-  .directional-icon > :last-child {
-    translate: var(--arrow-in-x, calc(-1 * var(--arrow-x))) var(--arrow-in-y, calc(-1 * var(--arrow-y)));
-    opacity: var(--arrow-in-opacity, 0);
-  }
+  .directional-icon-track { transition: transform var(--motion-arrow) var(--motion-arrow-ease); }
+  .group:focus-visible .directional-icon:not([data-direction="left"]) .directional-icon-track { transform: translate3d(0, 0, 0); }
+  .group:focus-visible .directional-icon[data-direction="left"] .directional-icon-track { transform: translate3d(-50%, 0, 0); }
   .motion-underline {
     background: linear-gradient(currentColor, currentColor) right bottom / 0 1px no-repeat;
     transition: background-size var(--motion-control) var(--motion-interaction-ease);
@@ -366,26 +368,12 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
     scale: var(--motion-press-scale);
     transition-duration: var(--motion-micro);
   }
-  .group:focus-visible .directional-icon {
-    --arrow-out-x: var(--arrow-x);
-    --arrow-out-y: var(--arrow-y);
-    --arrow-out-opacity: 0;
-    --arrow-in-x: 0;
-    --arrow-in-y: 0;
-    --arrow-in-opacity: 1;
-  }
   .group:focus-visible .motion-underline { background-position: left bottom; background-size: 100% 1px; }
   .article-card:focus-visible .card-icon { translate: 0 -0.125rem; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .group:hover .directional-icon {
-    --arrow-out-x: var(--arrow-x);
-    --arrow-out-y: var(--arrow-y);
-    --arrow-out-opacity: 0;
-    --arrow-in-x: 0;
-    --arrow-in-y: 0;
-    --arrow-in-opacity: 1;
-  }
+  .group:hover .directional-icon:not([data-direction="left"]) .directional-icon-track { transform: translate3d(0, 0, 0); }
+  .group:hover .directional-icon[data-direction="left"] .directional-icon-track { transform: translate3d(-50%, 0, 0); }
   .group:hover .motion-underline { background-position: left bottom; background-size: 100% 1px; }
   .article-card:hover .card-icon { translate: 0 -0.125rem; }
 }

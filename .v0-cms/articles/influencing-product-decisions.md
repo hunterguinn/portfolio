@@ -2,6 +2,7 @@
 title: 'Influence Isn’t Getting Your Design Picked: How Designers Shape Better Product Decisions'
 cardTitle: Influencing product decisions as a designer
 readMinutes: 3
+cardYear: 2026
 author: Hunter Guinn
 published: '2026-08-11'
 updated: '2026-12-11'

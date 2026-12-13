@@ -43,7 +43,7 @@ function ArticleCopy({ section }: { section: ArticleSection }) {
   const hasCopy = Boolean(section.heading || section.body || section.items || section.conclusion)
 
   return (
-    <div className="flex flex-col gap-8">
+    <>
       {hasCopy ? (
         <div className="flex flex-col gap-2">
           {section.heading ? <h3 className="text-body font-medium text-foreground">{section.heading}</h3> : null}
@@ -64,7 +64,7 @@ function ArticleCopy({ section }: { section: ArticleSection }) {
       {section.image ? (
         <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
       ) : null}
-    </div>
+    </>
   )
 }
 

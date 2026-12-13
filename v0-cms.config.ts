@@ -101,6 +101,7 @@ const config = defineConfig({
         title: fields.text(),
         cardTitle: fields.text().optional(),
         readMinutes: z.number().int().positive(),
+        cardYear: z.number().int().min(1900).max(2100),
         author: fields.text(),
         published: fields.date(),
         updated: fields.date(),

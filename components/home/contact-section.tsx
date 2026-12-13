@@ -15,7 +15,7 @@ export async function ContactSection() {
           className="group inline-flex items-center gap-3 transition-colors hover:text-muted"
         >
           <span className="motion-underline">{contact.title}</span>
-          <DirectionalIcon direction="diagonal"><ArrowUpRight weight="regular" className="size-6 shrink-0" /></DirectionalIcon>
+          <DirectionalIcon direction="diagonal" size="large"><ArrowUpRight weight="regular" className="size-6 shrink-0" /></DirectionalIcon>
         </a>
       </SectionTitle>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-6">
@@ -34,7 +34,7 @@ export async function ContactSection() {
               >
                 <span className="flex items-center justify-between gap-4">
                   <span className="motion-underline text-body">{link.label}</span>
-                  <DirectionalIcon direction="diagonal"><ArrowUpRight weight="regular" className="size-4 shrink-0 text-foreground" /></DirectionalIcon>
+                  <DirectionalIcon direction="diagonal" size="medium"><ArrowUpRight weight="regular" className="size-4 shrink-0 text-foreground" /></DirectionalIcon>
                 </span>
                 <span className="font-sans text-mono text-muted transition-colors group-hover:text-foreground">
                   {link.handle}

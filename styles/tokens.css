@@ -151,9 +151,9 @@
   --motion-card-lift-duration: 350ms;
   --motion-card-lift: -0.125rem;
   --motion-cover-hover: 400ms;
-  --motion-cover-hover-scale: 1.035;
-  --motion-arrow: var(--motion-fast);
-  --motion-arrow-distance: 0.25rem;
+  --motion-cover-hover-scale: 1.10;
+  --motion-arrow: 450ms;
+  --motion-arrow-ease: cubic-bezier(0.65, 0, 0.35, 1);
   --motion-button: var(--motion-fast);
 
   --motion-feedback: 200ms;
