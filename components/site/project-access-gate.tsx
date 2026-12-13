@@ -40,11 +40,13 @@ export function ProjectAccessGate({ email }: { email: string }) {
       }
 
       event.preventDefault()
-      if (checking.current) return
+      if (checking.current || document.documentElement.hasAttribute("data-route-motion")) return
+      const origin = window.location.pathname
       checking.current = true
       checkProjectAccess()
         .catch(() => false)
         .then((hasAccess) => {
+          if (!anchor.isConnected || window.location.pathname !== origin || document.documentElement.hasAttribute("data-route-motion")) return
           if (hasAccess) {
             allowedAnchor.current = anchor
             anchor.click()
@@ -63,5 +65,5 @@ export function ProjectAccessGate({ email }: { email: string }) {
   }, [])
 
   if (!open) return null
-  return <PasswordModal email={email} next={open.next} returnFocusTo={open.trigger} onClose={() => setOpen(null)} />
+  return <PasswordModal email={email} next={open.next} returnFocusTo={open.trigger} animateNavigation onClose={() => setOpen(null)} />
 }

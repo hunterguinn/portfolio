@@ -10,6 +10,7 @@ import type { ArticleCard, Homepage } from "@/lib/content/types"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import { ArticleModal } from "./article-modal"
+import { DirectionalIcon } from "@/components/site/directional-icon"
 
 const articleIcons = {
   sparkle: Sparkle,
@@ -26,7 +27,7 @@ function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger
         type="button"
         onClick={(event) => onOpen(event.currentTarget)}
         aria-haspopup="dialog"
-        className="card-hover group flex min-w-0 w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left md:gap-10 md:p-6 lg:gap-15"
+        className="article-card card-hover group flex min-w-0 w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left md:gap-10 md:p-6 lg:gap-15"
       >
         <span className="card-icon inline-flex size-9 items-center justify-center self-start rounded-icon bg-blue/16 text-blue">
           <Icon weight="regular" className="size-4" aria-hidden="true" />
@@ -40,7 +41,7 @@ function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger
             </span>
             <span className="inline-flex items-center gap-1 whitespace-nowrap">
               Read more
-              <ArrowRight weight="regular" className="arrow-nudge size-3.5" aria-hidden="true" />
+              <DirectionalIcon><ArrowRight weight="regular" className="size-3.5" /></DirectionalIcon>
             </span>
           </span>
         </span>

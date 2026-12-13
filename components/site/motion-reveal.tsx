@@ -112,6 +112,7 @@ export function MotionReveal() {
     function clear(element: HTMLElement) {
       active.delete(element)
       element.removeAttribute("data-motion-state")
+      element.removeAttribute("data-motion-entry")
       element.style.removeProperty("--motion-start-delay")
       if (element.hasAttribute("data-motion-masked")) {
         element.removeAttribute("data-motion-masked")
@@ -150,7 +151,10 @@ export function MotionReveal() {
       const skipped: HTMLElement[] = []
       const deferred: HTMLElement[] = []
 
+      const routePhase = document.documentElement.dataset.routeMotion
+      const covered = routePhase === "cover" || routePhase === "history"
       for (const [element, { group, root, stage }] of pending) {
+        if (covered && !root) continue
         const { top, bottom, atEnd } = bounds.get(root)!
         const height = bottom - top
         const rect = element.getBoundingClientRect()
@@ -182,11 +186,20 @@ export function MotionReveal() {
         seen.delete(element)
         register(element)
       }
-      restore = false
+      if (!covered) restore = false
       for (const entry of roots.values()) entry.jump = false
 
       for (const [group, members] of [...batches].sort(([a], [b]) => inDocumentOrder(a, b))) {
         members.sort((a, b) => stageOrder.indexOf(a.stage) - stageOrder.indexOf(b.stage) || inDocumentOrder(a.element, b.element))
+        if (routePhase === "reveal" && group.matches("#intro, #overview")) {
+          const lead = milliseconds(tokens, "--motion-route-opening")
+          const beat = milliseconds(tokens, "--motion-route-beat")
+          members.forEach(({ element, stage }, index) => {
+            element.dataset.motionEntry = ""
+            play(element, stage, now + lead + index * beat, now)
+          })
+          continue
+        }
         const firstStage = members[0].stage
         let timeline = timelines.get(group)
         if (!timeline || timeline.lastStart < now) {
@@ -313,6 +326,7 @@ export function MotionReveal() {
     window.addEventListener("hashchange", onRestore)
     window.addEventListener("pageshow", onPageShow)
     document.addEventListener("focusin", showOnFocus)
+    document.addEventListener("portfolio:route-reveal", schedule)
     document.addEventListener("animationend", onEnd)
     preference.addEventListener("change", onPreference)
 
@@ -326,6 +340,7 @@ export function MotionReveal() {
       window.removeEventListener("hashchange", onRestore)
       window.removeEventListener("pageshow", onPageShow)
       document.removeEventListener("focusin", showOnFocus)
+      document.removeEventListener("portfolio:route-reveal", schedule)
       document.removeEventListener("animationend", onEnd)
       preference.removeEventListener("change", onPreference)
     }

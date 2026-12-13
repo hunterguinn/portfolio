@@ -53,6 +53,37 @@
 }
 
 html { scroll-behavior: auto; }
+#main:focus { outline: none; }
+
+html:is([data-route-motion], [data-modal-motion]) { overflow: hidden; }
+html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollbar-gutter: stable; }
+.route-curtain {
+  position: fixed;
+  z-index: 110;
+  inset: 0;
+  visibility: hidden;
+  background-color: var(--surface);
+}
+[data-route-motion] .route-curtain { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-page-surface] {
+    transform-origin: center var(--modal-origin, 50%);
+    transition: scale var(--motion-sheet-exit) var(--motion-entrance-ease);
+  }
+  [data-modal-motion="open"] [data-page-surface] {
+    scale: var(--motion-modal-scale);
+    transition-duration: var(--motion-sheet-enter);
+  }
+  [data-route-motion="cover"] [data-page-surface] {
+    transform-origin: center var(--route-origin, 50%);
+    scale: var(--motion-route-scale);
+    transition: scale var(--motion-route-cover) var(--motion-entrance-ease);
+  }
+  [data-route-motion="reveal"] [data-page-surface] { scale: 1; transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-curtain { display: none; }
+}
 
 /* One centered reading column; its responsive width creates the horizontal gutters. */
 .page-band {
@@ -278,6 +309,11 @@ html { scroll-behavior: auto; }
     animation: motion-mask-rise var(--motion-mask) var(--motion-text-ease) calc(var(--unit-delay) + var(--mask-index) * var(--motion-mask-stagger)) both;
   }
   [data-motion-masked]:focus-within > [data-motion-overlay] { display: none; }
+  [data-motion-entry] {
+    --motion-mask: var(--motion-entry-mask);
+    --motion-mask-stagger: var(--motion-entry-mask-stagger);
+    --motion-character: var(--motion-entry-character);
+  }
 
   [data-motion-state="play"] {
     animation: var(--unit-name, none) var(--unit-duration, 0ms) var(--unit-ease, var(--motion-ease)) var(--unit-delay) backwards;
@@ -296,17 +332,62 @@ html { scroll-behavior: auto; }
   }
 }
 
-.arrow-nudge,
-.arrow-nudge-diagonal {
-  transition: translate var(--motion-arrow) var(--motion-interaction-ease);
+.directional-icon { display: inline-grid; flex: none; }
+.directional-icon > svg { grid-area: 1 / 1; }
+.directional-icon > :last-child { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .directional-icon {
+    --arrow-x: var(--motion-arrow-distance);
+    --arrow-y: 0px;
+    clip-path: inset(-1px);
+  }
+  .directional-icon[data-direction="left"] { --arrow-x: calc(-1 * var(--motion-arrow-distance)); }
+  .directional-icon[data-direction="diagonal"] {
+    --arrow-x: calc(var(--motion-arrow-distance) * 0.8);
+    --arrow-y: calc(var(--motion-arrow-distance) * -0.8);
+  }
+  .directional-icon > svg { transition: translate var(--motion-arrow) var(--motion-interaction-ease), opacity var(--motion-arrow) var(--motion-interaction-ease); }
+  .directional-icon > :first-child { translate: var(--arrow-out-x, 0) var(--arrow-out-y, 0); opacity: var(--arrow-out-opacity, 1); }
+  .directional-icon > :last-child {
+    translate: var(--arrow-in-x, calc(-1 * var(--arrow-x))) var(--arrow-in-y, calc(-1 * var(--arrow-y)));
+    opacity: var(--arrow-in-opacity, 0);
+  }
+  .motion-underline {
+    background: linear-gradient(currentColor, currentColor) right bottom / 0 1px no-repeat;
+    transition: background-size var(--motion-control) var(--motion-interaction-ease);
+  }
+  .article-card .card-icon { transition: translate var(--motion-control) var(--motion-interaction-ease); }
+  :is(.btn, .modal-close, .icon-control:not(.chrome-theme .icon-control), .article-card) {
+    transition-property: background-color, border-color, opacity, transform, scale;
+    transition-duration: var(--motion-button);
+    transition-timing-function: var(--motion-interaction-ease);
+  }
+  :is(.btn, .modal-close, .icon-control:not(.chrome-theme .icon-control), .article-card):active:not(:disabled) {
+    scale: var(--motion-press-scale);
+    transition-duration: var(--motion-micro);
+  }
+  .group:focus-visible .directional-icon {
+    --arrow-out-x: var(--arrow-x);
+    --arrow-out-y: var(--arrow-y);
+    --arrow-out-opacity: 0;
+    --arrow-in-x: 0;
+    --arrow-in-y: 0;
+    --arrow-in-opacity: 1;
+  }
+  .group:focus-visible .motion-underline { background-position: left bottom; background-size: 100% 1px; }
+  .article-card:focus-visible .card-icon { translate: 0 -0.125rem; }
 }
-@media (hover: hover) and (pointer: fine) {
-  .group:hover .arrow-nudge {
-    translate: var(--motion-arrow-distance) 0;
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .group:hover .directional-icon {
+    --arrow-out-x: var(--arrow-x);
+    --arrow-out-y: var(--arrow-y);
+    --arrow-out-opacity: 0;
+    --arrow-in-x: 0;
+    --arrow-in-y: 0;
+    --arrow-in-opacity: 1;
   }
-  .group:hover .arrow-nudge-diagonal {
-    translate: calc(var(--motion-arrow-distance) * 0.75) calc(var(--motion-arrow-distance) * -0.75);
-  }
+  .group:hover .motion-underline { background-position: left bottom; background-size: 100% 1px; }
+  .article-card:hover .card-icon { translate: 0 -0.125rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -323,14 +404,6 @@ html { scroll-behavior: auto; }
   .card-hover:hover,
   .pill-hover:hover {
     transform: none;
-  }
-  .arrow-nudge,
-  .arrow-nudge-diagonal {
-    transition: none;
-  }
-  .group:hover :is(.arrow-nudge, .arrow-nudge-diagonal) {
-    translate: none;
-    scale: none;
   }
 }
 
@@ -436,66 +509,40 @@ html { scroll-behavior: auto; }
   }
 }
 
-/* Article sheet: slides up from below the viewport, dims the page, and slides back down on close. */
-.sheet-backdrop {
-  background-color: color-mix(in srgb, var(--overlay-black) 60%, transparent);
-  animation: sheet-fade-in var(--motion-backdrop-in) ease-out both;
-}
-.sheet-backdrop[data-state="closed"] {
-  pointer-events: none;
-  animation: sheet-fade-out var(--motion-backdrop-out) ease-in both;
-}
-.sheet-panel {
-  animation: sheet-rise var(--motion-sheet-enter) var(--motion-ease) both;
-}
-.sheet-backdrop[data-state="closed"] .sheet-panel {
-  animation: sheet-drop var(--motion-sheet-exit) var(--motion-sheet-exit-ease) both;
-}
-@keyframes sheet-rise {
-  from {
-    transform: translateY(100svh);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-@keyframes sheet-drop {
-  from {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateY(100svh);
-    opacity: 0;
-  }
-}
-@keyframes sheet-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes sheet-fade-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sheet-backdrop,
+/* The panel and backdrop transition independently, including when dismissed mid-entrance. */
+.sheet-backdrop { background-color: color-mix(in srgb, var(--overlay-black) 60%, transparent); }
+.sheet-backdrop[data-state="closed"] { background-color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-backdrop { transition: background-color var(--motion-backdrop-in) var(--motion-entrance-ease); }
   .sheet-panel {
-    animation: sheet-fade-in var(--motion-sheet-reduced) ease-out both;
+    --sheet-travel: 1.5rem;
+    transition: translate var(--motion-sheet-enter) var(--motion-entrance-ease), opacity var(--motion-backdrop-in) var(--motion-entrance-ease);
   }
-  .sheet-backdrop[data-state="closed"],
+  .sheet-backdrop[data-state="closed"] {
+    transition: background-color var(--motion-backdrop-out) var(--motion-exit-ease);
+  }
   .sheet-backdrop[data-state="closed"] .sheet-panel {
-    animation: sheet-fade-out var(--motion-sheet-reduced) ease-in both;
+    translate: 0 var(--sheet-travel);
+    opacity: 0;
+    pointer-events: none;
+    transition: translate var(--motion-sheet-exit) var(--motion-exit-ease), opacity var(--motion-backdrop-out) var(--motion-exit-ease);
   }
+  .sheet-panel :is([data-modal-step], .modal-close > svg) {
+    transition: translate var(--motion-sheet-enter) var(--motion-entrance-ease), opacity var(--motion-backdrop-in) var(--motion-entrance-ease);
+    transition-delay: calc(var(--modal-step, 1) * var(--motion-modal-step));
+  }
+  [data-modal-step="2"] { --modal-step: 2; }
+  [data-modal-step="3"] { --modal-step: 3; }
+  [data-modal-step="4"] { --modal-step: 4; }
+  @starting-style {
+    .sheet-backdrop[data-state="open"] { background-color: transparent; }
+    .sheet-panel { translate: 0 var(--sheet-travel); opacity: 0; }
+    .sheet-panel [data-modal-step] { translate: 0 0.375rem; opacity: 0; }
+    .sheet-panel .modal-close > svg { translate: 0 -0.25rem; opacity: 0; }
+  }
+}
+@media (max-width: 47.999rem) {
+  .sheet-panel.article-modal-panel { --sheet-travel: 100%; }
 }
 
 /* Shared modal appearance; colors come from the active site theme. */
@@ -531,6 +578,40 @@ html { scroll-behavior: auto; }
 .article-modal-close:hover,
 .article-modal-close:focus-visible {
   background-color: var(--control-hover);
+}
+.submit-icon { display: inline-grid; }
+.submit-icon > svg { grid-area: 1 / 1; }
+.submit-icon > :last-child,
+.submit-icon[data-pending="true"] > :first-child { opacity: 0; }
+.submit-icon[data-pending="true"] > :last-child { opacity: 1; }
+@keyframes submit-spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: no-preference) {
+  .submit-icon > svg { transition: opacity var(--motion-feedback) var(--motion-interaction-ease), scale var(--motion-feedback) var(--motion-interaction-ease); }
+  .submit-icon > :last-child,
+  .submit-icon[data-pending="true"] > :first-child { scale: 0.72; }
+  .submit-icon[data-pending="true"] > :last-child { scale: 1; animation: submit-spin var(--motion-line) linear infinite; }
+}
+
+.motion-notice { display: grid; grid-template-rows: 1fr; }
+.motion-notice[data-visible="false"] { grid-template-rows: 0fr; opacity: 0; visibility: hidden; }
+.status-swap > p { grid-area: 1 / 1; }
+.status-swap > [aria-hidden="true"] { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion-notice {
+    transition: grid-template-rows var(--motion-control) var(--motion-entrance-ease), opacity var(--motion-feedback) var(--motion-interaction-ease), visibility var(--motion-feedback);
+  }
+  .status-swap > p { transition: opacity var(--motion-feedback) var(--motion-interaction-ease); }
+  .motion-feedback { animation: feedback-appear var(--motion-feedback) var(--motion-entrance-ease) both; }
+  @keyframes feedback-appear { from { opacity: 0; translate: 0 0.2rem; } }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .motion-disclosure { interpolate-size: allow-keywords; }
+    .motion-disclosure::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--motion-control) var(--motion-entrance-ease), content-visibility var(--motion-control) allow-discrete;
+    }
+    .motion-disclosure[open]::details-content { block-size: auto; }
+  }
 }
 
 /* Project card surfaces stay distinct from the page. */
@@ -656,6 +737,34 @@ html.lenis, html.lenis body { height: auto; }
   min-width: calc(var(--spacing) * 9);
   flex-shrink: 1;
 }
+.section-rail {
+  --rail-row: calc(3px + var(--spacing) * 4);
+  --rail-mark-height: 3px;
+  --rail-mark-width: 1.5rem;
+}
+.section-rail-mobile {
+  --rail-row: calc(var(--text-caption) * 1.5 + var(--spacing) * 4);
+  --rail-mark-height: 0.75rem;
+  --rail-mark-width: 0.25rem;
+}
+.section-rail-marker {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  inset-inline-start: calc(var(--spacing) * 3);
+  inset-block-start: calc((var(--rail-row) - var(--rail-mark-height)) / 2);
+  block-size: var(--rail-mark-height);
+  inline-size: var(--rail-mark-width);
+  border-radius: var(--radius-full);
+  background-color: var(--foreground);
+  translate: 0 calc(var(--rail-index, 0) * var(--rail-row));
+}
+.section-menu[data-open="false"] { visibility: hidden; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .section-rail-marker { transition: translate var(--motion-control) var(--motion-interaction-ease); }
+  .section-menu { transition: opacity var(--motion-feedback) var(--motion-entrance-ease), translate var(--motion-control) var(--motion-entrance-ease), visibility var(--motion-feedback); }
+  .section-menu[data-open="false"] { translate: 0 -0.25rem; }
+}
 /* Page-level cards use surface; inset blocks on these cards use background. */
 .project-preview-metrics .card-static { background-color: var(--surface); }
 .project-preview-secondary { color: var(--preview-secondary); }
@@ -776,31 +885,31 @@ html[data-theme-transitioning] body * {
   transition: none !important;
 }
 
-.theme-toggle-icon {
+html[data-theme-transitioning] .theme-toggle-icon {
   view-transition-name: theme-toggle-icon;
 }
 
-::view-transition-group(root),
-::view-transition-group(theme-toggle-icon) {
+html[data-theme-transitioning]::view-transition-group(root),
+html[data-theme-transitioning]::view-transition-group(theme-toggle-icon) {
   animation-duration: var(--motion-theme);
   animation-timing-function: var(--motion-theme-ease);
 }
 
-::view-transition-old(root) {
+html[data-theme-transitioning]::view-transition-old(root) {
   animation: none;
   z-index: 1;
 }
 
-::view-transition-new(root) {
+html[data-theme-transitioning]::view-transition-new(root) {
   z-index: 2;
   animation: theme-radial-reveal var(--motion-theme) var(--motion-theme-ease) both;
 }
 
-::view-transition-old(theme-toggle-icon) {
+html[data-theme-transitioning]::view-transition-old(theme-toggle-icon) {
   animation: theme-icon-exit var(--motion-theme) var(--motion-theme-ease) both;
 }
 
-::view-transition-new(theme-toggle-icon) {
+html[data-theme-transitioning]::view-transition-new(theme-toggle-icon) {
   animation: theme-icon-enter var(--motion-theme) var(--motion-theme-ease) both;
 }
 
@@ -819,12 +928,12 @@ html[data-theme-transitioning] body * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(root),
-  ::view-transition-group(theme-toggle-icon),
-  ::view-transition-old(root),
-  ::view-transition-new(root),
-  ::view-transition-old(theme-toggle-icon),
-  ::view-transition-new(theme-toggle-icon) {
+  html[data-theme-transitioning]::view-transition-group(root),
+  html[data-theme-transitioning]::view-transition-group(theme-toggle-icon),
+  html[data-theme-transitioning]::view-transition-old(root),
+  html[data-theme-transitioning]::view-transition-new(root),
+  html[data-theme-transitioning]::view-transition-old(theme-toggle-icon),
+  html[data-theme-transitioning]::view-transition-new(theme-toggle-icon) {
     animation-duration: var(--motion-theme-reduced) !important;
   }
 }

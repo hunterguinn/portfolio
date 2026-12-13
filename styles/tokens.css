@@ -120,8 +120,12 @@
 
 /* Entrances, interactions and scrolling */
 :root {
-  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --motion-text-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-entrance-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-editorial-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --motion-interaction-ease: cubic-bezier(0.33, 1, 0.68, 1);
+  --motion-exit-ease: cubic-bezier(0.4, 0, 1, 1);
+  --motion-ease: var(--motion-entrance-ease);
+  --motion-text-ease: var(--motion-entrance-ease);
   --motion-micro: 150ms;
   --motion-fast: 250ms;
   --motion-mask: 1000ms;
@@ -142,8 +146,7 @@
   --motion-stage-heading: 300ms;
   --motion-stage-body: 500ms;
   --motion-stage-secondary: 800ms;
-  --motion-hover-ease: cubic-bezier(0.33, 1, 0.68, 1);
-  --motion-interaction-ease: var(--motion-text-ease);
+  --motion-hover-ease: var(--motion-interaction-ease);
   --motion-card: 400ms;
   --motion-card-lift-duration: 350ms;
   --motion-card-lift: -0.125rem;
@@ -159,10 +162,19 @@
   --motion-gate-shake: 360ms;
   --motion-backdrop-in: 320ms;
   --motion-backdrop-out: 260ms;
-  --motion-sheet-enter: 400ms;
+  --motion-sheet-enter: 440ms;
   --motion-sheet-exit: 280ms;
-  --motion-sheet-exit-ease: cubic-bezier(0.4, 0, 1, 1);
-  --motion-sheet-reduced: 200ms;
+  --motion-modal-step: 45ms;
+  --motion-modal-scale: 0.985;
+  --motion-press-scale: 0.98;
+  --motion-route-cover: 430ms;
+  --motion-route-reveal: 520ms;
+  --motion-route-scale: 0.98;
+  --motion-route-opening: 105ms;
+  --motion-route-beat: 80ms;
+  --motion-entry-mask: 500ms;
+  --motion-entry-mask-stagger: 60ms;
+  --motion-entry-character: 16ms;
   --motion-theme: 800ms;
   --motion-theme-ease: var(--motion-text-ease);
   --motion-theme-reduced: 1ms;

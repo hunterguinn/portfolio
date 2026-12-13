@@ -2,6 +2,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight"
 import { getContact, getProfile } from "@/lib/cms"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
+import { DirectionalIcon } from "@/components/site/directional-icon"
 
 export async function ContactSection() {
   const [contact, { email }] = await Promise.all([getContact(), getProfile()])
@@ -13,10 +14,8 @@ export async function ContactSection() {
           href={`mailto:${email}`}
           className="group inline-flex items-center gap-3 transition-colors hover:text-muted"
         >
-          {contact.title}
-          <span className="arrow-nudge-diagonal inline-flex">
-            <ArrowUpRight weight="regular" className="size-6 shrink-0" aria-hidden="true" />
-          </span>
+          <span className="motion-underline">{contact.title}</span>
+          <DirectionalIcon direction="diagonal"><ArrowUpRight weight="regular" className="size-6 shrink-0" /></DirectionalIcon>
         </a>
       </SectionTitle>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-6">
@@ -34,8 +33,8 @@ export async function ContactSection() {
                 className="card-hover group flex w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left"
               >
                 <span className="flex items-center justify-between gap-4">
-                  <span className="text-body">{link.label}</span>
-                  <ArrowUpRight weight="regular" className="arrow-nudge-diagonal size-4 shrink-0 text-foreground" aria-hidden="true" />
+                  <span className="motion-underline text-body">{link.label}</span>
+                  <DirectionalIcon direction="diagonal"><ArrowUpRight weight="regular" className="size-4 shrink-0 text-foreground" /></DirectionalIcon>
                 </span>
                 <span className="font-sans text-mono text-muted transition-colors group-hover:text-foreground">
                   {link.handle}

@@ -35,7 +35,7 @@ export function CaseStudyPage({ slug, study }: { slug: ProjectSlug; study: CaseS
   return (
     <>
       <SiteChrome sections={navigationSections} back />
-      <article className="project-layout case-study min-w-0">
+      <article data-page-surface className="project-layout case-study min-w-0">
         <SectionShell
           id="overview"
           bordered={false}

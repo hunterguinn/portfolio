@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { ThemeProvider } from "next-themes"
 import { SmoothScroll } from "@/components/site/smooth-scroll"
-import { ScrollToTop } from "@/components/site/scroll-to-top"
+import { RouteMotion } from "@/components/site/route-motion"
 import { ThemeToggle } from "@/components/site/theme-toggle"
 import { CustomCursor } from "@/components/site/custom-cursor"
 import { ContextMenuGuard } from "@/components/site/context-menu-guard"
@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { email } = await getProfile()
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="bg-background" suppressHydrationWarning>
       <head>
         <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
@@ -39,14 +39,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           >
             Skip to content
           </a>
-          <div className="page-chrome chrome-theme top-6 flex items-center justify-end">
-            <ThemeToggle />
-          </div>
-          <ScrollToTop />
-          <SmoothScroll />
-          <main id="main">{children}</main>
-          <MotionReveal />
-          <ProjectAccessGate email={email} />
+          <RouteMotion>
+            <div className="page-chrome chrome-theme top-6 flex items-center justify-end">
+              <ThemeToggle />
+            </div>
+            <SmoothScroll />
+            <main id="main" tabIndex={-1}>{children}</main>
+            <MotionReveal />
+            <ProjectAccessGate email={email} />
+          </RouteMotion>
           <CustomCursor />
           <ContextMenuGuard />
         </ThemeProvider>

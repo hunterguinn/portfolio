@@ -80,12 +80,14 @@ export function SelectionLimit({ limit }: { limit: number }) {
           })}
         </div>
         <div id={hintId} aria-live="polite" className="min-h-6">
-          {restricted ? (
-            <p className="text-caption flex items-center justify-start gap-1.5 text-left text-yellow">
-              <Warning size={16} weight="regular" className="shrink-0" aria-hidden="true" />
-              Full transfer is not possible due to ineligible assets.
-            </p>
-          ) : null}
+          <div className="motion-notice" data-visible={restricted}>
+            <div className="min-h-0 overflow-hidden">
+              <p className="text-caption flex items-center justify-start gap-1.5 text-left text-yellow">
+                <Warning size={16} weight="regular" className="shrink-0" aria-hidden="true" />
+                Full transfer is not possible due to ineligible assets.
+              </p>
+            </div>
+          </div>
         </div>
       </fieldset>
 
@@ -127,18 +129,15 @@ export function SelectionLimit({ limit }: { limit: number }) {
         </div>
       </fieldset>
 
-      <div aria-live="polite" className="min-h-6">
-        {overLimit ? (
-          <p id={errorId} className="text-caption flex items-center justify-start gap-1.5 text-left text-red">
-            <Warning size={16} weight="regular" className="shrink-0" aria-hidden="true" />
-            {`Partial transfers are limited to ${limit} assets.`}
-          </p>
-        ) : (
-          <p className="text-caption flex items-center justify-start gap-1.5 text-left text-green">
-            <CheckCircle size={16} weight="regular" className="shrink-0" aria-hidden="true" />
-            {isFull ? "This full transfer of 100 assets is eligible." : "This partial transfer is eligible."}
-          </p>
-        )}
+      <div aria-live="polite" className="status-swap grid min-h-6" data-error={overLimit}>
+        <p id={errorId} aria-hidden={!overLimit} className="text-caption flex items-center justify-start gap-1.5 text-left text-red">
+          <Warning size={16} weight="regular" className="shrink-0" aria-hidden="true" />
+          {`Partial transfers are limited to ${limit} assets.`}
+        </p>
+        <p aria-hidden={overLimit} className="text-caption flex items-center justify-start gap-1.5 text-left text-green">
+          <CheckCircle size={16} weight="regular" className="shrink-0" aria-hidden="true" />
+          {isFull ? "This full transfer of 100 assets is eligible." : "This partial transfer is eligible."}
+        </p>
       </div>
     </div>
   )

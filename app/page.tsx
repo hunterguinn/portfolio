@@ -27,13 +27,15 @@ export default async function HomePage() {
   return (
     <>
       <SiteChrome sections={HOME_SECTIONS} />
-      <Hero home={home} name={profile.name} />
-      <SectionStack>
-        <WorkSection {...home.work} />
-        <AiSection {...home.articles} cards={cards} />
-        <TestimonialsSection testimonials={home.testimonials} />
-        <ContactSection />
-      </SectionStack>
+      <div data-page-surface>
+        <Hero home={home} name={profile.name} />
+        <SectionStack>
+          <WorkSection {...home.work} />
+          <AiSection {...home.articles} cards={cards} />
+          <TestimonialsSection testimonials={home.testimonials} />
+          <ContactSection />
+        </SectionStack>
+      </div>
     </>
   )
 }

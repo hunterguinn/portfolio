@@ -22,7 +22,7 @@ export function ThemeToggle() {
   const label = `Switch to ${nextTheme} mode`
 
   async function handleToggle(event: React.MouseEvent<HTMLButtonElement>) {
-    if (transitioning.current) return
+    if (transitioning.current || document.documentElement.hasAttribute("data-route-motion")) return
 
     const viewTransitionDocument = document as ViewTransitionDocument
     const startViewTransition = viewTransitionDocument.startViewTransition

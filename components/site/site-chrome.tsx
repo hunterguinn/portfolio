@@ -1,7 +1,8 @@
 "use client"
 
-import Link from "next/link"
-import { useEffect, useId, useRef, useState } from "react"
+import { RouteLink } from "./route-motion"
+import { DirectionalIcon } from "./directional-icon"
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react"
 import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft"
 import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown"
 
@@ -51,15 +52,16 @@ function useActiveSection(sections: RailSection[]) {
 
 function BackButton() {
   return (
-    <Link
+    <RouteLink
       href="/"
+      reverse
       aria-label="Portfolio"
       title="Portfolio"
-      className="icon-control"
+      className="icon-control group"
     >
-      <ArrowLeft weight="regular" className="size-4" aria-hidden="true" />
+      <DirectionalIcon direction="left"><ArrowLeft weight="regular" className="size-4" /></DirectionalIcon>
       <span className="sr-only">Portfolio</span>
-    </Link>
+    </RouteLink>
   )
 }
 
@@ -170,7 +172,8 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
       aria-label="Sections"
       className="fixed left-3 top-1/2 z-30 hidden -translate-y-1/2 lg:block xl:left-5"
     >
-      <ul className="flex flex-col">
+      <ul className="section-rail relative flex flex-col" style={{ "--rail-index": Math.max(0, sections.findIndex((section) => section.id === active)) } as CSSProperties}>
+        <li className="section-rail-marker" aria-hidden="true" />
         {sections.map((section, index) => {
           const current = section.id === active
           return (
@@ -199,9 +202,7 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
                     lineRefs.current[index] = element
                   }}
                   aria-hidden="true"
-                  className={`block h-[3px] w-4 rounded-full transition-colors duration-(--motion-control) ${
-                    current ? "bg-foreground" : "bg-border group-hover:bg-muted group-focus-visible:bg-muted"
-                  }`}
+                  className="block h-[3px] w-4 rounded-full bg-border transition-colors duration-(--motion-control) group-hover:bg-muted group-focus-visible:bg-muted"
                 />
                 <span className="pointer-events-none absolute left-[4.75rem] whitespace-nowrap rounded-md border border-border bg-surface px-3 py-1 text-caption text-foreground opacity-0 shadow-sm transition-opacity duration-(--motion-feedback) group-hover:opacity-100 group-focus-visible:opacity-100">
                   {section.name}
@@ -219,12 +220,17 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const rootRef = useRef<HTMLDivElement>(null)
-  const current = sections.find((section) => section.id === active) ?? sections[0]
+  const toggle = useRef<HTMLButtonElement>(null)
+  const activeIndex = Math.max(0, sections.findIndex((section) => section.id === active))
+  const current = sections[activeIndex]
 
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false)
+      if (event.key === "Escape") {
+        setOpen(false)
+        toggle.current?.focus({ preventScroll: true })
+      }
     }
     const onPointer = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
@@ -243,6 +249,7 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
     <div ref={rootRef} className="relative min-w-0">
       <button
         type="button"
+        ref={toggle}
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
@@ -259,10 +266,12 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
       <nav
         id={menuId}
         aria-label="Sections"
-        hidden={!open}
-        className="card-surface absolute left-0 top-12 w-64 max-w-[calc(100vw-2rem)] rounded-md p-2"
+        data-open={open}
+        inert={!open}
+        className="section-menu card-surface absolute left-0 top-12 w-64 max-w-[calc(100vw-2rem)] rounded-md p-2"
       >
-        <ul className="flex flex-col">
+        <ul className="section-rail section-rail-mobile relative flex flex-col" style={{ "--rail-index": activeIndex } as CSSProperties}>
+          <li className="section-rail-marker" aria-hidden="true" />
           {sections.map((section) => (
             <li key={section.id}>
               <a
@@ -275,7 +284,7 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
               >
                 <span
                   aria-hidden="true"
-                  className={`h-3 w-1 rounded-full ${section.id === active ? "bg-foreground" : "bg-border"}`}
+                  className="h-3 w-1 rounded-full bg-border"
                 />
                 {section.name}
               </a>

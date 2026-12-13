@@ -1,8 +1,7 @@
 "use client"
 
-import { useCallback, useEffect, useId, useRef, useState } from "react"
+import { useId, useRef } from "react"
 import { createPortal } from "react-dom"
-import { milliseconds } from "@/lib/motion"
 import Image from "next/image"
 import { ChalkboardTeacher } from "@phosphor-icons/react/dist/csr/ChalkboardTeacher"
 import { Code } from "@phosphor-icons/react/dist/csr/Code"
@@ -77,13 +76,13 @@ function ArticleContent({ article, titleId, onClose }: {
   return (
     <>
       <header className="flex shrink-0 items-start justify-between gap-4">
-        <h2 id={titleId} className="text-heading font-medium">{article.title}</h2>
+        <h2 id={titleId} data-modal-step="1" className="text-heading font-medium">{article.title}</h2>
         <button type="button" onClick={onClose} aria-label="Close article" className="icon-control modal-close article-modal-close">
           <X weight="regular" className="size-4" aria-hidden="true" />
         </button>
       </header>
       <article data-motion-root className="flex min-h-0 flex-col gap-8 overflow-y-auto overscroll-contain text-foreground">
-        <ul className="flex flex-wrap gap-2">
+        <ul data-modal-step="2" className="flex flex-wrap gap-2">
           {article.tags.map(({ label, icon }) => {
             const Icon = tagIcons[icon]
             return (
@@ -111,21 +110,7 @@ export function ArticleModal({
 }) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
-  const [closing, setClosing] = useState(false)
-  const closingRef = useRef(false)
-  const exitTimer = useRef<number | undefined>(undefined)
-
-  const requestClose = useCallback(() => {
-    if (closingRef.current) return
-    closingRef.current = true
-    setClosing(true)
-    const tokens = getComputedStyle(document.documentElement)
-    exitTimer.current = window.setTimeout(onClose, milliseconds(tokens, "--motion-sheet-exit"))
-  }, [onClose])
-
-  useEffect(() => () => window.clearTimeout(exitTimer.current), [])
-
-  useModalBehavior(dialogRef, { onClose: requestClose, canClose: true, returnFocusTo })
+  const { closing, requestClose } = useModalBehavior(dialogRef, { onClose, canClose: true, returnFocusTo })
 
   return createPortal(
     <div

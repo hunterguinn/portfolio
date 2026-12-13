@@ -1,7 +1,8 @@
 import { PreviewBorderTrace } from "./preview-border-trace"
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight"
 import Image from "next/image"
-import Link from "next/link"
+import { RouteLink } from "./route-motion"
+import { DirectionalIcon } from "./directional-icon"
 import { MetricValue } from "@/components/site/project-metrics"
 import type { ProjectSlug } from "@/lib/auth/protected-routes"
 import { getPreview } from "@/lib/cms"
@@ -46,16 +47,17 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
             </div>
           ))}
         </dl>
-        <Link
+        <RouteLink
           href={`/${slug}`}
+          prefetch={false}
           data-motion="motion-reveal"
           data-motion-stage="actions"
           data-motion-id={`${motionScope}.project-action`}
-          className="project-preview-link btn btn-primary self-end text-caption md:mt-2 md:self-start"
+          className="project-preview-link btn btn-primary group self-end text-caption md:mt-2 md:self-start"
           aria-label={`View project: ${project.title}`}
         >
-          View project <ArrowRight weight="regular" className="size-4" aria-hidden="true" />
-        </Link>
+          View project <DirectionalIcon><ArrowRight weight="regular" className="size-4" /></DirectionalIcon>
+        </RouteLink>
       </div>
     </div>
   )

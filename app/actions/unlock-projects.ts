@@ -8,7 +8,7 @@ import { startProjectSession } from "@/lib/auth/session"
 import { toProtectedPath } from "@/lib/auth/protected-routes"
 
 export type UnlockState = {
-  status: "idle" | "incorrect" | "rate-limited" | "unavailable"
+  status: "idle" | "incorrect" | "rate-limited" | "unavailable" | "unlocked"
   /** Increments on every failed submission so the client can re-trigger the error animation. */
   failures: number
   retryAfterMinutes?: number
@@ -22,7 +22,7 @@ async function clientIdentifier() {
   return forwarded || requestHeaders.get("x-real-ip") || "unknown"
 }
 
-export async function unlockProjects(previous: UnlockState, formData: FormData): Promise<UnlockState> {
+export async function unlockProjects(previous: UnlockState, formData: FormData, stayOnPage = false): Promise<UnlockState> {
   const destination = toProtectedPath(formData.get("next"))
   const password = formData.get("password")
   const failed = (status: UnlockState["status"], retryAfterMinutes?: number): UnlockState => ({
@@ -50,5 +50,6 @@ export async function unlockProjects(previous: UnlockState, formData: FormData):
 
   await clearAttempts(identifier).catch(() => undefined)
   await startProjectSession()
+  if (stayOnPage === true) return { status: "unlocked", failures: 0 }
   redirect(destination)
 }

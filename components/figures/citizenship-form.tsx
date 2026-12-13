@@ -34,7 +34,7 @@ export function CitizenshipForm({ copy }: { copy: NonNullable<CaseStudy["citizen
           {copy.statusLabel}
         </label>
         <input id={`${id}-status`} disabled value={copy.statusValue} className={field} />
-        <details className="text-caption text-muted">
+        <details className="motion-disclosure text-caption text-muted">
           <summary className="w-fit cursor-pointer underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">
             {copy.statusHelpLabel}
           </summary>

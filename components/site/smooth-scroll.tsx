@@ -6,6 +6,12 @@ import { usePathname } from "next/navigation"
 
 let current: Lenis | null = null
 
+export function preserveScrollGutter() {
+  const root = document.documentElement
+  if (root.matches("[data-route-motion], [data-modal-motion]")) return
+  root.toggleAttribute("data-scroll-gutter", root.clientWidth < window.innerWidth)
+}
+
 /** Synchronize after an instant router/history reset; discard any remaining inertia. */
 export function syncInstantScroll() {
   current?.resize()
@@ -28,7 +34,8 @@ export function SmoothScroll() {
         syncTouch: false,
         autoRaf: true,
         allowNestedScroll: true,
-        virtualScroll: () => !["hidden", "clip"].includes(getComputedStyle(document.body).overflowY),
+        virtualScroll: () => !document.documentElement.matches("[data-route-motion], [data-modal-motion]") &&
+          !["hidden", "clip"].includes(getComputedStyle(document.body).overflowY),
         prevent: node => Boolean(node.closest('[data-motion-root], [role="dialog"], [data-lenis-prevent]')),
       })
       current = lenis
