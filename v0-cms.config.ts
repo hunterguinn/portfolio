@@ -1,28 +1,12 @@
 import { z } from "zod"
 import { defineCollection, defineConfig, fields } from "v0-cms/config"
+import { metricSchema, quoteSchema, studySchema } from "./lib/content/study-schema"
 
-const metricCopySchema = z.object({
-  value: fields.text().optional(),
-  label: fields.text().optional(),
-  counter: z.object({
-    to: z.number(),
-    prefix: z.string().optional(),
-    suffix: z.string().optional(),
-    decimals: z.number().int().nonnegative().optional(),
-  }).optional(),
-})
+const heading = z.object({ label: fields.text(), title: fields.text() })
 
-const projectCopySchema = z.object({
-  slug: z.enum(["merrill", "pos", "unified"]),
-  description: fields.textarea().optional(),
-  metrics: z.array(metricCopySchema),
-})
-
-const testimonialSchema = z.object({
-  quote: fields.textarea(),
+const testimonialSchema = quoteSchema.extend({
   highlight: fields.text().optional(),
-  name: fields.text(),
-  role: fields.text(),
+  avatar: z.enum(["elsy", "nate", "natasha", "hunter"]).optional(),
 })
 
 const articleCardSchema = z.object({
@@ -38,10 +22,11 @@ const articleLanguagePairSchema = z.object({
 
 const articleSectionSchema = z.object({
   heading: fields.text().optional(),
-  numbered: z.boolean().optional(),
   body: fields.textarea().optional(),
   items: z.array(fields.text()).optional(),
   cards: z.array(articleCardSchema).optional(),
+  mapLabel: fields.text().optional(),
+  mapTitle: fields.text().optional(),
   languageMap: z.array(articleLanguagePairSchema).optional(),
   conclusion: fields.textarea().optional(),
   image: z.object({
@@ -50,7 +35,7 @@ const articleSectionSchema = z.object({
     width: z.number().int().positive(),
     height: z.number().int().positive(),
   }).optional(),
-  demonstration: z.enum(["contextual-prompt", "figma-ai-workflows"]).optional(),
+  demonstration: z.enum(["figma-ai-workflows"]).optional(),
 })
 
 const articleTagSchema = z.object({
@@ -61,22 +46,50 @@ const articleTagSchema = z.object({
   ]),
 })
 
-export type ArticleTag = z.infer<typeof articleTagSchema>
-
-export default defineConfig({
+const config = defineConfig({
   collections: {
+    site: defineCollection({
+      label: "Site metadata",
+      body: false,
+      schema: z.object({ name: fields.text(), email: fields.email(), title: fields.text(), description: fields.textarea() }),
+    }),
+    contact: defineCollection({
+      label: "Contact",
+      body: false,
+      schema: heading.extend({
+        intro: fields.textarea(),
+        copyright: fields.text(),
+        links: z.array(z.object({ label: fields.text(), handle: fields.text(), href: fields.url().startsWith("https://") })),
+      }),
+    }),
+    previews: defineCollection({
+      label: "Public project previews",
+      body: false,
+      schema: z.object({
+        title: fields.text(),
+        description: fields.textarea(),
+        coverAlt: fields.text(),
+        metrics: z.array(metricSchema.required()),
+      }),
+    }),
+    studies: defineCollection({
+      label: "Protected case studies",
+      body: false,
+      schema: studySchema,
+    }),
     homepage: defineCollection({
       label: "Homepage",
       body: false,
-      titleField: "title",
       schema: z.object({
         title: fields.text(),
+        eyebrow: fields.text(),
         headline: fields.textarea(),
-        aiIntro: fields.textarea(),
-        projects: z.array(projectCopySchema),
-        testimonials: z.object({
-          label: fields.text(),
-          title: fields.text(),
+        current: z.object({ label: fields.text(), role: fields.text(), company: fields.text(), period: fields.text() }),
+        toolsLabel: fields.text(),
+        tools: z.array(fields.text()),
+        work: heading,
+        articles: heading.extend({ intro: fields.textarea() }),
+        testimonials: heading.extend({
           items: z.array(testimonialSchema),
         }),
       }),
@@ -84,7 +97,6 @@ export default defineConfig({
     articles: defineCollection({
       label: "Articles",
       body: false,
-      titleField: "title",
       schema: z.object({
         title: fields.text(),
         cardTitle: fields.text().optional(),
@@ -98,3 +110,5 @@ export default defineConfig({
     }),
   },
 })
+
+export default config

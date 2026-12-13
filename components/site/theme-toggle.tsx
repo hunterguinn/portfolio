@@ -56,7 +56,6 @@ export function ThemeToggle() {
       type="button"
       aria-label={label}
       title={label}
-      data-cursor={label}
       onClick={(event) => void handleToggle(event)}
       className="icon-control"
     >

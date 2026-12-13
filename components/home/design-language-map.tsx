@@ -1,11 +1,11 @@
-import type { ArticleLanguagePair } from "@/lib/content/types"
+import type { ArticleSection } from "@/lib/content/types"
 
-export function DesignLanguageMap({ pairs }: { pairs: ArticleLanguagePair[] }) {
+export function DesignLanguageMap({ pairs, label, title }: { pairs: NonNullable<ArticleSection["languageMap"]>; label?: string; title?: string }) {
   return (
     <figure data-motion-group="home.article.language-map" className="card-surface flex flex-col gap-4 rounded-lg p-4 md:p-5">
       <figcaption className="flex flex-col gap-1 border-b pb-4">
-        <p className="text-eyebrow text-muted">Figma → code</p>
-        <p className="text-body font-medium text-balance">A shared language for clearer handoffs</p>
+        <p className="text-eyebrow text-muted">{label}</p>
+        <p className="text-body font-medium text-balance">{title}</p>
       </figcaption>
       <div className="flex flex-col gap-3">
         {pairs.map((pair) => (

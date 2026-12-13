@@ -55,7 +55,6 @@ function BackButton() {
       href="/"
       aria-label="Portfolio"
       title="Portfolio"
-      data-cursor="Portfolio"
       className="icon-control"
     >
       <ArrowLeft weight="regular" className="size-4" aria-hidden="true" />
@@ -200,11 +199,11 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
                     lineRefs.current[index] = element
                   }}
                   aria-hidden="true"
-                  className={`block h-[3px] w-4 rounded-full transition-colors duration-300 ${
+                  className={`block h-[3px] w-4 rounded-full transition-colors duration-(--motion-control) ${
                     current ? "bg-foreground" : "bg-border group-hover:bg-muted group-focus-visible:bg-muted"
                   }`}
                 />
-                <span className="pointer-events-none absolute left-[4.75rem] whitespace-nowrap rounded-md border border-border bg-surface px-3 py-1 text-caption text-foreground opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="pointer-events-none absolute left-[4.75rem] whitespace-nowrap rounded-md border border-border bg-surface px-3 py-1 text-caption text-foreground opacity-0 shadow-sm transition-opacity duration-(--motion-feedback) group-hover:opacity-100 group-focus-visible:opacity-100">
                   {section.name}
                 </span>
               </a>
@@ -253,7 +252,7 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
         <span className="truncate">{current.name}</span>
         <CaretDown
           weight="regular"
-          className={`size-3.5 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`size-3.5 shrink-0 transition-transform duration-(--motion-feedback) ${open ? "rotate-180" : ""}`}
           aria-hidden="true"
         />
       </button>
@@ -261,7 +260,7 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
         id={menuId}
         aria-label="Sections"
         hidden={!open}
-        className="card-surface modal-card absolute left-0 top-12 w-64 max-w-[calc(100vw-2rem)] rounded-md p-2"
+        className="card-surface absolute left-0 top-12 w-64 max-w-[calc(100vw-2rem)] rounded-md p-2"
       >
         <ul className="flex flex-col">
           {sections.map((section) => (

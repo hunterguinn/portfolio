@@ -1,15 +1,7 @@
-import type { Metadata } from "next"
-import { pos } from "@/lib/content/pos"
-import { CaseStudyPage } from "@/components/case-study/case-study-page"
-import { PasswordGate, protectedMetadata } from "@/components/site/password-gate"
-import { hasProjectAccess } from "@/lib/auth/session"
+import { ProtectedStudy, studyMetadata } from "@/components/case-study/protected-study"
 
-export async function generateMetadata(): Promise<Metadata> {
-  if (!(await hasProjectAccess())) return protectedMetadata
-  return { title: pos.title, description: pos.description, robots: protectedMetadata.robots }
-}
+export const generateMetadata = () => studyMetadata("pos")
 
-export default async function PosPage() {
-  if (!(await hasProjectAccess())) return <PasswordGate next="/pos" />
-  return <CaseStudyPage study={pos} />
+export default function Page() {
+  return <ProtectedStudy slug="pos" />
 }

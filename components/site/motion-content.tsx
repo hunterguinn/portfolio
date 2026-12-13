@@ -15,7 +15,7 @@ export function MotionHeading({ as: Heading, id, motionId, className, children }
   )
 }
 
-export function MotionLabel({ text, motionId, stage }: { text: string; motionId: string; stage?: "metadata" | "tools" }) {
+export function MotionLabel({ text, motionId, stage }: { text: string; motionId: string; stage?: "tools" }) {
   return (
     <span data-motion="motion-typewriter" data-motion-stage={stage} data-motion-id={motionId} style={{ "--motion-characters": Array.from(text).length } as CSSProperties}>
       <span data-motion-typing>{text}</span>

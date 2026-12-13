@@ -12,7 +12,7 @@ type OpenModal = { next: ProtectedProjectPath; trigger: HTMLElement }
  * Intercepts clicks on protected project links. Visitors with a valid session continue to the
  * project; everyone else sees the password modal over the page they are on.
  */
-export function ProjectAccessGate() {
+export function ProjectAccessGate({ email }: { email: string }) {
   const pathname = usePathname()
   const [open, setOpen] = useState<OpenModal | null>(null)
   const allowedAnchor = useRef<HTMLAnchorElement | null>(null)
@@ -63,5 +63,5 @@ export function ProjectAccessGate() {
   }, [])
 
   if (!open) return null
-  return <PasswordModal next={open.next} returnFocusTo={open.trigger} onClose={() => setOpen(null)} />
+  return <PasswordModal email={email} next={open.next} returnFocusTo={open.trigger} onClose={() => setOpen(null)} />
 }

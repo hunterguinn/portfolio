@@ -1,19 +1,15 @@
-/* Design system: colors, typography, spacing, border radius, and motion.
- * Import after tailwindcss in v0 / any Tailwind CSS v4 project. */
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root,
 .dark {
   --overlay-white: #ffffff;
   --overlay-black: #000000;
-  --media-canvas: #ecebe7;
+  --case-card: #010101;
   --background: #0a0a0a;
   --foreground: #f0f0f0;
   --muted: #6a6a6a;
   --surface: #141414;
   --border: #202020;
-  --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
   --blue: #0a84ff;
   --red: #ff453a;
   --yellow: #f5ff00;
@@ -22,12 +18,12 @@
 }
 
 .light {
+  --case-card: var(--surface);
   --background: #e0e0e0;
   --foreground: #000000;
   --muted: #606060;
   --surface: #eaeaea;
   --border: #c4c4c4;
-  --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
   --blue: #007aff;
   --red: #ff3b30;
   --yellow: #e5d000;
@@ -35,15 +31,22 @@
   color-scheme: light;
 }
 
+:root,
+.dark,
+.light {
+  --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
+  --secondary: color-mix(in srgb, var(--muted) 74%, var(--foreground));
+  --preview-secondary: color-mix(in srgb, var(--muted) 78%, var(--foreground));
+  --card-fill: color-mix(in srgb, var(--surface) 70%, var(--background));
+  --control-hover: color-mix(in srgb, var(--foreground) 10%, var(--surface));
+  --highlight-fill: color-mix(in srgb, var(--yellow) 20%, transparent);
+}
+
 @theme inline {
   --text-*: initial;
   --font-weight-*: initial;
-  --font-weight-extralight: 200;
-  --font-weight-light: 300;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
-  --font-weight-semibold: 600;
-  --font-weight-bold: 700;
   --leading-default: 1.55;
   --tracking-hero: -0.06em;
   --tracking-display: -0.04em;
@@ -74,15 +77,13 @@
   --text-eyebrow: var(--text-mono);
   --text-eyebrow--font-weight: var(--font-weight-medium);
   --text-eyebrow--line-height: 1.4;
-  --text-eyebrow--letter-spacing: 0em;
+  --text-eyebrow--letter-spacing: var(--tracking-eyebrow);
   --color-*: initial;
-  --color-tone: var(--tone);
-  --color-overlay-white: var(--overlay-white);
   --color-overlay-black: var(--overlay-black);
-  --color-media-canvas: var(--media-canvas);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
+  --color-secondary: var(--secondary);
   --color-surface: var(--surface);
   --color-border: var(--border);
   --color-blue: var(--blue);
@@ -92,26 +93,21 @@
   --font-sans: "Geist", sans-serif;
   --font-mono: "Geist Mono", monospace;
   --spacing: 0.25rem;
-  --spacing-section: calc(var(--spacing) * 14);
-  --spacing-section-lg: calc(var(--spacing) * 20);
-  --spacing-section-xl: calc(var(--spacing) * 24);
-  --spacing-gutter: calc(var(--spacing) * 5);
-  --spacing-gutter-desktop: calc(var(--spacing) * 10);
   --spacing-title-desc: 0.125rem;
   --spacing-subsection: 6rem;
   --spacing-subsection-lg: 8rem;
   --radius-*: initial;
-  --radius-none: 0;
   --radius-full: 6.25rem;
-  /* Use a consistent 1.5rem (24px) radius for cards and controls; pills use the 6.25rem (100px) radius. */
+  --radius-button: 62.5rem;
+  --radius-input: 0.75rem;
   --radius-icon: 0.75rem;
   --radius-sm: 1rem;
   --radius-md: 1.5rem;
   --radius-lg: 1.5rem;
 }
 
-/* Responsive display sizes: small values first, restored to full size from the md breakpoint (48rem). */
 :root {
+  --content-max-width: 860px;
   --font-size-hero: 2.75rem;
   --font-size-display: 2.25rem;
   --font-size-heading: 1.625rem;
@@ -122,7 +118,7 @@
   }
 }
 
-/* Shared entrances and preserved interaction timings. */
+/* Entrances, interactions and scrolling */
 :root {
   --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --motion-text-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -147,7 +143,7 @@
   --motion-stage-body: 500ms;
   --motion-stage-secondary: 800ms;
   --motion-hover-ease: cubic-bezier(0.33, 1, 0.68, 1);
-  --motion-interaction-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-interaction-ease: var(--motion-text-ease);
   --motion-card: 400ms;
   --motion-card-lift-duration: 350ms;
   --motion-card-lift: -0.125rem;
@@ -156,6 +152,38 @@
   --motion-arrow: var(--motion-fast);
   --motion-arrow-distance: 0.25rem;
   --motion-button: var(--motion-fast);
+
+  --motion-feedback: 200ms;
+  --motion-control: 300ms;
+  --motion-cursor-press: 160ms;
+  --motion-gate-shake: 360ms;
+  --motion-backdrop-in: 320ms;
+  --motion-backdrop-out: 260ms;
+  --motion-sheet-enter: 400ms;
+  --motion-sheet-exit: 280ms;
+  --motion-sheet-exit-ease: cubic-bezier(0.4, 0, 1, 1);
+  --motion-sheet-reduced: 200ms;
+  --motion-theme: 800ms;
+  --motion-theme-ease: var(--motion-text-ease);
+  --motion-theme-reduced: 1ms;
+
+  --scroll-lerp: 0.1;
+  --scroll-wheel-multiplier: 1;
+  --motion-counter-duration-min: 2000ms;
+  --motion-counter-duration-max: 4000ms;
+  --motion-counter-delay-min: 100ms;
+  --motion-counter-delay-max: 250ms;
+  --motion-counter-ease-power: 3;
+
+  --motion-heading-gap: 300ms;
+  --motion-sequence-cap: 1200ms;
+  --motion-border-trace: 500ms;
+  --motion-border-trace-ease: cubic-bezier(0.4, 0, 0.6, 1);
+  --motion-border-trace-width: 1px;
+
+  --motion-highlight-delay: 2000ms;
+  --motion-highlight-duration: 500ms;
+  --motion-highlight-ease: var(--motion-ease);
 }
 
 @utility text-strong {
@@ -171,31 +199,4 @@
     font-family: var(--font-mono);
     text-transform: uppercase;
   }
-}
-
-
-/* Scroll and preview-counter tuning. Timings are milliseconds. */
-:root {
-  --scroll-lerp: 0.1;
-  --scroll-wheel-multiplier: 1;
-  --motion-counter-duration-min: 2000ms;
-  --motion-counter-duration-max: 4000ms;
-  --motion-counter-delay-min: 100ms;
-  --motion-counter-delay-max: 250ms;
-  --motion-counter-ease-power: 3;
-}
-
-:root {
-  --motion-heading-gap: 300ms;
-  --motion-sequence-cap: 1200ms;
-  --motion-border-trace: 500ms;
-  --motion-border-trace-ease: cubic-bezier(0.4, 0, 0.6, 1);
-  --motion-border-trace-width: 1px;
-}
-
-:root {
-  --motion-highlight-delay: 2000ms;
-  --motion-highlight-duration: 500ms;
-  --motion-highlight-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --highlight-fill: color-mix(in srgb, var(--yellow) 20%, transparent);
 }

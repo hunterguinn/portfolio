@@ -2,6 +2,7 @@
 
 import { useEffect } from "react"
 import { usePathname } from "next/navigation"
+import { milliseconds } from "@/lib/motion"
 
 const target = "[data-motion]"
 const groupSelector = "[data-motion-group]"
@@ -15,8 +16,8 @@ const stages = {
   "motion-body": "body",
   "motion-reveal": "content",
 } as const
-const stageOrder = ["divider", "eyebrow", "cover", "heading", "body", "metadata", "details", "tools", "content", "actions", "caption"] as const
- type Stage = typeof stageOrder[number]
+const stageOrder = ["divider", "eyebrow", "cover", "heading", "body", "details", "tools", "content", "actions", "caption"] as const
+type Stage = typeof stageOrder[number]
 type Timeline = { anchor: number; lastStart: number; lastStage: Stage }
 
 const phase: Record<Stage, "opening" | "heading" | "body" | "secondary"> = {
@@ -25,17 +26,11 @@ const phase: Record<Stage, "opening" | "heading" | "body" | "secondary"> = {
   cover: "opening",
   heading: "heading",
   body: "body",
-  metadata: "secondary",
   details: "secondary",
   tools: "secondary",
   content: "secondary",
   actions: "secondary",
   caption: "secondary",
-}
-
-function milliseconds(tokens: CSSStyleDeclaration, property: string) {
-  const value = tokens.getPropertyValue(property).trim()
-  return Number.parseFloat(value) * (value.endsWith("ms") ? 1 : 1000)
 }
 
 function inDocumentOrder(a: HTMLElement, b: HTMLElement) {
@@ -211,7 +206,12 @@ export function MotionReveal() {
         }
         // Schedule only eligible members; later viewport entries append without retiming existing entrances.
         for (const { element, stage } of members) {
-          const separation = stage === timeline.lastStage ? stagger : stage === "caption" ? captionGap : (phase[stage] !== phase[timeline.lastStage] && (phase[stage] === "heading" || phase[stage] === "body") ? headingGap : gap)
+          const previous = timeline.lastStage
+          const beginsText = phase[stage] !== phase[previous] && (stage === "heading" || stage === "body")
+          let separation = gap
+          if (stage === previous) separation = stagger
+          else if (stage === "caption") separation = captionGap
+          else if (beginsText) separation = headingGap
           const start = Math.min(now + base + cap, Math.max(now, timeline.anchor + offsets[stage], timeline.lastStart + separation))
           timeline.lastStage = stage
           timeline.lastStart = start
@@ -242,7 +242,10 @@ export function MotionReveal() {
     function register(element: HTMLElement) {
       if (seen.has(element) || pending.has(element)) return
       const authored = element.dataset.motionStage as Stage | undefined
-      const stage = authored && stageOrder.includes(authored) ? authored : element.hasAttribute("data-motion-caption") ? "caption" : stages[element.dataset.motion as keyof typeof stages]
+      const defaultStage = stages[element.dataset.motion as keyof typeof stages]
+      const stage = authored && stageOrder.includes(authored)
+        ? authored
+        : element.hasAttribute("data-motion-caption") ? "caption" : defaultStage
       if (!stage) return
       if (preference.matches || element.parentElement?.closest('[data-motion="motion-reveal"]')) {
         seen.add(element)

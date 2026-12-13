@@ -20,7 +20,8 @@ function errorMessage(state: UnlockState) {
   return null
 }
 
-export type PasswordModalProps = {
+type PasswordModalProps = {
+  email: string
   /** Project opened after a successful unlock. */
   next: ProtectedProjectPath
   /** Dismisses the modal: Close, Back, and Escape. */
@@ -31,7 +32,7 @@ export type PasswordModalProps = {
   preview?: { state?: UnlockState; pending?: boolean }
 }
 
-export function PasswordModal({ next, onClose, returnFocusTo, preview }: PasswordModalProps) {
+export function PasswordModal({ email, next, onClose, returnFocusTo, preview }: PasswordModalProps) {
   const [state, formAction, actionPending] = useActionState(unlockProjects, preview?.state ?? initialState)
   const pending = actionPending || Boolean(preview?.pending)
   const dialogRef = useRef<HTMLFormElement>(null)
@@ -74,7 +75,7 @@ export function PasswordModal({ next, onClose, returnFocusTo, preview }: Passwor
         <p id={descriptionId} className="text-body text-pretty text-muted">
           This project is password protected. Enter the password below or{" "}
           <a
-            href="mailto:hunterg26@icloud.com"
+            href={`mailto:${email}`}
             className="underline underline-offset-4 transition-colors hover:text-foreground"
           >
             contact me
@@ -99,7 +100,7 @@ export function PasswordModal({ next, onClose, returnFocusTo, preview }: Passwor
             placeholder="Enter password"
             aria-invalid={message ? true : undefined}
             aria-describedby={message ? errorId : undefined}
-            className="text-body md:text-caption w-full rounded-[0.75rem] border border-border bg-surface px-4 py-3 text-foreground transition-colors placeholder:text-muted focus-visible:border-foreground"
+            className="text-body md:text-caption w-full rounded-input border border-border bg-surface px-4 py-3 text-foreground transition-colors placeholder:text-muted focus-visible:border-foreground"
           />
           <div aria-live="polite" className="min-h-6">
             {message ? (

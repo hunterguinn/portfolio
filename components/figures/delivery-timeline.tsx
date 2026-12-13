@@ -1,7 +1,6 @@
-type Cell = { label: string; detail?: string[]; milestone?: boolean }
-type Lane = { track: string; cells: Cell[][] }
+import type { CaseStudy } from "@/lib/content/study-schema"
 
-export function DeliveryTimeline({ periods, lanes }: { periods: string[]; lanes: Lane[] }) {
+export function DeliveryTimeline({ periods, lanes }: NonNullable<CaseStudy["delivery"]>) {
   const columns = { gridTemplateColumns: `6rem repeat(${periods.length}, minmax(0, 1fr))` }
 
   return (
@@ -19,10 +18,10 @@ export function DeliveryTimeline({ periods, lanes }: { periods: string[]; lanes:
           {lanes.map((lane) => (
             <li key={lane.track} className="grid" style={columns}>
               <h3 className="px-4 py-5 text-eyebrow text-muted">{lane.track}</h3>
-              {lane.cells.map((cells, index) => (
+              {lane.cells.map(({ items }, index) => (
                 <div key={periods[index] ?? index} className="flex flex-col gap-2 border-l p-3">
                   <span className="sr-only">{periods[index]}</span>
-                  {cells.map((cell) => (
+                  {items.map((cell) => (
                     <div
                       key={cell.label}
                       className={`rounded-md px-3 py-2 text-caption ${

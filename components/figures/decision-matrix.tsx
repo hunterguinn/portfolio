@@ -1,6 +1,6 @@
-type Row = { category: string; trigger: string; reason: string; decision: "Sales" | "Stop" }
+import type { CaseStudy } from "@/lib/content/study-schema"
 
-export function DecisionMatrix({ rows }: { rows: Row[] }) {
+export function DecisionMatrix({ rows }: { rows: NonNullable<CaseStudy["decisions"]> }) {
   return (
     <div className="card-surface overflow-x-auto rounded-lg">
       <table className="text-caption w-full min-w-[44rem] text-left">
