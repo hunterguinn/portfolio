@@ -133,7 +133,7 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
 .card-surface,
 .card-static,
 .card-hover {
-  @apply border border-border;
+  border: 1px solid var(--border);
   background-color: var(--surface);
 }
 /* Cards lift on hover; pills keep their restrained color-only feedback. Every hover shares one curve. */
@@ -335,38 +335,16 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
 }
 
 .directional-icon {
-  display: inline-grid;
+  display: inline-flex;
   flex: none;
-  overflow: hidden;
+  align-items: center;
+  justify-content: center;
 }
 .directional-icon[data-size="small"] { inline-size: 0.875rem; block-size: 0.875rem; }
 .directional-icon[data-size="medium"] { inline-size: 1rem; block-size: 1rem; }
 .directional-icon[data-size="large"] { inline-size: 1.5rem; block-size: 1.5rem; }
-.directional-icon-track {
-  display: flex;
-  grid-area: 1 / 1;
-  width: max-content;
-  height: 100%;
-  align-items: center;
-  transform: translate3d(-50%, 0, 0);
-}
-.directional-icon[data-direction="left"] .directional-icon-track { transform: translate3d(0, 0, 0); }
-.directional-icon[data-direction="diagonal"] .directional-icon-track {
-  display: grid;
-  width: 100%;
-  height: 100%;
-  transform: translate3d(0, 0, 0);
-}
-.directional-icon[data-direction="diagonal"] .directional-icon-track > svg { grid-area: 1 / 1; }
-.directional-icon[data-direction="diagonal"] .directional-icon-track > svg:nth-child(2) {
-  transform: translate3d(-100%, 100%, 0);
-}
-.directional-icon-track > svg { display: block; flex: none; }
+.directional-icon > svg { display: block; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .directional-icon-track { transition: transform var(--motion-arrow) var(--motion-arrow-ease); }
-  .group:focus-visible .directional-icon:not([data-direction="left"]) .directional-icon-track { transform: translate3d(0, 0, 0); }
-  .group:focus-visible .directional-icon[data-direction="left"] .directional-icon-track { transform: translate3d(-50%, 0, 0); }
-  .group:focus-visible .directional-icon[data-direction="diagonal"] .directional-icon-track { transform: translate3d(100%, -100%, 0); }
   .article-card .card-icon { transition: translate var(--motion-control) var(--motion-interaction-ease); }
   :is(.btn, .modal-close, .icon-control:not(.chrome-theme .icon-control), .article-card) {
     transition-property: background-color, border-color, opacity, transform, scale;
@@ -380,9 +358,6 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
   .article-card:focus-visible .card-icon { translate: 0 -0.125rem; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .group:hover .directional-icon:not([data-direction="left"]) .directional-icon-track { transform: translate3d(0, 0, 0); }
-  .group:hover .directional-icon[data-direction="left"] .directional-icon-track { transform: translate3d(-50%, 0, 0); }
-  .group:hover .directional-icon[data-direction="diagonal"] .directional-icon-track { transform: translate3d(100%, -100%, 0); }
   .article-card:hover .card-icon { translate: 0 -0.125rem; }
 }
 
