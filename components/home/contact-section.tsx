@@ -14,7 +14,7 @@ export async function ContactSection() {
           href={`mailto:${email}`}
           className="group inline-flex items-center gap-3 transition-colors hover:text-muted"
         >
-          <span className="motion-underline">{contact.title}</span>
+          <span>{contact.title}</span>
           <DirectionalIcon direction="diagonal" size="large"><ArrowUpRight weight="regular" className="size-6 shrink-0" /></DirectionalIcon>
         </a>
       </SectionTitle>
@@ -33,7 +33,7 @@ export async function ContactSection() {
                 className="card-hover group flex w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left"
               >
                 <span className="flex items-center justify-between gap-4">
-                  <span className="motion-underline text-body">{link.label}</span>
+                  <span className="text-body">{link.label}</span>
                   <DirectionalIcon direction="diagonal" size="medium"><ArrowUpRight weight="regular" className="size-4 shrink-0 text-foreground" /></DirectionalIcon>
                 </span>
                 <span className="font-sans text-mono text-muted transition-colors group-hover:text-foreground">

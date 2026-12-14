@@ -17,7 +17,7 @@ export function Hero({ home, name }: { home: Homepage; name: string }) {
               </MotionHeading>
               <p data-motion="motion-body" data-motion-id="home.hero.headline" className="text-body text-muted">{home.headline}</p>
             </div>
-            <dl data-motion="motion-body" data-motion-stage="details" data-motion-id="home.hero.current" className="flex flex-col gap-4">
+            <dl data-motion="motion-body" data-motion-stage="details" data-motion-id="home.hero.current" className="flex flex-col gap-3">
               <dt className="text-eyebrow text-muted">{home.current.label}</dt>
               <dd className="flex flex-col gap-1">
                 <span className="text-body">{home.current.role}</span>

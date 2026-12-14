@@ -16,7 +16,7 @@ tags:
 sections:
   - heading: Scaling design through AI
     body: >-
-      I led the Figma AI rollout across our Experience Design organization, hosting multi-day sessions paired with hands-on practice files so designers could test AI features. A core part of the curriculum was the new Canvas Agent, where I showed prompts to generate high-fidelity screens, explore alternative layouts, apply screen states and error handling, build rapid prototypes, and run batch edits.
+      At Bank of America, I led our Figma AI rollout across the Experience Design organization. I put together multi-day learning sessions paired with hands-on practice files so designers could test AI features. A core part was the new Canvas Agent, which allows designers to prompt and ask the agent to perform tasks directly on the canvas. In my learning sessions, I showed prompts to generate high-fidelity screens, explore alternative layouts, apply screen states and error handling, build rapid prototypes, and perform batch edits.
     image:
       src: /images/articles/figma-ai.png
       alt: Figma canvas showing AI-generated transfer screen error states alongside the Canvas Agent prompt and conversation.
@@ -24,7 +24,7 @@ sections:
       height: 890
   - heading: Where the AI agent falls short
     body: >-
-      I found that the quality of an AI-generated screen depended heavily on what I gave the agent to work with. A short requirements markdown file, reference to specific components, or a rough wireframe helped the agent generate a more useful output. Using it out of the box often produces generic layouts and interface friction. I focused on use cases where AI speed matters more than open-ended decisions.
+      I found that attaching a requirements markdown file, referencing specific components, or attaching a quick wireframe greatly helped the agent create a more useful output. Using it out of the box or for open-ended decisions often produced generic layouts and inaccurate visual designs. with high friction.
   - heading: Focusing on high ROI chores
     cards:
       - title: File Hygiene
