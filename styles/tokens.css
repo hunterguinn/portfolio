@@ -4,8 +4,7 @@
 .dark {
   --overlay-white: #ffffff;
   --overlay-black: #000000;
-  --case-card: #010101;
-  --background: #0a0a0a;
+  --background: #0d0d0d;
   --foreground: #f0f0f0;
   --muted: #6a6a6a;
   --surface: #141414;
@@ -18,7 +17,6 @@
 }
 
 .light {
-  --case-card: var(--surface);
   --background: #e0e0e0;
   --foreground: #000000;
   --muted: #606060;
@@ -37,7 +35,6 @@
   --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
   --secondary: color-mix(in srgb, var(--muted) 74%, var(--foreground));
   --preview-secondary: color-mix(in srgb, var(--muted) 78%, var(--foreground));
-  --card-fill: color-mix(in srgb, var(--surface) 70%, var(--background));
   --control-hover: color-mix(in srgb, var(--foreground) 10%, var(--surface));
   --highlight-fill: color-mix(in srgb, var(--yellow) 20%, transparent);
 }
@@ -151,9 +148,7 @@
   --motion-card-lift-duration: 350ms;
   --motion-card-lift: -0.125rem;
   --motion-cover-hover: 400ms;
-  --motion-cover-hover-scale: 1.035;
-  --motion-arrow: var(--motion-fast);
-  --motion-arrow-distance: 0.25rem;
+  --motion-cover-hover-scale: 1.10;
   --motion-button: var(--motion-fast);
 
   --motion-feedback: 200ms;
@@ -182,16 +177,11 @@
   --scroll-lerp: 0.1;
   --scroll-wheel-multiplier: 1;
   --motion-counter-duration-min: 2000ms;
-  --motion-counter-duration-max: 4000ms;
-  --motion-counter-delay-min: 100ms;
-  --motion-counter-delay-max: 250ms;
-  --motion-counter-ease-power: 3;
+  --motion-counter-duration-max: 3000ms;
+  --motion-counter-stagger: 120ms;
 
   --motion-heading-gap: 300ms;
   --motion-sequence-cap: 1200ms;
-  --motion-border-trace: 500ms;
-  --motion-border-trace-ease: cubic-bezier(0.4, 0, 0.6, 1);
-  --motion-border-trace-width: 1px;
 
   --motion-highlight-delay: 2000ms;
   --motion-highlight-duration: 500ms;

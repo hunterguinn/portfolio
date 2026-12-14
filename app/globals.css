@@ -129,10 +129,12 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
   }
 }
 
-/* Cards sit on the surface colour and use the shared border token. */
-.card-surface {
-  @apply border border-border;
-  background-color: var(--card-fill);
+/* Filled cards share the surface and border tokens in every theme and breakpoint. */
+.card-surface,
+.card-static,
+.card-hover {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
 }
 /* Cards lift on hover; pills keep their restrained color-only feedback. Every hover shares one curve. */
 .card-surface,
@@ -173,7 +175,7 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
   border-color: var(--foreground);
 }
 
-/* Primary buttons change fill on hover; secondary buttons are borderless surface pills. */
+/* Buttons and cards share the same quiet outline. */
 .btn-primary {
   background-color: var(--foreground);
   color: var(--background);
@@ -197,6 +199,7 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
   align-items: center;
   justify-content: center;
   gap: calc(var(--spacing) * 2);
+  border: 1px solid var(--border);
   border-radius: var(--radius-button);
   padding: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
   font-weight: var(--font-weight-medium);
@@ -332,30 +335,17 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
   }
 }
 
-.directional-icon { display: inline-grid; flex: none; }
-.directional-icon > svg { grid-area: 1 / 1; }
-.directional-icon > :last-child { opacity: 0; }
+.directional-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.directional-icon[data-size="small"] { inline-size: 0.875rem; block-size: 0.875rem; }
+.directional-icon[data-size="medium"] { inline-size: 1rem; block-size: 1rem; }
+.directional-icon[data-size="large"] { inline-size: 1.5rem; block-size: 1.5rem; }
+.directional-icon > svg { display: block; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .directional-icon {
-    --arrow-x: var(--motion-arrow-distance);
-    --arrow-y: 0px;
-    clip-path: inset(-1px);
-  }
-  .directional-icon[data-direction="left"] { --arrow-x: calc(-1 * var(--motion-arrow-distance)); }
-  .directional-icon[data-direction="diagonal"] {
-    --arrow-x: calc(var(--motion-arrow-distance) * 0.8);
-    --arrow-y: calc(var(--motion-arrow-distance) * -0.8);
-  }
-  .directional-icon > svg { transition: translate var(--motion-arrow) var(--motion-interaction-ease), opacity var(--motion-arrow) var(--motion-interaction-ease); }
-  .directional-icon > :first-child { translate: var(--arrow-out-x, 0) var(--arrow-out-y, 0); opacity: var(--arrow-out-opacity, 1); }
-  .directional-icon > :last-child {
-    translate: var(--arrow-in-x, calc(-1 * var(--arrow-x))) var(--arrow-in-y, calc(-1 * var(--arrow-y)));
-    opacity: var(--arrow-in-opacity, 0);
-  }
-  .motion-underline {
-    background: linear-gradient(currentColor, currentColor) right bottom / 0 1px no-repeat;
-    transition: background-size var(--motion-control) var(--motion-interaction-ease);
-  }
   .article-card .card-icon { transition: translate var(--motion-control) var(--motion-interaction-ease); }
   :is(.btn, .modal-close, .icon-control:not(.chrome-theme .icon-control), .article-card) {
     transition-property: background-color, border-color, opacity, transform, scale;
@@ -366,27 +356,9 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
     scale: var(--motion-press-scale);
     transition-duration: var(--motion-micro);
   }
-  .group:focus-visible .directional-icon {
-    --arrow-out-x: var(--arrow-x);
-    --arrow-out-y: var(--arrow-y);
-    --arrow-out-opacity: 0;
-    --arrow-in-x: 0;
-    --arrow-in-y: 0;
-    --arrow-in-opacity: 1;
-  }
-  .group:focus-visible .motion-underline { background-position: left bottom; background-size: 100% 1px; }
   .article-card:focus-visible .card-icon { translate: 0 -0.125rem; }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
-  .group:hover .directional-icon {
-    --arrow-out-x: var(--arrow-x);
-    --arrow-out-y: var(--arrow-y);
-    --arrow-out-opacity: 0;
-    --arrow-in-x: 0;
-    --arrow-in-y: 0;
-    --arrow-in-opacity: 1;
-  }
-  .group:hover .motion-underline { background-position: left bottom; background-size: 100% 1px; }
   .article-card:hover .card-icon { translate: 0 -0.125rem; }
 }
 
@@ -614,20 +586,6 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
   }
 }
 
-/* Project card surfaces stay distinct from the page. */
-.case-study {
-  --card-background: var(--case-card);
-}
-.case-study :is(.card-surface, .card-hover) {
-  background-color: var(--card-background);
-}
-@media (hover: hover) and (pointer: fine) {
-  .case-study :is(.card-surface, .card-hover, .card-static):hover {
-    border-color: var(--border-hover);
-    background-color: var(--surface);
-  }
-}
-
 /* Native range semantics with one shared 1rem thumb geometry for ticks and labels. */
 .transfer-range {
   appearance: none;
@@ -676,7 +634,7 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
 /* Image panels share card colors and pill feedback, without a hover lift. */
 .image-card {
   border: 1px solid var(--border);
-  background-color: var(--card-background, var(--card-fill));
+  background-color: var(--surface);
 }
 
 /* Center opening content independently of its absolutely positioned continuation control. */
@@ -710,7 +668,11 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .metric-counter { display: inline-grid; white-space: nowrap; }
 .metric-counter > span { grid-area: 1 / 1; }
-.metric-counter-reserve { visibility: hidden; }
+.metric-counter-reserve,
+.metric-counter-number-reserve { visibility: hidden; }
+.metric-counter-display { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.metric-counter-number { display: inline-grid; flex: none; }
+.metric-counter-number > span { grid-area: 1 / 1; }
 
 /* Icon controls match card badges visually and retain a 44px touch target. */
 .icon-control {
@@ -721,6 +683,7 @@ html.lenis, html.lenis body { height: auto; }
   height: calc(var(--spacing) * 9);
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--border);
   border-radius: var(--radius-icon);
   background-color: var(--surface);
   color: var(--foreground);
@@ -765,12 +728,7 @@ html.lenis, html.lenis body { height: auto; }
   .section-menu { transition: opacity var(--motion-feedback) var(--motion-entrance-ease), translate var(--motion-control) var(--motion-entrance-ease), visibility var(--motion-feedback); }
   .section-menu[data-open="false"] { translate: 0 -0.25rem; }
 }
-/* Page-level cards use surface; inset blocks on these cards use background. */
-.project-preview-metrics .card-static { background-color: var(--surface); }
 .project-preview-secondary { color: var(--preview-secondary); }
-.light :is(.card-surface, .card-static, .card-hover, .image-card) {
-  background-color: var(--surface);
-}
 .light :is(.card-surface, .card-static, .card-hover, .image-card)
   :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .icon-control) {
   background-color: var(--background);
@@ -780,30 +738,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 64rem) {
   .page-chrome.chrome-theme { left: auto; right: 24px; width: auto; max-width: none; transform: none; }
   .page-chrome.chrome-back { left: 24px; right: auto; width: auto; max-width: none; transform: none; }
-}
-.preview-border-trace {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  overflow: visible;
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: var(--motion-border-trace-width);
-}
-.preview-border-trace path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset var(--motion-border-trace) var(--motion-border-trace-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .project-preview-card:hover .preview-border-trace path { stroke-dashoffset: 0; }
-}
-.project-preview-card:focus-within .preview-border-trace path { stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .preview-border-trace path { transition: none; }
 }
 
 /* Desktop corner controls are larger; small-screen geometry stays unchanged. */
@@ -852,10 +786,6 @@ html.lenis, html.lenis body { height: auto; }
     calc(var(--highlight-index) * var(--motion-highlight-duration)) forwards;
 }
 @media (max-width: 47.999rem) {
-  .dark :is(.card-surface, .card-static, .card-hover) {
-    background-color: var(--surface);
-  }
-
   .article-modal-backdrop {
     justify-content: flex-start;
   }

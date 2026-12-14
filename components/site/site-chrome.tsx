@@ -59,7 +59,7 @@ function BackButton() {
       title="Portfolio"
       className="icon-control group"
     >
-      <DirectionalIcon direction="left"><ArrowLeft weight="regular" className="size-4" /></DirectionalIcon>
+      <DirectionalIcon direction="left" size="medium"><ArrowLeft weight="regular" className="size-4" /></DirectionalIcon>
       <span className="sr-only">Portfolio</span>
     </RouteLink>
   )

@@ -47,7 +47,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Homepage["
                       width={36}
                       height={36}
                       sizes="36px"
-                      className="size-9 shrink-0 rounded-icon object-cover grayscale"
+                      className="size-9 shrink-0 rounded-full object-cover grayscale"
                     />
                   ) : null}
                   <div className="flex flex-col gap-0">

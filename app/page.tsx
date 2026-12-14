@@ -15,8 +15,8 @@ const articles = [
 ] as const
 
 async function loadCard({ slug, icon }: (typeof articles)[number]): Promise<ArticleCard> {
-  const { title, cardTitle, tags, readMinutes, sections } = await getArticle(slug)
-  return { slug, icon, title, cardTitle, tags, readMinutes, sections }
+  const { title, cardTitle, tags, readMinutes, cardYear, sections } = await getArticle(slug)
+  return { slug, icon, title, cardTitle, tags, readMinutes, cardYear, sections }
 }
 
 export default async function HomePage() {

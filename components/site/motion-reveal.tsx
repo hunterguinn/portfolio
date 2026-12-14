@@ -96,6 +96,7 @@ export function MotionReveal() {
     const inset = Number.parseFloat(tokens.getPropertyValue("--motion-viewport-inset")) / 100
     const base = milliseconds(tokens, "--motion-delay")
     const stagger = milliseconds(tokens, "--motion-stagger")
+    const counterStagger = milliseconds(tokens, "--motion-counter-stagger")
     const gap = milliseconds(tokens, "--motion-stage-gap")
     const headingGap = milliseconds(tokens, "--motion-heading-gap")
     const cap = milliseconds(tokens, "--motion-sequence-cap")
@@ -222,10 +223,13 @@ export function MotionReveal() {
           const previous = timeline.lastStage
           const beginsText = phase[stage] !== phase[previous] && (stage === "heading" || stage === "body")
           let separation = gap
-          if (stage === previous) separation = stagger
+          if (stage === previous) separation = element.dataset.motionStagger === "metric" ? counterStagger : stagger
           else if (stage === "caption") separation = captionGap
           else if (beginsText) separation = headingGap
-          const start = Math.min(now + base + cap, Math.max(now, timeline.anchor + offsets[stage], timeline.lastStart + separation))
+          const metricIndex = element.dataset.motionStagger === "metric"
+            ? Array.from(group.querySelectorAll<HTMLElement>('[data-motion-stagger="metric"]')).indexOf(element)
+            : 0
+          const start = Math.min(now + base + cap + metricIndex * counterStagger, Math.max(now, timeline.anchor + offsets[stage], timeline.lastStart + separation))
           timeline.lastStage = stage
           timeline.lastStart = start
           play(element, stage, start, now)

@@ -1,9 +1,14 @@
 import type { ReactNode } from "react"
 
-export function DirectionalIcon({ children, direction = "right" }: { children: ReactNode; direction?: "right" | "diagonal" | "left" }) {
+type DirectionalIconProps = {
+  children: ReactNode
+  direction?: "right" | "diagonal" | "left"
+  size?: "small" | "medium" | "large"
+}
+
+export function DirectionalIcon({ children, direction = "right", size = "medium" }: DirectionalIconProps) {
   return (
-    <span className="directional-icon" data-direction={direction} aria-hidden="true">
-      {children}
+    <span className="directional-icon" data-direction={direction} data-size={size} aria-hidden="true">
       {children}
     </span>
   )
