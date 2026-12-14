@@ -8,6 +8,7 @@ import { Code } from "@phosphor-icons/react/dist/csr/Code"
 import { FileText } from "@phosphor-icons/react/dist/csr/FileText"
 import { FlowArrow } from "@phosphor-icons/react/dist/csr/FlowArrow"
 import { Layout } from "@phosphor-icons/react/dist/csr/Layout"
+import { Image as ImageIcon } from "@phosphor-icons/react/dist/csr/Image"
 import { PencilSimple } from "@phosphor-icons/react/dist/csr/PencilSimple"
 import { Scales } from "@phosphor-icons/react/dist/csr/Scales"
 import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
@@ -55,10 +56,31 @@ function ArticleCopy({ section }: { section: ArticleSection }) {
           {section.conclusion ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{section.conclusion}</p> : null}
         </div>
       ) : null}
+      {section.metrics?.length ? (
+        <dl className="grid gap-3">
+          {section.metrics.map((metric, index) => (
+            <div key={`${metric.value}-${index}`} className="card-surface flex flex-col-reverse gap-3 rounded-lg p-5 md:p-6">
+              <dt className="text-caption text-muted">{metric.label}</dt>
+              <dd className="text-heading font-medium text-foreground">{metric.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
       {section.cards?.length ? <Cards cards={section.cards} headingLevel={4} /> : null}
       {section.languageMap?.length ? <DesignLanguageMap pairs={section.languageMap} label={section.mapLabel} title={section.mapTitle} /> : null}
       {section.image ? (
-        <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
+        section.image.src ? (
+          <Image {...section.image} src={section.image.src} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full shrink-0 rounded-sm border" />
+        ) : (
+          <div role="img" aria-label={`Image placeholder: ${section.image.alt}`} className="image-card flex w-full shrink-0 items-center justify-center overflow-hidden rounded-sm border bg-surface" style={{ aspectRatio: "16 / 9" }}>
+            <ImageIcon weight="regular" className="size-6 text-muted" aria-hidden="true" />
+          </div>
+        )
+      ) : null}
+      {section.callout ? (
+        <blockquote data-motion-group="project.callout" data-motion="motion-line-draw" data-motion-line="vertical" data-motion-id="project.callout.border" className="text-heading border-l-2 border-foreground py-1 pl-5">
+          <p data-motion="motion-body" data-motion-id="project.callout.copy">{section.callout}</p>
+        </blockquote>
       ) : null}
     </>
   )

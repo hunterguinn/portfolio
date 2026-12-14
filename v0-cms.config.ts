@@ -29,8 +29,10 @@ const articleSectionSchema = z.object({
   mapTitle: fields.text().optional(),
   languageMap: z.array(articleLanguagePairSchema).optional(),
   conclusion: fields.textarea().optional(),
+  metrics: z.array(z.object({ value: fields.text(), label: fields.text() })).optional(),
+  callout: fields.textarea().optional(),
   image: z.object({
-    src: fields.image(),
+    src: fields.image().optional(),
     alt: fields.text(),
     width: z.number().int().positive(),
     height: z.number().int().positive(),
