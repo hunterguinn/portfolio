@@ -16,7 +16,7 @@ tags:
 sections:
   - heading: Scaling design through AI
     body: >-
-      At Bank of America, I led our Figma AI rollout across the Experience Design organization. I put together multi-day learning sessions paired with hands-on practice files so designers could test AI features. A core part was the new Canvas Agent, which allows designers to prompt and ask the agent to perform tasks directly on the canvas. In my learning sessions, I showed prompts to generate high-fidelity screens, explore alternative layouts, apply screen states and error handling, build rapid prototypes, and perform batch edits.
+      At Bank of America, I led our Figma AI rollout across the Experience Design organization. I put together multi-day learning sessions and practice files so designers could test AI features themselves. A core part was the Canvas Agent, which allows designers to ask the agent to perform tasks directly in the canvas. In my learning sessions, I demonstrated prompts to generate high-fidelity screens using our design system, applying screen states or error states to MVP screens,, and performing tedious batch edits.
     image:
       src: /images/articles/figma-ai.png
       alt: Figma canvas showing AI-generated transfer screen error states alongside the Canvas Agent prompt and conversation.

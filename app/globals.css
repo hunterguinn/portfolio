@@ -175,7 +175,7 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
   border-color: var(--foreground);
 }
 
-/* Primary buttons change fill on hover; secondary buttons are borderless surface pills. */
+/* Buttons and cards share the same quiet outline. */
 .btn-primary {
   background-color: var(--foreground);
   color: var(--background);
@@ -199,6 +199,7 @@ html[data-scroll-gutter]:is([data-route-motion], [data-modal-motion]) { scrollba
   align-items: center;
   justify-content: center;
   gap: calc(var(--spacing) * 2);
+  border: 1px solid var(--border);
   border-radius: var(--radius-button);
   padding: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
   font-weight: var(--font-weight-medium);
@@ -682,6 +683,7 @@ html.lenis, html.lenis body { height: auto; }
   height: calc(var(--spacing) * 9);
   align-items: center;
   justify-content: center;
+  border: 1px solid var(--border);
   border-radius: var(--radius-icon);
   background-color: var(--surface);
   color: var(--foreground);

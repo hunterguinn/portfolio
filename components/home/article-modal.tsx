@@ -17,7 +17,6 @@ import { useModalBehavior } from "@/components/site/use-modal-behavior"
 import type { ArticleCard, ArticleSection } from "@/lib/content/types"
 import { Cards } from "@/components/case-study/content-primitives"
 import { DesignLanguageMap } from "./design-language-map"
-import { FigmaAiWorkflowVisual } from "./figma-ai-workflow-visual"
 
 function ArticleList({ items }: { items: string[] }) {
   return (
@@ -57,9 +56,6 @@ function ArticleCopy({ section }: { section: ArticleSection }) {
         </div>
       ) : null}
       {section.cards?.length ? <Cards cards={section.cards} headingLevel={4} /> : null}
-      {section.demonstration === "figma-ai-workflows" && section.cards?.length ? (
-        <FigmaAiWorkflowVisual cards={section.cards} />
-      ) : null}
       {section.languageMap?.length ? <DesignLanguageMap pairs={section.languageMap} label={section.mapLabel} title={section.mapTitle} /> : null}
       {section.image ? (
         <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border" />
