@@ -21,9 +21,9 @@ export function TestimonialsSection({ testimonials }: { testimonials: Homepage["
         {testimonials.items.map((item, index) => {
           return (
             <li key={`${item.name}-${index}`} data-motion="motion-reveal" data-motion-id="home.testimonials.card">
-              <div className="card-static flex h-full w-full flex-col justify-between gap-12 rounded-lg border p-5 text-secondary md:p-6">
+              <div className="card-static group flex h-full w-full flex-col justify-between gap-8 rounded-lg border p-5 text-secondary md:p-6">
                 <blockquote>
-                  <p className="text-body font-medium">“{item.quote}”</p>
+                  <p className="text-body font-medium transition-colors duration-(--motion-feedback) group-hover:text-foreground">“{item.quote}”</p>
                 </blockquote>
                 <div className="flex items-center gap-3">
                   {item.avatar ? (
