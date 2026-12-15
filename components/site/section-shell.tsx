@@ -23,11 +23,17 @@ export function SectionShell({
       id={id}
       aria-labelledby={`${id}-title`}
       data-motion-group={id}
-      data-motion={bordered ? "motion-line-draw" : undefined}
-      data-motion-line={bordered ? "horizontal" : undefined}
-      data-motion-id={bordered ? dividerMotionId : undefined}
-      className={`page-band ${bordered ? "border-t" : ""}`}
+      className={`page-band ${bordered ? "section-shell-bordered" : ""}`}
     >
+      {bordered && (
+        <div
+          aria-hidden="true"
+          data-motion="motion-line-draw"
+          data-motion-line="horizontal"
+          data-motion-id={dividerMotionId}
+          className="section-divider border-t"
+        />
+      )}
       <div className={`page-container flex flex-col gap-10 md:gap-12 ${className}`}>
         {children}
       </div>
