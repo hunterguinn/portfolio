@@ -60,6 +60,21 @@ html { scroll-behavior: auto; }
 .page-band {
   padding-block: calc(var(--spacing) * 15);
 }
+.section-shell-bordered {
+  position: relative;
+}
+.section-divider[data-motion-line] {
+  position: absolute;
+  inset: 0 0 auto;
+  box-sizing: border-box;
+  width: 90%;
+  max-width: var(--content-max-width);
+  height: 1px;
+  margin-inline: auto;
+}
+.project-layout .section-divider {
+  width: 100%;
+}
 .page-band:has(> .page-container.opening-section) {
   padding-bottom: calc(var(--spacing) * 6);
 }
