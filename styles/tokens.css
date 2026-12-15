@@ -4,11 +4,11 @@
 .dark {
   --overlay-white: #ffffff;
   --overlay-black: #000000;
-  --background: #0d0d0d;
+  --background: #0a0a0a;
   --foreground: #f0f0f0;
-  --muted: #6a6a6a;
-  --surface: #141414;
-  --border: #202020;
+  --muted: #626262;
+  --surface: #101010;
+  --border: #1a1a1a;
   --blue: #0a84ff;
   --red: #ff453a;
   --yellow: #f5ff00;
@@ -17,11 +17,11 @@
 }
 
 .light {
-  --background: #e0e0e0;
+  --background: #eaeaea;
   --foreground: #000000;
-  --muted: #606060;
-  --surface: #eaeaea;
-  --border: #c4c4c4;
+  --muted: #555555;
+  --surface: #f4f4f4;
+  --border: #b6b6b6;
   --blue: #007aff;
   --red: #ff3b30;
   --yellow: #e5d000;
