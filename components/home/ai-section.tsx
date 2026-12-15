@@ -32,7 +32,7 @@ function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger
         <span className="card-icon inline-flex size-9 items-center justify-center self-start rounded-icon text-blue">
           <Icon weight="regular" className="size-4" aria-hidden="true" />
         </span>
-        <span className="flex w-full flex-col gap-3">
+        <span className="flex w-full flex-col gap-4">
           <span className="text-body font-medium">{card.cardTitle || card.title}</span>
           <span className="flex w-full items-center justify-between gap-3 text-caption text-secondary transition-colors duration-(--motion-feedback) group-hover:text-foreground group-focus-visible:text-foreground">
             <span className="inline-flex items-center gap-1 whitespace-nowrap">
