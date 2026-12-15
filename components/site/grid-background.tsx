@@ -14,6 +14,18 @@ export function GridBackground() {
     const tokens = getComputedStyle(document.documentElement)
     const readNumber = (name: string, fallback: number) =>
       Number.parseFloat(tokens.getPropertyValue(name)) || fallback
+    const gridSize = readNumber("--grid-size", 28)
+    const writeScroll = () => {
+      const devicePixelRatio = window.devicePixelRatio || 1
+      const scrollY = Math.round(window.scrollY * devicePixelRatio) / devicePixelRatio
+      const remainder = ((scrollY % gridSize) + gridSize) % gridSize
+      element.style.setProperty("--grid-scroll", `${remainder}px`)
+    }
+
+    writeScroll()
+    window.addEventListener("scroll", writeScroll, { passive: true })
+    window.addEventListener("resize", writeScroll)
+
     const radiusMax = readNumber("--grid-reveal-radius", 240)
     const followLerp = readNumber("--grid-follow-lerp", 0.12)
     const revealLerp = readNumber("--grid-reveal-lerp", 0.1)
@@ -179,14 +191,22 @@ export function GridBackground() {
     return () => {
       pointerQuery.removeEventListener("change", onPointerCapabilityChange)
       detachPointerListeners()
+      window.removeEventListener("scroll", writeScroll)
+      window.removeEventListener("resize", writeScroll)
     }
   }, [])
 
   return (
     <div ref={ref} className="grid-background" aria-hidden="true" data-grid-background="">
-      <div className="grid-background-layer grid-background-dots" />
-      <div className="grid-background-layer grid-background-dots-active" />
-      <div className="grid-background-layer grid-background-lines" />
+      <div className="grid-background-layer grid-background-dots">
+        <div className="grid-background-pattern grid-background-dots-pattern" />
+      </div>
+      <div className="grid-background-layer grid-background-dots-active">
+        <div className="grid-background-pattern grid-background-dots-active-pattern" />
+      </div>
+      <div className="grid-background-layer grid-background-lines">
+        <div className="grid-background-pattern grid-background-lines-pattern" />
+      </div>
     </div>
   )
 }
