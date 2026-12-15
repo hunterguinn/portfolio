@@ -1,26 +1,39 @@
 import "server-only"
+import { readFile } from "node:fs/promises"
+import path from "node:path"
+import matter from "gray-matter"
 import { cache } from "react"
-import { createCms, type CollectionName } from "v0-cms"
-import config from "@/v0-cms.config"
+import type { z } from "zod"
 import { hasProjectAccess } from "./auth/session"
 import type { ProjectSlug } from "./auth/protected-routes"
+import {
+  articleSchema,
+  contactSchema,
+  homepageSchema,
+  previewSchema,
+  profileSchema,
+  studySchema,
+} from "./content/schemas"
 
-const cms = createCms({ config })
+const contentDirectory = path.join(process.cwd(), "content")
 
-async function readEntry<K extends CollectionName<typeof config>>(collection: K, slug: string) {
-  const entry = await cms.getEntry(collection, slug)
-  if (!entry) throw new Error(`Missing CMS entry: ${collection}/${slug}`)
-  return entry.data
+async function readEntry<T extends z.ZodType>(collection: string, slug: string, schema: T): Promise<z.infer<T>> {
+  if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`Invalid content slug: ${slug}`)
+
+  const filePath = path.join(contentDirectory, collection, `${slug}.md`)
+  const source = await readFile(filePath, "utf8")
+  const { data } = matter(source)
+  return schema.parse(data)
 }
 
-export const getProfile = cache(() => readEntry("site", "profile"))
-export const getContact = () => readEntry("contact", "footer")
-export const getHomepage = () => readEntry("homepage", "home")
-export const getArticle = (slug: string) => readEntry("articles", slug)
-export const getPreview = (slug: ProjectSlug) => readEntry("previews", slug)
+export const getProfile = cache(() => readEntry("global", "profile", profileSchema))
+export const getContact = () => readEntry("global", "footer", contactSchema)
+export const getHomepage = () => readEntry("homepage", "home", homepageSchema)
+export const getArticle = (slug: string) => readEntry("homepage", slug, articleSchema)
+export const getPreview = (slug: ProjectSlug) => readEntry("global", slug, previewSchema)
 
 // Metadata and page share this check and read only within the current request.
 export const getStudy = cache(async (slug: ProjectSlug) => {
   if (!(await hasProjectAccess())) return null
-  return readEntry("studies", slug)
+  return readEntry("projects", slug, studySchema)
 })

@@ -10,19 +10,18 @@ To test project access, set `PROJECT_PASSWORD_HASH` (a bcrypt hash, base64-encod
 
 ## Edit content
 
-Run `pnpm exec v0-cms start` to open the local editor. Save and commit the changed Markdown in [`.v0-cms/`](.v0-cms/). Rebuild to publish. Keep existing slugs and section IDs stable.
+Edit the Markdown files in [`content/`](content/) directly and rebuild to publish. Keep existing slugs and section IDs stable. v0 remains available for project setup and deployment.
 
-- **Site and contact** hold metadata, the shared email address, footer copy and links.
-- **Homepage and articles** hold the hero, tools, section headings, testimonials and article dialogs. Use an exact quote substring for a testimonial highlight.
-- **Previews** are public on the homepage and at the end of each project. Enter metrics exactly as displayed, including prefixes and suffixes.
-- **Studies** contain chapters and sections in reading order. Separate paragraphs with a blank line, wrap emphasis in single asterisks and use one field per block. Keep figure references in the copy up to date. Demo blocks use the corresponding structured fields in the same entry.
+- `content/homepage/` holds the homepage and article dialogs. Use an exact quote substring for a testimonial highlight.
+- `content/global/` holds site metadata, footer copy and links, and project previews. Previews are public on the homepage and at the end of each project; enter metrics exactly as displayed, including prefixes and suffixes.
+- `content/projects/` holds studies with chapters and sections in reading order. Separate paragraphs with a blank line, wrap emphasis in single asterisks and use one field per block. Keep figure references in the copy up to date. Demo blocks use the corresponding structured fields in the same entry.
 
-Place study media in `private/media/` and reference it with `/media/…`. The CMS image uploader writes to `public/` and is for public images only. The website checks the session before reading studies or serving media. Anyone with repository access can read committed files and history.
+Place study media in `private/media/` and reference it with `/media/…`. The website checks the session before reading studies or serving media. Anyone with repository access can read committed files and history.
 
 ## Code and design
 
 - `app/` contains routes, metadata, server actions and the authenticated media handler.
 - `components/` groups homepage sections, study layouts, interactive figures and shared site controls.
-- `lib/cms.ts` reads entries server-side. [CMS config](v0-cms.config.ts) and [study schemas](lib/content/study-schema.ts) define the fields. [Project order](lib/auth/protected-routes.ts) drives previews, navigation and deployment file tracing.
+- `lib/cms.ts` reads and validates Markdown frontmatter server-side. [Content schemas](lib/content/schemas.ts) and [study schemas](lib/content/study-schema.ts) define the fields. [Project order](lib/auth/protected-routes.ts) drives previews, navigation and deployment file tracing.
 - `assets/` holds imported covers and portraits. `public/` holds fonts, their license and public article images.
 - [Design tokens](styles/tokens.css) define typography, theme colors, spacing, radii and motion. Use the shared Tailwind roles in components. [Global styles](app/globals.css) handle layout, interactions and keyframes. Preserve motion groups and check desktop, mobile, both themes and reduced motion after visual changes.

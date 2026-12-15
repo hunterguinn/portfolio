@@ -1,8 +1,8 @@
-import type { EntryData } from "v0-cms"
-import type config from "@/v0-cms.config"
+import type { z } from "zod"
+import type { articleSchema, homepageSchema } from "./schemas"
 
-export type Homepage = EntryData<typeof config, "homepage">
-type Article = EntryData<typeof config, "articles">
+export type Homepage = z.infer<typeof homepageSchema>
+type Article = z.infer<typeof articleSchema>
 export type ArticleSection = Article["sections"][number]
 export type ArticleCard = Pick<Article, "title" | "cardTitle" | "tags" | "sections" | "readMinutes"> & {
   slug: string
