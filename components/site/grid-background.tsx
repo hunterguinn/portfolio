@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { milliseconds } from "@/lib/motion"
 
 export function GridBackground() {
   const ref = useRef<HTMLDivElement>(null)
@@ -15,6 +16,7 @@ export function GridBackground() {
     const readNumber = (name: string, fallback: number) =>
       Number.parseFloat(tokens.getPropertyValue(name)) || fallback
     const gridSize = readNumber("--grid-size", 28)
+    const idleDelay = milliseconds(tokens, "--grid-idle-delay")
     const writeScroll = () => {
       const devicePixelRatio = window.devicePixelRatio || 1
       const scrollY = Math.round(window.scrollY * devicePixelRatio) / devicePixelRatio
@@ -39,6 +41,7 @@ export function GridBackground() {
     let hasPointer = false
     let frame = 0
     let lastFrameTime = 0
+    let idleTimer: ReturnType<typeof window.setTimeout> | undefined
 
     const writePosition = () => {
       element.style.setProperty("--grid-x", `${x}px`)
@@ -51,6 +54,25 @@ export function GridBackground() {
       if (frame) window.cancelAnimationFrame(frame)
       frame = 0
       lastFrameTime = 0
+    }
+
+    const clearIdleTimer = () => {
+      if (idleTimer !== undefined) window.clearTimeout(idleTimer)
+      idleTimer = undefined
+    }
+
+    const clearIdle = () => {
+      clearIdleTimer()
+      if (element.hasAttribute("data-idle")) element.removeAttribute("data-idle")
+    }
+
+    const markActivity = () => {
+      if (element.hasAttribute("data-idle")) element.removeAttribute("data-idle")
+      clearIdleTimer()
+      idleTimer = window.setTimeout(() => {
+        idleTimer = undefined
+        element.setAttribute("data-idle", "true")
+      }, idleDelay)
     }
 
     const needsFrame = () =>
@@ -96,6 +118,7 @@ export function GridBackground() {
 
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return
+      markActivity()
 
       targetX = event.clientX
       targetY = event.clientY
@@ -119,7 +142,13 @@ export function GridBackground() {
       }
     }
 
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return
+      markActivity()
+    }
+
     const onPointerLeave = () => {
+      clearIdle()
       hasPointer = false
       targetX = x
       targetY = y
@@ -136,6 +165,7 @@ export function GridBackground() {
 
     const attachPointerListeners = () => {
       window.addEventListener("pointermove", onPointerMove, { passive: true })
+      window.addEventListener("pointerdown", onPointerDown, { passive: true })
       document.addEventListener("pointerleave", onPointerLeave)
       window.addEventListener("blur", onPointerLeave)
       reducedMotionQuery.addEventListener("change", onMotionPreferenceChange)
@@ -143,7 +173,9 @@ export function GridBackground() {
     }
 
     const detachPointerListeners = () => {
+      clearIdle()
       window.removeEventListener("pointermove", onPointerMove)
+      window.removeEventListener("pointerdown", onPointerDown)
       document.removeEventListener("pointerleave", onPointerLeave)
       window.removeEventListener("blur", onPointerLeave)
       reducedMotionQuery.removeEventListener("change", onMotionPreferenceChange)
@@ -179,6 +211,7 @@ export function GridBackground() {
 
     const onVisibilityChange = () => {
       if (document.hidden) {
+        clearIdle()
         cancelFrame()
       } else {
         requestFrame()
@@ -189,6 +222,7 @@ export function GridBackground() {
     pointerQuery.addEventListener("change", onPointerCapabilityChange)
 
     return () => {
+      clearIdle()
       pointerQuery.removeEventListener("change", onPointerCapabilityChange)
       detachPointerListeners()
       window.removeEventListener("scroll", writeScroll)
