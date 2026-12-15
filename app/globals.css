@@ -345,11 +345,11 @@ html { scroll-behavior: auto; }
 .grid-background-dots-active {
   background-position: calc(var(--grid-size) / 2) calc(var(--grid-size) / 2);
   background-image:
-    radial-gradient(circle at center, var(--grid-dot) 0 calc(var(--grid-dot-size) / 2), transparent calc(var(--grid-dot-size) / 2 + 0.5px));
+    radial-gradient(circle at calc(50% + 0.5px) calc(50% + 0.5px), var(--grid-dot) 0 calc(var(--grid-dot-size) / 2), transparent calc(var(--grid-dot-size) / 2 + 0.5px));
 }
 .grid-background-dots-active {
   background-image:
-    radial-gradient(circle at center, var(--grid-dot-active) 0 calc(var(--grid-dot-size) / 2), transparent calc(var(--grid-dot-size) / 2 + 0.5px));
+    radial-gradient(circle at calc(50% + 0.5px) calc(50% + 0.5px), var(--grid-dot-active) 0 calc(var(--grid-dot-size) / 2), transparent calc(var(--grid-dot-size) / 2 + 0.5px));
   -webkit-mask-image:
     radial-gradient(circle max(1px, var(--grid-dot-r)) at var(--grid-x) var(--grid-y),
       var(--foreground) 0%,
@@ -371,7 +371,7 @@ html { scroll-behavior: auto; }
   background-image:
     linear-gradient(to right, var(--grid-line) 0 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 0 1px, transparent 1px);
-  background-position: calc(var(--grid-size) / 2) calc(var(--grid-size) / 2);
+  background-position: 0 0;
   -webkit-mask-image:
     radial-gradient(circle max(1px, var(--grid-r)) at var(--grid-x) var(--grid-y),
       var(--foreground) 0%,
