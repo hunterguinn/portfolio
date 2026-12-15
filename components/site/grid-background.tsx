@@ -41,7 +41,7 @@ export function GridBackground() {
     let hasPointer = false
     let frame = 0
     let lastFrameTime = 0
-    let idleTimer: ReturnType<typeof window.setTimeout> | undefined
+    let idleTimer: number | undefined
 
     const writePosition = () => {
       element.style.setProperty("--grid-x", `${x}px`)
