@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { PasswordModalPreview } from "@/components/site/password-modal-preview"
-import { getProfile } from "@/lib/cms"
+import { getProfile } from "@/lib/content/reader"
 
 export const metadata: Metadata = {
   title: "Password modal preview",

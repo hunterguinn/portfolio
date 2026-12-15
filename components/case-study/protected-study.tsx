@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { getProfile, getStudy } from "@/lib/cms"
+import { getProfile, getStudy } from "@/lib/content/reader"
 import type { ProjectSlug } from "@/lib/auth/protected-routes"
 import { DirectPasswordModal } from "@/components/site/direct-password-modal"
 import { CaseStudyPage } from "./case-study-page"

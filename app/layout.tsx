@@ -7,7 +7,7 @@ import { CustomCursor } from "@/components/site/custom-cursor"
 import { GridBackground } from "@/components/site/grid-background"
 import { ContextMenuGuard } from "@/components/site/context-menu-guard"
 import { MotionReveal } from "@/components/site/motion-reveal"
-import { getProfile } from "@/lib/cms"
+import { getProfile } from "@/lib/content/reader"
 import { ProjectAccessGate } from "@/components/site/project-access-gate"
 import "./globals.css"
 

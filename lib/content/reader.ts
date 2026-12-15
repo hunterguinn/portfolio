@@ -4,8 +4,8 @@ import path from "node:path"
 import matter from "gray-matter"
 import { cache } from "react"
 import type { z } from "zod"
-import { hasProjectAccess } from "./auth/session"
-import type { ProjectSlug } from "./auth/protected-routes"
+import { hasProjectAccess } from "../auth/session"
+import type { ProjectSlug } from "../auth/protected-routes"
 import {
   articleSchema,
   contactSchema,
@@ -13,7 +13,7 @@ import {
   previewSchema,
   profileSchema,
   studySchema,
-} from "./content/schemas"
+} from "./schemas"
 
 const contentDirectory = path.join(process.cwd(), "content")
 

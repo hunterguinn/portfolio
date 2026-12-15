@@ -1,5 +1,5 @@
 import { DirectionalCaret } from "@/components/site/directional-caret"
-import { getContact, getProfile } from "@/lib/cms"
+import { getContact, getProfile } from "@/lib/content/reader"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 
