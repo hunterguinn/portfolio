@@ -44,13 +44,9 @@ export function Hero({ home, name }: { home: Homepage; name: string }) {
           aria-label="Continue to selected work"
           className="opening-scroll-cue absolute left-1/2 -translate-x-1/2 text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         >
-          <svg aria-hidden="true" viewBox="0 0 256 256" className="opening-scroll-icon" fill="none">
-            <path
-              d="M144 16h-32a64 64 0 0 0-64 64v96a64 64 0 0 0 64 64h32a64 64 0 0 0 64-64V80a64 64 0 0 0-64-64Z"
-              stroke="currentColor"
-              strokeWidth="16"
-            />
-            <rect className="opening-scroll-wheel" x="124" y="64" width="8" height="36" rx="4" fill="currentColor" />
+          <svg aria-hidden="true" viewBox="0 0 16 24" className="opening-scroll-icon" fill="none">
+            <rect x="0.5" y="0.5" width="15" height="23" rx="7.5" stroke="currentColor" />
+            <line className="opening-scroll-line" x1="8" y1="5" x2="8" y2="9" stroke="currentColor" />
           </svg>
         </Link>
       </div>
