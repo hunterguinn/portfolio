@@ -33,9 +33,9 @@
 .dark,
 .light {
   --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
-  --grid-dot: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --grid-dot: color-mix(in srgb, var(--foreground) 12%, transparent);
   --grid-dot-active: color-mix(in srgb, var(--foreground) 4%, transparent);
-  --grid-line: color-mix(in srgb, var(--foreground) 2%, transparent);
+  --grid-line: color-mix(in srgb, var(--foreground) 8%, transparent);
   --secondary: color-mix(in srgb, var(--muted) 74%, var(--foreground));
   --preview-secondary: color-mix(in srgb, var(--muted) 78%, var(--foreground));
 }
