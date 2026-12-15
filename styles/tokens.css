@@ -8,7 +8,7 @@
   --foreground: #f0f0f0;
   --muted: #6a6a6a;
   --surface: #141414;
-  --border: #202020;
+  --border: #404040;
   --blue: #0a84ff;
   --red: #ff453a;
   --yellow: #f5ff00;
@@ -165,7 +165,7 @@
 
   --grid-size: 24px;
   --grid-dot-size: 1.5px;
-  --grid-reveal-radius: 200px;
+  --grid-reveal-radius: 100px;
   --grid-edge-fade: clamp(48px, 10vw, 160px);
   --grid-follow-lerp: 0.12;
   --grid-reveal-lerp: 0.1;
