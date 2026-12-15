@@ -125,8 +125,7 @@ html { scroll-behavior: auto; }
 .project-card-icon,
 .btn-secondary,
 .icon-control,
-.modal-close,
-.opening-caret {
+.modal-close {
   border: 1px solid var(--border);
   background-color: var(--surface);
 }
@@ -151,7 +150,7 @@ html { scroll-behavior: auto; }
     border-color: var(--border-hover);
   }
 
-  :is(.pill-hover, .btn-secondary, .icon-control, .modal-close, .opening-caret):not(:disabled):hover {
+  :is(.pill-hover, .btn-secondary, .icon-control, .modal-close):not(:disabled):hover {
     border-color: var(--border-hover);
   }
 }
@@ -644,9 +643,33 @@ html { scroll-behavior: auto; }
   position: relative;
   height: min(96svh, 800px);
 }
-.opening-caret {
+.opening-scroll-cue {
   position: absolute;
   bottom: calc(var(--spacing) * 8);
+  display: flex;
+  width: 2rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+}
+.opening-scroll-icon {
+  width: 2rem;
+  height: 2rem;
+  overflow: visible;
+}
+.opening-scroll-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: opening-scroll-wheel 1.4s var(--motion-ease) infinite;
+}
+@keyframes opening-scroll-wheel {
+  0%, 15% { transform: translateY(0); opacity: 1; }
+  55% { transform: translateY(28px); opacity: 1; }
+  80%, 100% { transform: translateY(28px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening-scroll-wheel { animation: none; }
 }
 
 .case-study .metric-value,
