@@ -321,6 +321,7 @@ html { scroll-behavior: auto; }
   --grid-y: 50vh;
   --grid-r: 0px;
   --grid-dot-r: 0px;
+  --grid-scroll: 0px;
   position: fixed;
   z-index: -1;
   inset: 0;
@@ -338,18 +339,26 @@ html { scroll-behavior: auto; }
 .grid-background-layer {
   position: absolute;
   inset: 0;
+}
+.grid-background-pattern {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--grid-size)) 0;
   background-repeat: repeat;
   background-size: var(--grid-size) var(--grid-size);
+  transform: translate3d(0, calc(var(--grid-scroll) * -1), 0);
+  will-change: transform;
 }
-.grid-background-dots,
-.grid-background-dots-active {
+.grid-background-dots-pattern,
+.grid-background-dots-active-pattern {
   background-position: calc(var(--grid-size) / 2) calc(var(--grid-size) / 2);
   background-image:
     radial-gradient(circle at calc(50% + 0.5px) calc(50% + 0.5px), var(--grid-dot) 0 calc(var(--grid-dot-size) / 2), transparent calc(var(--grid-dot-size) / 2 + 0.5px));
 }
-.grid-background-dots-active {
+.grid-background-dots-active-pattern {
   background-image:
     radial-gradient(circle at calc(50% + 0.5px) calc(50% + 0.5px), var(--grid-dot-active) 0 calc(var(--grid-dot-size) / 2), transparent calc(var(--grid-dot-size) / 2 + 0.5px));
+}
+.grid-background-dots-active {
   -webkit-mask-image:
     radial-gradient(circle max(1px, var(--grid-dot-r)) at var(--grid-x) var(--grid-y),
       var(--foreground) 0%,
@@ -367,11 +376,13 @@ html { scroll-behavior: auto; }
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
-.grid-background-lines {
+.grid-background-lines-pattern {
   background-image:
     linear-gradient(to right, var(--grid-line) 0 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 0 1px, transparent 1px);
   background-position: 0 0;
+}
+.grid-background-lines {
   -webkit-mask-image:
     radial-gradient(circle max(1px, var(--grid-r)) at var(--grid-x) var(--grid-y),
       var(--foreground) 0%,
