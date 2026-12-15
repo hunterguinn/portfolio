@@ -7,6 +7,7 @@ import { SiteChrome, type RailSection } from "@/components/site/site-chrome"
 import { SectionContent } from "./block-renderer"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import { MotionHeading } from "@/components/site/motion-content"
+import { ScrollCue } from "@/components/site/scroll-cue"
 
 function MetaList({ title, items }: { title: string; items: string[] }) {
   return (
@@ -60,6 +61,7 @@ export function CaseStudyPage({ slug, study }: { slug: ProjectSlug; study: CaseS
             <MetaList title="The Team" items={study.team} />
             <MetaList title="The Timeline" items={study.timeline} />
           </dl>
+          <ScrollCue href={`#${chapters[0].id}`} label={`Continue to ${chapters[0].name}`} />
         </SectionShell>
 
         <SectionStack>
