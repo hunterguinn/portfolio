@@ -141,6 +141,10 @@ html { scroll-behavior: auto; }
   border-color: var(--border);
   background-color: color-mix(in srgb, currentColor 8%, transparent);
 }
+.card-icon:is(.text-red, .text-green, .text-blue, .text-yellow),
+.project-card-icon:is(.text-red, .text-green, .text-blue, .text-yellow) {
+  border: 0;
+}
 
 .card-surface,
 .card-static,
@@ -690,7 +694,7 @@ html { scroll-behavior: auto; }
   overflow: visible;
 }
 .opening-scroll-line {
-  stroke-width: 1;
+  stroke-width: 2;
   stroke-linecap: round;
   transform-box: fill-box;
   transform-origin: center;
