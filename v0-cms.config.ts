@@ -5,7 +5,6 @@ import { metricSchema, quoteSchema, studySchema } from "./lib/content/study-sche
 const heading = z.object({ label: fields.text(), title: fields.text() })
 
 const testimonialSchema = quoteSchema.extend({
-  highlight: fields.text().optional(),
   avatar: z.enum(["elsy", "nate", "natasha", "hunter"]).optional(),
 })
 
