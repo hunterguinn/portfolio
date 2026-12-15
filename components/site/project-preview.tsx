@@ -18,11 +18,13 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
 
   return (
     <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card relative flex w-full min-w-0 flex-col gap-6 md:grid md:grid-cols-2 md:items-center md:gap-8">
-      <div
+      <Link
+        href={`/${slug}`}
+        aria-label={`View project: ${project.title}`}
         data-motion="motion-reveal"
         data-motion-stage="cover"
         data-motion-id={`${motionScope}.project-cover`}
-        className="project-preview card-surface relative w-fit max-w-full min-w-0 overflow-hidden rounded-lg"
+        className="project-preview project-preview-cover-link card-surface relative block w-fit max-w-full min-w-0 overflow-hidden rounded-lg"
       >
         <Image
           src={covers[slug]}
@@ -30,9 +32,9 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
           sizes="(min-width: 956px) 414px, (min-width: 768px) calc(45vw - 16px), 90vw"
           className="block h-auto w-auto max-w-full"
         />
-      </div>
+      </Link>
       <div className="flex min-w-0 flex-1 flex-col gap-6">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2">
           <MotionHeading as={next ? "h2" : "h3"} id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading md:text-display [overflow-wrap:anywhere]">
             {project.title}
           </MotionHeading>
