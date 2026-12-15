@@ -1,11 +1,10 @@
 ---
 title: Unified Client Application
 description: >-
-  Developed a multi-product application, balancing simpler onboarding with complex eligibility, risk, and
-  compliance requirements.
+  Developed a multi-product online application, balancing simpler onboarding with eligibility requirements.
 coverAlt: 'Business Advantage application on a laptop: selecting business credit card products'
 metrics:
-  - label: Reduced submission time
+  - label: Less time to submit
     value: 50%
   - label: SMB clients served
     value: 3.4M+
