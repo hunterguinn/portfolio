@@ -60,7 +60,7 @@ export function AiSection({ label, title, intro, cards }: Homepage["articles"] &
         <SectionTitle id="ai" motionId="home.articles.heading">{title}</SectionTitle>
         <p data-motion="motion-body" data-motion-id="home.articles.intro" className="text-body text-muted">{intro}</p>
       </div>
-      <ul className="grid gap-3 md:grid-cols-3">
+      <ul className="grid gap-12 md:grid-cols-3">
         {cards.map((card) => (
           <ArticleCardView key={card.slug} card={card} onOpen={(trigger) => setOpen({ card, trigger })} />
         ))}
