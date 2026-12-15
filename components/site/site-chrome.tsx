@@ -200,7 +200,7 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
                   }}
                   aria-hidden="true"
                   className={`block h-[3px] w-4 rounded-full transition-colors duration-(--motion-control) ${
-                    current ? "bg-foreground" : "bg-border group-hover:bg-muted group-focus-visible:bg-muted"
+                    current ? "bg-foreground" : "bg-[var(--border-hover)] group-hover:bg-[var(--border-hover)] group-focus-visible:bg-[var(--border-hover)]"
                   }`}
                 />
                 <span className="pointer-events-none absolute left-[4.75rem] whitespace-nowrap rounded-md border border-border bg-surface px-3 py-1 text-caption text-foreground opacity-0 shadow-sm transition-opacity duration-(--motion-feedback) group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -272,7 +272,7 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
               >
                 <span
                   aria-hidden="true"
-                  className={`h-3 w-1 rounded-full ${section.id === active ? "bg-foreground" : "bg-border"}`}
+                  className={`h-3 w-1 rounded-full ${section.id === active ? "bg-foreground" : "bg-[var(--border-hover)]"}`}
                 />
                 {section.name}
               </a>
