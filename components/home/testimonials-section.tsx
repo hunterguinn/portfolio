@@ -17,7 +17,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Homepage["
   return (
     <SectionShell id="testimonials">
       <SectionHeader id="testimonials" scope="home.testimonials" label={testimonials.label} title={testimonials.title} />
-      <ul className="grid gap-2 md:grid-cols-2">
+      <ul className="grid gap-12 md:grid-cols-2">
         {testimonials.items.map((item, index) => {
           return (
             <li key={`${item.name}-${index}`} data-motion="motion-reveal" data-motion-id="home.testimonials.card">
@@ -34,7 +34,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Homepage["
                       width={36}
                       height={36}
                       sizes="36px"
-                      className="size-9 shrink-0 rounded-icon object-cover grayscale"
+                      className="size-9 shrink-0 rounded-full object-cover grayscale"
                     />
                   ) : null}
                   <div className="flex flex-col gap-0">
