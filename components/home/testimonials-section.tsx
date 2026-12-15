@@ -17,11 +17,11 @@ export function TestimonialsSection({ testimonials }: { testimonials: Homepage["
   return (
     <SectionShell id="testimonials">
       <SectionHeader id="testimonials" scope="home.testimonials" label={testimonials.label} title={testimonials.title} />
-      <ul className="grid gap-12 md:grid-cols-2">
+      <ul className="grid gap-2 md:grid-cols-2">
         {testimonials.items.map((item, index) => {
           return (
             <li key={`${item.name}-${index}`} data-motion="motion-reveal" data-motion-id="home.testimonials.card">
-              <div className="card-static flex h-full w-full flex-col justify-between gap-15 rounded-lg border p-5 text-secondary md:p-6">
+              <div className="card-static flex h-full w-full flex-col justify-between gap-12 rounded-lg border p-5 text-secondary md:p-6">
                 <blockquote>
                   <p className="text-body font-medium">“{item.quote}”</p>
                 </blockquote>
