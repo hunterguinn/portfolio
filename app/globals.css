@@ -391,6 +391,13 @@ html { scroll-behavior: auto; }
   mask-repeat: no-repeat;
 }
 
+@media (pointer: coarse) {
+  .grid-background-dots-active,
+  .grid-background-lines {
+    display: none;
+  }
+}
+
 /* Custom cursor (fine pointers only, enabled by CustomCursor). */
 .has-custom-cursor,
 .has-custom-cursor * {
