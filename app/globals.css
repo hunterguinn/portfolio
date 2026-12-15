@@ -366,6 +366,16 @@ html { scroll-behavior: auto; }
   position: absolute;
   inset: 0;
 }
+.grid-background-dots-active,
+.grid-background-lines {
+  opacity: 1;
+  transition: opacity var(--grid-wake-fade) var(--motion-ease);
+}
+.grid-background[data-idle="true"] .grid-background-dots-active,
+.grid-background[data-idle="true"] .grid-background-lines {
+  opacity: 0;
+  transition-duration: var(--grid-idle-fade);
+}
 .grid-background-pattern {
   position: absolute;
   inset: 0 0 calc(-1 * var(--grid-size)) 0;
@@ -427,6 +437,15 @@ html { scroll-behavior: auto; }
       transparent 100%);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-background-dots-active,
+  .grid-background-lines,
+  .grid-background[data-idle="true"] .grid-background-dots-active,
+  .grid-background[data-idle="true"] .grid-background-lines {
+    transition-duration: var(--motion-feedback);
+  }
 }
 
 @media (pointer: coarse) {
