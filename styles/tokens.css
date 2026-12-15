@@ -164,9 +164,9 @@
   --motion-theme-ease: var(--motion-text-ease);
   --motion-theme-reduced: 1ms;
 
-  --grid-size: 40px;
+  --grid-size: 28px;
   --grid-dot-size: 2px;
-  --grid-reveal-radius: 240px;
+  --grid-reveal-radius: 200px;
   --grid-edge-fade: clamp(48px, 10vw, 160px);
   --grid-follow-lerp: 0.12;
   --grid-reveal-lerp: 0.1;
