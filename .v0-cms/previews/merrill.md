@@ -1,8 +1,7 @@
 ---
 title: Merrill Asset Transfer
 description: >-
-  Redesigned how clients move investments into Merrill, handling new account type transfers, missing API data, and
-  high security transfers.
+  Redesigned how clients move investments into Merrill, handling new account types and high asset transfers.
 coverAlt: 'Merrill Edge on a phone: finding a financial institution for an asset transfer'
 metrics:
   - label: Assets moved annually
