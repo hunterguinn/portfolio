@@ -136,7 +136,7 @@ html { scroll-behavior: auto; }
   background-color: var(--surface);
 }
 
- .card-icon,
+.card-icon,
 .project-card-icon {
   border-color: color-mix(in srgb, currentColor 5%, transparent);
   background-color: color-mix(in srgb, currentColor 5%, transparent);
