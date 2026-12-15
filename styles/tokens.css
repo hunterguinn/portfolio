@@ -38,7 +38,6 @@
   --grid-line: color-mix(in srgb, var(--foreground) 2%, transparent);
   --secondary: color-mix(in srgb, var(--muted) 74%, var(--foreground));
   --preview-secondary: color-mix(in srgb, var(--muted) 78%, var(--foreground));
-  --highlight-fill: color-mix(in srgb, var(--yellow) 20%, transparent);
 }
 
 @theme inline {
@@ -182,9 +181,6 @@
   --motion-heading-gap: 300ms;
   --motion-sequence-cap: 1200ms;
 
-  --motion-highlight-delay: 2000ms;
-  --motion-highlight-duration: 500ms;
-  --motion-highlight-ease: var(--motion-ease);
 }
 
 @utility text-strong {
