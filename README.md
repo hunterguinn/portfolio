@@ -22,6 +22,6 @@ Place study media in `private/media/` and reference it with `/media/…`. The we
 
 - `app/` contains routes, metadata, server actions and the authenticated media handler.
 - `components/` groups homepage sections, study layouts, interactive figures and shared site controls.
-- `lib/cms.ts` reads and validates Markdown frontmatter server-side. [Content schemas](lib/content/schemas.ts) and [study schemas](lib/content/study-schema.ts) define the fields. [Project order](lib/auth/protected-routes.ts) drives previews, navigation and deployment file tracing.
-- `assets/` holds imported covers and portraits. `public/` holds fonts, their license and public article images.
+- [`lib/content/reader.ts`](lib/content/reader.ts) reads and validates Markdown frontmatter server-side. [Content schemas](lib/content/schemas.ts) and [study schemas](lib/content/study-schema.ts) define the fields. [Project order](lib/auth/protected-routes.ts) drives previews, navigation and deployment file tracing.
+- `assets/projects/` holds project preview covers and testimonial portraits used throughout the site. `public/` holds fonts, their license and public article images.
 - [Design tokens](styles/tokens.css) define typography, theme colors, spacing, radii and motion. Use the shared Tailwind roles in components. [Global styles](app/globals.css) handle layout, interactions and keyframes. Preserve motion groups and check desktop, mobile, both themes and reduced motion after visual changes.

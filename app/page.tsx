@@ -5,7 +5,7 @@ import { TestimonialsSection } from "@/components/home/testimonials-section"
 import { ContactSection } from "@/components/home/contact-section"
 import { HOME_SECTIONS, SiteChrome } from "@/components/site/site-chrome"
 import { SectionStack } from "@/components/site/section-shell"
-import { getArticle, getHomepage, getProfile } from "@/lib/cms"
+import { getArticle, getHomepage, getProfile } from "@/lib/content/reader"
 import type { ArticleCard } from "@/lib/content/types"
 
 const articles = [

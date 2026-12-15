@@ -1,9 +1,9 @@
 import Image from "next/image"
 import { SectionHeader, SectionShell } from "@/components/site/section-shell"
-import elsyAvatar from "@/assets/homepage/testimonials/elsy-avatar.webp"
-import hunterAvatar from "@/assets/homepage/testimonials/hunter-avatar.webp"
-import natashaAvatar from "@/assets/homepage/testimonials/natasha-avatar.webp"
-import nateAvatar from "@/assets/homepage/testimonials/nate-avatar.webp"
+import elsyAvatar from "@/assets/projects/testimonials/elsy-avatar.webp"
+import hunterAvatar from "@/assets/projects/testimonials/hunter-avatar.webp"
+import natashaAvatar from "@/assets/projects/testimonials/natasha-avatar.webp"
+import nateAvatar from "@/assets/projects/testimonials/nate-avatar.webp"
 import type { Homepage } from "@/lib/content/types"
 
 const testimonialAvatars = {
