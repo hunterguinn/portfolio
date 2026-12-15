@@ -27,7 +27,7 @@ function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger
         onClick={(event) => onOpen(event.currentTarget)}
         aria-haspopup="dialog"
         data-caret-trigger
-        className="card-hover group flex min-w-0 w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left md:gap-10 md:p-6 lg:gap-15"
+        className="card-hover group flex min-w-0 w-full flex-col justify-between gap-12 rounded-lg border p-5 text-left md:p-6"
       >
         <span className="card-icon inline-flex size-9 items-center justify-center self-start rounded-icon text-blue">
           <Icon weight="regular" className="size-4" aria-hidden="true" />
@@ -60,7 +60,7 @@ export function AiSection({ label, title, intro, cards }: Homepage["articles"] &
         <SectionTitle id="ai" motionId="home.articles.heading">{title}</SectionTitle>
         <p data-motion="motion-body" data-motion-id="home.articles.intro" className="text-body text-muted">{intro}</p>
       </div>
-      <ul className="grid gap-12 md:grid-cols-3">
+      <ul className="grid gap-3 md:grid-cols-3">
         {cards.map((card) => (
           <ArticleCardView key={card.slug} card={card} onOpen={(trigger) => setOpen({ card, trigger })} />
         ))}
