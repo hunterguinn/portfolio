@@ -7,7 +7,7 @@ export function WorkSection({ label, title }: Homepage["work"]) {
   return (
     <SectionShell id="work">
       <SectionHeader id="work" scope="home.work" label={label} title={title} />
-      <div className="flex flex-col gap-10 md:gap-24">
+      <div className="flex flex-col gap-10 md:gap-30">
         {projects.map(slug => (
           <article key={slug} aria-labelledby={`project-${slug}-title`} className="min-w-0">
             <ProjectPreview slug={slug} />
