@@ -164,12 +164,12 @@
   --motion-theme-reduced: 1ms;
 
   --grid-size: 24px;
-  --grid-dot-size: 2px;
+  --grid-dot-size: 1.5px;
   --grid-reveal-radius: 200px;
   --grid-edge-fade: clamp(48px, 10vw, 160px);
   --grid-follow-lerp: 0.12;
   --grid-reveal-lerp: 0.1;
-  --grid-idle-delay: 1500ms;
+  --grid-idle-delay: 500ms;
   --grid-idle-fade: 900ms;
   --grid-wake-fade: 250ms;
 
