@@ -45,7 +45,7 @@ export function Hero({ home, name }: { home: Homepage; name: string }) {
           className="opening-scroll-cue absolute left-1/2 -translate-x-1/2 text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         >
           <svg aria-hidden="true" viewBox="0 0 16 24" className="opening-scroll-icon" fill="none">
-            <rect x="0.5" y="0.5" width="15" height="23" rx="7.5" stroke="currentColor" />
+            <rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor" strokeWidth="2" />
             <line className="opening-scroll-line" x1="8" y1="5" x2="8" y2="9" stroke="currentColor" />
           </svg>
         </Link>
