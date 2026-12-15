@@ -138,8 +138,8 @@ html { scroll-behavior: auto; }
 
 .card-icon,
 .project-card-icon {
-  border-color: color-mix(in srgb, currentColor 5%, transparent);
-  background-color: color-mix(in srgb, currentColor 5%, transparent);
+  border-color: var(--border);
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
 }
 
 .card-surface,
@@ -752,6 +752,8 @@ html.lenis, html.lenis body { height: auto; }
   flex-shrink: 1;
 }
 .project-preview-secondary { color: var(--preview-secondary); }
+.project-preview-link:focus-visible,
+.project-preview-cover-link:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
 
 .light .section-eyebrow-dot { box-shadow: none; }
 @media (min-width: 64rem) {
