@@ -32,6 +32,7 @@ export function GridBackground() {
       element.style.setProperty("--grid-x", `${x}px`)
       element.style.setProperty("--grid-y", `${y}px`)
       element.style.setProperty("--grid-r", `${radius}px`)
+      element.style.setProperty("--grid-dot-r", `${radius * 0.72}px`)
     }
 
     const cancelFrame = () => {
@@ -142,6 +143,7 @@ export function GridBackground() {
       element.style.removeProperty("--grid-x")
       element.style.removeProperty("--grid-y")
       element.style.setProperty("--grid-r", "0px")
+      element.style.setProperty("--grid-dot-r", "0px")
     }
 
     const onPointerCapabilityChange = () => {
