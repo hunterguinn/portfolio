@@ -1,14 +1,14 @@
 import type { NextConfig } from "next"
 import { projects, nextProject } from "./lib/auth/protected-routes"
 
-// The CMS resolves Markdown paths at runtime, outside Next's static tracing.
+// Markdown files are read at runtime, outside Next's static tracing.
 const studyFiles = Object.fromEntries(projects.map(slug => [
   `/${slug}`,
   [
-    `.v0-cms/studies/${slug}.md`,
-    `.v0-cms/previews/${nextProject(slug)}.md`,
-    ".v0-cms/site/profile.md",
-    ".v0-cms/contact/footer.md",
+    `content/projects/${slug}.md`,
+    `content/global/${nextProject(slug)}.md`,
+    "content/global/profile.md",
+    "content/global/footer.md",
   ],
 ]))
 

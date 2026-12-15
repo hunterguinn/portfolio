@@ -1,8 +1,7 @@
 import { z } from "zod"
-import { fields } from "v0-cms/config"
 
-const text = fields.text()
-const copy = fields.textarea()
+const text = z.string().min(1)
+const copy = z.string().min(1)
 const list = z.array(text)
 const positiveInt = z.number().int().positive()
 
