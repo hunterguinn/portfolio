@@ -33,6 +33,9 @@
 .dark,
 .light {
   --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
+  --grid-dot: color-mix(in srgb, var(--muted) 40%, transparent);
+  --grid-dot-active: color-mix(in srgb, var(--foreground) 35%, transparent);
+  --grid-line: var(--border-hover);
   --secondary: color-mix(in srgb, var(--muted) 74%, var(--foreground));
   --preview-secondary: color-mix(in srgb, var(--muted) 78%, var(--foreground));
   --highlight-fill: color-mix(in srgb, var(--yellow) 20%, transparent);
@@ -160,6 +163,13 @@
   --motion-theme: 800ms;
   --motion-theme-ease: var(--motion-text-ease);
   --motion-theme-reduced: 1ms;
+
+  --grid-size: 40px;
+  --grid-dot-size: 2px;
+  --grid-reveal-radius: 240px;
+  --grid-edge-fade: clamp(48px, 10vw, 160px);
+  --grid-follow-lerp: 0.12;
+  --grid-reveal-lerp: 0.1;
 
   --scroll-lerp: 0.1;
   --scroll-wheel-multiplier: 1;
