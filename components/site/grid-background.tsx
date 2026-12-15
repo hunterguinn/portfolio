@@ -1,0 +1,190 @@
+"use client"
+
+import { useEffect, useRef } from "react"
+
+export function GridBackground() {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+
+    const pointerQuery = window.matchMedia("(pointer: fine)")
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const tokens = getComputedStyle(document.documentElement)
+    const readNumber = (name: string, fallback: number) =>
+      Number.parseFloat(tokens.getPropertyValue(name)) || fallback
+    const radiusMax = readNumber("--grid-reveal-radius", 240)
+    const followLerp = readNumber("--grid-follow-lerp", 0.12)
+    const revealLerp = readNumber("--grid-reveal-lerp", 0.1)
+
+    let x = 0
+    let y = 0
+    let targetX = 0
+    let targetY = 0
+    let radius = 0
+    let targetRadius = 0
+    let hasPointer = false
+    let frame = 0
+    let lastFrameTime = 0
+
+    const writePosition = () => {
+      element.style.setProperty("--grid-x", `${x}px`)
+      element.style.setProperty("--grid-y", `${y}px`)
+      element.style.setProperty("--grid-r", `${radius}px`)
+    }
+
+    const cancelFrame = () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      frame = 0
+      lastFrameTime = 0
+    }
+
+    const needsFrame = () =>
+      Math.abs(targetX - x) > 0.1 ||
+      Math.abs(targetY - y) > 0.1 ||
+      Math.abs(targetRadius - radius) > 0.1
+
+    const animate = (time: number) => {
+      frame = 0
+      if (document.hidden) {
+        lastFrameTime = 0
+        return
+      }
+
+      const elapsed = lastFrameTime === 0 ? 1000 / 60 : time - lastFrameTime
+      lastFrameTime = time
+      const frameRatio = elapsed / (1000 / 60)
+      const follow = 1 - Math.pow(1 - followLerp, frameRatio)
+      const reveal = 1 - Math.pow(1 - revealLerp, frameRatio)
+
+      x += (targetX - x) * follow
+      y += (targetY - y) * follow
+      radius += (targetRadius - radius) * reveal
+
+      if (!needsFrame()) {
+        x = targetX
+        y = targetY
+        radius = targetRadius
+        writePosition()
+        lastFrameTime = 0
+        return
+      }
+
+      writePosition()
+      frame = window.requestAnimationFrame(animate)
+    }
+
+    const requestFrame = () => {
+      if (!frame && !document.hidden && !reducedMotionQuery.matches && needsFrame()) {
+        frame = window.requestAnimationFrame(animate)
+      }
+    }
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return
+
+      targetX = event.clientX
+      targetY = event.clientY
+      targetRadius = radiusMax
+
+      if (!hasPointer) {
+        x = targetX
+        y = targetY
+        hasPointer = true
+        writePosition()
+      }
+
+      if (reducedMotionQuery.matches) {
+        x = targetX
+        y = targetY
+        radius = targetRadius
+        cancelFrame()
+        writePosition()
+      } else {
+        requestFrame()
+      }
+    }
+
+    const onPointerLeave = () => {
+      hasPointer = false
+      targetX = x
+      targetY = y
+      targetRadius = 0
+
+      if (reducedMotionQuery.matches) {
+        radius = 0
+        cancelFrame()
+        writePosition()
+      } else {
+        requestFrame()
+      }
+    }
+
+    const attachPointerListeners = () => {
+      window.addEventListener("pointermove", onPointerMove, { passive: true })
+      document.addEventListener("pointerleave", onPointerLeave)
+      window.addEventListener("blur", onPointerLeave)
+    }
+
+    const detachPointerListeners = () => {
+      window.removeEventListener("pointermove", onPointerMove)
+      document.removeEventListener("pointerleave", onPointerLeave)
+      window.removeEventListener("blur", onPointerLeave)
+      cancelFrame()
+      hasPointer = false
+      targetRadius = 0
+      radius = 0
+      element.style.removeProperty("--grid-x")
+      element.style.removeProperty("--grid-y")
+      element.style.setProperty("--grid-r", "0px")
+    }
+
+    const onPointerCapabilityChange = () => {
+      if (pointerQuery.matches) attachPointerListeners()
+      else detachPointerListeners()
+    }
+
+    const onMotionPreferenceChange = () => {
+      if (reducedMotionQuery.matches) {
+        cancelFrame()
+        if (hasPointer) {
+          x = targetX
+          y = targetY
+        }
+        radius = targetRadius
+        writePosition()
+      } else {
+        requestFrame()
+      }
+    }
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelFrame()
+      } else {
+        requestFrame()
+      }
+    }
+
+    if (pointerQuery.matches) attachPointerListeners()
+    pointerQuery.addEventListener("change", onPointerCapabilityChange)
+    reducedMotionQuery.addEventListener("change", onMotionPreferenceChange)
+    document.addEventListener("visibilitychange", onVisibilityChange)
+
+    return () => {
+      pointerQuery.removeEventListener("change", onPointerCapabilityChange)
+      reducedMotionQuery.removeEventListener("change", onMotionPreferenceChange)
+      document.removeEventListener("visibilitychange", onVisibilityChange)
+      detachPointerListeners()
+    }
+  }, [])
+
+  return (
+    <div ref={ref} className="grid-background" aria-hidden="true" data-grid-background="">
+      <div className="grid-background-layer grid-background-dots" />
+      <div className="grid-background-layer grid-background-dots-active" />
+      <div className="grid-background-layer grid-background-lines" />
+    </div>
+  )
+}
