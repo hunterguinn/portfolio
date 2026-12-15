@@ -12,7 +12,7 @@ export async function ContactSection() {
         <a
           href={`mailto:${email}`}
           data-caret-trigger
-          className="inline-flex items-center gap-3 transition-colors hover:text-muted"
+          className="inline-flex items-center gap-3"
         >
           {contact.title}
           <DirectionalCaret direction="up-right" className="size-6" />
@@ -37,7 +37,7 @@ export async function ContactSection() {
                   <span className="text-body">{link.label}</span>
                   <DirectionalCaret direction="up-right" className="size-4 text-foreground" />
                 </span>
-                <span className="font-sans text-mono text-muted transition-colors group-hover:text-foreground">
+                <span className="font-sans text-caption text-muted transition-colors group-hover:text-foreground">
                   {link.handle}
                   <span className="sr-only">(opens in a new tab)</span>
                 </span>
