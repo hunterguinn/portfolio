@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/site/smooth-scroll"
 import { ScrollToTop } from "@/components/site/scroll-to-top"
 import { ThemeToggle } from "@/components/site/theme-toggle"
 import { CustomCursor } from "@/components/site/custom-cursor"
+import { GridBackground } from "@/components/site/grid-background"
 import { ContextMenuGuard } from "@/components/site/context-menu-guard"
 import { MotionReveal } from "@/components/site/motion-reveal"
 import { getProfile } from "@/lib/cms"
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
           <ScrollToTop />
           <SmoothScroll />
+          <GridBackground />
           <main id="main">{children}</main>
           <MotionReveal />
           <ProjectAccessGate email={email} />
