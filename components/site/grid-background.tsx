@@ -125,12 +125,16 @@ export function GridBackground() {
       window.addEventListener("pointermove", onPointerMove, { passive: true })
       document.addEventListener("pointerleave", onPointerLeave)
       window.addEventListener("blur", onPointerLeave)
+      reducedMotionQuery.addEventListener("change", onMotionPreferenceChange)
+      document.addEventListener("visibilitychange", onVisibilityChange)
     }
 
     const detachPointerListeners = () => {
       window.removeEventListener("pointermove", onPointerMove)
       document.removeEventListener("pointerleave", onPointerLeave)
       window.removeEventListener("blur", onPointerLeave)
+      reducedMotionQuery.removeEventListener("change", onMotionPreferenceChange)
+      document.removeEventListener("visibilitychange", onVisibilityChange)
       cancelFrame()
       hasPointer = false
       targetRadius = 0
@@ -169,13 +173,9 @@ export function GridBackground() {
 
     if (pointerQuery.matches) attachPointerListeners()
     pointerQuery.addEventListener("change", onPointerCapabilityChange)
-    reducedMotionQuery.addEventListener("change", onMotionPreferenceChange)
-    document.addEventListener("visibilitychange", onVisibilityChange)
 
     return () => {
       pointerQuery.removeEventListener("change", onPointerCapabilityChange)
-      reducedMotionQuery.removeEventListener("change", onMotionPreferenceChange)
-      document.removeEventListener("visibilitychange", onVisibilityChange)
       detachPointerListeners()
     }
   }, [])
