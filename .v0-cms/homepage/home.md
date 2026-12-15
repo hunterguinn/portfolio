@@ -34,14 +34,12 @@ testimonials:
     - quote: >-
         Hunter is an exceptional design leader and educator. His learning and development sessions have raised
         design skills across the organization.
-      highlight: exceptional
       name: Natasha McMichael
       role: 'Digital Executive, Bank of America'
       avatar: natasha
     - quote: >-
         Hunter took the lead the Figma routine, identifying the needs of the team and creating opportunities for
         designers to continuously learn, collaborate, and deepen their expertise.
-      highlight: expertise
       name: Elsy Lao
       role: 'Design Leadership, Bank of America'
       avatar: elsy
