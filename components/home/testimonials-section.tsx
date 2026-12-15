@@ -1,5 +1,4 @@
 import Image from "next/image"
-import { AnimatedHighlight } from "@/components/site/animated-highlight"
 import { SectionHeader, SectionShell } from "@/components/site/section-shell"
 import elsyAvatar from "@/assets/homepage/testimonials/elsy-avatar.webp"
 import hunterAvatar from "@/assets/homepage/testimonials/hunter-avatar.webp"
@@ -20,23 +19,11 @@ export function TestimonialsSection({ testimonials }: { testimonials: Homepage["
       <SectionHeader id="testimonials" scope="home.testimonials" label={testimonials.label} title={testimonials.title} />
       <ul className="grid gap-2 md:grid-cols-2">
         {testimonials.items.map((item, index) => {
-          const highlight = item.highlight ?? ""
-          const position = highlight ? item.quote.indexOf(highlight) : -1
           return (
             <li key={`${item.name}-${index}`} data-motion="motion-reveal" data-motion-id="home.testimonials.card">
               <div className="card-static flex h-full w-full flex-col justify-between gap-10 rounded-lg border p-5 text-secondary md:p-6">
                 <blockquote>
-                  <p className="text-body font-medium">
-                    “
-                    {position >= 0 ? (
-                      <>
-                        {item.quote.slice(0, position)}
-                        <AnimatedHighlight>{highlight}</AnimatedHighlight>
-                        {item.quote.slice(position + highlight.length)}
-                      </>
-                    ) : item.quote}
-                    ”
-                  </p>
+                  <p className="text-body font-medium">“{item.quote}”</p>
                 </blockquote>
                 <div className="flex items-center gap-3">
                   {item.avatar ? (
