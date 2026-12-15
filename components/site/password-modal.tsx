@@ -58,10 +58,21 @@ export function PasswordModal({ email, next, onClose, returnFocusTo, preview }: 
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="modal-panel password-modal flex max-h-[calc(100dvh-2rem)] flex-col gap-3 overflow-y-auto"
+        className="modal-panel password-modal flex max-h-[calc(100dvh-2rem)] flex-col gap-6 overflow-y-auto"
       >
         <div className="flex items-start justify-between gap-4">
-          <h2 id={titleId} className="text-heading">Protected Page</h2>
+          <div className="flex min-w-0 flex-1 flex-col gap-3">
+            <h2 id={titleId} className="text-heading">Protected Page</h2>
+            <p id={descriptionId} className="text-body text-pretty text-muted">
+              This project is password protected. Enter the password below or{" "}
+              <a
+                href={`mailto:${email}`}
+                className="underline underline-offset-4 transition-colors hover:text-foreground"
+              >
+                contact me
+              </a>
+            </p>
+          </div>
           <button
             type="button"
             onClick={onClose}
@@ -72,15 +83,6 @@ export function PasswordModal({ email, next, onClose, returnFocusTo, preview }: 
             <X weight="regular" className="size-4" aria-hidden="true" />
           </button>
         </div>
-        <p id={descriptionId} className="text-body text-pretty text-muted">
-          This project is password protected. Enter the password below or{" "}
-          <a
-            href={`mailto:${email}`}
-            className="underline underline-offset-4 transition-colors hover:text-foreground"
-          >
-            contact me
-          </a>
-        </p>
 
         <input type="hidden" name="next" value={next} />
         <div className="flex flex-col gap-2">
