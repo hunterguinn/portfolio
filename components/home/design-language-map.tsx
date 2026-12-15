@@ -1,3 +1,4 @@
+import { DirectionalCaret } from "@/components/site/directional-caret"
 import type { ArticleSection } from "@/lib/content/types"
 
 export function DesignLanguageMap({ pairs, label, title }: { pairs: NonNullable<ArticleSection["languageMap"]>; label?: string; title?: string }) {
@@ -13,14 +14,14 @@ export function DesignLanguageMap({ pairs, label, title }: { pairs: NonNullable<
             key={pair.concept}
             data-motion="motion-reveal"
             data-motion-id="home.article.language-map-row"
-            className="grid gap-x-3 gap-y-2 rounded-md border border-border bg-background p-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center"
+            className="grid gap-x-3 gap-y-2 rounded-md border border-border bg-surface p-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center"
           >
             <div className="min-w-0">
               <p className="text-eyebrow text-muted">Figma</p>
               <p className="text-caption font-medium text-foreground">{pair.concept}</p>
             </div>
             <span className="flex justify-center text-muted" aria-hidden="true">
-              <span className="rotate-90 sm:rotate-0">→</span>
+              <DirectionalCaret direction="right" className="size-4 rotate-90 sm:rotate-0" animated={false} />
             </span>
             <div className="min-w-0">
               <p className="text-eyebrow text-muted">Developer language</p>

@@ -1,7 +1,7 @@
 import type { CaseStudy } from "@/lib/content/study-schema"
 
 function Chip({ children }: { children: React.ReactNode }) {
-  return <li className="text-caption rounded-full border px-3 py-1">{children}</li>
+  return <li className="text-caption rounded-full border bg-surface px-3 py-1">{children}</li>
 }
 
 function Stage({ label, title, children }: { label: string; title: string; children: React.ReactNode }) {
@@ -34,7 +34,7 @@ export function ApplicationFlow({ once, selection, paths, review }: NonNullable<
       <Stage label={selection.label} title={selection.title}>
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {selection.products.map((product) => (
-            <li key={product.name} className="flex items-center justify-between gap-3 rounded-md bg-background px-3 py-2 text-caption">
+            <li key={product.name} className="flex items-center justify-between gap-3 rounded-md border bg-surface px-3 py-2 text-caption">
               {product.name}
               <span className="text-caption text-muted tabular-nums">{product.count}</span>
             </li>

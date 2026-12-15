@@ -23,7 +23,7 @@ export function MediaSlot({ slot }: { slot: MediaSlotData }) {
       <div
         data-motion="motion-reveal"
         data-motion-id="project.figure.media"
-        className="image-card pill-hover relative overflow-hidden rounded-lg border"
+        className="image-card relative overflow-hidden rounded-lg border"
         style={style}
       >
         <Image
@@ -50,7 +50,7 @@ export function MediaSlot({ slot }: { slot: MediaSlotData }) {
         aria-label={slot.alt}
         data-motion="motion-reveal"
         data-motion-id="project.figure.interactive"
-        className="w-full rounded-lg bg-surface object-cover"
+        className="w-full rounded-lg border bg-surface object-cover"
         style={style}
       />
     )
@@ -67,7 +67,7 @@ export function MediaSlot({ slot }: { slot: MediaSlotData }) {
       data-motion="motion-reveal"
       data-motion-id="project.figure.fallback"
       aria-label={`Placeholder for ${slot.kind}: ${slot.placeholder}`}
-      className="image-card pill-hover flex flex-col items-center justify-center gap-3 rounded-lg p-4 text-center lg:p-6"
+      className="image-card flex flex-col items-center justify-center gap-3 rounded-lg p-4 text-center lg:p-6"
       style={{ aspectRatio: "16 / 9" }}
     >
       <Icon weight="regular" className="size-5 text-muted" aria-hidden="true" />
@@ -107,7 +107,7 @@ export function Figure({ figure }: { figure: FigureData }) {
     <FigureFrame separateItems>
       {figure.title && <MotionHeading as="h3" motionId="project.figure.title" className="text-body font-medium">{figure.title}</MotionHeading>}
       {figure.layout ? (
-        <div className="image-card pill-hover grid grid-cols-1 items-start gap-3 rounded-lg border p-8 lg:grid-cols-6 lg:gap-6">
+        <div className="image-card grid grid-cols-1 items-start gap-3 rounded-lg border p-8 lg:grid-cols-6 lg:gap-6">
           {figure.slots.map(slot => (
             <div
               key={slot.placeholder}

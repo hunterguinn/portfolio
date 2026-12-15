@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { CaretDown } from "@phosphor-icons/react/dist/ssr/CaretDown"
+import { DirectionalCaret } from "@/components/site/directional-caret"
 import type { Homepage } from "@/lib/content/types"
 import { MotionHeading, MotionLabel } from "@/components/site/motion-content"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
@@ -42,10 +42,11 @@ export function Hero({ home, name }: { home: Homepage; name: string }) {
         </div>
         <Link
           href="#work"
+          data-caret-trigger
           aria-label="Continue to selected work"
           className="opening-caret absolute left-1/2 -translate-x-1/2 flex size-9 items-center justify-center text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
         >
-          <CaretDown weight="regular" className="size-5" aria-hidden="true" />
+          <DirectionalCaret direction="down" className="size-5" />
         </Link>
       </div>
     </section>

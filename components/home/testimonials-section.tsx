@@ -26,7 +26,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Homepage["
             <li key={`${item.name}-${index}`} data-motion="motion-reveal" data-motion-id="home.testimonials.card">
               <div className="card-static flex h-full w-full flex-col justify-between gap-10 rounded-lg border p-5 text-secondary md:p-6">
                 <blockquote>
-                  <p className="text-body font-medium transition-colors duration-(--motion-feedback)">
+                  <p className="text-body font-medium">
                     “
                     {position >= 0 ? (
                       <>

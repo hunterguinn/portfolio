@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight"
+import { DirectionalCaret } from "@/components/site/directional-caret"
 import { getContact, getProfile } from "@/lib/cms"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
@@ -11,12 +11,11 @@ export async function ContactSection() {
       <SectionTitle id="contact" motionId="global.contact.heading">
         <a
           href={`mailto:${email}`}
-          className="group inline-flex items-center gap-3 transition-colors hover:text-muted"
+          data-caret-trigger
+          className="inline-flex items-center gap-3 transition-colors hover:text-muted"
         >
           {contact.title}
-          <span className="arrow-nudge-diagonal inline-flex">
-            <ArrowUpRight weight="regular" className="size-6 shrink-0" aria-hidden="true" />
-          </span>
+          <DirectionalCaret direction="up-right" className="size-6" />
         </a>
       </SectionTitle>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-6">
@@ -31,11 +30,12 @@ export async function ContactSection() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-caret-trigger
                 className="card-hover group flex w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left"
               >
                 <span className="flex items-center justify-between gap-4">
                   <span className="text-body">{link.label}</span>
-                  <ArrowUpRight weight="regular" className="arrow-nudge-diagonal size-4 shrink-0 text-foreground" aria-hidden="true" />
+                  <DirectionalCaret direction="up-right" className="size-4 text-foreground" />
                 </span>
                 <span className="font-sans text-mono text-muted transition-colors group-hover:text-foreground">
                   {link.handle}

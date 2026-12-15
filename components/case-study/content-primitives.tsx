@@ -72,7 +72,7 @@ export function Cards({ cards, headingLevel = 3 }: { cards: Card[]; headingLevel
             className="card-surface flex flex-col justify-between gap-3 rounded-lg p-5 md:gap-7 lg:gap-10 lg:p-6"
           >
             {Icon ? (
-              <span className="project-card-icon inline-flex size-9 items-center justify-center self-start rounded-icon bg-blue/16 text-blue">
+              <span className="project-card-icon inline-flex size-9 items-center justify-center self-start rounded-icon text-blue">
                 <Icon weight="regular" className="size-4" aria-hidden="true" />
               </span>
             ) : null}
@@ -112,7 +112,7 @@ export function Metrics({ metrics }: { metrics: Metric[] }) {
           <dt className="flex flex-wrap items-center gap-2 text-caption text-muted">
             {metric.label}
             {metric.value === undefined ? (
-              <span className="rounded-full border border-dashed px-2 py-1 text-eyebrow">
+              <span className="rounded-full border border-dashed bg-surface px-2 py-1 text-eyebrow">
                 Metric pending
               </span>
             ) : null}

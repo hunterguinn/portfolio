@@ -31,7 +31,7 @@ export function DecisionMatrix({ rows }: { rows: NonNullable<CaseStudy["decision
               <td className="px-4 py-4 text-muted">{row.reason}</td>
               <td className="px-4 py-4">
                 <span
-                  className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-eyebrow ${
+                  className={`inline-flex items-center gap-2 rounded-full border bg-surface px-3 py-1 text-eyebrow ${
                     row.decision === "Sales" ? "text-green" : "text-red"
                   }`}
                 >

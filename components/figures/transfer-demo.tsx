@@ -123,7 +123,7 @@ export function TransferDemo({
                     onChange={(event) => onAmountChange(index, event.target.value)}
                     aria-invalid={needsAmount}
                     placeholder={needsAmount ? "Enter amount" : "0"}
-                    className={`ml-auto block w-36 rounded-md border bg-background px-4 py-2 text-right tabular-nums outline-none focus-visible:border-foreground ${
+                    className={`ml-auto block w-36 rounded-md border bg-surface px-4 py-2 text-right tabular-nums outline-none focus-visible:border-foreground ${
                       needsAmount ? "placeholder:text-red" : "placeholder:text-muted"
                     }`}
                   />

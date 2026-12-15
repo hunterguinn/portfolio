@@ -6,7 +6,7 @@ function FileHygienePreview() {
   const rows = ["Frame names", "Detached styles", "Usage docs"]
 
   return (
-    <div className="flex min-h-32 flex-col gap-3 rounded-md border border-border bg-background p-3">
+    <div className="flex min-h-32 flex-col gap-3 rounded-md border border-border bg-surface p-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-eyebrow text-muted">Layers panel</span>
         <span className="size-2 rounded-full bg-blue" />
@@ -25,27 +25,27 @@ function FileHygienePreview() {
 
 function DesignExplorationPreview() {
   return (
-    <div className="flex min-h-32 items-center justify-center rounded-md border border-border bg-background p-3">
+    <div className="flex min-h-32 items-center justify-center rounded-md border border-border bg-surface p-3">
       <div className="grid w-full grid-cols-3 items-end gap-2">
         <div className="flex h-20 flex-col gap-2 rounded-sm border border-border bg-surface p-2">
           <span className="h-1.5 w-1/2 rounded-full bg-muted" />
           <span className="h-1.5 w-full rounded-full bg-border" />
-          <span className="mt-auto h-5 rounded-sm border border-border bg-background" />
+          <span className="mt-auto h-5 rounded-sm border border-border bg-surface" />
         </div>
         <div className="flex h-24 flex-col gap-2 rounded-sm border border-border bg-surface p-2">
           <span className="h-1.5 w-2/3 rounded-full bg-muted" />
           <div className="flex gap-1">
-            <span className="h-8 flex-1 rounded-sm border border-border bg-background" />
-            <span className="h-8 flex-1 rounded-sm border border-border bg-background" />
+            <span className="h-8 flex-1 rounded-sm border border-border bg-surface" />
+            <span className="h-8 flex-1 rounded-sm border border-border bg-surface" />
           </div>
           <span className="h-1.5 w-1/2 rounded-full bg-border" />
         </div>
-        <div className="flex h-28 flex-col gap-2 rounded-sm border border-blue/40 bg-surface p-2">
+        <div className="flex h-28 flex-col gap-2 rounded-sm border border-border bg-surface p-2">
           <span className="h-1.5 w-1/2 rounded-full bg-muted" />
-          <span className="h-6 rounded-sm border border-border bg-background" />
+          <span className="h-6 rounded-sm border border-border bg-surface" />
           <div className="flex gap-1">
-            <span className="h-4 flex-1 rounded-sm border border-border bg-background" />
-            <span className="h-4 flex-1 rounded-sm border border-border bg-background" />
+            <span className="h-4 flex-1 rounded-sm border border-border bg-surface" />
+            <span className="h-4 flex-1 rounded-sm border border-border bg-surface" />
           </div>
         </div>
       </div>
@@ -57,10 +57,10 @@ function HandoffPreview() {
   const states = ["Default", "Error", "Empty", "Copy"]
 
   return (
-    <div className="flex min-h-32 flex-col gap-3 rounded-md border border-border bg-background p-3">
+    <div className="flex min-h-32 flex-col gap-3 rounded-md border border-border bg-surface p-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-eyebrow text-muted">Screen states</span>
-        <span className="rounded-full border border-border px-2 py-0.5 text-eyebrow text-muted">4 variants</span>
+        <span className="rounded-full border border-border bg-surface px-2 py-0.5 text-eyebrow text-muted">4 variants</span>
       </div>
       <div className="grid grid-cols-2 gap-2">
         {states.map((state, index) => (

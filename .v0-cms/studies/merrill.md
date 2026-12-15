@@ -1,5 +1,5 @@
 ---
-title: Merrill Edge Asset Transfer
+title: Merrill Asset Transfer
 eyebrow: Case Study / 2027
 description: >-
   Case study: a faster, responsive asset transfer experience for Merrill wealth management clients, powered by an

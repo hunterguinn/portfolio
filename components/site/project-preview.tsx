@@ -1,5 +1,4 @@
-import { PreviewBorderTrace } from "./preview-border-trace"
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight"
+import { DirectionalCaret } from "@/components/site/directional-caret"
 import Image from "next/image"
 import Link from "next/link"
 import { MetricValue } from "@/components/site/project-metrics"
@@ -18,29 +17,30 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
   const titleId = next ? "next-project-title" : `project-${slug}-title`
 
   return (
-    <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card relative flex w-full min-w-0 flex-col gap-4 md:grid md:grid-cols-2 md:items-center md:gap-8">
+    <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card relative flex w-full min-w-0 flex-col gap-6 md:grid md:grid-cols-2 md:items-center md:gap-8">
       <div
         data-motion="motion-reveal"
         data-motion-stage="cover"
         data-motion-id={`${motionScope}.project-cover`}
-        className="project-preview relative w-fit max-w-full min-w-0 overflow-hidden rounded-lg"
+        className="project-preview card-surface relative w-fit max-w-full min-w-0 overflow-hidden rounded-lg"
       >
         <Image
           src={covers[slug]}
           alt={project.coverAlt}
           sizes="(min-width: 956px) 414px, (min-width: 768px) calc(45vw - 16px), 90vw"
-          className="project-preview-image block h-auto w-auto max-w-full"
+          className="block h-auto w-auto max-w-full"
         />
-        <PreviewBorderTrace />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <MotionHeading as={next ? "h2" : "h3"} id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading md:text-display [overflow-wrap:anywhere]">
-          {project.title}
-        </MotionHeading>
-        <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="project-preview-secondary text-body">{project.description}</p>
-        <dl className="project-preview-metrics hidden grid-cols-2 gap-3 py-1 md:grid">
+      <div className="flex min-w-0 flex-1 flex-col gap-6">
+        <div className="flex flex-col gap-3">
+          <MotionHeading as={next ? "h2" : "h3"} id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading md:text-display [overflow-wrap:anywhere]">
+            {project.title}
+          </MotionHeading>
+          <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="project-preview-secondary text-body">{project.description}</p>
+        </div>
+        <dl className="project-preview-metrics hidden grid-cols-2 gap-3 md:grid">
           {project.metrics.map((metric) => (
-            <div key={metric.label} data-motion="motion-reveal" data-motion-id={`${motionScope}.project-metric`} className="card-static flex min-w-0 flex-col gap-0 rounded-lg bg-surface p-5">
+            <div key={metric.label} data-motion="motion-reveal" data-motion-id={`${motionScope}.project-metric`} className="card-static flex min-w-0 flex-col gap-0 rounded-lg p-5">
               <dt className="text-body tabular-nums"><MetricValue value={metric.value} animate /></dt>
               <dd className="project-preview-secondary text-caption">{metric.label}</dd>
             </div>
@@ -51,10 +51,11 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
           data-motion="motion-reveal"
           data-motion-stage="actions"
           data-motion-id={`${motionScope}.project-action`}
-          className="project-preview-link btn btn-primary self-end text-caption md:mt-2 md:self-start"
+          data-caret-trigger
+          className="project-preview-link btn btn-primary self-end text-caption md:self-start"
           aria-label={`View project: ${project.title}`}
         >
-          View project <ArrowRight weight="regular" className="size-4" aria-hidden="true" />
+          View project <DirectionalCaret direction="right" className="size-4" />
         </Link>
       </div>
     </div>

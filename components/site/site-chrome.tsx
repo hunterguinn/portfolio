@@ -2,8 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useId, useRef, useState } from "react"
-import { ArrowLeft } from "@phosphor-icons/react/dist/csr/ArrowLeft"
-import { CaretDown } from "@phosphor-icons/react/dist/csr/CaretDown"
+import { DirectionalCaret } from "@/components/site/directional-caret"
 
 export type RailSection = { id: string; name: string }
 
@@ -55,9 +54,10 @@ function BackButton() {
       href="/"
       aria-label="Portfolio"
       title="Portfolio"
+      data-caret-trigger
       className="icon-control"
     >
-      <ArrowLeft weight="regular" className="size-4" aria-hidden="true" />
+      <DirectionalCaret direction="left" className="size-4" />
       <span className="sr-only">Portfolio</span>
     </Link>
   )
@@ -243,6 +243,7 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
     <div ref={rootRef} className="relative min-w-0">
       <button
         type="button"
+        data-caret-trigger
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
@@ -250,11 +251,7 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
       >
         <span className="sr-only">Current section: </span>
         <span className="truncate">{current.name}</span>
-        <CaretDown
-          weight="regular"
-          className={`size-3.5 shrink-0 transition-transform duration-(--motion-feedback) ${open ? "rotate-180" : ""}`}
-          aria-hidden="true"
-        />
+        <DirectionalCaret direction="down" className="size-3.5" disclosure />
       </button>
       <nav
         id={menuId}

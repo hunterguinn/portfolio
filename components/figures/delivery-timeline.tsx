@@ -24,16 +24,14 @@ export function DeliveryTimeline({ periods, lanes }: NonNullable<CaseStudy["deli
                   {items.map((cell) => (
                     <div
                       key={cell.label}
-                      className={`rounded-md px-3 py-2 text-caption ${
-                        cell.milestone ? "bg-foreground text-background" : "bg-background"
-                      }`}
+                      className={`rounded-md border bg-surface px-3 py-2 text-caption ${cell.milestone ? "text-foreground" : "text-secondary"}`}
                     >
                       <p className="text-strong">
                         {cell.milestone ? <span className="sr-only">Milestone: </span> : null}
                         {cell.label}
                       </p>
                       {cell.detail?.map((line) => (
-                        <p key={line} className={`text-caption ${cell.milestone ? "opacity-85" : "text-muted"}`}>
+                        <p key={line} className={`text-caption ${cell.milestone ? "text-secondary" : "text-muted"}`}>
                           {line}
                         </p>
                       ))}

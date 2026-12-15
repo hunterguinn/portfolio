@@ -28,9 +28,9 @@ function resolve(item: Step["items"][number], scenario: Scenario): Resolved {
 }
 
 const badge: Record<Resolved, { text: string; className: string; Icon?: typeof LinkIcon }> = {
-  api: { text: "API", className: "bg-green/10 text-green", Icon: LinkIcon },
-  you: { text: "Req", className: "bg-red/10 text-red", Icon: Question },
-  requested: { text: "Cond", className: "bg-muted/10 text-muted", Icon: User },
+  api: { text: "API", className: "text-green", Icon: LinkIcon },
+  you: { text: "Req", className: "text-red", Icon: Question },
+  requested: { text: "Cond", className: "text-muted", Icon: User },
 }
 
 export function TransferSteps({ steps }: { steps: Step[] }) {
@@ -60,7 +60,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
         <span id={`${groupId}-label`} className="sr-only">API scenario</span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-1 left-1 rounded-full bg-foreground transition-transform duration-(--motion-control) ease-(--motion-interaction-ease) motion-reduce:transition-none"
+          className="pointer-events-none absolute inset-y-1 left-1 rounded-full border bg-surface transition-transform duration-(--motion-control) ease-(--motion-interaction-ease) motion-reduce:transition-none"
           style={{ width: "calc((100% - var(--spacing) * 2) / 3)", transform: `translateX(${selectedIndex * 100}%)` }}
         />
         {scenarios.map((option) => {
@@ -74,7 +74,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setScenario(option.id)}
               className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-1 py-1 text-caption transition-colors duration-(--motion-control) sm:px-4 motion-reduce:transition-none ${
-                selected ? "text-background" : "text-muted hover:text-foreground"
+                selected ? "font-medium text-foreground" : "text-muted hover:text-foreground"
               }`}
             >
               <option.Icon weight="regular" className="size-4 shrink-0" aria-hidden="true" />
@@ -84,7 +84,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
         })}
       </div>
 
-      <ol className="image-card pill-hover grid divide-y overflow-hidden rounded-lg border lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+      <ol className="image-card grid divide-y overflow-hidden rounded-lg border lg:grid-cols-3 lg:divide-x lg:divide-y-0">
         {steps.map((step) => {
           const inactive = scenario === "success" && step.requirement === "Conditional"
 
@@ -109,7 +109,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
                         {item.label}
                       </span>
                       <span
-                        className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-eyebrow transition-colors duration-(--motion-control) ${state.className}`}
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-full border bg-surface px-2 py-0.5 text-eyebrow transition-colors duration-(--motion-control) ${state.className}`}
                       >
                         {state.text}
                         {state.Icon ? <state.Icon size={14} weight="regular" aria-hidden="true" /> : null}

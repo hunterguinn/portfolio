@@ -43,8 +43,8 @@ export function SelectionLimit({ limit }: { limit: number }) {
               type="button"
               aria-pressed={assets.includes(asset)}
               onClick={() => toggleAsset(asset)}
-              className={`rounded-full border px-3 py-1 text-caption transition-colors ${
-                assets.includes(asset) ? "border-foreground bg-foreground text-background" : "pill-hover text-muted"
+              className={`pill-hover rounded-full border bg-surface px-3 py-1 text-caption ${
+                assets.includes(asset) ? "font-medium text-foreground" : "text-muted"
               }`}
             >
               {asset}
@@ -61,9 +61,9 @@ export function SelectionLimit({ limit }: { limit: number }) {
             return (
               <label
                 key={value}
-                className={`flex min-h-11 items-center gap-3 rounded-sm border p-4 transition-colors ${
+                className={`flex min-h-11 items-center gap-3 rounded-sm border border-border bg-surface p-4 transition-colors ${
                   disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
-                } ${transfer === value ? "border-foreground bg-surface" : "border-border"}`}
+                }`}
               >
                 <input
                   type="radio"

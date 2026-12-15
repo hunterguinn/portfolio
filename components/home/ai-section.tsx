@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
 import { GraduationCap } from "@phosphor-icons/react/dist/csr/GraduationCap"
 import { CursorClick } from "@phosphor-icons/react/dist/csr/CursorClick"
-import { ArrowRight } from "@phosphor-icons/react/dist/csr/ArrowRight"
+import { DirectionalCaret } from "@/components/site/directional-caret"
 import { Clock } from "@phosphor-icons/react/dist/csr/Clock"
 import type { ArticleCard, Homepage } from "@/lib/content/types"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
@@ -26,9 +26,10 @@ function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger
         type="button"
         onClick={(event) => onOpen(event.currentTarget)}
         aria-haspopup="dialog"
+        data-caret-trigger
         className="card-hover group flex min-w-0 w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left md:gap-10 md:p-6 lg:gap-15"
       >
-        <span className="card-icon inline-flex size-9 items-center justify-center self-start rounded-icon bg-blue/16 text-blue">
+        <span className="card-icon inline-flex size-9 items-center justify-center self-start rounded-icon text-blue">
           <Icon weight="regular" className="size-4" aria-hidden="true" />
         </span>
         <span className="flex w-full flex-col gap-3">
@@ -40,7 +41,7 @@ function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger
             </span>
             <span className="inline-flex items-center gap-1 whitespace-nowrap">
               Read more
-              <ArrowRight weight="regular" className="arrow-nudge size-3.5" aria-hidden="true" />
+              <DirectionalCaret direction="right" className="size-3.5" />
             </span>
           </span>
         </span>

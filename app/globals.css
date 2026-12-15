@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @import "../styles/tokens.css";
+@import "../styles/directional-caret.css";
 
 @font-face {
   font-family: "Geist";
@@ -98,51 +99,51 @@ html { scroll-behavior: auto; }
   }
 }
 
-/* Cards sit on the surface colour and use the shared border token. */
-.card-surface {
-  @apply border border-border;
-  background-color: var(--card-fill);
-}
-/* Cards lift on hover; pills keep their restrained color-only feedback. Every hover shares one curve. */
+/* Every card and control uses the same surface and stroke. */
 .card-surface,
 .card-static,
-.card-hover {
+.card-hover,
+.image-card,
+.tag-pill,
+.card-icon,
+.project-card-icon,
+.btn-secondary,
+.icon-control,
+.modal-close,
+.opening-caret {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+.card-surface,
+.card-static,
+.card-hover,
+.image-card {
   transition:
-    background-color var(--motion-card) var(--motion-hover-ease),
     border-color var(--motion-card) var(--motion-hover-ease),
-    opacity var(--motion-card) var(--motion-hover-ease),
     transform var(--motion-card-lift-duration) var(--motion-hover-ease);
 }
+
 .pill-hover {
-  transition:
-    background-color var(--motion-card) var(--motion-hover-ease),
-    border-color var(--motion-card) var(--motion-hover-ease);
+  transition: border-color var(--motion-card) var(--motion-hover-ease);
 }
-.light .avatar-initials {
-  background-color: var(--background);
-}
+
 @media (hover: hover) and (pointer: fine) {
-  .card-surface:hover,
-  .card-static:hover,
-  .card-hover:hover {
+  :is(.card-surface, .card-static, .card-hover, .image-card):hover,
+  .project-preview-card:hover .project-preview {
     transform: translateY(var(--motion-card-lift));
     border-color: var(--border-hover);
-    background-color: var(--surface);
   }
-  .light .card-surface:hover,
-  .pill-hover:hover {
+
+  :is(.pill-hover, .btn-secondary, .icon-control, .modal-close, .opening-caret):not(:disabled):hover {
     border-color: var(--border-hover);
-    background-color: var(--surface);
-  }
-  #testimonials .card-static:hover blockquote p {
-    color: var(--foreground);
   }
 }
+
 .card-hover:focus-visible {
   border-color: var(--foreground);
 }
 
-/* Primary buttons change fill on hover; secondary buttons are borderless surface pills. */
 .btn-primary {
   background-color: var(--foreground);
   color: var(--background);
@@ -151,11 +152,7 @@ html { scroll-behavior: auto; }
   background-color: var(--muted);
 }
 .btn-secondary {
-  background-color: var(--surface);
   color: var(--foreground);
-}
-.btn-secondary:hover {
-  background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
 }
 .btn {
   transition:
@@ -169,21 +166,6 @@ html { scroll-behavior: auto; }
   border-radius: var(--radius-button);
   padding: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
   font-weight: var(--font-weight-medium);
-}
-
-/* Zoom only the cover image; the card frame, caption, and layout stay still. */
-@media (prefers-reduced-motion: no-preference) {
-  .project-preview-image {
-    transition: transform var(--motion-cover-hover) var(--motion-interaction-ease);
-  }
-  .project-preview-card:has(.project-preview-link:focus-visible) .project-preview-image {
-    transform: scale(var(--motion-cover-hover-scale));
-  }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-preview-card:hover .project-preview-image {
-    transform: scale(var(--motion-cover-hover-scale));
-  }
 }
 
 /* Without a viewport state, the server-rendered content is already in its final form. */
@@ -296,41 +278,14 @@ html { scroll-behavior: auto; }
   }
 }
 
-.arrow-nudge,
-.arrow-nudge-diagonal {
-  transition: translate var(--motion-arrow) var(--motion-interaction-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .group:hover .arrow-nudge {
-    translate: var(--motion-arrow-distance) 0;
-  }
-  .group:hover .arrow-nudge-diagonal {
-    translate: calc(var(--motion-arrow-distance) * 0.75) calc(var(--motion-arrow-distance) * -0.75);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .card-surface,
-  .card-static,
-  .card-hover,
-  .pill-hover {
-    transition:
-      background-color var(--motion-card) ease,
-      border-color var(--motion-card) ease;
+  :is(.card-surface, .card-static, .card-hover, .image-card) {
+    transition: border-color var(--motion-card) ease;
   }
-  .card-surface:hover,
-  .card-static:hover,
-  .card-hover:hover,
-  .pill-hover:hover {
+
+  :is(.card-surface, .card-static, .card-hover, .image-card):hover,
+  .project-preview-card:hover .project-preview {
     transform: none;
-  }
-  .arrow-nudge,
-  .arrow-nudge-diagonal {
-    transition: none;
-  }
-  .group:hover :is(.arrow-nudge, .arrow-nudge-diagonal) {
-    translate: none;
-    scale: none;
   }
 }
 
@@ -504,7 +459,7 @@ html { scroll-behavior: auto; }
   box-sizing: border-box;
   width: 90%;
   max-width: var(--content-max-width);
-  background-color: var(--background);
+  background-color: var(--surface);
   color: var(--foreground);
   border-color: var(--border);
 }
@@ -513,7 +468,7 @@ html { scroll-behavior: auto; }
   max-width: 500px;
 }
 .modal-close {
-  @apply relative -mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-icon bg-surface text-muted transition-colors;
+  @apply relative -mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-icon text-muted transition-colors;
 }
 .modal-close::after {
   content: "";
@@ -522,31 +477,11 @@ html { scroll-behavior: auto; }
 }
 .modal-close:hover,
 .modal-close:focus-visible {
-  background-color: var(--surface);
   color: var(--foreground);
 }
 .article-modal-close {
   color: var(--foreground);
 }
-.article-modal-close:hover,
-.article-modal-close:focus-visible {
-  background-color: var(--control-hover);
-}
-
-/* Project card surfaces stay distinct from the page. */
-.case-study {
-  --card-background: var(--case-card);
-}
-.case-study :is(.card-surface, .card-hover) {
-  background-color: var(--card-background);
-}
-@media (hover: hover) and (pointer: fine) {
-  .case-study :is(.card-surface, .card-hover, .card-static):hover {
-    border-color: var(--border-hover);
-    background-color: var(--surface);
-  }
-}
-
 /* Native range semantics with one shared 1rem thumb geometry for ticks and labels. */
 .transfer-range {
   appearance: none;
@@ -592,12 +527,6 @@ html { scroll-behavior: auto; }
   white-space: nowrap;
 }
 
-/* Image panels share card colors and pill feedback, without a hover lift. */
-.image-card {
-  border: 1px solid var(--border);
-  background-color: var(--card-background, var(--card-fill));
-}
-
 /* Center opening content independently of its absolutely positioned continuation control. */
 .opening-section {
   position: relative;
@@ -641,62 +570,26 @@ html.lenis, html.lenis body { height: auto; }
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-icon);
-  background-color: var(--surface);
   color: var(--foreground);
-  transition: background-color var(--motion-button) var(--motion-interaction-ease);
+  transition: border-color var(--motion-button) var(--motion-interaction-ease);
 }
 .icon-control::after {
   position: absolute;
   inset: -4px;
   content: "";
 }
-.icon-control:hover { background-color: var(--control-hover); }
 .section-menu-trigger {
   width: auto;
   min-width: calc(var(--spacing) * 9);
   flex-shrink: 1;
 }
-/* Page-level cards use surface; inset blocks on these cards use background. */
-.project-preview-metrics .card-static { background-color: var(--surface); }
 .project-preview-secondary { color: var(--preview-secondary); }
-.light :is(.card-surface, .card-static, .card-hover, .image-card) {
-  background-color: var(--surface);
-}
-.light :is(.card-surface, .card-static, .card-hover, .image-card)
-  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .icon-control) {
-  background-color: var(--background);
-}
 
 .light .section-eyebrow-dot { box-shadow: none; }
 @media (min-width: 64rem) {
   .page-chrome.chrome-theme { left: auto; right: 24px; width: auto; max-width: none; transform: none; }
   .page-chrome.chrome-back { left: 24px; right: auto; width: auto; max-width: none; transform: none; }
 }
-.preview-border-trace {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-  overflow: visible;
-  fill: none;
-  stroke: var(--muted);
-  stroke-width: var(--motion-border-trace-width);
-}
-.preview-border-trace path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset var(--motion-border-trace) var(--motion-border-trace-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .project-preview-card:hover .preview-border-trace path { stroke-dashoffset: 0; }
-}
-.project-preview-card:focus-within .preview-border-trace path { stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .preview-border-trace path { transition: none; }
-}
-
 /* Desktop corner controls are larger; small-screen geometry stays unchanged. */
 @media (min-width: 64rem) {
   :is(.chrome-back, .chrome-theme) .icon-control {
@@ -705,16 +598,6 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
-/* Keep border geometry, but show outlines only on lighter light-mode surfaces. */
-.light :is(.card-surface, .card-static, .card-hover, .image-card, .icon-control, .card-icon) {
-  border: 1px solid var(--border);
-}
-.light .bg-background,
-.light :is(.card-surface, .card-static, .card-hover, .image-card)
-  :is(.card-surface, .card-static, .card-hover, .image-card, .bg-surface, .card-icon, .icon-control) {
-  border-color: transparent;
-  box-shadow: none;
-}
 .project-preview-link:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
 .animated-highlight { position: relative; z-index: 0; }
 .highlight-lines { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -743,10 +626,6 @@ html.lenis, html.lenis body { height: auto; }
     calc(var(--highlight-index) * var(--motion-highlight-duration)) forwards;
 }
 @media (max-width: 47.999rem) {
-  .dark :is(.card-surface, .card-static, .card-hover) {
-    background-color: var(--surface);
-  }
-
   .article-modal-backdrop {
     justify-content: flex-start;
   }
@@ -758,7 +637,6 @@ html.lenis, html.lenis body { height: auto; }
     height: 100dvh;
     max-height: 100dvh;
     padding: 1.25rem;
-    border: 0;
     border-radius: 0;
   }
 

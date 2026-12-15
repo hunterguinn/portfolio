@@ -1,5 +1,5 @@
 ---
-title: Merrill Edge Asset Transfer
+title: Merrill Asset Transfer
 description: >-
   Redesigned how clients move investments into Merrill, handling new account type transfers, missing API data, and
   high security transfers.
