@@ -46,20 +46,13 @@ const tagIcons = {
 } satisfies Record<ArticleCard["tags"][number]["icon"], typeof Sparkle>
 
 function ArticleComparisonTable({ rows }: { rows: NonNullable<ArticleSection["comparisonTable"]> }) {
-  const recommendation = (label: "Recommended" | "Avoid") => (
-    <span className={`inline-flex rounded-full px-2.5 py-1 text-caption ${label === "Recommended" ? "bg-green/10 text-green" : "bg-red/10 text-red"}`}>
-      {label}
-    </span>
-  )
-
   return (
     <div className="w-full overflow-x-auto rounded-md border border-border">
-      <table className="w-full min-w-[42rem] table-fixed text-left text-caption">
+      <table className="w-full min-w-[34rem] table-fixed text-left text-caption">
         <thead>
           <tr className="border-b border-border">
-            <th scope="col" className="w-[20%] px-4 py-3 font-medium text-foreground">Task</th>
-            <th scope="col" className="w-[40%] px-4 py-3 font-medium text-foreground">Use Copilot</th>
-            <th scope="col" className="w-[40%] px-4 py-3 font-medium text-foreground">Use Canvas Agent</th>
+            <th scope="col" className="w-[32%] px-4 py-3 font-medium text-foreground">Task</th>
+            <th scope="col" className="w-[68%] px-4 py-3 font-medium text-foreground">Recommended tool</th>
           </tr>
         </thead>
         <tbody>
@@ -67,16 +60,7 @@ function ArticleComparisonTable({ rows }: { rows: NonNullable<ArticleSection["co
             <tr key={row.task} className="border-b border-border last:border-0">
               <th scope="row" className="px-4 py-4 align-top font-medium text-foreground">{row.task}</th>
               <td className="px-4 py-4 align-top text-muted">
-                <div className="flex flex-col items-start gap-0.5">
-                  {recommendation(row.copilotRecommendation)}
-                  <span>{row.copilot}</span>
-                </div>
-              </td>
-              <td className="px-4 py-4 align-top text-muted">
-                <div className="flex flex-col items-start gap-0.5">
-                  {recommendation(row.canvasRecommendation)}
-                  <span>{row.canvasAgent}</span>
-                </div>
+                <strong className="font-medium text-foreground">{row.recommendedTool}</strong> — {row.detail}
               </td>
             </tr>
           ))}

@@ -28,53 +28,33 @@ sections:
     conclusion: Rather than focusing on what AI could generate, the training emphasized where it could meaningfully improve existing workflows.
   - heading: Applying AI where it creates value
     body: >-
-      One of the biggest lessons from the rollout was understanding where Canvas Agent performed best.
+      One of the biggest lessons from the rollout was understanding where Canvas Agent performed best. I found Canvas Agent most useful for extending and modifying work instead of creating entirely new experiences, such as creating additional screens for different scenarios, introducing error states, updating copy, and applying batch edits that can affect dozens of screens.
 
-      Despite the promise of prompt-to-design workflows, generating production-ready UI from an open-ended prompt remained inconsistent. Without sufficient context, outputs often included generic layouts, incorrect component usage, and patterns that required significant manual correction.
+      Despite being a prompt-to-design tool, open-ended prompts created layouts and patterns that required lots of manual correction. Output quality improved when I supplied a PRD, referenced specific design system components, or attached a rough wireframe, but UI results heavily depended on the quality of context.
 
-      The quality of the output improved considerably when designers supplied structured inputs, such as a PRD, references to established design system components, or a rough wireframe. These constraints gave the agent a clearer direction and reduced the amount of rework required.
-
-      I found Canvas Agent most useful for extending and modifying existing work rather than creating entirely new experiences. Tasks like duplicating screens, introducing error states, updating copy, and applying changes across multiple screens were particularly well suited to automation. Designers could spend more time evaluating solutions, challenging assumptions, and making informed product decisions.
-
-      I also incorporated credit consumption into the training. Larger generations could consume significant resources without necessarily producing usable results. I demonstrated approximate credit usage across common tasks and encouraged designers to prioritize work with a stronger return on investment.
-
-      For example, generating a 10-screen flow from scratch could require substantial refinement, while applying a standardized component or token update across hundreds of existing screens offered a more practical use of AI.
+      I also incorporated credit consumption into the training. Creating one screen from scratch used about 12% of monthly allowance. I encouraged designers to prioritize Canvas Agent only when really needed.
     comparisonTable:
       - task: Brainstorming & ideation
-        copilotRecommendation: Recommended
-        copilot: Explore concepts, directions, and alternative approaches.
-        canvasRecommendation: Avoid
-        canvasAgent: Unnecessary for open-ended exploration.
+        recommendedTool: Copilot
+        detail: Explore concepts, directions, and alternative approaches.
       - task: Image generation
-        copilotRecommendation: Recommended
-        copilot: Generate visual assets and references.
-        canvasRecommendation: Avoid
-        canvasAgent: Not ideal for standalone image generation.
+        recommendedTool: Copilot
+        detail: Generate visual assets and references.
       - task: Content generation
-        copilotRecommendation: Recommended
-        copilot: Develop copy, messaging, and content variations.
-        canvasRecommendation: Avoid
-        canvasAgent: Avoid using credits for simple copywriting.
-      - task: New UI concepts
-        copilotRecommendation: Recommended
-        copilot: Explore layouts and develop initial design direction.
-        canvasRecommendation: Avoid
-        canvasAgent: Unreliable without structured inputs and design constraints.
+        recommendedTool: Copilot
+        detail: Develop copy, messaging, and content variations.
+      - task: Early UI exploration
+        recommendedTool: Copilot
+        detail: Explore layout ideas and develop initial design direction.
       - task: Existing UI modifications
-        copilotRecommendation: Avoid
-        copilot: Not designed for direct canvas manipulation.
-        canvasRecommendation: Recommended
-        canvasAgent: Modify screens, update components, and apply batch edits.
+        recommendedTool: Canvas Agent
+        detail: Update components, modify screens, and apply batch edits.
       - task: Screen variations & states
-        copilotRecommendation: Avoid
-        copilot: Cannot directly generate and manage canvas variations.
-        canvasRecommendation: Recommended
-        canvasAgent: Create additional states, scenarios, and error handling.
+        recommendedTool: Canvas Agent
+        detail: Generate additional scenarios, error states, and screen variations.
       - task: Design file cleanup
-        copilotRecommendation: Avoid
-        copilot: Cannot directly inspect and modify Figma files.
-        canvasRecommendation: Recommended
-        canvasAgent: Identify inconsistencies and standardize existing files.
+        recommendedTool: Canvas Agent
+        detail: Identify inconsistencies and standardize existing files.
     conclusion: >-
       The distinction was simple: use Copilot to explore ideas and develop inputs; use Canvas Agent to make changes directly within the design canvas.
     image:
