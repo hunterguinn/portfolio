@@ -100,6 +100,11 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
       {section.conclusion ? section.conclusion.split("\\n\\n").map((paragraph, index) => (
         <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{paragraph}</p>
       )) : null}
+      {section.callout ? (
+        <blockquote className="card-surface rounded-md border-l-2 border-l-foreground p-5 text-body font-medium text-foreground">
+          {section.callout}
+        </blockquote>
+      ) : null}
       {section.image ? (
         withBrowserFrame ? (
           <BrowserWindow>
