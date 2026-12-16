@@ -64,6 +64,7 @@ export function GridBackground() {
       const { clientX, clientY } = event
       element.style.setProperty("--ripple-x", `${clientX}px`)
       element.style.setProperty("--ripple-y", `${clientY}px`)
+      element.style.setProperty("--ripple-radius", "1px")
       element.setAttribute("data-rippling", "true")
       if (rippleFrame) window.cancelAnimationFrame(rippleFrame)
       if (rippleTimer !== undefined) window.clearTimeout(rippleTimer)
