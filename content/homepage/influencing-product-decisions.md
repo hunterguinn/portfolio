@@ -30,5 +30,6 @@ sections:
       Each iteration helps the team understand the trade-offs between customer needs, business objectives, technical feasibility, and delivery effort. By making those implications visible, design gives stakeholders a practical way to evaluate different approaches before committing to one.
     imagePlaceholder: Design trade-off exploration
     conclusion: I measure design influence by the decisions it helps improve: clearer requirements, fewer avoidable complications, and experiences that better balance customer needs, business goals, and technical feasibility.
-    callout: Design should do more than communicate what we're building. It should help determine whether we're building the right thing.
+    callout: >-
+      Design should do more than communicate what we're building. It should help determine whether we're building the right thing.
 ---
