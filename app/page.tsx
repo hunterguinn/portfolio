@@ -12,6 +12,7 @@ const articles = [
   { slug: "figma-ai", icon: "sparkle" },
   { slug: "upskilling-designers", icon: "graduation-cap" },
   { slug: "influencing-product-decisions", icon: "cursor-click" },
+  { slug: "article-four", icon: "file-text" },
 ] as const
 
 async function loadCard({ slug, icon }: (typeof articles)[number]): Promise<ArticleCard> {
