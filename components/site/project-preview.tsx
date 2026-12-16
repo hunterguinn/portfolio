@@ -42,7 +42,7 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
         </div>
         <dl className="project-preview-metrics hidden w-full grid-cols-2 gap-3 md:grid">
           {project.metrics.map((metric) => (
-            <div key={metric.label} data-motion="motion-reveal" data-motion-id={`${motionScope}.project-metric`} className="card-static flex w-full min-w-0 flex-col gap-0 rounded-lg p-5">
+            <div key={metric.label} data-motion="motion-reveal" data-motion-id={`${motionScope}.project-metric`} className="card-static flex w-full min-w-0 flex-col gap-0 rounded-md p-5">
               <dt className="text-body tabular-nums"><MetricValue value={metric.value} animate /></dt>
               <dd className="project-preview-secondary text-caption">{metric.label}</dd>
             </div>
