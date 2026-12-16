@@ -41,6 +41,37 @@ const tagIcons = {
   scales: Scales,
 } satisfies Record<ArticleCard["tags"][number]["icon"], typeof Sparkle>
 
+function ArticleComparisonTable({ rows }: { rows: NonNullable<ArticleSection["comparisonTable"]> }) {
+  const recommendation = (label: "Recommended" | "Avoid") => (
+    <span className={`inline-flex rounded-full px-2.5 py-1 text-caption ${label === "Recommended" ? "bg-green/10 text-green" : "bg-red/10 text-red"}`}>
+      {label}
+    </span>
+  )
+
+  return (
+    <div className="w-full overflow-x-auto rounded-md border border-border">
+      <table className="w-full min-w-[42rem] table-fixed text-left text-body">
+        <thead>
+          <tr className="border-b border-border">
+            <th scope="col" className="w-[20%] px-4 py-3 font-medium text-foreground">Task</th>
+            <th scope="col" className="w-[40%] px-4 py-3 font-medium text-foreground">Use Copilot</th>
+            <th scope="col" className="w-[40%] px-4 py-3 font-medium text-foreground">Use Canvas Agent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.task} className="border-b border-border last:border-0">
+              <th scope="row" className="px-4 py-4 align-top font-medium text-foreground">{row.task}</th>
+              <td className="px-4 py-4 align-top text-muted">{recommendation(row.copilotRecommendation)} <span>{row.copilot}</span></td>
+              <td className="px-4 py-4 align-top text-muted">{recommendation(row.canvasRecommendation)} <span>{row.canvasAgent}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSection; withBrowserFrame?: boolean }) {
   const hasCopy = Boolean(section.heading || section.body || section.items || section.conclusion)
 
@@ -59,10 +90,16 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
         </div>
       ) : null}
       {section.cards?.length ? <Cards cards={section.cards} headingLevel={4} /> : null}
+      {section.comparisonTable?.length ? <ArticleComparisonTable rows={section.comparisonTable} /> : null}
       {section.demonstration === "figma-ai-workflows" && section.cards?.length ? (
         <FigmaAiWorkflowVisual cards={section.cards} />
       ) : null}
       {section.languageMap?.length ? <DesignLanguageMap pairs={section.languageMap} label={section.mapLabel} title={section.mapTitle} /> : null}
+      {section.imagePlaceholder ? (
+        <div role="img" aria-label={section.imagePlaceholder} className="flex aspect-[16/9] w-full items-center justify-center rounded-md border border-border bg-surface px-4 text-center text-caption text-muted">
+          {section.imagePlaceholder}
+        </div>
+      ) : null}
       {section.image ? (
         withBrowserFrame ? (
           <BrowserWindow>
