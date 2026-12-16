@@ -57,7 +57,9 @@ export function Paragraph({ children }: { children: string }) {
   return <p className="text-body text-muted">{emphasize(children)}</p>
 }
 
-export function Cards({ cards, headingLevel = 3 }: { cards: Card[]; headingLevel?: 3 | 4 }) {
+type CardWithPills = Card & { pills?: string[] }
+
+export function Cards({ cards, headingLevel = 3 }: { cards: CardWithPills[]; headingLevel?: 3 | 4 }) {
   const Heading = headingLevel === 4 ? "h4" : "h3"
   const grid = cards.length >= 3 ? "md:grid-cols-3" : cards.length === 2 ? "md:grid-cols-2" : ""
   return (
@@ -80,6 +82,15 @@ export function Cards({ cards, headingLevel = 3 }: { cards: Card[]; headingLevel
               <Heading className="text-body font-medium">{card.title}</Heading>
               <p className="text-caption text-muted">{card.body}</p>
             </div>
+            {card.pills?.length ? (
+              <ul className="flex flex-wrap gap-2">
+                {card.pills.map((pill) => (
+                  <li key={pill} className="tag-pill pill-hover gap-1.5 rounded-full border px-3 py-1 text-caption text-muted">
+                    {pill}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </li>
         )
       })}
