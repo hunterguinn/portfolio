@@ -18,14 +18,11 @@ sections:
       At Bank of America, I led the Figma AI rollout across our Experience Design organization. I developed multi-day learning sessions and hands-on practice files that gave designers an opportunity to experiment with AI using familiar project work.
 
       I structured my sessions around prompt demonstrations and practical applications throughout the design process:
-
-      Explore: Generate initial concepts from written requirements, explore alternative layouts, and compare different approaches to a workflow.
-
-      Design: Apply repetitive edits across multiple screens, update components, and standardize layer naming.
-
-      Deliver: Create additional screen states, account for error handling, and identify missing scenarios.
-
-      I encouraged designers to be specific about what the agent should accomplish, which frames it should reference, and what should remain unchanged.
+    items:
+      - 'Explore: Generate initial concepts from written requirements, explore alternative layouts, and compare different approaches to a workflow.'
+      - 'Design: Apply repetitive edits across multiple screens, update components, and standardize layer naming.'
+      - 'Deliver: Create additional screen states, account for error handling, and identify missing scenarios.'
+    conclusion: I encouraged designers to be specific about what the agent should accomplish, which frames it should reference, and what should remain unchanged.
     image:
       src: /images/articles/figma-ai.png
       alt: Figma canvas showing AI-generated transfer screen error states alongside the Canvas Agent prompt and conversation.
@@ -51,13 +48,13 @@ sections:
     body: >-
       Aside from this presentation, I’ve also used the Canvas Agent to build a Figma plugin called Design Hygiene, which helps designers identify inconsistencies in their files before handing them off to engineering.
 
-      The plugin checks for four common issues:
-
-      - Auto layout — Identifies frames where auto layout may be missing or inconsistently applied.
-      - Screen discrepancies — Flags inconsistencies across related screens.
-      - Layer naming — Identifies generic or poorly named layers that make files difficult to navigate.
-      - Token alignment — Flags design values that fall outside established design system tokens.
-
+      The plugin checks for four common issues.
+    items:
+      - 'Auto layout — Identifies frames where auto layout may be missing or inconsistently applied.'
+      - 'Screen discrepancies — Flags inconsistencies across related screens.'
+      - 'Layer naming — Identifies generic or poorly named layers that make files difficult to navigate.'
+      - 'Token alignment — Flags design values that fall outside established design system tokens.'
+    conclusion: >-
       I used the plugin as a practical example of how designers could identify a recurring problem in their workflow and build a tool to address it. It also opened up a broader conversation about where custom automation could improve design quality and consistency across the organization.
 
       [Image placeholder — Design Hygiene plugin interface]
