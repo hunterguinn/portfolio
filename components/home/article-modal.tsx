@@ -19,6 +19,7 @@ import type { ArticleCard, ArticleSection } from "@/lib/content/types"
 import { Cards } from "@/components/case-study/content-primitives"
 import { DesignLanguageMap } from "./design-language-map"
 import { FigmaAiWorkflowVisual } from "./figma-ai-workflow-visual"
+import { BrowserWindow } from "@/components/site/browser-window"
 
 function ArticleList({ items }: { items: string[] }) {
   return (
@@ -40,7 +41,7 @@ const tagIcons = {
   scales: Scales,
 } satisfies Record<ArticleCard["tags"][number]["icon"], typeof Sparkle>
 
-function ArticleCopy({ section }: { section: ArticleSection }) {
+function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSection; withBrowserFrame?: boolean }) {
   const hasCopy = Boolean(section.heading || section.body || section.items || section.conclusion)
 
   return (
@@ -63,7 +64,13 @@ function ArticleCopy({ section }: { section: ArticleSection }) {
       ) : null}
       {section.languageMap?.length ? <DesignLanguageMap pairs={section.languageMap} label={section.mapLabel} title={section.mapTitle} /> : null}
       {section.image ? (
-        <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border bg-surface" />
+        withBrowserFrame ? (
+          <BrowserWindow>
+            <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full" />
+          </BrowserWindow>
+        ) : (
+          <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border bg-surface" />
+        )
       ) : null}
     </div>
   )
@@ -94,7 +101,7 @@ function ArticleContent({ article, titleId, onClose }: {
             )
           })}
         </ul>
-        {article.sections.map((section, index) => <ArticleCopy key={index} section={section} />)}
+        {article.sections.map((section, index) => <ArticleCopy key={index} section={section} withBrowserFrame={article.slug === "figma-ai"} />)}
       </article>
     </>
   )
