@@ -26,7 +26,7 @@ function ArticleList({ items }: { items: string[] }) {
     <ul className="flex flex-col list-disc gap-2 pl-5 text-body text-muted">
       {items.map((item) => (
           <li key={item}>
-            {item.split(/\\*\\*([^*]+)\\*\\*/).map((part, index) => index % 2 ? <strong key={index} className="font-medium text-foreground">{part}</strong> : part)}
+            {item.split(/\*\*([^*]+)\*\*/).map((part, index) => index % 2 ? <strong key={index} className="font-medium text-foreground">{part}</strong> : part)}
           </li>
         ))}
     </ul>
