@@ -24,7 +24,11 @@ import { BrowserWindow } from "@/components/site/browser-window"
 function ArticleList({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-col list-disc gap-2 pl-5 text-body text-muted">
-      {items.map((item) => <li key={item}>{item}</li>)}
+      {items.map((item) => (
+          <li key={item}>
+            {item.split(/\\*\\*([^*]+)\\*\\*/).map((part, index) => index % 2 ? <strong key={index} className="font-medium text-foreground">{part}</strong> : part)}
+          </li>
+        ))}
     </ul>
   )
 }
@@ -73,7 +77,7 @@ function ArticleComparisonTable({ rows }: { rows: NonNullable<ArticleSection["co
 }
 
 function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSection; withBrowserFrame?: boolean }) {
-  const hasCopy = Boolean(section.heading || section.body || section.items || section.conclusion)
+  const hasCopy = Boolean(section.heading || section.body || section.items)
 
   return (
     <div className="flex flex-col gap-8">
@@ -86,7 +90,6 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
             </p>
           ))}
           {section.items ? <ArticleList items={section.items} /> : null}
-          {section.conclusion ? <p data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{section.conclusion}</p> : null}
         </div>
       ) : null}
       {section.cards?.length ? <Cards cards={section.cards} headingLevel={4} /> : null}
@@ -100,6 +103,9 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
           {section.imagePlaceholder}
         </div>
       ) : null}
+      {section.conclusion ? section.conclusion.split("\\n\\n").map((paragraph, index) => (
+        <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{paragraph}</p>
+      )) : null}
       {section.image ? (
         withBrowserFrame ? (
           <BrowserWindow>
