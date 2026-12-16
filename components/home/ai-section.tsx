@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
 import { GraduationCap } from "@phosphor-icons/react/dist/csr/GraduationCap"
 import { CursorClick } from "@phosphor-icons/react/dist/csr/CursorClick"
+import { FileText } from "@phosphor-icons/react/dist/csr/FileText"
 import { DirectionalCaret } from "@/components/site/directional-caret"
 import { Clock } from "@phosphor-icons/react/dist/csr/Clock"
 import type { ArticleCard, Homepage } from "@/lib/content/types"
@@ -15,6 +16,7 @@ const articleIcons = {
   sparkle: Sparkle,
   "graduation-cap": GraduationCap,
   "cursor-click": CursorClick,
+  "file-text": FileText,
 } satisfies Record<ArticleCard["icon"], typeof Sparkle>
 
 function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger: HTMLElement) => void }) {
@@ -60,7 +62,7 @@ export function AiSection({ label, title, intro, cards }: Homepage["articles"] &
         <SectionTitle id="ai" motionId="home.articles.heading">{title}</SectionTitle>
         <p data-motion="motion-body" data-motion-id="home.articles.intro" className="text-body text-muted">{intro}</p>
       </div>
-      <ul className="grid gap-3 md:grid-cols-3">
+      <ul className="grid gap-2 md:grid-cols-2">
         {cards.map((card) => (
           <ArticleCardView key={card.slug} card={card} onOpen={(trigger) => setOpen({ card, trigger })} />
         ))}
