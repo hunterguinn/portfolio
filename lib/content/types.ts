@@ -6,5 +6,5 @@ type Article = z.infer<typeof articleSchema>
 export type ArticleSection = Article["sections"][number]
 export type ArticleCard = Pick<Article, "title" | "cardTitle" | "tags" | "sections" | "readMinutes"> & {
   slug: string
-  icon: "sparkle" | "graduation-cap" | "cursor-click"
+  icon: "sparkle" | "graduation-cap" | "cursor-click" | "file-text"
 }
