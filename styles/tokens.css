@@ -96,12 +96,12 @@
   --spacing-subsection-lg: 8rem;
   --radius-*: initial;
   --radius-full: 6.25rem;
-  --radius-button: 62.5rem;
-  --radius-input: 0.75rem;
-  --radius-icon: 0.75rem;
-  --radius-sm: 1rem;
+  --radius-button: var(--radius-full);
+  --radius-input: var(--radius-sm);
+  --radius-icon: var(--radius-sm);
+  --radius-sm: 0.5rem;
   --radius-md: 1.5rem;
-  --radius-lg: 1.5rem;
+  --radius-lg: 2rem;
 }
 
 :root {
