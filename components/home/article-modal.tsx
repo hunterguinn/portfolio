@@ -54,7 +54,7 @@ function ArticleComparisonTable({ rows }: { rows: NonNullable<ArticleSection["co
 
   return (
     <div className="w-full overflow-x-auto rounded-md border border-border">
-      <table className="w-full min-w-[42rem] table-fixed text-left text-body">
+      <table className="w-full min-w-[42rem] table-fixed text-left text-caption">
         <thead>
           <tr className="border-b border-border">
             <th scope="col" className="w-[20%] px-4 py-3 font-medium text-foreground">Task</th>
@@ -66,8 +66,18 @@ function ArticleComparisonTable({ rows }: { rows: NonNullable<ArticleSection["co
           {rows.map((row) => (
             <tr key={row.task} className="border-b border-border last:border-0">
               <th scope="row" className="px-4 py-4 align-top font-medium text-foreground">{row.task}</th>
-              <td className="px-4 py-4 align-top text-muted">{recommendation(row.copilotRecommendation)} <span>{row.copilot}</span></td>
-              <td className="px-4 py-4 align-top text-muted">{recommendation(row.canvasRecommendation)} <span>{row.canvasAgent}</span></td>
+              <td className="px-4 py-4 align-top text-muted">
+                <div className="flex flex-col items-start gap-0.5">
+                  {recommendation(row.copilotRecommendation)}
+                  <span>{row.copilot}</span>
+                </div>
+              </td>
+              <td className="px-4 py-4 align-top text-muted">
+                <div className="flex flex-col items-start gap-0.5">
+                  {recommendation(row.canvasRecommendation)}
+                  <span>{row.canvasAgent}</span>
+                </div>
+              </td>
             </tr>
           ))}
         </tbody>
