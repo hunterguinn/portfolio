@@ -32,6 +32,7 @@ const articleSectionSchema = z.object({
     detail: copy,
   })).optional(),
   imagePlaceholder: text.optional(),
+  callout: copy.optional(),
   mapLabel: text.optional(),
   mapTitle: text.optional(),
   languageMap: z.array(articleLanguagePairSchema).optional(),
