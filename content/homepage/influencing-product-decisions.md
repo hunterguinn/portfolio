@@ -1,6 +1,6 @@
 ---
-title: Influencing product decisions as a designer
-cardTitle: Influencing product decisions as a designer
+title: Influencing product decisions
+cardTitle: Influencing product decisions
 readMinutes: 3
 author: Hunter Guinn
 published: '2026-08-11'
