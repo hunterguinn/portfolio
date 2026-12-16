@@ -42,6 +42,38 @@ export function GridBackground() {
     let frame = 0
     let lastFrameTime = 0
     let idleTimer: number | undefined
+    let rippleTimer: number | undefined
+    let rippleFrame = 0
+    let rippleStarted = 0
+    const rippleDuration = 900
+    const rippleRadius = radiusMax * 2.8
+
+    const animateRipple = (time: number) => {
+      const progress = Math.min((time - rippleStarted) / rippleDuration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      element.style.setProperty("--ripple-radius", `${Math.max(1, eased * rippleRadius)}px`)
+      element.style.setProperty("--ripple-opacity", `${Math.sin(progress * Math.PI) * 0.7}`)
+      if (progress < 1) rippleFrame = window.requestAnimationFrame(animateRipple)
+      else {
+        rippleFrame = 0
+        element.removeAttribute("data-rippling")
+      }
+    }
+
+    const startRipple = (event: MouseEvent) => {
+      const { clientX, clientY } = event
+      element.style.setProperty("--ripple-x", `${clientX}px`)
+      element.style.setProperty("--ripple-y", `${clientY}px`)
+      element.setAttribute("data-rippling", "true")
+      if (rippleFrame) window.cancelAnimationFrame(rippleFrame)
+      if (rippleTimer !== undefined) window.clearTimeout(rippleTimer)
+      rippleStarted = performance.now()
+      rippleFrame = window.requestAnimationFrame(animateRipple)
+      rippleTimer = window.setTimeout(() => {
+        element.removeAttribute("data-rippling")
+        rippleTimer = undefined
+      }, rippleDuration + 50)
+    }
 
     const writePosition = () => {
       element.style.setProperty("--grid-x", `${x}px`)
@@ -166,6 +198,7 @@ export function GridBackground() {
     const attachPointerListeners = () => {
       window.addEventListener("pointermove", onPointerMove, { passive: true })
       window.addEventListener("pointerdown", onPointerDown, { passive: true })
+      window.addEventListener("click", startRipple, { passive: true })
       document.addEventListener("pointerleave", onPointerLeave)
       window.addEventListener("blur", onPointerLeave)
       reducedMotionQuery.addEventListener("change", onMotionPreferenceChange)
@@ -176,6 +209,11 @@ export function GridBackground() {
       clearIdle()
       window.removeEventListener("pointermove", onPointerMove)
       window.removeEventListener("pointerdown", onPointerDown)
+      window.removeEventListener("click", startRipple)
+      if (rippleFrame) window.cancelAnimationFrame(rippleFrame)
+      if (rippleTimer !== undefined) window.clearTimeout(rippleTimer)
+      rippleFrame = 0
+      rippleTimer = undefined
       document.removeEventListener("pointerleave", onPointerLeave)
       window.removeEventListener("blur", onPointerLeave)
       reducedMotionQuery.removeEventListener("change", onMotionPreferenceChange)
