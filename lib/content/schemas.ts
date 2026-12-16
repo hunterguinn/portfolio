@@ -28,10 +28,8 @@ const articleSectionSchema = z.object({
   cards: z.array(articleCardSchema).optional(),
   comparisonTable: z.array(z.object({
     task: text,
-    copilotRecommendation: z.enum(["Recommended", "Avoid"]),
-    copilot: copy,
-    canvasRecommendation: z.enum(["Recommended", "Avoid"]),
-    canvasAgent: copy,
+    recommendedTool: z.enum(["Copilot", "Canvas Agent"]),
+    detail: copy,
   })).optional(),
   imagePlaceholder: text.optional(),
   mapLabel: text.optional(),
