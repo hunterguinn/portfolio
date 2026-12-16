@@ -373,19 +373,3 @@ html { scroll-behavior: auto; }
   position: absolute;
   inset: 0;
 }
-.grid-background-ripple {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: var(--ripple-opacity, 0);
-  background: radial-gradient(
-    circle at var(--ripple-x, 50vw) var(--ripple-y, 50vh),
-    transparent calc(var(--ripple-radius, 0px) - 5px),
-    color-mix(in srgb, var(--foreground) 30%, transparent) calc(var(--ripple-radius, 0px) - 1px),
-    transparent calc(var(--ripple-radius, 0px) + 5px)
-  );
-}
-.grid-background[data-rippling="true"] .grid-background-ripple {
-  opacity: 1;
-}
-
