@@ -100,7 +100,7 @@
   --radius-input: var(--radius-sm);
   --radius-icon: var(--radius-sm);
   --radius-sm: 0.5rem;
-  --radius-md: 2rem;
+  --radius-md: 1.5rem;
   --radius-lg: 2rem;
 }
 
