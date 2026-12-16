@@ -13,6 +13,7 @@ const testimonialSchema = quoteSchema.extend({
 const articleCardSchema = z.object({
   title: text,
   body: copy,
+  pills: z.array(text).optional(),
 })
 
 const articleLanguagePairSchema = z.object({
