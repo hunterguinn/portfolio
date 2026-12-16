@@ -61,7 +61,7 @@ export function GridBackground() {
     }
 
     const startRipple = (event: MouseEvent) => {
-      const { clientX, clientY } = event
+      const { clientX, clientY } = event\n      if (reducedMotionQuery.matches) return
       element.style.setProperty("--ripple-x", `${clientX}px`)
       element.style.setProperty("--ripple-y", `${clientY}px`)
       element.style.setProperty("--ripple-radius", "1px")
@@ -199,7 +199,7 @@ export function GridBackground() {
     const attachPointerListeners = () => {
       window.addEventListener("pointermove", onPointerMove, { passive: true })
       window.addEventListener("pointerdown", onPointerDown, { passive: true })
-      window.addEventListener("click", startRipple, { passive: true })
+
       document.addEventListener("pointerleave", onPointerLeave)
       window.addEventListener("blur", onPointerLeave)
       reducedMotionQuery.addEventListener("change", onMotionPreferenceChange)
@@ -210,7 +210,7 @@ export function GridBackground() {
       clearIdle()
       window.removeEventListener("pointermove", onPointerMove)
       window.removeEventListener("pointerdown", onPointerDown)
-      window.removeEventListener("click", startRipple)
+
       if (rippleFrame) window.cancelAnimationFrame(rippleFrame)
       if (rippleTimer !== undefined) window.clearTimeout(rippleTimer)
       rippleFrame = 0
@@ -230,7 +230,7 @@ export function GridBackground() {
     }
 
     const onPointerCapabilityChange = () => {
-      if (pointerQuery.matches) attachPointerListeners()
+      window.addEventListener("click", startRipple, { passive: true })\n\n    if (pointerQuery.matches) attachPointerListeners()
       else detachPointerListeners()
     }
 
