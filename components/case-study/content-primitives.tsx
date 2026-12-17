@@ -19,6 +19,7 @@ import type { Icon } from "@phosphor-icons/react"
 import type { Card, Metric, Block } from "@/lib/content/study-schema"
 import { Avatar } from "@/components/site/avatar"
 import { MetricValue } from "@/components/site/project-metrics"
+import { Pending } from "@/components/site/pending"
 
 const cardIcons: Record<NonNullable<Card["icon"]>, Icon> = {
   "shield-check": ShieldCheck,
@@ -122,11 +123,7 @@ export function Metrics({ metrics }: { metrics: Metric[] }) {
         <div key={`${metric.label}-${index}`} data-motion="motion-reveal" data-motion-id="project.outcome.metric" className="card-surface flex flex-col-reverse gap-3 rounded-lg p-5 md:p-6">
           <dt className="flex flex-wrap items-center gap-2 text-caption text-muted">
             {metric.label}
-            {metric.value === undefined ? (
-              <span className="rounded-full border border-dashed bg-surface px-2 py-1 text-eyebrow">
-                Metric pending
-              </span>
-            ) : null}
+            {metric.value === undefined ? <Pending>Metric pending</Pending> : null}
           </dt>
           <dd>
             <MetricValue value={metric.value} />
