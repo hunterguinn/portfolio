@@ -734,6 +734,23 @@ html.lenis, html.lenis body { height: auto; }
 .metric-counter { display: inline-grid; white-space: nowrap; }
 .metric-counter > span { grid-area: 1 / 1; }
 .metric-counter-reserve { visibility: hidden; }
+/* Odometer reels: an in-flow digit sizes each window; the clipped strip slides behind it. */
+.metric-reel { position: relative; display: inline-block; }
+.metric-reel-size { visibility: hidden; }
+.metric-reel-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+}
+.metric-reel-strip {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
 
 /* Icon controls match card badges visually and retain a 44px touch target. */
 .icon-control {
