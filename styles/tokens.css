@@ -108,6 +108,10 @@
   --content-max-width: 860px;
   /* Side inset shared by the fixed controls and page content: 16px on phones, 24px on desktop. */
   --page-inset: 16px;
+  /* Every text pill (tags, buttons, the section menu) shares one height and side padding. */
+  --pill-height: 2.25rem;
+  --pill-pad-x: calc(var(--spacing) * 3.5);
+  --pill-pad-x-icon: calc(var(--spacing) * 3);
   --font-size-hero: 2.75rem;
   --font-size-display: 2.25rem;
   --font-size-heading: 1.625rem;

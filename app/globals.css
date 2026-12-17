@@ -109,6 +109,8 @@ html { scroll-behavior: auto; }
   width: calc(100% - var(--page-inset) * 2);
   max-width: var(--content-max-width);
   pointer-events: none;
+  /* Pills are shorter than the 40px round controls; centre them on the same line. */
+  min-height: calc(var(--spacing) * 10);
   transform: translateX(-50%);
 }
 .page-chrome > * {
@@ -194,19 +196,12 @@ html { scroll-behavior: auto; }
     background-color var(--motion-button) var(--motion-interaction-ease),
     border-color var(--motion-button) var(--motion-interaction-ease);
   display: inline-flex;
-  min-height: 2.25rem;
   align-items: center;
   justify-content: center;
   gap: calc(var(--spacing) * 2);
   border-radius: var(--radius-button);
-  /* Every pill keeps 12px inline padding whatever its height, so text starts at the same inset; the side
-     with an icon drops to 10px (.pill-icon-start / .pill-icon-end). */
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
   font-weight: var(--font-weight-medium);
 }
-
-.pill-icon-start { padding-inline-start: calc(var(--spacing) * 2.5); }
-.pill-icon-end { padding-inline-end: calc(var(--spacing) * 2.5); }
 
 /* Without a viewport state, the server-rendered content is already in its final form. */
 @keyframes motion-body {
@@ -732,12 +727,22 @@ body:has([data-carousel-page]) {
 }
 
 /* Shared tag height, including labels positioned over project covers. */
+/* One pill shape: fixed 36px height, 14px side padding, 12px on the side that holds an icon. Single-line
+   text only, so a fixed height is safe; touch controls keep a larger hit area through ::after. */
+.tag-pill,
+.btn,
+.section-menu-trigger {
+  height: var(--pill-height);
+  padding-block: 0;
+  padding-inline: var(--pill-pad-x);
+  white-space: nowrap;
+}
 .tag-pill {
   display: inline-flex;
   align-items: center;
-  height: calc(1lh + var(--spacing) * 2 + 2px);
-  white-space: nowrap;
 }
+.pill-icon-start { padding-inline-start: var(--pill-pad-x-icon); }
+.pill-icon-end { padding-inline-end: var(--pill-pad-x-icon); }
 
 /* Center opening content independently of its absolutely positioned continuation control. */
 .opening-section {
@@ -839,6 +844,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .section-menu-trigger {
   width: auto;
+  height: var(--pill-height);
   min-width: calc(var(--spacing) * 10);
   flex-shrink: 1;
 }
@@ -852,7 +858,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (min-width: 64rem) {
   .icon-control { width: calc(var(--spacing) * 9); height: calc(var(--spacing) * 9); }
-  .section-menu-trigger { width: auto; min-width: calc(var(--spacing) * 9); }
+  .section-menu-trigger { width: auto; min-width: calc(var(--spacing) * 9); height: var(--pill-height); }
 }
 /* Desktop: corner controls are larger and sit 24px from the edges; the dots island 12px from the bottom. */
 @media (min-width: 64rem) {
