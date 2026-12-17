@@ -15,7 +15,7 @@ function PillRow({ items, label }: { items: ReactNode[]; label?: string }) {
   return (
     <ul aria-label={label} className="flex flex-wrap gap-2">
       {items.map((item, index) => (
-        <li key={index} className="tag-pill pill-hover inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-caption text-foreground">
+        <li key={index} className="tag-pill pill-hover pill-icon-start inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-caption text-foreground">
           {item}
         </li>
       ))}

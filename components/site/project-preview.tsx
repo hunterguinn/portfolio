@@ -54,7 +54,7 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
           data-motion-stage="actions"
           data-motion-id={`${motionScope}.project-action`}
           data-caret-trigger
-          className="project-preview-link btn btn-primary self-start text-caption"
+          className="project-preview-link btn btn-primary pill-icon-end self-start text-caption"
           aria-label={`View project: ${project.title}`}
         >
           View project <DirectionalCaret direction="right" className="size-4" />

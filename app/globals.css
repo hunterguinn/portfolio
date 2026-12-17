@@ -199,11 +199,14 @@ html { scroll-behavior: auto; }
   justify-content: center;
   gap: calc(var(--spacing) * 2);
   border-radius: var(--radius-button);
-  /* Pill padding rule: inline padding is the block padding plus 8px. Tags (4px) get 12px; buttons and
-     40px controls (8px) get 16px. */
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  /* Every pill keeps 12px inline padding whatever its height, so text starts at the same inset; the side
+     with an icon drops to 10px (.pill-icon-start / .pill-icon-end). */
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
   font-weight: var(--font-weight-medium);
 }
+
+.pill-icon-start { padding-inline-start: calc(var(--spacing) * 2.5); }
+.pill-icon-end { padding-inline-end: calc(var(--spacing) * 2.5); }
 
 /* Without a viewport state, the server-rendered content is already in its final form. */
 @keyframes motion-body {
