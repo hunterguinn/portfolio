@@ -723,10 +723,10 @@ html { scroll-behavior: auto; }
 }
 @media (hover: hover) and (pointer: fine) {
   .article-dots:is(:hover, :has(:focus-visible)) {
-    --dot-size: 0.625rem;
-    --dot-gap: calc(var(--spacing) * 2.5);
-    --island-pad-y: calc(var(--spacing) * 2.5);
-    --island-pad-x: calc(var(--spacing) * 3.5);
+    --dot-size: 0.5rem;
+    --dot-gap: calc(var(--spacing) * 2);
+    --island-pad-y: calc(var(--spacing) * 2.25);
+    --island-pad-x: calc(var(--spacing) * 3.25);
     border-color: var(--border-hover);
   }
   .article-dot:not([aria-current="true"]):hover { background-color: var(--secondary); }

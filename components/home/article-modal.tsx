@@ -121,11 +121,14 @@ type Phase = "idle" | "out" | "in"
 
 // Gesture thresholds: a drag commits past either distance or flick speed.
 const DRAG_START = 8
-const DRAG_COMMIT = 64
-const FLICK_SPEED = 0.45
-const FLICK_MIN = 16
+const DRAG_COMMIT = 140
+const FLICK_SPEED = 0.9
+const FLICK_MIN = 48
 const FLICK_WINDOW = 100
 const EDGE_RESISTANCE = 0.3
+// Trackpad swipes: horizontal travel needed, and the quiet time that ends a gesture's momentum.
+const WHEEL_COMMIT = 120
+const WHEEL_IDLE = 220
 
 function scrollsHorizontally(target: Element, boundary: Element) {
   for (let node: Element | null = target; node && node !== boundary; node = node.parentElement) {
@@ -230,6 +233,30 @@ export function ArticleModal({
     }
     document.addEventListener("keydown", onKeyDown)
     return () => document.removeEventListener("keydown", onKeyDown)
+  }, [goTo])
+
+  // Two-finger trackpad swipes: one article per gesture, ignoring its momentum tail.
+  useEffect(() => {
+    const panel = dialogRef.current
+    if (!panel) return
+    let travel = 0
+    let locked = false
+    let idle = 0
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
+      const target = event.target instanceof Element ? event.target : null
+      if (target && scrollsHorizontally(target, panel)) return
+      event.preventDefault()
+      window.clearTimeout(idle)
+      idle = window.setTimeout(() => { travel = 0; locked = false }, WHEEL_IDLE)
+      if (locked) return
+      travel += event.deltaX * (event.deltaMode === 1 ? 16 : 1)
+      if (Math.abs(travel) < WHEEL_COMMIT) return
+      locked = true
+      goTo(indexRef.current + (travel > 0 ? 1 : -1))
+    }
+    panel.addEventListener("wheel", onWheel, { passive: false })
+    return () => { panel.removeEventListener("wheel", onWheel); window.clearTimeout(idle) }
   }, [goTo])
 
   // Click-hold-drag on desktop and swipe on touch share one pointer gesture.
