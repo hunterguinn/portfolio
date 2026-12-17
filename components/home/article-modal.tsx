@@ -14,6 +14,7 @@ import { Scales } from "@phosphor-icons/react/dist/csr/Scales"
 import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
 import { UsersThree } from "@phosphor-icons/react/dist/csr/UsersThree"
 import { X } from "@phosphor-icons/react/dist/csr/X"
+import { CaretRight } from "@phosphor-icons/react/dist/csr/CaretRight"
 import { useModalBehavior } from "@/components/site/use-modal-behavior"
 import type { ArticleCard, ArticleSection } from "@/lib/content/types"
 import { Cards } from "@/components/case-study/content-primitives"
@@ -80,6 +81,20 @@ function ArticleParagraphs({ text }: { text: string }) {
   ))
 }
 
+// A process shown as a sequence of steps; the carets are decoration, the list order carries the sequence.
+function ArticleFlow({ steps }: { steps: string[] }) {
+  return (
+    <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-2">
+      {steps.map((step, stepIndex) => (
+        <li key={`${stepIndex}-${step}`} className="flex items-center gap-1.5">
+          <span className="tag-pill rounded-full border px-3 py-1 text-caption text-foreground">{step}</span>
+          {stepIndex < steps.length - 1 ? <CaretRight weight="regular" className="size-3.5 shrink-0 text-muted" aria-hidden="true" /> : null}
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSection; withBrowserFrame?: boolean }) {
   const hasCopy = Boolean(section.heading || section.body || section.items)
 
@@ -92,6 +107,7 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
           {section.items ? <ArticleList items={section.items} /> : null}
         </div>
       ) : null}
+      {section.flow?.length ? <ArticleFlow steps={section.flow} /> : null}
       {section.cards?.length ? <Cards cards={section.cards} headingLevel={4} /> : null}
       {section.comparisonTable?.length ? <ArticleComparisonTable rows={section.comparisonTable} /> : null}
       {section.imagePlaceholder ? (
@@ -99,7 +115,11 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
           {section.imagePlaceholder}
         </div>
       ) : null}
-      {section.conclusion ? <ArticleParagraphs text={section.conclusion} /> : null}
+      {section.conclusion ? (
+        <div className="flex flex-col gap-2">
+          <ArticleParagraphs text={section.conclusion} />
+        </div>
+      ) : null}
       {section.callout ? (
         <blockquote className="card-surface rounded-md border-l-2 border-l-foreground p-5 text-body font-medium text-foreground">
           {section.callout}

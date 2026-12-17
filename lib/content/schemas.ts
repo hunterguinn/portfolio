@@ -20,6 +20,7 @@ const articleSectionSchema = z.object({
   heading: text.optional(),
   body: copy.optional(),
   items: z.array(text).optional(),
+  flow: z.array(text).min(2).optional(),
   cards: z.array(articleCardSchema).optional(),
   comparisonTable: z.array(z.object({
     task: text,
