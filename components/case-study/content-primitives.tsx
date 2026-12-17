@@ -123,7 +123,8 @@ export function Metrics({ metrics }: { metrics: Metric[] }) {
         <div key={`${metric.label}-${index}`} data-motion="motion-reveal" data-motion-id="project.outcome.metric" className="card-surface flex flex-col-reverse gap-3 rounded-lg p-5 md:p-6">
           <dt className="flex flex-wrap items-center gap-2 text-caption text-muted">
             {metric.label}
-            {metric.value === undefined ? <Pending>Metric pending</Pending> : null}
+            {/* The value slot announces the pending state; this badge is visual only. */}
+            {metric.value === undefined ? <Pending aria-hidden="true">Metric pending</Pending> : null}
           </dt>
           <dd>
             <MetricValue value={metric.value} />
