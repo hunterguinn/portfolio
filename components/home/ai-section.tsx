@@ -29,7 +29,7 @@ function ArticleCardView({ card }: { card: ArticleCard }) {
         data-caret-trigger
         className="card-hover group flex min-w-0 w-full flex-col justify-between gap-8 rounded-lg border p-5 text-left md:p-6"
       >
-        <span className="card-icon inline-flex size-9 items-center justify-center self-start rounded-icon text-blue">
+        <span className="card-icon inline-flex size-10 items-center lg:size-9 justify-center self-start rounded-icon text-blue">
           <Icon weight="regular" className="size-4" aria-hidden="true" />
         </span>
         <span className="flex w-full flex-col gap-2">

@@ -168,7 +168,7 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
     <nav
       ref={navRef}
       aria-label="Sections"
-      className="fixed left-2 top-1/2 z-30 hidden -translate-y-1/2 lg:block"
+      className="fixed left-3 top-1/2 z-30 hidden -translate-y-1/2 lg:block"
     >
       <ul className="flex flex-col">
         {sections.map((section, index) => {

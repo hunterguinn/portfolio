@@ -75,7 +75,7 @@ export function Cards({ cards, headingLevel = 3 }: { cards: CardWithPills[]; hea
             className={`card-surface flex flex-col justify-between gap-3 ${cards.length >= 3 ? "rounded-md" : "rounded-lg"} p-5 md:gap-7 lg:gap-10 lg:p-6`}
           >
             {Icon ? (
-              <span className="project-card-icon inline-flex size-9 items-center justify-center self-start rounded-icon text-blue">
+              <span className="project-card-icon inline-flex size-10 items-center lg:size-9 justify-center self-start rounded-icon text-blue">
                 <Icon weight="regular" className="size-4" aria-hidden="true" />
               </span>
             ) : null}

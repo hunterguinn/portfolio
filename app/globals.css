@@ -70,7 +70,7 @@ html { scroll-behavior: auto; }
   position: absolute;
   inset: 0 0 auto;
   box-sizing: border-box;
-  width: 90%;
+  width: calc(100% - var(--page-inset) * 2);
   max-width: var(--content-max-width);
   height: 1px;
   margin-inline: auto;
@@ -96,7 +96,7 @@ html { scroll-behavior: auto; }
 }
 .page-container {
   box-sizing: border-box;
-  width: 90%;
+  width: calc(100% - var(--page-inset) * 2);
   max-width: var(--content-max-width);
   margin-inline: auto;
 }
@@ -105,10 +105,10 @@ html { scroll-behavior: auto; }
 }
 .page-chrome {
   position: fixed;
-  top: calc(var(--spacing) * 3);
+  top: calc(var(--spacing) * 2);
   left: 50%;
   z-index: 40;
-  width: calc(100% - var(--spacing) * 8);
+  width: calc(100% - var(--page-inset) * 2);
   max-width: var(--content-max-width);
   pointer-events: none;
   transform: translateX(-50%);
@@ -351,22 +351,12 @@ html { scroll-behavior: auto; }
   vertical-align: 0.08em;
   margin-inline-end: calc(var(--spacing) * 2);
   background-color: var(--eyebrow-dot);
-  box-shadow: 0 0 1rem 0.125rem color-mix(in srgb, var(--eyebrow-dot) 70%, transparent);
   animation: eyebrow-blip 2.4s var(--motion-text-ease) infinite;
 }
-/* A radar blip: one ring sweeps out from the dot and fades, then a rest. Light mode draws no
-   glow, so it has no blip either. */
+/* A radar blip in both themes: one ring sweeps out from the dot and fades, then a rest. */
 @keyframes eyebrow-blip {
-  0% {
-    box-shadow:
-      0 0 1rem 0.125rem color-mix(in srgb, var(--eyebrow-dot) 70%, transparent),
-      0 0 0 0 color-mix(in srgb, var(--eyebrow-dot) 60%, transparent);
-  }
-  50%, 100% {
-    box-shadow:
-      0 0 1rem 0.125rem color-mix(in srgb, var(--eyebrow-dot) 70%, transparent),
-      0 0 0 0.625rem color-mix(in srgb, var(--eyebrow-dot) 0%, transparent);
-  }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--eyebrow-dot) 60%, transparent); }
+  50%, 100% { box-shadow: 0 0 0 0.625rem color-mix(in srgb, var(--eyebrow-dot) 0%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
   .section-eyebrow-dot { animation: none; }
@@ -579,7 +569,7 @@ html { scroll-behavior: auto; }
   max-width: 500px;
 }
 .modal-close {
-  @apply relative -mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-icon text-muted transition-colors;
+  @apply relative -mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-icon text-muted transition-colors lg:size-9;
 }
 .modal-close::after {
   content: "";
@@ -626,7 +616,7 @@ body:has([data-carousel-page]) {
   overflow-x: clip;
 }
 
-/* Floating island of page dots, 12px above the viewport's bottom edge (16px on desktop); the active dot is twice as wide.
+/* Floating island of page dots, 8px above the viewport's bottom edge (12px on desktop); the active dot is twice as wide.
    The island is the control: it expands under a fine pointer or keyboard focus, and each dot's
    hit area meets its neighbours. */
 .carousel-dots {
@@ -635,7 +625,7 @@ body:has([data-carousel-page]) {
   --island-pad-y: calc(var(--spacing) * 2);
   --island-pad-x: calc(var(--spacing) * 3);
   position: fixed;
-  bottom: calc(var(--spacing) * 3);
+  bottom: calc(var(--spacing) * 2);
   left: 50%;
   z-index: 30;
   display: flex;
@@ -686,13 +676,13 @@ body:has([data-carousel-page]) {
   }
   .carousel-dot:not([aria-current="true"]):hover { background-color: var(--secondary); }
 }
-/* Touch: a steady island with at least 24px-square tap targets. */
+/* Touch: a steady, compact island; each dot's tap area still meets its neighbours. */
 @media (pointer: coarse) {
   .carousel-dots {
     --dot-size: 0.5rem;
-    --dot-gap: calc(var(--spacing) * 4);
-    --island-pad-y: calc(var(--spacing) * 2.5);
-    --island-pad-x: calc(var(--spacing) * 4);
+    --dot-gap: calc(var(--spacing) * 3);
+    --island-pad-y: calc(var(--spacing) * 2);
+    --island-pad-x: calc(var(--spacing) * 3);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -795,7 +785,7 @@ body:has([data-carousel-page]) {
 
 /* Keep the project reading column centered independently of fixed navigation. */
 .project-layout {
-  width: 90%;
+  width: calc(100% - var(--page-inset) * 2);
   max-width: var(--content-max-width);
   margin-inline: auto;
 }
@@ -831,8 +821,8 @@ html.lenis, html.lenis body { height: auto; }
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
-  width: calc(var(--spacing) * 9);
-  height: calc(var(--spacing) * 9);
+  width: calc(var(--spacing) * 10);
+  height: calc(var(--spacing) * 10);
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-icon);
@@ -846,22 +836,25 @@ html.lenis, html.lenis body { height: auto; }
 }
 .section-menu-trigger {
   width: auto;
-  min-width: calc(var(--spacing) * 9);
+  min-width: calc(var(--spacing) * 10);
   flex-shrink: 1;
 }
 .project-preview-secondary { color: var(--preview-secondary); }
 .project-preview-link:focus-visible,
 .project-preview-cover-link:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
 
-.light .section-eyebrow-dot { box-shadow: none; animation: none; }
 @media (min-width: 64rem) {
-  .page-chrome.chrome-theme { left: auto; right: 20px; width: auto; max-width: none; transform: none; }
-  .page-chrome.chrome-back { left: 20px; right: auto; width: auto; max-width: none; transform: none; }
+  .page-chrome.chrome-theme { left: auto; right: var(--page-inset); width: auto; max-width: none; transform: none; }
+  .page-chrome.chrome-back { left: var(--page-inset); right: auto; width: auto; max-width: none; transform: none; }
 }
-/* Desktop: corner controls are larger and sit 16px from the edges, as does the dots island. */
 @media (min-width: 64rem) {
-  .page-chrome { top: calc(var(--spacing) * 4); }
-  .carousel-dots { bottom: calc(var(--spacing) * 4); }
+  .icon-control { width: calc(var(--spacing) * 9); height: calc(var(--spacing) * 9); }
+  .section-menu-trigger { width: auto; min-width: calc(var(--spacing) * 9); }
+}
+/* Desktop: corner controls are larger and sit 24px from the edges; the dots island 12px from the bottom. */
+@media (min-width: 64rem) {
+  .page-chrome { top: var(--page-inset); }
+  .carousel-dots { bottom: calc(var(--spacing) * 3); }
   :is(.chrome-back, .chrome-theme) .icon-control {
     width: 40px;
     height: 40px;

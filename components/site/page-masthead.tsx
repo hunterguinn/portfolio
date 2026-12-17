@@ -4,32 +4,47 @@ import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import { MotionHeading } from "@/components/site/motion-content"
 import { ScrollCue } from "@/components/site/scroll-cue"
 
-export type MetaGroup = { title: string; items: string[] }
+export type MetaGroup = {
+  title: string
+  items: ReactNode[]
+  /** Pills match the Homepage's Tools list; the default is a plain stacked list. */
+  variant?: "list" | "pills"
+}
 
-function MetaList({ title, items }: MetaGroup) {
+function MetaList({ title, items, variant = "list" }: MetaGroup) {
   return (
     <div className="flex flex-col gap-2">
       <dt className="text-eyebrow text-muted">{title}</dt>
       <dd>
-        <ul className="flex flex-col gap-1 text-caption">
-          {items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        {variant === "pills" ? (
+          <ul className="flex flex-wrap gap-2">
+            {items.map((item, index) => (
+              <li key={index} className="tag-pill pill-hover inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-caption text-foreground">
+                {item}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul className="flex flex-col gap-1 text-caption">
+            {items.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ul>
+        )}
       </dd>
     </div>
   )
 }
 
-/** The opening band shared by project and article pages: eyebrow, title, intro, details and a scroll cue. */
+/** The opening band shared by project and article pages: eyebrow, title, optional intro, details and a scroll cue. */
 export function PageMasthead({ scope, eyebrow, dotTone, title, intro, meta, next }: {
   /** Motion id prefix, such as "project" or "article". */
   scope: string
   eyebrow: string
   dotTone?: "green" | "yellow" | "blue"
   title: string
-  intro: ReactNode
-  meta: [MetaGroup, MetaGroup]
+  intro?: ReactNode
+  meta: MetaGroup[]
   next: { id: string; name: string }
 }) {
   return (
@@ -41,13 +56,16 @@ export function PageMasthead({ scope, eyebrow, dotTone, title, intro, meta, next
         <MotionHeading as="h1" id="overview-title" motionId={`${scope}.overview.title`} className="text-display">
           {title}
         </MotionHeading>
-        <p data-motion="motion-body" data-motion-id={`${scope}.overview.description`} className="text-body text-muted">
-          {intro}
-        </p>
+        {intro ? (
+          <p data-motion="motion-body" data-motion-id={`${scope}.overview.description`} className="text-body text-muted">
+            {intro}
+          </p>
+        ) : null}
       </div>
-      <dl data-motion="motion-body" data-motion-stage="details" data-motion-id={`${scope}.overview.metadata`} className="grid gap-6 sm:grid-cols-2">
-        <MetaList {...meta[0]} />
-        <MetaList {...meta[1]} />
+      <dl data-motion="motion-body" data-motion-stage="details" data-motion-id={`${scope}.overview.metadata`} className={`grid gap-6 ${meta.length > 2 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+        {meta.map((group) => (
+          <MetaList key={group.title} {...group} />
+        ))}
       </dl>
       <ScrollCue href={`#${next.id}`} label={`Continue to ${next.name}`} />
     </SectionShell>

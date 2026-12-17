@@ -13,6 +13,8 @@ const FLICK_SPEED = 1.2
 const FLICK_MIN = 80
 const FLICK_WINDOW = 100
 const EDGE_RESISTANCE = 0.3
+/** Touches that start this close to a side edge are left to the browser, so iPhone back/forward swipes still work. */
+const SYSTEM_EDGE = 28
 // Trackpad swipes: horizontal travel needed, and the quiet time that ends a gesture.
 const WHEEL_COMMIT = 200
 const WHEEL_IDLE = 140
@@ -175,6 +177,7 @@ export function PageCarousel({ items, index, label, noun }: {
       if (!element || !target || !element.contains(target) || busy.current) return
       if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return
       if (target.closest(fieldSelector) || scrollsHorizontally(target)) return
+      if (event.pointerType !== "mouse" && (event.clientX < SYSTEM_EDGE || event.clientX > window.innerWidth - SYSTEM_EDGE)) return
       const startX = event.clientX
       const startY = event.clientY
       const samples: [number, number][] = [[performance.now(), startX]]
