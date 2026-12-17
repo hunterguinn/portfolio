@@ -12,13 +12,23 @@ import { SelectionLimit } from "@/components/figures/selection-limit"
 import { Figure, FigureFrame } from "./figure"
 import { Cards, Metrics, Paragraph, TestimonialQuote } from "./content-primitives"
 
-const stack = "flex min-w-0 flex-col gap-8 md:gap-10"
+export const stack = "flex min-w-0 flex-col gap-8 md:gap-10"
+export const headingStack = "flex min-w-0 flex-col gap-3 lg:gap-5"
 
-function Prose({ text, lead = false }: { text: string; lead?: boolean }) {
+// A blank line inside a folded (`>-`) YAML block parses as one line break, so any break starts a paragraph.
+export function Prose({ text, lead = false }: { text: string; lead?: boolean }) {
   return (
     <div data-motion-group={lead ? undefined : "project.content.prose"} data-motion="motion-body" data-motion-id="project.content.prose" className={stack}>
-      {text.split("\n\n").map((paragraph, index) => <Paragraph key={index}>{paragraph}</Paragraph>)}
+      {text.split(/\n+/).map((paragraph, index) => <Paragraph key={index}>{paragraph}</Paragraph>)}
     </div>
+  )
+}
+
+export function Callout({ children }: { children: string }) {
+  return (
+    <blockquote data-motion-group="project.callout" data-motion="motion-line-draw" data-motion-line="vertical" data-motion-id="project.callout.border" className="text-heading border-l-2 border-foreground py-1 pl-5">
+      <p data-motion="motion-body" data-motion-id="project.callout.copy">{children}</p>
+    </blockquote>
   )
 }
 
@@ -38,7 +48,6 @@ export function SectionContent({ section, study, showTitle, first }: {
 
   // A heading shares its entrance timeline with the lead, but not subsequent prose.
   if (!heading) return <div className={stack}>{lead}{blocks}</div>
-  const headingStack = "flex min-w-0 flex-col gap-3 lg:gap-5"
   if (!lead) {
     return (
       <div data-motion-group="project.content.lead" className={headingStack}>
@@ -61,13 +70,7 @@ function BlockView({ block, study }: { block: Block; study: CaseStudy }) {
   if (block.figure) return <Figure figure={block.figure} />
   if (block.metrics) return <Metrics metrics={block.metrics} />
   if (block.testimonial) return <TestimonialQuote testimonial={block.testimonial} />
-  if (block.callout) {
-    return (
-      <blockquote data-motion-group="project.callout" data-motion="motion-line-draw" data-motion-line="vertical" data-motion-id="project.callout.border" className="text-heading border-l-2 border-foreground py-1 pl-5">
-        <p data-motion="motion-body" data-motion-id="project.callout.copy">{block.callout}</p>
-      </blockquote>
-    )
-  }
+  if (block.callout) return <Callout>{block.callout}</Callout>
 
   switch (block.demo) {
     case "transfer-steps":

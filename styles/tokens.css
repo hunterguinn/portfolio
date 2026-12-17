@@ -153,18 +153,14 @@
   --motion-control: 300ms;
   --motion-cursor-press: 160ms;
   --motion-gate-shake: 360ms;
-  --motion-backdrop-in: 320ms;
-  --motion-backdrop-out: 260ms;
-  --motion-sheet-enter: 400ms;
-  --motion-sheet-exit: 280ms;
-  --motion-sheet-exit-ease: cubic-bezier(0.4, 0, 1, 1);
-  --motion-sheet-reduced: 200ms;
   --motion-theme: 800ms;
   --motion-theme-ease: var(--motion-text-ease);
   --motion-theme-reduced: 1ms;
-  --motion-article-out: 180ms;
-  --motion-article-in: 420ms;
-  --motion-article-distance: 2.5rem;
+  --motion-carousel-out: 180ms;
+  --motion-carousel-in: 420ms;
+  --motion-carousel-distance: 2.5rem;
+  --motion-carousel-exit-ease: cubic-bezier(0.4, 0, 1, 1);
+  --motion-carousel-reduced: 200ms;
   --motion-dot: var(--motion-control);
 
   --grid-size: 24px;

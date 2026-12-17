@@ -1,33 +1,31 @@
-"use client"
-
-import { useState } from "react"
-import { Sparkle } from "@phosphor-icons/react/dist/csr/Sparkle"
-import { GraduationCap } from "@phosphor-icons/react/dist/csr/GraduationCap"
-import { CursorClick } from "@phosphor-icons/react/dist/csr/CursorClick"
-import { FileText } from "@phosphor-icons/react/dist/csr/FileText"
+import Link from "next/link"
+import { Sparkle } from "@phosphor-icons/react/dist/ssr/Sparkle"
+import { GraduationCap } from "@phosphor-icons/react/dist/ssr/GraduationCap"
+import { CursorClick } from "@phosphor-icons/react/dist/ssr/CursorClick"
+import { FileText } from "@phosphor-icons/react/dist/ssr/FileText"
 import { DirectionalCaret } from "@/components/site/directional-caret"
-import { ReadTime } from "./read-time"
-import type { ArticleCard, Homepage } from "@/lib/content/types"
+import type { Homepage } from "@/lib/content/types"
+import { articlePath, type ArticleIcon, type ArticleSlug } from "@/lib/content/articles"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
-import { ArticleModal } from "./article-modal"
+import { ReadTime } from "./read-time"
+
+export type ArticleCard = { slug: ArticleSlug; icon: ArticleIcon; title: string; readMinutes: number }
 
 const articleIcons = {
   sparkle: Sparkle,
   "graduation-cap": GraduationCap,
   "cursor-click": CursorClick,
   "file-text": FileText,
-} satisfies Record<ArticleCard["icon"], typeof Sparkle>
+} satisfies Record<ArticleIcon, typeof Sparkle>
 
-function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger: HTMLElement) => void }) {
+function ArticleCardView({ card }: { card: ArticleCard }) {
   const Icon = articleIcons[card.icon]
 
   return (
     <li data-motion="motion-reveal" data-motion-id="home.articles.card" className="flex">
-      <button
-        type="button"
-        onClick={(event) => onOpen(event.currentTarget)}
-        aria-haspopup="dialog"
+      <Link
+        href={articlePath(card.slug)}
         data-caret-trigger
         className="card-hover group flex min-w-0 w-full flex-col justify-between gap-8 rounded-lg border p-5 text-left md:p-6"
       >
@@ -35,7 +33,7 @@ function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger
           <Icon weight="regular" className="size-4" aria-hidden="true" />
         </span>
         <span className="flex w-full flex-col gap-2">
-          <span className="text-body font-medium">{card.cardTitle || card.title}</span>
+          <span className="text-body font-medium">{card.title}</span>
           <span className="flex w-full items-center justify-between gap-3 text-caption text-secondary transition-colors duration-(--motion-feedback) group-hover:text-foreground group-focus-visible:text-foreground">
             <ReadTime minutes={card.readMinutes} />
             <span className="inline-flex items-center gap-1 whitespace-nowrap">
@@ -44,14 +42,12 @@ function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger
             </span>
           </span>
         </span>
-      </button>
+      </Link>
     </li>
   )
 }
 
 export function AiSection({ label, title, intro, cards }: Homepage["articles"] & { cards: ArticleCard[] }) {
-  const [open, setOpen] = useState<{ index: number; trigger: HTMLElement } | null>(null)
-
   return (
     <SectionShell id="ai">
       <SectionEyebrow motionId="home.articles.eyebrow">{label}</SectionEyebrow>
@@ -60,11 +56,8 @@ export function AiSection({ label, title, intro, cards }: Homepage["articles"] &
         <p data-motion="motion-body" data-motion-id="home.articles.intro" className="text-body text-muted">{intro}</p>
       </div>
       <ul className="grid gap-2 md:grid-cols-2">
-        {cards.map((card, index) => (
-          <ArticleCardView key={card.slug} card={card} onOpen={(trigger) => setOpen({ index, trigger })} />
-        ))}
+        {cards.map((card) => <ArticleCardView key={card.slug} card={card} />)}
       </ul>
-      {open ? <ArticleModal articles={cards} initialIndex={open.index} returnFocusTo={open.trigger} onClose={() => setOpen(null)} /> : null}
     </SectionShell>
   )
 }

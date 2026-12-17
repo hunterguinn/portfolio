@@ -9,6 +9,7 @@ import type { ProjectSlug } from "../auth/protected-routes"
 import { articleSchema, contactSchema, homepageSchema, previewSchema, profileSchema } from "./schemas"
 import { studySchema } from "./study-schema"
 import { readMinutes } from "./read-time"
+import type { Article } from "./types"
 
 const contentDirectory = path.join(process.cwd(), "content")
 
@@ -24,10 +25,10 @@ async function readEntry<T extends z.ZodType>(collection: string, slug: string, 
 export const getProfile = cache(() => readEntry("global", "profile", profileSchema))
 export const getContact = () => readEntry("global", "footer", contactSchema)
 export const getHomepage = () => readEntry("homepage", "home", homepageSchema)
-export const getArticle = async (slug: string) => {
+export const getArticle = cache(async (slug: string): Promise<Article> => {
   const article = await readEntry("homepage", slug, articleSchema)
   return { ...article, readMinutes: readMinutes(article.title, article.sections) }
-}
+})
 export const getPreview = (slug: ProjectSlug) => readEntry("global", slug, previewSchema)
 
 // Metadata and page share this check and read only within the current request.

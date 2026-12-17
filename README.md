@@ -12,7 +12,7 @@ To test project access, set `PROJECT_PASSWORD_HASH` (a bcrypt hash, base64-encod
 
 Edit the Markdown files in [`content/`](content/) directly and rebuild to publish. Keep existing slugs and section IDs stable. v0 remains available for project setup and deployment.
 
-- `content/homepage/` holds the homepage and article dialogs. Use an exact quote substring for a testimonial highlight.
+- `content/homepage/` holds the homepage and the articles, which render as pages at `/articles/<slug>` in the order set in [`lib/content/articles.ts`](lib/content/articles.ts). Use an exact quote substring for a testimonial highlight.
 - `content/global/` holds site metadata, footer copy and links, and project previews. Previews are public on the homepage and at the end of each project; enter metrics exactly as displayed, including prefixes and suffixes.
 - `content/projects/` holds studies with chapters and sections in reading order. Separate paragraphs with a blank line, wrap emphasis in single asterisks and use one field per block. Keep figure references in the copy up to date. Demo blocks use the corresponding structured fields in the same entry.
 

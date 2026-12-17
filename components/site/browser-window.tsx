@@ -1,10 +1,10 @@
 import type { ReactNode } from "react"
-import { ArrowsOutSimple } from "@phosphor-icons/react/dist/csr/ArrowsOutSimple"
-import { Minus } from "@phosphor-icons/react/dist/csr/Minus"
-import { Monitor } from "@phosphor-icons/react/dist/csr/Monitor"
-import { Pause } from "@phosphor-icons/react/dist/csr/Pause"
-import { Stop } from "@phosphor-icons/react/dist/csr/Stop"
-import { X } from "@phosphor-icons/react/dist/csr/X"
+import { ArrowsOutSimple } from "@phosphor-icons/react/dist/ssr/ArrowsOutSimple"
+import { Minus } from "@phosphor-icons/react/dist/ssr/Minus"
+import { Monitor } from "@phosphor-icons/react/dist/ssr/Monitor"
+import { Pause } from "@phosphor-icons/react/dist/ssr/Pause"
+import { Stop } from "@phosphor-icons/react/dist/ssr/Stop"
+import { X } from "@phosphor-icons/react/dist/ssr/X"
 
 const windowControls = [
   { label: "Close window", Icon: X, opacity: "bg-foreground/35" },

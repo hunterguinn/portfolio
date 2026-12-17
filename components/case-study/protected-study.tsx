@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
-import { getProfile, getStudy } from "@/lib/content/reader"
-import type { ProjectSlug } from "@/lib/auth/protected-routes"
+import { getPreview, getProfile, getStudy } from "@/lib/content/reader"
+import { projects, type ProjectSlug } from "@/lib/auth/protected-routes"
 import { DirectPasswordModal } from "@/components/site/direct-password-modal"
 import { CaseStudyPage } from "./case-study-page"
 
@@ -15,7 +15,11 @@ export async function studyMetadata(slug: ProjectSlug): Promise<Metadata> {
 
 export async function ProtectedStudy({ slug }: { slug: ProjectSlug }) {
   const [study, { email }] = await Promise.all([getStudy(slug), getProfile()])
-  if (study) return <CaseStudyPage slug={slug} study={study} />
+  if (study) {
+    const previews = await Promise.all(projects.map(getPreview))
+    const projectTitles = Object.fromEntries(projects.map((project, index) => [project, previews[index].title])) as Record<ProjectSlug, string>
+    return <CaseStudyPage slug={slug} study={study} projectTitles={projectTitles} />
+  }
 
   return (
     <>

@@ -9,19 +9,22 @@ export function SectionShell({
   id,
   children,
   bordered = true,
+  labelledBy = `${id}-title`,
   dividerMotionId = `${id}.divider`,
   className = "",
 }: {
   id: string
   children: React.ReactNode
   bordered?: boolean
+  /** The id of the element that names this section; null when it has no visible title. */
+  labelledBy?: string | null
   dividerMotionId?: string
   className?: string
 }) {
   return (
     <section
       id={id}
-      aria-labelledby={`${id}-title`}
+      aria-labelledby={labelledBy ?? undefined}
       data-motion-group={id}
       className={`page-band ${bordered ? "section-shell-bordered" : ""}`}
     >

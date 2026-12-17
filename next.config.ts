@@ -1,12 +1,13 @@
 import type { NextConfig } from "next"
-import { projects, nextProject } from "./lib/auth/protected-routes"
+import { projects } from "./lib/auth/protected-routes"
 
 // Markdown files are read at runtime, outside Next's static tracing.
 const studyFiles = Object.fromEntries(projects.map(slug => [
   `/${slug}`,
   [
     `content/projects/${slug}.md`,
-    `content/global/${nextProject(slug)}.md`,
+    // Every preview: the next-project card and the dots island's names.
+    ...projects.map(project => `content/global/${project}.md`),
     "content/global/profile.md",
     "content/global/footer.md",
   ],

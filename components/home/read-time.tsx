@@ -1,4 +1,4 @@
-import { Clock } from "@phosphor-icons/react/dist/csr/Clock"
+import { Clock } from "@phosphor-icons/react/dist/ssr/Clock"
 
 export function ReadTime({ minutes, className = "" }: { minutes: number; className?: string }) {
   return (

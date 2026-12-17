@@ -6,18 +6,12 @@ import { ContactSection } from "@/components/home/contact-section"
 import { HOME_SECTIONS, SiteChrome } from "@/components/site/site-chrome"
 import { SectionStack } from "@/components/site/section-shell"
 import { getArticle, getHomepage, getProfile } from "@/lib/content/reader"
-import type { ArticleCard } from "@/lib/content/types"
-
-const articles = [
-  { slug: "figma-ai", icon: "sparkle" },
-  { slug: "upskilling-designers", icon: "graduation-cap" },
-  { slug: "influencing-product-decisions", icon: "cursor-click" },
-  { slug: "article-four", icon: "file-text" },
-] as const
+import { articles } from "@/lib/content/articles"
+import type { ArticleCard } from "@/components/home/ai-section"
 
 async function loadCard({ slug, icon }: (typeof articles)[number]): Promise<ArticleCard> {
-  const { title, cardTitle, tags, readMinutes, sections } = await getArticle(slug)
-  return { slug, icon, title, cardTitle, tags, readMinutes, sections }
+  const { title, cardTitle, readMinutes } = await getArticle(slug)
+  return { slug, icon, title: cardTitle || title, readMinutes }
 }
 
 export default async function HomePage() {
