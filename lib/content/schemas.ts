@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { metricSchema, quoteSchema, studySchema } from "./study-schema"
+import { metricSchema, quoteSchema } from "./study-schema"
 
 const text = z.string().min(1)
 const copy = z.string().min(1)
@@ -89,5 +89,3 @@ export const articleSchema = z.object({
   tags: z.array(articleTagSchema),
   sections: z.array(articleSectionSchema),
 })
-
-export { studySchema }
