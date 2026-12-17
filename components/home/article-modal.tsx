@@ -68,6 +68,16 @@ function ArticleComparisonTable({ rows }: { rows: NonNullable<ArticleSection["co
   )
 }
 
+const imageSizes = "(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)"
+
+function ArticleParagraphs({ text }: { text: string }) {
+  return text.split("\n\n").map((paragraph, index) => (
+    <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">
+      {paragraph}
+    </p>
+  ))
+}
+
 function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSection; withBrowserFrame?: boolean }) {
   const hasCopy = Boolean(section.heading || section.body || section.items)
 
@@ -76,11 +86,7 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
       {hasCopy ? (
         <div className="flex flex-col gap-2">
           {section.heading ? <h3 className="text-body font-medium text-foreground">{section.heading}</h3> : null}
-          {section.body?.split("\n\n").map((paragraph, index) => (
-            <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">
-              {paragraph}
-            </p>
-          ))}
+          {section.body ? <ArticleParagraphs text={section.body} /> : null}
           {section.items ? <ArticleList items={section.items} /> : null}
         </div>
       ) : null}
@@ -91,9 +97,7 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
           {section.imagePlaceholder}
         </div>
       ) : null}
-      {section.conclusion ? section.conclusion.split("\\n\\n").map((paragraph, index) => (
-        <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{paragraph}</p>
-      )) : null}
+      {section.conclusion ? <ArticleParagraphs text={section.conclusion} /> : null}
       {section.callout ? (
         <blockquote className="card-surface rounded-md border-l-2 border-l-foreground p-5 text-body font-medium text-foreground">
           {section.callout}
@@ -102,10 +106,10 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
       {section.image ? (
         withBrowserFrame ? (
           <BrowserWindow>
-            <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full" />
+            <Image {...section.image} sizes={imageSizes} className="block h-auto w-full" />
           </BrowserWindow>
         ) : (
-          <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border bg-surface" />
+          <Image {...section.image} sizes={imageSizes} className="block h-auto w-full rounded-sm border bg-surface" />
         )
       ) : null}
     </div>
