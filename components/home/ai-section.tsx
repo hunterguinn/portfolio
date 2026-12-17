@@ -53,7 +53,7 @@ function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger
 }
 
 export function AiSection({ label, title, intro, cards }: Homepage["articles"] & { cards: ArticleCard[] }) {
-  const [open, setOpen] = useState<{ card: ArticleCard; trigger: HTMLElement } | null>(null)
+  const [open, setOpen] = useState<{ index: number; trigger: HTMLElement } | null>(null)
 
   return (
     <SectionShell id="ai">
@@ -63,11 +63,11 @@ export function AiSection({ label, title, intro, cards }: Homepage["articles"] &
         <p data-motion="motion-body" data-motion-id="home.articles.intro" className="text-body text-muted">{intro}</p>
       </div>
       <ul className="grid gap-2 md:grid-cols-2">
-        {cards.map((card) => (
-          <ArticleCardView key={card.slug} card={card} onOpen={(trigger) => setOpen({ card, trigger })} />
+        {cards.map((card, index) => (
+          <ArticleCardView key={card.slug} card={card} onOpen={(trigger) => setOpen({ index, trigger })} />
         ))}
       </ul>
-      {open ? <ArticleModal article={open.card} returnFocusTo={open.trigger} onClose={() => setOpen(null)} /> : null}
+      {open ? <ArticleModal articles={cards} initialIndex={open.index} returnFocusTo={open.trigger} onClose={() => setOpen(null)} /> : null}
     </SectionShell>
   )
 }

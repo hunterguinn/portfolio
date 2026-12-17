@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useId, useRef, useState } from "react"
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { milliseconds } from "@/lib/motion"
 import Image from "next/image"
@@ -117,51 +117,47 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
   )
 }
 
-function ArticleContent({ article, titleId, onClose }: {
-  article: ArticleCard
-  titleId: string
-  onClose: () => void
-}) {
-  return (
-    <>
-      <header className="flex shrink-0 items-start justify-between gap-4">
-        <h2 id={titleId} className="text-heading font-medium">{article.title}</h2>
-        <button type="button" onClick={onClose} aria-label="Close article" className="icon-control modal-close article-modal-close">
-          <X weight="regular" className="size-4" aria-hidden="true" />
-        </button>
-      </header>
-      <article data-motion-root className="flex min-h-0 flex-col gap-8 overflow-y-auto overscroll-contain text-foreground">
-        <ul className="flex flex-wrap gap-2">
-          {article.tags.map(({ label, icon }) => {
-            const Icon = tagIcons[icon]
-            return (
-              <li key={label} className="tag-pill pill-hover gap-1.5 rounded-full border px-3 py-1 text-caption text-foreground">
-                <Icon weight="fill" className="size-3.5 shrink-0" aria-hidden="true" />
-                {label}
-              </li>
-            )
-          })}
-        </ul>
-        {article.sections.map((section, index) => <ArticleCopy key={index} section={section} withBrowserFrame={article.slug === "figma-ai"} />)}
-      </article>
-    </>
-  )
+type Phase = "idle" | "out" | "in"
+
+// Gesture thresholds: a drag commits past either distance or flick speed.
+const DRAG_START = 8
+const DRAG_COMMIT = 64
+const FLICK_SPEED = 0.45
+const FLICK_MIN = 16
+const FLICK_WINDOW = 100
+const EDGE_RESISTANCE = 0.3
+
+function scrollsHorizontally(target: Element, boundary: Element) {
+  for (let node: Element | null = target; node && node !== boundary; node = node.parentElement) {
+    if (node.scrollWidth > node.clientWidth && getComputedStyle(node).overflowX !== "visible") return true
+  }
+  return false
 }
 
 export function ArticleModal({
-  article,
+  articles,
+  initialIndex,
   onClose,
   returnFocusTo,
 }: {
-  article: ArticleCard
+  articles: ArticleCard[]
+  initialIndex: number
   onClose: () => void
   returnFocusTo: HTMLElement | null
 }) {
   const dialogRef = useRef<HTMLDivElement>(null)
+  const bodyRef = useRef<HTMLElement>(null)
   const titleId = useId()
   const [closing, setClosing] = useState(false)
   const closingRef = useRef(false)
   const exitTimer = useRef<number | undefined>(undefined)
+  const [index, setIndex] = useState(initialIndex)
+  const [phase, setPhase] = useState<Phase>("idle")
+  const [direction, setDirection] = useState(1)
+  const indexRef = useRef(initialIndex)
+  const phaseTimer = useRef<number | undefined>(undefined)
+  const previousHeight = useRef<number | null>(null)
+  const article = articles[index]
 
   const requestClose = useCallback(() => {
     if (closingRef.current) return
@@ -171,9 +167,138 @@ export function ArticleModal({
     exitTimer.current = window.setTimeout(onClose, milliseconds(tokens, "--motion-sheet-exit"))
   }, [onClose])
 
-  useEffect(() => () => window.clearTimeout(exitTimer.current), [])
+  const setDrag = (offset: number | null) => {
+    const panel = dialogRef.current
+    if (!panel) return
+    if (offset === null) panel.style.removeProperty("--article-drag")
+    else panel.style.setProperty("--article-drag", `${offset}px`)
+  }
+
+  const goTo = useCallback((target: number) => {
+    const from = indexRef.current
+    if (closingRef.current || target === from || target < 0 || target >= articles.length) {
+      setDrag(null)
+      return
+    }
+    const tokens = getComputedStyle(document.documentElement)
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+    indexRef.current = target
+    window.clearTimeout(phaseTimer.current)
+    setDirection(target > from ? 1 : -1)
+    const swap = () => {
+      previousHeight.current = dialogRef.current?.offsetHeight ?? null
+      setIndex(target)
+      setPhase("in")
+      setDrag(null)
+      phaseTimer.current = window.setTimeout(() => setPhase("idle"),
+        milliseconds(tokens, reduced ? "--motion-sheet-reduced" : "--motion-article-in"))
+    }
+    if (reduced) return swap()
+    setPhase("out")
+    phaseTimer.current = window.setTimeout(swap, milliseconds(tokens, "--motion-article-out"))
+  }, [articles.length])
+
+  useEffect(() => () => {
+    window.clearTimeout(exitTimer.current)
+    window.clearTimeout(phaseTimer.current)
+  }, [])
+
+  // Each article opens at its top; the panel eases between article heights.
+  useLayoutEffect(() => {
+    const panel = dialogRef.current
+    const from = previousHeight.current
+    previousHeight.current = null
+    bodyRef.current?.scrollTo({ top: 0 })
+    if (!panel || from === null || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const to = panel.offsetHeight
+    if (Math.abs(to - from) < 1) return
+    const tokens = getComputedStyle(document.documentElement)
+    panel.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+      duration: milliseconds(tokens, "--motion-article-in"),
+      easing: tokens.getPropertyValue("--motion-text-ease").trim() || "ease-out",
+    })
+  }, [index])
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
+      if (event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return
+      const target = event.target instanceof Element ? event.target : null
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
+      event.preventDefault()
+      goTo(indexRef.current + (event.key === "ArrowRight" ? 1 : -1))
+    }
+    document.addEventListener("keydown", onKeyDown)
+    return () => document.removeEventListener("keydown", onKeyDown)
+  }, [goTo])
+
+  // Click-hold-drag on desktop and swipe on touch share one pointer gesture.
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    const panel = dialogRef.current
+    const target = event.target instanceof Element ? event.target : null
+    if (!panel || !target || !event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return
+    if (target.closest(".article-dots") || scrollsHorizontally(target, panel)) return
+    const startX = event.clientX
+    const startY = event.clientY
+    const samples: [number, number][] = [[performance.now(), startX]]
+    const pointerId = event.pointerId
+    let dragging = false
+
+    const move = (moveEvent: PointerEvent) => {
+      if (moveEvent.pointerId !== pointerId) return
+      const dx = moveEvent.clientX - startX
+      const dy = moveEvent.clientY - startY
+      const now = performance.now()
+      samples.push([now, moveEvent.clientX])
+      while (samples.length > 2 && now - samples[0][0] > FLICK_WINDOW) samples.shift()
+      if (!dragging) {
+        if (Math.abs(dy) > DRAG_START && Math.abs(dy) > Math.abs(dx)) return end()
+        if (Math.abs(dx) <= DRAG_START) return
+        dragging = true
+        panel.dataset.dragging = ""
+        window.getSelection()?.removeAllRanges()
+        try { panel.setPointerCapture(pointerId) } catch {}
+      }
+      const atEdge = (dx > 0 && indexRef.current === 0) || (dx < 0 && indexRef.current === articles.length - 1)
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setDrag(atEdge ? dx * EDGE_RESISTANCE : dx)
+    }
+    const up = (upEvent: PointerEvent) => {
+      if (upEvent.pointerId !== pointerId) return
+      const wasDragging = dragging
+      end()
+      if (!wasDragging) return
+      // Swallow the click that ends a drag so links and cards under the pointer stay put.
+      const swallow = (click: MouseEvent) => { click.preventDefault(); click.stopPropagation() }
+      window.addEventListener("click", swallow, { capture: true, once: true })
+      window.setTimeout(() => window.removeEventListener("click", swallow, true), 0)
+      const dx = upEvent.clientX - startX
+      // Flick speed uses only recent movement, so a pause before letting go cancels it.
+      const [sampleTime, sampleX] = samples[0]
+      const speed = (upEvent.clientX - sampleX) / Math.max(1, performance.now() - sampleTime)
+      const flick = Math.abs(dx) >= FLICK_MIN ? speed : 0
+      const step = dx <= -DRAG_COMMIT || flick <= -FLICK_SPEED ? 1 : dx >= DRAG_COMMIT || flick >= FLICK_SPEED ? -1 : 0
+      if (step) goTo(indexRef.current + step)
+      else setDrag(null)
+    }
+    const cancel = (cancelEvent: PointerEvent) => {
+      if (cancelEvent.pointerId !== pointerId) return
+      end()
+      setDrag(null)
+    }
+    function end() {
+      delete panel!.dataset.dragging
+      window.removeEventListener("pointermove", move)
+      window.removeEventListener("pointerup", up)
+      window.removeEventListener("pointercancel", cancel)
+    }
+    window.addEventListener("pointermove", move)
+    window.addEventListener("pointerup", up)
+    window.addEventListener("pointercancel", cancel)
+  }
 
   useModalBehavior(dialogRef, { onClose: requestClose, canClose: true, returnFocusTo })
+
+  const slide = { "data-phase": phase === "idle" ? undefined : phase, className: "article-slide" }
 
   return createPortal(
     <div
@@ -188,9 +313,54 @@ export function ArticleModal({
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
-        className="sheet-panel modal-panel article-modal-panel flex max-h-[calc(100dvh-2rem)] flex-col gap-8 outline-none"
+        onPointerDown={onPointerDown}
+        onDragStart={(event) => event.preventDefault()}
+        style={{ "--article-direction": direction } as React.CSSProperties}
+        className="sheet-panel modal-panel article-modal-panel relative flex max-h-[calc(100dvh-2rem)] flex-col gap-8 outline-none"
       >
-        <ArticleContent article={article} titleId={titleId} onClose={requestClose} />
+        <header className="flex shrink-0 items-start justify-between gap-4">
+          <div {...slide} className="article-slide min-w-0">
+            <h2 id={titleId} className="text-heading font-medium">{article.title}</h2>
+          </div>
+          <button type="button" onClick={requestClose} aria-label="Close article" className="icon-control modal-close article-modal-close">
+            <X weight="regular" className="size-4" aria-hidden="true" />
+          </button>
+        </header>
+        <article
+          key={article.slug}
+          ref={bodyRef}
+          data-motion-root
+          {...slide}
+          className="article-slide article-modal-body flex min-h-0 flex-col gap-8 overflow-y-auto overscroll-contain text-foreground"
+        >
+          <ul className="flex flex-wrap gap-2">
+            {article.tags.map(({ label, icon }) => {
+              const Icon = tagIcons[icon]
+              return (
+                <li key={label} className="tag-pill pill-hover gap-1.5 rounded-full border px-3 py-1 text-caption text-foreground">
+                  <Icon weight="fill" className="size-3.5 shrink-0" aria-hidden="true" />
+                  {label}
+                </li>
+              )
+            })}
+          </ul>
+          {article.sections.map((section, sectionIndex) => (
+            <ArticleCopy key={sectionIndex} section={section} withBrowserFrame={article.slug === "figma-ai"} />
+          ))}
+        </article>
+        <nav aria-label="Articles" className="article-dots">
+          {articles.map((item, itemIndex) => (
+            <button
+              key={item.slug}
+              type="button"
+              aria-label={`Article ${itemIndex + 1} of ${articles.length}: ${item.cardTitle || item.title}`}
+              aria-current={itemIndex === index ? "true" : undefined}
+              onClick={() => goTo(itemIndex)}
+              className="article-dot"
+            />
+          ))}
+        </nav>
+        <p className="sr-only" aria-live="polite">{`Article ${index + 1} of ${articles.length}: ${article.title}`}</p>
       </div>
     </div>,
     document.body,

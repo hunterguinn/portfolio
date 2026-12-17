@@ -162,6 +162,10 @@
   --motion-theme: 800ms;
   --motion-theme-ease: var(--motion-text-ease);
   --motion-theme-reduced: 1ms;
+  --motion-article-out: 180ms;
+  --motion-article-in: 420ms;
+  --motion-article-distance: 2.5rem;
+  --motion-dot: var(--motion-control);
 
   --grid-size: 24px;
   --grid-dot-size: 1px;
