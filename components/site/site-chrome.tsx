@@ -69,9 +69,6 @@ const LINE_BOOST = 20
 const PROXIMITY_FALLOFF = 32
 const PROXIMITY_REACH = 120
 const WIDTH_SMOOTHING = 14
-// The rail rests compact and grows past its old size while hovered or keyboard-focused.
-const RAIL_REST = 0.6
-const RAIL_OPEN = 1.15
 
 function DesktopRail({ sections, active }: { sections: RailSection[]; active?: string }) {
   const navRef = useRef<HTMLElement>(null)
@@ -81,8 +78,6 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
   const centers = useRef<number[]>([])
   const pointer = useRef({ y: 0, reach: 0 })
   const focused = useRef(-1)
-  const hovered = useRef(false)
-  const scale = useRef(RAIL_REST)
   const wake = useRef<() => void>(() => {})
 
   useEffect(() => {
@@ -91,7 +86,7 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
     let lastTime = 0
 
     const targetWidth = (index: number) => {
-      const base = (sections[index].id === active ? LINE_ACTIVE : LINE_BASE) * scale.current
+      const base = sections[index].id === active ? LINE_ACTIVE : LINE_BASE
       let boost = 0
       const center = centers.current[index]
       if (pointer.current.reach > 0 && Number.isFinite(center)) {
@@ -109,11 +104,7 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
       const elapsed = Math.min((time - lastTime) / 1000, 0.05)
       lastTime = time
       const ease = reducedMotion.matches ? 1 : 1 - Math.exp(-WIDTH_SMOOTHING * elapsed)
-      const open = hovered.current || focused.current >= 0
-      const scaleTarget = open ? RAIL_OPEN : RAIL_REST
-      scale.current += (scaleTarget - scale.current) * ease
-      let moving = Math.abs(scaleTarget - scale.current) >= 0.002
-      if (!moving) scale.current = scaleTarget
+      let moving = false
       sections.forEach((_, index) => {
         const line = lineRefs.current[index]
         if (!line) return
@@ -135,26 +126,20 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
     }
 
     const release = () => {
-      if (pointer.current.reach === 0 && !hovered.current) return
+      if (pointer.current.reach === 0) return
       pointer.current.reach = 0
-      hovered.current = false
       start()
     }
 
     const onPointerMove = (event: PointerEvent) => {
       const nav = navRef.current
+      const enabled = event.pointerType === "mouse" && !reducedMotion.matches
       const rect = nav?.getBoundingClientRect()
-      if (event.pointerType !== "mouse" || !rect || rect.width === 0) {
+      if (!enabled || !rect || rect.width === 0) {
         release()
         return
       }
       const gap = Math.max(rect.left - event.clientX, event.clientX - rect.right, 0)
-      const inside = gap === 0 && event.clientY >= rect.top && event.clientY <= rect.bottom
-      if (inside !== hovered.current) {
-        hovered.current = inside
-        start()
-      }
-      if (reducedMotion.matches) return
       const closeness = Math.max(0, 1 - gap / PROXIMITY_REACH)
       centers.current = linkRefs.current.map((link) => {
         const box = link?.getBoundingClientRect()
@@ -183,7 +168,7 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
     <nav
       ref={navRef}
       aria-label="Sections"
-      className="section-rail fixed left-3 top-1/2 z-30 hidden -translate-y-1/2 lg:block xl:left-5"
+      className="fixed left-3 top-1/2 z-30 hidden -translate-y-1/2 lg:block xl:left-5"
     >
       <ul className="flex flex-col">
         {sections.map((section, index) => {
@@ -207,14 +192,14 @@ function DesktopRail({ sections, active }: { sections: RailSection[]; active?: s
                   focused.current = -1
                   wake.current()
                 }}
-                className="section-rail-link group relative flex w-[4.75rem] items-center px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                className="group relative flex w-[4.75rem] items-center px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
                 <span
                   ref={(element) => {
                     lineRefs.current[index] = element
                   }}
                   aria-hidden="true"
-                  className={`section-rail-line block w-4 rounded-full transition-[background-color,height] duration-(--motion-control) ${
+                  className={`block h-[3px] w-4 rounded-full transition-colors duration-(--motion-control) ${
                     current ? "bg-foreground" : "bg-[var(--border-hover)] group-hover:bg-[var(--border-hover)] group-focus-visible:bg-[var(--border-hover)]"
                   }`}
                 />

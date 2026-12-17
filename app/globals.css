@@ -721,24 +721,6 @@ html { scroll-behavior: auto; }
 .article-dot:focus-visible {
   outline-offset: 0.25rem;
 }
-/* Section rail: compact at rest, grows while hovered or keyboard-focused. */
-.section-rail {
-  --rail-pad: calc(var(--spacing) * 1.25);
-  --rail-line: 2px;
-}
-.section-rail:is(:hover, :has(:focus-visible)) {
-  --rail-pad: calc(var(--spacing) * 2.25);
-  --rail-line: 3px;
-}
-.section-rail-link {
-  padding-block: var(--rail-pad);
-  transition: padding-block var(--motion-dot) var(--motion-text-ease);
-}
-.section-rail-line { height: var(--rail-line); }
-@media (prefers-reduced-motion: reduce) {
-  .section-rail-link { transition: none; }
-}
-
 @media (hover: hover) and (pointer: fine) {
   .article-dots:is(:hover, :has(:focus-visible)) {
     --dot-size: 0.5rem;
