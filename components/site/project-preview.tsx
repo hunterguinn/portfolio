@@ -33,7 +33,7 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
           className="block h-auto w-auto max-w-full"
         />
       </Link>
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-4 text-left md:gap-5">
+      <div className="project-preview-body flex min-w-0 flex-1 flex-col items-start gap-4 text-left md:gap-5">
         <div className="flex flex-col gap-2">
           <MotionHeading as={next ? "h2" : "h3"} id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading md:text-display [overflow-wrap:anywhere]">
             {project.title}
@@ -48,17 +48,20 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
             </div>
           ))}
         </dl>
+        <div className="flex w-full items-center justify-between gap-3 md:w-auto">
+        <span className="text-caption text-muted md:hidden">{project.platform}</span>
         <Link
           href={`/${slug}`}
           data-motion="motion-reveal"
           data-motion-stage="actions"
           data-motion-id={`${motionScope}.project-action`}
           data-caret-trigger
-          className="project-preview-link btn btn-primary pill-icon-end self-start text-caption"
+          className="project-preview-link btn btn-primary pill-icon-end shrink-0 text-caption"
           aria-label={`View project: ${project.title}`}
         >
           View project <DirectionalCaret direction="right" className="size-4" />
         </Link>
+        </div>
       </div>
     </div>
   )

@@ -36,6 +36,10 @@
   --grid-dot: color-mix(in srgb, var(--foreground) 8%, transparent);
   --grid-dot-active: color-mix(in srgb, var(--foreground) 6%, transparent);
   --grid-line: color-mix(in srgb, var(--foreground) 6%, transparent);
+  /* Dark mode separates surfaces with a stroke; light mode uses elevation instead. */
+  --surface-border: var(--border);
+  --shadow-surface: none;
+  --shadow-surface-hover: none;
   /* The one gray for secondary text. --muted stays as the base gray for strokes, dots and tracks. */
   --secondary: color-mix(in srgb, var(--muted) 74%, var(--foreground));
 }
@@ -110,8 +114,11 @@
   --page-inset: 16px;
   /* Every text pill (tags, buttons, the section menu) shares one height and side padding. */
   --pill-height: 2.25rem;
-  --pill-pad-x: calc(var(--spacing) * 3.5);
-  --pill-pad-x-icon: calc(var(--spacing) * 3);
+  /* Static tags are a little tighter than buttons and controls. */
+  --pill-pad-x: calc(var(--spacing) * 3);
+  --pill-pad-x-icon: calc(var(--spacing) * 2.5);
+  --button-pad-x: calc(var(--spacing) * 4);
+  --button-pad-x-icon: calc(var(--spacing) * 3.5);
   --font-size-hero: 2.75rem;
   --font-size-display: 2.25rem;
   --font-size-heading: 1.625rem;
@@ -209,4 +216,11 @@
 
 @media (min-width: 64rem) {
   :root { --page-inset: 24px; }
+}
+
+/* The stroke stays 1px wide but transparent, so nothing shifts when the theme changes. */
+.light {
+  --surface-border: transparent;
+  --shadow-surface: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 12px rgb(0 0 0 / 0.06);
+  --shadow-surface-hover: 0 2px 4px rgb(0 0 0 / 0.05), 0 8px 20px rgb(0 0 0 / 0.08);
 }

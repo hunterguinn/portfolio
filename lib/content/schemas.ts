@@ -63,6 +63,8 @@ export const previewSchema = z.object({
   title: text,
   description: copy,
   coverAlt: text,
+  /** Shown beside the button on phone-sized project cards. */
+  platform: text,
   metrics: z.array(metricSchema.required()),
 })
 

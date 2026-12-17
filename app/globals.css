@@ -138,13 +138,15 @@ html { scroll-behavior: auto; }
 .btn-secondary,
 .icon-control,
 .modal-close {
-  border: 1px solid var(--border);
+  border: 1px solid var(--surface-border);
   background-color: var(--surface);
+  box-shadow: var(--shadow-surface);
 }
 
 .card-icon,
 .project-card-icon {
-  border-color: var(--border);
+  border-color: var(--surface-border);
+  box-shadow: none;
   background-color: color-mix(in srgb, currentColor 8%, transparent);
 }
 .card-icon:is(.text-red, .text-green, .text-blue, .text-yellow),
@@ -158,11 +160,14 @@ html { scroll-behavior: auto; }
 .image-card {
   transition:
     border-color var(--motion-card) var(--motion-hover-ease),
+    box-shadow var(--motion-card) var(--motion-hover-ease),
     transform var(--motion-card-lift-duration) var(--motion-hover-ease);
 }
 
 .pill-hover {
-  transition: border-color var(--motion-card) var(--motion-hover-ease);
+  transition:
+    border-color var(--motion-card) var(--motion-hover-ease),
+    box-shadow var(--motion-card) var(--motion-hover-ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -174,6 +179,12 @@ html { scroll-behavior: auto; }
 
   :is(.pill-hover, .btn-secondary, .icon-control, .modal-close):not(:disabled):hover {
     border-color: var(--border-hover);
+  }
+  /* Light mode lifts with a deeper shadow instead of a stroke. */
+  .light :is(.card-surface, .card-static, .card-hover, .image-card, .pill-hover, .btn-secondary, .icon-control, .modal-close):not(:disabled):hover,
+  .light .project-preview-card:hover .project-preview {
+    border-color: transparent;
+    box-shadow: var(--shadow-surface-hover);
   }
 }
 
@@ -560,7 +571,8 @@ html { scroll-behavior: auto; }
   max-width: var(--content-max-width);
   background-color: var(--surface);
   color: var(--foreground);
-  border-color: var(--border);
+  border-color: var(--surface-border);
+  box-shadow: var(--shadow-surface);
 }
 .modal-panel.password-modal {
   @apply p-6;
@@ -632,7 +644,7 @@ body:has([data-carousel-page]) {
   align-items: center;
   gap: var(--dot-gap);
   padding: var(--island-pad-y) var(--island-pad-x);
-  border: 1px solid var(--border);
+  border: 1px solid var(--surface-border);
   border-radius: var(--radius-full);
   background-color: color-mix(in srgb, var(--surface) 85%, transparent);
   backdrop-filter: blur(12px);
@@ -739,12 +751,36 @@ body:has([data-carousel-page]) {
   padding-inline: var(--pill-pad-x);
   white-space: nowrap;
 }
+/* Interactive pills (buttons, the section menu) get slightly more room than static tags. */
+.btn,
+.section-menu-trigger {
+  --pill-pad-x: var(--button-pad-x);
+  --pill-pad-x-icon: var(--button-pad-x-icon);
+}
 .tag-pill {
   display: inline-flex;
   align-items: center;
 }
 .pill-icon-start { padding-inline-start: var(--pill-pad-x-icon); }
 .pill-icon-end { padding-inline-end: var(--pill-pad-x-icon); }
+
+/* Phones: each project preview sits in its own card, with the platform beside the button. */
+@media (max-width: 47.999rem) {
+  .project-preview-card {
+    padding: calc(var(--spacing) * 2);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-surface);
+  }
+  .project-preview-card .project-preview {
+    width: 100%;
+    border-radius: calc(var(--radius-lg) - var(--spacing) * 2);
+    box-shadow: none;
+  }
+  .project-preview-card .project-preview img { width: 100%; }
+  .project-preview-body { padding: calc(var(--spacing) * 2); padding-top: 0; }
+}
 
 /* Center opening content independently of its absolutely positioned continuation control. */
 .opening-section {
