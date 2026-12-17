@@ -62,5 +62,5 @@ sections:
       - Status, so reviewers can see what is decided, in progress, or still open
       - A single place to review the prototype and the conversation about it together
     conclusion: >-
-      The point of prototyping moving the most important conversations earlier, to when changing direction is cheap and the whole team can react to something real.
+      The point of prototyping is moving the most important conversations earlier, to when changing direction is cheap and the whole team can react to something real.
 ---
