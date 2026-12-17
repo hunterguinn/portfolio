@@ -17,8 +17,6 @@ import { X } from "@phosphor-icons/react/dist/csr/X"
 import { useModalBehavior } from "@/components/site/use-modal-behavior"
 import type { ArticleCard, ArticleSection } from "@/lib/content/types"
 import { Cards } from "@/components/case-study/content-primitives"
-import { DesignLanguageMap } from "./design-language-map"
-import { FigmaAiWorkflowVisual } from "./figma-ai-workflow-visual"
 import { BrowserWindow } from "@/components/site/browser-window"
 
 function ArticleList({ items }: { items: string[] }) {
@@ -88,10 +86,6 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
       ) : null}
       {section.cards?.length ? <Cards cards={section.cards} headingLevel={4} /> : null}
       {section.comparisonTable?.length ? <ArticleComparisonTable rows={section.comparisonTable} /> : null}
-      {section.demonstration === "figma-ai-workflows" && section.cards?.length ? (
-        <FigmaAiWorkflowVisual cards={section.cards} />
-      ) : null}
-      {section.languageMap?.length ? <DesignLanguageMap pairs={section.languageMap} label={section.mapLabel} title={section.mapTitle} /> : null}
       {section.imagePlaceholder ? (
         <div role="img" aria-label={section.imagePlaceholder} className="flex aspect-[16/9] w-full items-center justify-center rounded-md border border-border bg-surface px-4 text-center text-caption text-muted">
           {section.imagePlaceholder}

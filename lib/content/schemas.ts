@@ -16,12 +16,6 @@ const articleCardSchema = z.object({
   pills: z.array(text).optional(),
 })
 
-const articleLanguagePairSchema = z.object({
-  concept: text,
-  translation: text,
-  explanation: copy,
-})
-
 const articleSectionSchema = z.object({
   heading: text.optional(),
   body: copy.optional(),
@@ -34,9 +28,6 @@ const articleSectionSchema = z.object({
   })).optional(),
   imagePlaceholder: text.optional(),
   callout: copy.optional(),
-  mapLabel: text.optional(),
-  mapTitle: text.optional(),
-  languageMap: z.array(articleLanguagePairSchema).optional(),
   conclusion: copy.optional(),
   image: z.object({
     src: text,
@@ -44,7 +35,6 @@ const articleSectionSchema = z.object({
     width: z.number().int().positive(),
     height: z.number().int().positive(),
   }).optional(),
-  demonstration: z.enum(["figma-ai-workflows"]).optional(),
 })
 
 const articleTagSchema = z.object({
