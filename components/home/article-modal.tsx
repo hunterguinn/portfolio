@@ -70,8 +70,9 @@ function ArticleComparisonTable({ rows }: { rows: NonNullable<ArticleSection["co
 
 const imageSizes = "(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)"
 
+// A blank line inside a folded (`>-`) YAML block parses as one line break, so any break starts a paragraph.
 function ArticleParagraphs({ text }: { text: string }) {
-  return text.split("\n\n").map((paragraph, index) => (
+  return text.split(/\n+/).map((paragraph, index) => (
     <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">
       {paragraph}
     </p>
