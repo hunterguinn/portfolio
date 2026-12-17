@@ -1,7 +1,6 @@
 ---
 title: Leading our Figma AI rollout
 cardTitle: Leading our Figma AI rollout
-readMinutes: 5
 author: Hunter Guinn
 published: '2026-10-06'
 updated: '2026-12-16'

@@ -8,6 +8,7 @@ import { hasProjectAccess } from "../auth/session"
 import type { ProjectSlug } from "../auth/protected-routes"
 import { articleSchema, contactSchema, homepageSchema, previewSchema, profileSchema } from "./schemas"
 import { studySchema } from "./study-schema"
+import { readMinutes } from "./read-time"
 
 const contentDirectory = path.join(process.cwd(), "content")
 
@@ -23,7 +24,10 @@ async function readEntry<T extends z.ZodType>(collection: string, slug: string, 
 export const getProfile = cache(() => readEntry("global", "profile", profileSchema))
 export const getContact = () => readEntry("global", "footer", contactSchema)
 export const getHomepage = () => readEntry("homepage", "home", homepageSchema)
-export const getArticle = (slug: string) => readEntry("homepage", slug, articleSchema)
+export const getArticle = async (slug: string) => {
+  const article = await readEntry("homepage", slug, articleSchema)
+  return { ...article, readMinutes: readMinutes(article.title, article.sections) }
+}
 export const getPreview = (slug: ProjectSlug) => readEntry("global", slug, previewSchema)
 
 // Metadata and page share this check and read only within the current request.

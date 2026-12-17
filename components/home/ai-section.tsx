@@ -6,7 +6,7 @@ import { GraduationCap } from "@phosphor-icons/react/dist/csr/GraduationCap"
 import { CursorClick } from "@phosphor-icons/react/dist/csr/CursorClick"
 import { FileText } from "@phosphor-icons/react/dist/csr/FileText"
 import { DirectionalCaret } from "@/components/site/directional-caret"
-import { Clock } from "@phosphor-icons/react/dist/csr/Clock"
+import { ReadTime } from "./read-time"
 import type { ArticleCard, Homepage } from "@/lib/content/types"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
@@ -37,10 +37,7 @@ function ArticleCardView({ card, onOpen }: { card: ArticleCard; onOpen: (trigger
         <span className="flex w-full flex-col gap-2">
           <span className="text-body font-medium">{card.cardTitle || card.title}</span>
           <span className="flex w-full items-center justify-between gap-3 text-caption text-secondary transition-colors duration-(--motion-feedback) group-hover:text-foreground group-focus-visible:text-foreground">
-            <span className="inline-flex items-center gap-1 whitespace-nowrap">
-              <Clock weight="regular" className="size-3.5" aria-hidden="true" />
-              {card.readMinutes} min read
-            </span>
+            <ReadTime minutes={card.readMinutes} />
             <span className="inline-flex items-center gap-1 whitespace-nowrap">
               <span className="sr-only">Read more</span>
               <DirectionalCaret direction="right" className="size-3.5" />

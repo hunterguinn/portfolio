@@ -1,7 +1,6 @@
 ---
 title: Influencing product decisions
 cardTitle: Influencing product decisions
-readMinutes: 3
 author: Hunter Guinn
 published: '2026-08-11'
 updated: '2026-12-16'

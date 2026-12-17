@@ -82,7 +82,6 @@ export const homepageSchema = z.object({
 export const articleSchema = z.object({
   title: text,
   cardTitle: text.optional(),
-  readMinutes: z.number().int().positive(),
   author: text,
   published: z.iso.date(),
   updated: z.iso.date(),

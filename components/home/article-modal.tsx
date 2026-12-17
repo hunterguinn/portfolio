@@ -18,6 +18,7 @@ import { useModalBehavior } from "@/components/site/use-modal-behavior"
 import type { ArticleCard, ArticleSection } from "@/lib/content/types"
 import { Cards } from "@/components/case-study/content-primitives"
 import { BrowserWindow } from "@/components/site/browser-window"
+import { ReadTime } from "./read-time"
 
 function ArticleList({ items }: { items: string[] }) {
   return (
@@ -121,14 +122,14 @@ type Phase = "idle" | "out" | "in"
 
 // Gesture thresholds: a drag commits past either distance or flick speed.
 const DRAG_START = 8
-const DRAG_COMMIT = 140
-const FLICK_SPEED = 0.9
-const FLICK_MIN = 48
+const DRAG_COMMIT = 200
+const FLICK_SPEED = 1.2
+const FLICK_MIN = 80
 const FLICK_WINDOW = 100
 const EDGE_RESISTANCE = 0.3
-// Trackpad swipes: horizontal travel needed, and the quiet time that ends a gesture's momentum.
-const WHEEL_COMMIT = 120
-const WHEEL_IDLE = 220
+// Trackpad swipes: horizontal travel needed, and the quiet time that ends a gesture.
+const WHEEL_COMMIT = 200
+const WHEEL_IDLE = 140
 
 function scrollsHorizontally(target: Element, boundary: Element) {
   for (let node: Element | null = target; node && node !== boundary; node = node.parentElement) {
@@ -235,29 +236,43 @@ export function ArticleModal({
     return () => document.removeEventListener("keydown", onKeyDown)
   }, [goTo])
 
-  // Two-finger trackpad swipes: one article per gesture, ignoring its momentum tail.
+  // Two-finger trackpad swipes follow the fingers like a drag: past the threshold they
+  // change article (once per gesture, ignoring its momentum tail), otherwise they spring back.
   useEffect(() => {
     const panel = dialogRef.current
     if (!panel) return
     let travel = 0
     let locked = false
     let idle = 0
+    const settle = () => {
+      if (!locked) setDrag(null)
+      delete panel.dataset.dragging
+      travel = 0
+      locked = false
+    }
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
       const target = event.target instanceof Element ? event.target : null
       if (target && scrollsHorizontally(target, panel)) return
       event.preventDefault()
       window.clearTimeout(idle)
-      idle = window.setTimeout(() => { travel = 0; locked = false }, WHEEL_IDLE)
+      idle = window.setTimeout(settle, WHEEL_IDLE)
       if (locked) return
-      travel += event.deltaX * (event.deltaMode === 1 ? 16 : 1)
-      if (Math.abs(travel) < WHEEL_COMMIT) return
-      locked = true
-      goTo(indexRef.current + (travel > 0 ? 1 : -1))
+      travel -= event.deltaX * (event.deltaMode === 1 ? 16 : 1)
+      if (Math.abs(travel) >= WHEEL_COMMIT) {
+        locked = true
+        delete panel.dataset.dragging
+        goTo(indexRef.current + (travel < 0 ? 1 : -1))
+        return
+      }
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+      const atEdge = (travel > 0 && indexRef.current === 0) || (travel < 0 && indexRef.current === articles.length - 1)
+      panel.dataset.dragging = ""
+      setDrag(atEdge ? travel * EDGE_RESISTANCE : travel)
     }
     panel.addEventListener("wheel", onWheel, { passive: false })
     return () => { panel.removeEventListener("wheel", onWheel); window.clearTimeout(idle) }
-  }, [goTo])
+  }, [goTo, articles.length])
 
   // Click-hold-drag on desktop and swipe on touch share one pointer gesture.
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -348,6 +363,7 @@ export function ArticleModal({
         <header className="flex shrink-0 items-start justify-between gap-4">
           <div {...slide} className="article-slide min-w-0">
             <h2 id={titleId} className="text-heading font-medium">{article.title}</h2>
+            <ReadTime minutes={article.readMinutes} className="mt-1 text-caption text-secondary" />
           </div>
           <button type="button" onClick={requestClose} aria-label="Close article" className="icon-control modal-close article-modal-close">
             <X weight="regular" className="size-4" aria-hidden="true" />

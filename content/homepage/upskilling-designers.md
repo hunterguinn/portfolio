@@ -1,7 +1,6 @@
 ---
 title: Scaling design knowledge
 cardTitle: Scaling design knowledge
-readMinutes: 3
 author: Hunter Guinn
 published: '2026-09-15'
 updated: '2026-12-16'
