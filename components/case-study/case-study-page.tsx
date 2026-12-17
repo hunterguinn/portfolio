@@ -1,3 +1,4 @@
+import { ViewTransition } from "react"
 import { ContactSection } from "@/components/home/contact-section"
 import type { CaseStudy } from "@/lib/content/study-schema"
 import { nextProject, projects, type ProjectSlug } from "@/lib/auth/protected-routes"
@@ -7,6 +8,7 @@ import { SiteChrome, type RailSection } from "@/components/site/site-chrome"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import { PageMasthead } from "@/components/site/page-masthead"
 import { PageCarousel } from "@/components/site/page-carousel"
+import { carouselTransition } from "@/components/site/carousel-transition"
 import { SectionContent } from "./block-renderer"
 
 export function CaseStudyPage({ slug, study, projectTitles }: {
@@ -25,6 +27,7 @@ export function CaseStudyPage({ slug, study, projectTitles }: {
   return (
     <>
       <SiteChrome sections={navigationSections} back />
+      <ViewTransition key={slug} {...carouselTransition}>
       <article data-carousel-page className="project-layout case-study min-w-0">
         <PageMasthead
           scope="project"
@@ -66,6 +69,7 @@ export function CaseStudyPage({ slug, study, projectTitles }: {
           <ContactSection />
         </SectionStack>
       </article>
+      </ViewTransition>
       <PageCarousel
         label="Projects"
         noun="Project"

@@ -581,24 +581,31 @@ html { scroll-behavior: auto; }
   cursor: grabbing;
   user-select: none;
 }
-[data-carousel-page][data-phase="out"] {
-  pointer-events: none;
+/* Carousel navigations run as view transitions: the leaving page slides away and fades quickly,
+   the arriving one slides in from the other side. Both start from the page's dragged position. */
+::view-transition-old(.carousel-next),
+::view-transition-old(.carousel-prev) {
   animation: carousel-out var(--motion-carousel-out) var(--motion-carousel-exit-ease) both;
 }
-[data-carousel-page][data-phase="in"] {
+::view-transition-new(.carousel-next),
+::view-transition-new(.carousel-prev) {
   animation: carousel-in var(--motion-carousel-in) var(--motion-text-ease) both;
 }
+::view-transition-old(.carousel-next) { --carousel-direction: 1; }
+::view-transition-new(.carousel-next) { --carousel-direction: 1; }
+::view-transition-old(.carousel-prev) { --carousel-direction: -1; }
+::view-transition-new(.carousel-prev) { --carousel-direction: -1; }
 @keyframes carousel-out {
-  from { translate: var(--carousel-drag, 0px) 0; opacity: 1; }
   to { translate: calc(var(--carousel-direction) * -1 * var(--motion-carousel-distance)) 0; opacity: 0; }
 }
 @keyframes carousel-in {
   from { translate: calc(var(--carousel-direction) * var(--motion-carousel-distance)) 0; opacity: 0; }
-  to { translate: 0 0; opacity: 1; }
+}
+@keyframes carousel-fade-out {
+  to { opacity: 0; }
 }
 @keyframes carousel-fade-in {
   from { opacity: 0; }
-  to { opacity: 1; }
 }
 /* A drag can move the page sideways; the viewport never scrolls horizontally because of it. */
 body:has([data-carousel-page]) {
@@ -676,7 +683,10 @@ body:has([data-carousel-page]) {
 }
 @media (prefers-reduced-motion: reduce) {
   [data-carousel-page] { transition: none; }
-  [data-carousel-page][data-phase="in"] { animation: carousel-fade-in var(--motion-carousel-reduced) ease-out both; }
+  ::view-transition-old(.carousel-next),
+  ::view-transition-old(.carousel-prev) { animation: carousel-fade-out var(--motion-carousel-reduced) ease-in both; }
+  ::view-transition-new(.carousel-next),
+  ::view-transition-new(.carousel-prev) { animation: carousel-fade-in var(--motion-carousel-reduced) ease-out both; }
   .carousel-dots, .carousel-dot { transition: background-color var(--motion-feedback) ease, border-color var(--motion-feedback) ease; }
 }
 
@@ -851,31 +861,32 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 
-.theme-toggle-icon {
+/* Theme changes only: page navigations keep the default view transition. */
+html[data-theme-transitioning] .theme-toggle-icon {
   view-transition-name: theme-toggle-icon;
 }
 
-::view-transition-group(root),
-::view-transition-group(theme-toggle-icon) {
+html[data-theme-transitioning]::view-transition-group(root),
+html[data-theme-transitioning]::view-transition-group(theme-toggle-icon) {
   animation-duration: var(--motion-theme);
   animation-timing-function: var(--motion-theme-ease);
 }
 
-::view-transition-old(root) {
+html[data-theme-transitioning]::view-transition-old(root) {
   animation: none;
   z-index: 1;
 }
 
-::view-transition-new(root) {
+html[data-theme-transitioning]::view-transition-new(root) {
   z-index: 2;
   animation: theme-radial-reveal var(--motion-theme) var(--motion-theme-ease) both;
 }
 
-::view-transition-old(theme-toggle-icon) {
+html[data-theme-transitioning]::view-transition-old(theme-toggle-icon) {
   animation: theme-icon-exit var(--motion-theme) var(--motion-theme-ease) both;
 }
 
-::view-transition-new(theme-toggle-icon) {
+html[data-theme-transitioning]::view-transition-new(theme-toggle-icon) {
   animation: theme-icon-enter var(--motion-theme) var(--motion-theme-ease) both;
 }
 
@@ -894,12 +905,12 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(root),
-  ::view-transition-group(theme-toggle-icon),
-  ::view-transition-old(root),
-  ::view-transition-new(root),
-  ::view-transition-old(theme-toggle-icon),
-  ::view-transition-new(theme-toggle-icon) {
+  html[data-theme-transitioning]::view-transition-group(root),
+  html[data-theme-transitioning]::view-transition-group(theme-toggle-icon),
+  html[data-theme-transitioning]::view-transition-old(root),
+  html[data-theme-transitioning]::view-transition-new(root),
+  html[data-theme-transitioning]::view-transition-old(theme-toggle-icon),
+  html[data-theme-transitioning]::view-transition-new(theme-toggle-icon) {
     animation-duration: var(--motion-theme-reduced) !important;
   }
 }
