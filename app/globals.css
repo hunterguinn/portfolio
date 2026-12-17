@@ -352,14 +352,21 @@ html { scroll-behavior: auto; }
   margin-inline-end: calc(var(--spacing) * 2);
   background-color: var(--eyebrow-dot);
   box-shadow: 0 0 1rem 0.125rem color-mix(in srgb, var(--eyebrow-dot) 70%, transparent);
-  animation: eyebrow-heartbeat 2.4s var(--motion-ease) infinite;
+  animation: eyebrow-blip 2.4s var(--motion-text-ease) infinite;
 }
-/* Two quick beats, then rest. Light mode draws no glow, so it has no beat either. */
-@keyframes eyebrow-heartbeat {
-  0%, 40%, 100% { box-shadow: 0 0 1rem 0.125rem color-mix(in srgb, var(--eyebrow-dot) 70%, transparent); }
-  10% { box-shadow: 0 0 1.25rem 0.375rem color-mix(in srgb, var(--eyebrow-dot) 85%, transparent); }
-  20% { box-shadow: 0 0 0.75rem 0 color-mix(in srgb, var(--eyebrow-dot) 55%, transparent); }
-  30% { box-shadow: 0 0 1.25rem 0.3125rem color-mix(in srgb, var(--eyebrow-dot) 80%, transparent); }
+/* A radar blip: one ring sweeps out from the dot and fades, then a rest. Light mode draws no
+   glow, so it has no blip either. */
+@keyframes eyebrow-blip {
+  0% {
+    box-shadow:
+      0 0 1rem 0.125rem color-mix(in srgb, var(--eyebrow-dot) 70%, transparent),
+      0 0 0 0 color-mix(in srgb, var(--eyebrow-dot) 60%, transparent);
+  }
+  50%, 100% {
+    box-shadow:
+      0 0 1rem 0.125rem color-mix(in srgb, var(--eyebrow-dot) 70%, transparent),
+      0 0 0 0.625rem color-mix(in srgb, var(--eyebrow-dot) 0%, transparent);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .section-eyebrow-dot { animation: none; }
@@ -603,7 +610,8 @@ html { scroll-behavior: auto; }
 }
 @keyframes carousel-out {
   from { translate: var(--carousel-drag, 0px) 0; opacity: 1; }
-  to { translate: calc(var(--carousel-direction) * -1 * var(--motion-carousel-distance)) 0; opacity: 0; }
+  /* Keep going the way the drag was heading, never back toward the centre. */
+  to { translate: calc(var(--carousel-drag, 0px) - var(--carousel-direction) * var(--motion-carousel-distance)) 0; opacity: 0; }
 }
 @keyframes carousel-in {
   from { translate: calc(var(--carousel-direction) * var(--motion-carousel-distance)) 0; opacity: 0; }
