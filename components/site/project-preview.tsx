@@ -17,7 +17,7 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
   const titleId = next ? "next-project-title" : `project-${slug}-title`
 
   return (
-    <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card relative flex w-full min-w-0 flex-col gap-5 md:grid md:grid-cols-2 md:items-center md:gap-8">
+    <div data-motion-group={`${motionScope}.project-card`} className="project-preview-card relative flex w-full min-w-0 flex-col gap-4 md:grid md:grid-cols-2 md:items-center md:gap-8">
       <Link
         href={`/${slug}`}
         aria-label={`View project: ${project.title}`}
@@ -33,7 +33,7 @@ export async function ProjectPreview({ slug, next = false }: { slug: ProjectSlug
           className="block h-auto w-auto max-w-full"
         />
       </Link>
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-5 text-left">
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-4 text-left md:gap-5">
         <div className="flex flex-col gap-2">
           <MotionHeading as={next ? "h2" : "h3"} id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading md:text-display [overflow-wrap:anywhere]">
             {project.title}

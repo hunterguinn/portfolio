@@ -11,19 +11,26 @@ export type MetaGroup = {
   variant?: "list" | "pills"
 }
 
+function PillRow({ items, label }: { items: ReactNode[]; label?: string }) {
+  return (
+    <ul aria-label={label} className="flex flex-wrap gap-2">
+      {items.map((item, index) => (
+        <li key={index} className="tag-pill pill-hover inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-caption text-foreground">
+          {item}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function MetaList({ title, items, variant = "list" }: MetaGroup) {
   return (
-    <div className={`flex flex-col gap-2 ${variant === "pills" ? "sm:col-span-full" : ""}`}>
+    // On desktop a pill group moves under the title, so it leaves the details grid.
+    <div className={`flex flex-col gap-2 ${variant === "pills" ? "sm:col-span-full lg:hidden" : ""}`}>
       <dt className="text-eyebrow text-muted">{title}</dt>
       <dd>
         {variant === "pills" ? (
-          <ul className="flex flex-wrap gap-2">
-            {items.map((item, index) => (
-              <li key={index} className="tag-pill pill-hover inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-caption text-foreground">
-                {item}
-              </li>
-            ))}
-          </ul>
+          <PillRow items={items} />
         ) : (
           <ul className="flex flex-col gap-1 text-caption">
             {items.map((item, index) => (
@@ -56,6 +63,11 @@ export function PageMasthead({ scope, eyebrow, dotTone, title, intro, meta, next
         <MotionHeading as="h1" id="overview-title" motionId={`${scope}.overview.title`} className="text-display">
           {title}
         </MotionHeading>
+        {meta.filter((group) => group.variant === "pills").map((group) => (
+          <div key={group.title} data-motion="motion-body" data-motion-id={`${scope}.overview.pills`} className="hidden lg:block">
+            <PillRow items={group.items} label={group.title} />
+          </div>
+        ))}
         {intro ? (
           <p data-motion="motion-body" data-motion-id={`${scope}.overview.description`} className="text-body text-muted">
             {intro}

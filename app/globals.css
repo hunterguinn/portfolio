@@ -199,7 +199,9 @@ html { scroll-behavior: auto; }
   justify-content: center;
   gap: calc(var(--spacing) * 2);
   border-radius: var(--radius-button);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
+  /* Pill padding rule: inline padding is the block padding plus 8px. Tags (4px) get 12px; buttons and
+     40px controls (8px) get 16px. */
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
   font-weight: var(--font-weight-medium);
 }
 
