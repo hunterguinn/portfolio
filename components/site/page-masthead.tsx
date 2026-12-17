@@ -13,7 +13,7 @@ export type MetaGroup = {
 
 function MetaList({ title, items, variant = "list" }: MetaGroup) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className={`flex flex-col gap-2 ${variant === "pills" ? "sm:col-span-full" : ""}`}>
       <dt className="text-eyebrow text-muted">{title}</dt>
       <dd>
         {variant === "pills" ? (
@@ -62,7 +62,7 @@ export function PageMasthead({ scope, eyebrow, dotTone, title, intro, meta, next
           </p>
         ) : null}
       </div>
-      <dl data-motion="motion-body" data-motion-stage="details" data-motion-id={`${scope}.overview.metadata`} className={`grid gap-6 ${meta.length > 2 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+      <dl data-motion="motion-body" data-motion-stage="details" data-motion-id={`${scope}.overview.metadata`} className="grid gap-6 sm:grid-cols-2">
         {meta.map((group) => (
           <MetaList key={group.title} {...group} />
         ))}

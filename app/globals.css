@@ -81,16 +81,14 @@ html { scroll-behavior: auto; }
 .page-band:has(> .page-container.opening-section) {
   padding-bottom: calc(var(--spacing) * 6);
 }
+/* The Homepage cue sits 24px above the divider at every size. */
 #intro {
-  padding-bottom: calc(var(--spacing) * 15);
+  padding-bottom: 0;
 }
 @media (min-width: 48rem) {
   .page-band:has(.opening-section),
   .page-band:has(> .page-container.opening-section) {
     padding-top: 0;
-    padding-bottom: 0;
-  }
-  #intro {
     padding-bottom: 0;
   }
 }

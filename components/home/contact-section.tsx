@@ -31,7 +31,7 @@ export async function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-caret-trigger
-                className="card-hover group flex w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left"
+                className="card-hover group flex w-full flex-col justify-between gap-4 rounded-lg border p-5 pb-4 text-left md:gap-6 md:pb-5"
               >
                 <span className="flex items-center justify-between gap-4">
                   <span className="text-body">{link.label}</span>
