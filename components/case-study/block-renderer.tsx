@@ -13,7 +13,7 @@ import { Figure, FigureFrame } from "./figure"
 import { Cards, Metrics, Paragraph, TestimonialQuote } from "./content-primitives"
 
 export const stack = "flex min-w-0 flex-col gap-8 md:gap-10"
-export const headingStack = "flex min-w-0 flex-col gap-3 lg:gap-5"
+export const headingStack = "flex min-w-0 flex-col gap-2 lg:gap-4"
 
 // A blank line inside a folded (`>-`) YAML block parses as one line break, so any break starts a paragraph.
 export function Prose({ text, lead = false }: { text: string; lead?: boolean }) {
