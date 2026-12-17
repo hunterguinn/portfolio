@@ -17,8 +17,6 @@ import { X } from "@phosphor-icons/react/dist/csr/X"
 import { useModalBehavior } from "@/components/site/use-modal-behavior"
 import type { ArticleCard, ArticleSection } from "@/lib/content/types"
 import { Cards } from "@/components/case-study/content-primitives"
-import { DesignLanguageMap } from "./design-language-map"
-import { FigmaAiWorkflowVisual } from "./figma-ai-workflow-visual"
 import { BrowserWindow } from "@/components/site/browser-window"
 
 function ArticleList({ items }: { items: string[] }) {
@@ -70,6 +68,17 @@ function ArticleComparisonTable({ rows }: { rows: NonNullable<ArticleSection["co
   )
 }
 
+const imageSizes = "(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)"
+
+// A blank line inside a folded (`>-`) YAML block parses as one line break, so any break starts a paragraph.
+function ArticleParagraphs({ text }: { text: string }) {
+  return text.split(/\n+/).map((paragraph, index) => (
+    <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">
+      {paragraph}
+    </p>
+  ))
+}
+
 function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSection; withBrowserFrame?: boolean }) {
   const hasCopy = Boolean(section.heading || section.body || section.items)
 
@@ -78,28 +87,18 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
       {hasCopy ? (
         <div className="flex flex-col gap-2">
           {section.heading ? <h3 className="text-body font-medium text-foreground">{section.heading}</h3> : null}
-          {section.body?.split("\n\n").map((paragraph, index) => (
-            <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">
-              {paragraph}
-            </p>
-          ))}
+          {section.body ? <ArticleParagraphs text={section.body} /> : null}
           {section.items ? <ArticleList items={section.items} /> : null}
         </div>
       ) : null}
       {section.cards?.length ? <Cards cards={section.cards} headingLevel={4} /> : null}
       {section.comparisonTable?.length ? <ArticleComparisonTable rows={section.comparisonTable} /> : null}
-      {section.demonstration === "figma-ai-workflows" && section.cards?.length ? (
-        <FigmaAiWorkflowVisual cards={section.cards} />
-      ) : null}
-      {section.languageMap?.length ? <DesignLanguageMap pairs={section.languageMap} label={section.mapLabel} title={section.mapTitle} /> : null}
       {section.imagePlaceholder ? (
         <div role="img" aria-label={section.imagePlaceholder} className="flex aspect-[16/9] w-full items-center justify-center rounded-md border border-border bg-surface px-4 text-center text-caption text-muted">
           {section.imagePlaceholder}
         </div>
       ) : null}
-      {section.conclusion ? section.conclusion.split("\\n\\n").map((paragraph, index) => (
-        <p key={index} data-motion="motion-body" data-motion-id="home.article.content-prose" className="text-body text-muted">{paragraph}</p>
-      )) : null}
+      {section.conclusion ? <ArticleParagraphs text={section.conclusion} /> : null}
       {section.callout ? (
         <blockquote className="card-surface rounded-md border-l-2 border-l-foreground p-5 text-body font-medium text-foreground">
           {section.callout}
@@ -108,10 +107,10 @@ function ArticleCopy({ section, withBrowserFrame = false }: { section: ArticleSe
       {section.image ? (
         withBrowserFrame ? (
           <BrowserWindow>
-            <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full" />
+            <Image {...section.image} sizes={imageSizes} className="block h-auto w-full" />
           </BrowserWindow>
         ) : (
-          <Image {...section.image} sizes="(min-width: 956px) 810px, (min-width: 768px) calc(90vw - 50px), calc(90vw - 42px)" className="block h-auto w-full rounded-sm border bg-surface" />
+          <Image {...section.image} sizes={imageSizes} className="block h-auto w-full rounded-sm border bg-surface" />
         )
       ) : null}
     </div>

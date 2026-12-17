@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { milliseconds } from "@/lib/motion"
 
 export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -32,14 +33,13 @@ export function CountUp({ value }: { value: string }) {
       if (preference.matches) return finish()
       started = true
       const tokens = getComputedStyle(document.documentElement)
-      const ms = (name: string) => parseFloat(tokens.getPropertyValue(name))
       const random = (min: string, max: string) => {
-        const low = ms(min)
-        return low + Math.random() * (ms(max) - low)
+        const low = milliseconds(tokens, min)
+        return low + Math.random() * (milliseconds(tokens, max) - low)
       }
       const duration = random("--motion-counter-duration-min", "--motion-counter-duration-max")
       const delay = random("--motion-counter-delay-min", "--motion-counter-delay-max")
-      const power = ms("--motion-counter-ease-power")
+      const power = Number.parseFloat(tokens.getPropertyValue("--motion-counter-ease-power"))
       setText(format(0))
       timer = setTimeout(() => {
         const beginning = performance.now()

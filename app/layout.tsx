@@ -3,6 +3,7 @@ import { ThemeProvider } from "next-themes"
 import { SmoothScroll } from "@/components/site/smooth-scroll"
 import { ScrollToTop } from "@/components/site/scroll-to-top"
 import { ThemeToggle } from "@/components/site/theme-toggle"
+import { ThemeColor } from "@/components/site/theme-color"
 import { CustomCursor } from "@/components/site/custom-cursor"
 import { GridBackground } from "@/components/site/grid-background"
 import { ContextMenuGuard } from "@/components/site/context-menu-guard"
@@ -16,11 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { default: title, template: `%s · ${name}` }, description }
 }
 
+// The site opens in the dark theme regardless of the system setting; ThemeColor follows later changes.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-    { media: "(prefers-color-scheme: light)", color: "#e0e0e0" },
-  ],
+  themeColor: "#0d0d0d", // Dark --background in styles/tokens.css
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -43,6 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="page-chrome chrome-theme top-6 flex items-center justify-end">
             <ThemeToggle />
           </div>
+          <ThemeColor />
           <ScrollToTop />
           <SmoothScroll />
           <GridBackground />

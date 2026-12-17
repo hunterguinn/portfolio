@@ -6,14 +6,8 @@ import { cache } from "react"
 import type { z } from "zod"
 import { hasProjectAccess } from "../auth/session"
 import type { ProjectSlug } from "../auth/protected-routes"
-import {
-  articleSchema,
-  contactSchema,
-  homepageSchema,
-  previewSchema,
-  profileSchema,
-  studySchema,
-} from "./schemas"
+import { articleSchema, contactSchema, homepageSchema, previewSchema, profileSchema } from "./schemas"
+import { studySchema } from "./study-schema"
 
 const contentDirectory = path.join(process.cwd(), "content")
 
