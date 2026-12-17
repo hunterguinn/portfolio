@@ -26,7 +26,7 @@ export function PageMasthead({ scope, eyebrow, dotTone, title, intro, meta, next
   /** Motion id prefix, such as "project" or "article". */
   scope: string
   eyebrow: string
-  dotTone?: "green" | "yellow"
+  dotTone?: "green" | "yellow" | "blue"
   title: string
   intro: ReactNode
   meta: [MetaGroup, MetaGroup]
@@ -34,7 +34,7 @@ export function PageMasthead({ scope, eyebrow, dotTone, title, intro, meta, next
 }) {
   return (
     <SectionShell id="overview" bordered={false} className="opening-section flex flex-col justify-center">
-      <div className="flex flex-col gap-4 md:gap-6">
+      <div className="flex flex-col gap-3 md:gap-5">
         <SectionEyebrow motionId={`${scope}.overview.eyebrow`} variant="portfolio" dotTone={dotTone}>
           {eyebrow}
         </SectionEyebrow>

@@ -98,7 +98,7 @@
   --radius-full: 6.25rem;
   --radius-button: var(--radius-full);
   --radius-input: var(--radius-sm);
-  --radius-icon: var(--radius-sm);
+  --radius-icon: var(--radius-full);
   --radius-sm: 0.5rem;
   --radius-md: 1.5rem;
   --radius-lg: 2rem;

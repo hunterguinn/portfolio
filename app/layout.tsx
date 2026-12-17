@@ -39,7 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           >
             Skip to content
           </a>
-          <div className="page-chrome chrome-theme top-6 flex items-center justify-end">
+          <div className="page-chrome chrome-theme flex items-center justify-end">
             <ThemeToggle />
           </div>
           <ThemeColor />

@@ -289,11 +289,11 @@ export function SiteChrome({ sections, back = false }: { sections: RailSection[]
 
   return (
     <>
-      <div className="page-chrome top-6 flex items-center gap-2 lg:hidden">
+      <div className="page-chrome flex items-center gap-2 lg:hidden">
         {back ? <BackButton /> : null}
         <MobileSectionMenu sections={sections} active={active} />
       </div>
-      {back ? <div className="page-chrome chrome-back top-6 hidden lg:flex"><BackButton /></div> : null}
+      {back ? <div className="page-chrome chrome-back hidden lg:flex"><BackButton /></div> : null}
       <DesktopRail sections={sections} active={active} />
     </>
   )

@@ -103,9 +103,10 @@ html { scroll-behavior: auto; }
 }
 .page-chrome {
   position: fixed;
+  top: calc(var(--spacing) * 3);
   left: 50%;
   z-index: 40;
-  width: 90%;
+  width: calc(100% - var(--spacing) * 6);
   max-width: var(--content-max-width);
   pointer-events: none;
   transform: translateX(-50%);
@@ -336,6 +337,9 @@ html { scroll-behavior: auto; }
 }
 .section-eyebrow-dot-yellow {
   --eyebrow-dot: var(--yellow);
+}
+.section-eyebrow-dot-blue {
+  --eyebrow-dot: var(--blue);
 }
 .section-eyebrow-dot {
   display: inline-block;
@@ -601,7 +605,7 @@ body:has([data-carousel-page]) {
   overflow-x: clip;
 }
 
-/* Floating island of page dots, 24px above the viewport's bottom edge; the active dot is twice as wide.
+/* Floating island of page dots, 12px above the viewport's bottom edge (16px on desktop); the active dot is twice as wide.
    The island is the control: it expands under a fine pointer or keyboard focus, and each dot's
    hit area meets its neighbours. */
 .carousel-dots {
@@ -610,7 +614,7 @@ body:has([data-carousel-page]) {
   --island-pad-y: calc(var(--spacing) * 2);
   --island-pad-x: calc(var(--spacing) * 3);
   position: fixed;
-  bottom: calc(var(--spacing) * 6);
+  bottom: calc(var(--spacing) * 3);
   left: 50%;
   z-index: 30;
   display: flex;
@@ -724,7 +728,7 @@ body:has([data-carousel-page]) {
 /* Center opening content independently of its absolutely positioned continuation control. */
 .opening-section {
   position: relative;
-  height: min(96svh, 800px);
+  height: min(90svh, 1200px);
 }
 .opening-scroll-cue {
   position: absolute;
@@ -736,7 +740,7 @@ body:has([data-carousel-page]) {
   justify-content: center;
   border-radius: var(--radius-full);
 }
-/* On carousel pages the cue sits above the dots island, which floats 24px above the viewport edge. */
+/* On carousel pages the cue sits above the dots island, which floats just above the viewport edge. */
 body:has(.carousel-dots) .opening-scroll-cue {
   bottom: calc(var(--spacing) * 18);
 }
@@ -834,11 +838,13 @@ html.lenis, html.lenis body { height: auto; }
 
 .light .section-eyebrow-dot { box-shadow: none; }
 @media (min-width: 64rem) {
-  .page-chrome.chrome-theme { left: auto; right: 24px; width: auto; max-width: none; transform: none; }
-  .page-chrome.chrome-back { left: 24px; right: auto; width: auto; max-width: none; transform: none; }
+  .page-chrome.chrome-theme { left: auto; right: 16px; width: auto; max-width: none; transform: none; }
+  .page-chrome.chrome-back { left: 16px; right: auto; width: auto; max-width: none; transform: none; }
 }
-/* Desktop corner controls are larger; small-screen geometry stays unchanged. */
+/* Desktop: corner controls are larger and sit 16px from the edges, as does the dots island. */
 @media (min-width: 64rem) {
+  .page-chrome { top: calc(var(--spacing) * 4); }
+  .carousel-dots { bottom: calc(var(--spacing) * 4); }
   :is(.chrome-back, .chrome-theme) .icon-control {
     width: 40px;
     height: 40px;

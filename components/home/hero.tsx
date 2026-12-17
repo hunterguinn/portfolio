@@ -9,7 +9,7 @@ export function Hero({ home, name }: { home: Homepage; name: string }) {
       <div className="page-container opening-section flex flex-col justify-center">
         <div className="grid w-full gap-10 md:grid-cols-[minmax(0,1fr)_9.375rem] md:gap-20">
           <div className="flex min-w-0 flex-col gap-12">
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3">
               <SectionEyebrow motionId="home.hero.label" variant="portfolio">{home.eyebrow}</SectionEyebrow>
               <MotionHeading as="h1" id="intro-title" motionId="home.hero.name" className="text-hero whitespace-nowrap">
                 {name}

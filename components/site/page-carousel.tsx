@@ -16,6 +16,17 @@ const EDGE_RESISTANCE = 0.3
 // Trackpad swipes: horizontal travel needed, and the quiet time that ends a gesture.
 const WHEEL_COMMIT = 200
 const WHEEL_IDLE = 140
+// After a swipe changes page, its momentum keeps arriving on the next page. Wheel input stays
+// ignored until the trackpad has been quiet this long, so one swipe moves one page.
+const WHEEL_SETTLE = 400
+
+// Kept at module level so the lock outlives the page that set it.
+const wheelLock = { locked: false, timer: 0 }
+function holdWheelLock() {
+  wheelLock.locked = true
+  window.clearTimeout(wheelLock.timer)
+  wheelLock.timer = window.setTimeout(() => { wheelLock.locked = false }, WHEEL_SETTLE)
+}
 // The page that is arriving reads its slide direction from here.
 const DIRECTION_KEY = "carousel-direction"
 
@@ -116,29 +127,32 @@ export function PageCarousel({ items, index, label, noun }: {
   // change page (once per gesture, ignoring its momentum tail), otherwise they spring back.
   useEffect(() => {
     let travel = 0
-    let locked = false
     let idle = 0
     const settle = () => {
       const element = page()
       if (element) delete element.dataset.dragging
-      if (!locked) setDrag(null)
+      if (!wheelLock.locked) setDrag(null)
       travel = 0
-      locked = false
     }
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return
       const target = event.target instanceof Element ? event.target : null
       if (!target?.closest(pageSelector) || scrollsHorizontally(target) || document.querySelector('[aria-modal="true"]')) return
       event.preventDefault()
+      if (wheelLock.locked || busy.current) {
+        holdWheelLock()
+        return
+      }
       window.clearTimeout(idle)
       idle = window.setTimeout(settle, WHEEL_IDLE)
-      if (locked || busy.current) return
       travel -= event.deltaX * (event.deltaMode === 1 ? 16 : 1)
       const element = page()
       if (Math.abs(travel) >= WHEEL_COMMIT) {
-        locked = true
+        const step = travel < 0 ? 1 : -1
+        holdWheelLock()
+        travel = 0
         if (element) delete element.dataset.dragging
-        goTo(index + (travel < 0 ? 1 : -1))
+        goTo(index + step)
         return
       }
       if (!element || reducedMotion()) return

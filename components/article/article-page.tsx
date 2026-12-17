@@ -39,6 +39,7 @@ export function ArticlePage({ slug, article, articleTitles }: {
         <PageMasthead
           scope="article"
           eyebrow={`Article / ${article.published.slice(0, 4)}`}
+          dotTone="blue"
           title={article.title}
           intro={<ReadTime minutes={article.readMinutes} />}
           meta={[
