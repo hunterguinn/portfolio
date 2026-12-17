@@ -1,4 +1,3 @@
-import { ViewTransition } from "react"
 import { ContactSection } from "@/components/home/contact-section"
 import { ReadTime } from "@/components/home/read-time"
 import type { Article } from "@/lib/content/types"
@@ -7,7 +6,6 @@ import { SectionShell, SectionStack } from "@/components/site/section-shell"
 import { SiteChrome, type RailSection } from "@/components/site/site-chrome"
 import { PageMasthead } from "@/components/site/page-masthead"
 import { PageCarousel } from "@/components/site/page-carousel"
-import { carouselTransition } from "@/components/site/carousel-transition"
 import { ArticleSubsection } from "./article-content"
 
 const sectionId = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
@@ -37,7 +35,6 @@ export function ArticlePage({ slug, article, articleTitles }: {
   return (
     <>
       <SiteChrome sections={navigationSections} back />
-      <ViewTransition key={slug} {...carouselTransition}>
       <article data-carousel-page className="project-layout case-study min-w-0">
         <PageMasthead
           scope="article"
@@ -63,7 +60,6 @@ export function ArticlePage({ slug, article, articleTitles }: {
           <ContactSection />
         </SectionStack>
       </article>
-      </ViewTransition>
       <PageCarousel
         label="Articles"
         noun="Article"

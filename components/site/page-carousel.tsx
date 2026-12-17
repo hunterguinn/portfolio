@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
+import { milliseconds } from "@/lib/motion"
 
 export type CarouselItem = { href: string; label: string }
 
@@ -21,13 +22,13 @@ const WHEEL_SETTLE = 400
 
 // Kept at module level so the lock outlives the page that set it.
 const wheelLock = { locked: false, timer: 0 }
-// Set when the carousel starts a navigation, so the arriving page knows it was swiped to.
-let carouselArrival = false
 function holdWheelLock() {
   wheelLock.locked = true
   window.clearTimeout(wheelLock.timer)
   wheelLock.timer = window.setTimeout(() => { wheelLock.locked = false }, WHEEL_SETTLE)
 }
+// The page that is arriving reads its slide direction from here.
+const DIRECTION_KEY = "carousel-direction"
 
 const pageSelector = "[data-carousel-page]"
 const fieldSelector = 'input, textarea, select, [contenteditable="true"], [role="slider"]'
@@ -67,36 +68,46 @@ export function PageCarousel({ items, index, label, noun }: {
   }
 
   const goTo = useCallback((target: number) => {
+    const element = page()
     if (busy.current || target === index || target < 0 || target >= items.length) {
-      setDrag(null)
+      element?.style.removeProperty("--carousel-drag")
       return
     }
     busy.current = true
-    carouselArrival = true
-    // The navigation runs as a view transition: the current page slides out while the
-    // prefetched one slides in, both from wherever a drag left the content.
-    router.push(items[target].href, { transitionTypes: [target > index ? "carousel-next" : "carousel-prev"] })
+    const direction = target > index ? 1 : -1
+    const href = items[target].href
+    if (!element || reducedMotion()) {
+      router.push(href)
+      return
+    }
+    sessionStorage.setItem(DIRECTION_KEY, String(direction))
+    element.style.setProperty("--carousel-direction", String(direction))
+    element.dataset.phase = "out"
+    const tokens = getComputedStyle(document.documentElement)
+    window.setTimeout(() => router.push(href), milliseconds(tokens, "--motion-carousel-out"))
   }, [index, items, router])
 
   useEffect(() => {
     items.forEach((item, itemIndex) => itemIndex !== index && router.prefetch(item.href))
   }, [items, index, router])
 
-  // A page can be reused for its neighbour, so each arrival starts from rest.
+  // The arriving page slides in from the side it was asked for.
   useLayoutEffect(() => {
-    busy.current = false
-    // A swiped-to page arrives as a whole: what is on screen skips its entrance animation, so the
-    // slide carries real content. Content further down still reveals as it scrolls in.
-    if (carouselArrival) {
-      carouselArrival = false
-      // After the reveal system has picked up the new page's elements.
-      requestAnimationFrame(() => requestAnimationFrame(() => document.dispatchEvent(new Event("motion-restore"))))
-    }
+    const direction = Number(sessionStorage.getItem(DIRECTION_KEY))
+    sessionStorage.removeItem(DIRECTION_KEY)
     const element = page()
     if (!element) return
-    delete element.dataset.dragging
+    delete element.dataset.phase
     element.style.removeProperty("--carousel-drag")
-  }, [index])
+    if (direction !== 1 && direction !== -1) return
+    element.style.setProperty("--carousel-direction", String(direction))
+    element.dataset.phase = "in"
+    const tokens = getComputedStyle(document.documentElement)
+    const timer = window.setTimeout(() => {
+      if (element.dataset.phase === "in") delete element.dataset.phase
+    }, milliseconds(tokens, reducedMotion() ? "--motion-carousel-reduced" : "--motion-carousel-in"))
+    return () => window.clearTimeout(timer)
+  }, [])
 
   // Arrow keys, unless a field, slider or dialog has them.
   useEffect(() => {
