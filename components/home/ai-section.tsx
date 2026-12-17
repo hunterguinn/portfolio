@@ -1,45 +1,31 @@
 import Link from "next/link"
-import { Sparkle } from "@phosphor-icons/react/dist/ssr/Sparkle"
-import { GraduationCap } from "@phosphor-icons/react/dist/ssr/GraduationCap"
-import { CursorClick } from "@phosphor-icons/react/dist/ssr/CursorClick"
-import { FileText } from "@phosphor-icons/react/dist/ssr/FileText"
 import { DirectionalCaret } from "@/components/site/directional-caret"
 import type { Homepage } from "@/lib/content/types"
-import { articlePath, type ArticleIcon, type ArticleSlug } from "@/lib/content/articles"
+import { articlePath, type ArticleSlug } from "@/lib/content/articles"
 import { SectionShell, SectionTitle } from "@/components/site/section-shell"
 import { SectionEyebrow } from "@/components/site/section-eyebrow"
 import { ReadTime } from "./read-time"
 
-export type ArticleCard = { slug: ArticleSlug; icon: ArticleIcon; title: string; readMinutes: number }
-
-const articleIcons = {
-  sparkle: Sparkle,
-  "graduation-cap": GraduationCap,
-  "cursor-click": CursorClick,
-  "file-text": FileText,
-} satisfies Record<ArticleIcon, typeof Sparkle>
+export type ArticleCard = { slug: ArticleSlug; title: string; preview: string; readMinutes: number }
 
 function ArticleCardView({ card }: { card: ArticleCard }) {
-  const Icon = articleIcons[card.icon]
-
   return (
     <li data-motion="motion-reveal" data-motion-id="home.articles.card" className="flex">
       <Link
         href={articlePath(card.slug)}
         data-caret-trigger
-        className="card-hover group flex min-w-0 w-full flex-col justify-between gap-8 rounded-lg border p-5 text-left md:p-6"
+        className="card-hover group flex min-w-0 w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left md:p-6"
       >
-        <span className="card-icon inline-flex size-10 items-center lg:size-9 justify-center self-start rounded-icon text-blue">
-          <Icon weight="regular" className="size-4" aria-hidden="true" />
-        </span>
+        {/* Title and preview read as one block; read time and caret sit at the bottom, aligned across a row. */}
         <span className="flex w-full flex-col gap-2">
           <span className="text-body font-medium">{card.title}</span>
-          <span className="flex w-full items-center justify-between gap-3 text-caption text-secondary transition-colors duration-(--motion-feedback) group-hover:text-foreground group-focus-visible:text-foreground">
-            <ReadTime minutes={card.readMinutes} />
-            <span className="inline-flex items-center gap-1 whitespace-nowrap">
-              <span className="sr-only">Read more</span>
-              <DirectionalCaret direction="right" className="size-3.5" />
-            </span>
+          <span className="line-clamp-2 text-caption text-muted">{card.preview}</span>
+        </span>
+        <span className="flex w-full items-center justify-between gap-3 text-caption text-secondary transition-colors duration-(--motion-feedback) group-hover:text-foreground group-focus-visible:text-foreground">
+          <ReadTime minutes={card.readMinutes} />
+          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+            <span className="sr-only">Read more</span>
+            <DirectionalCaret direction="right" className="size-3.5" />
           </span>
         </span>
       </Link>
