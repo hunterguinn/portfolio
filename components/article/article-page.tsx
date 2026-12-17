@@ -1,5 +1,4 @@
 import { ContactSection } from "@/components/home/contact-section"
-import { ReadTime } from "@/components/home/read-time"
 import { Sparkle } from "@phosphor-icons/react/dist/ssr/Sparkle"
 import { FileText } from "@phosphor-icons/react/dist/ssr/FileText"
 import { FlowArrow } from "@phosphor-icons/react/dist/ssr/FlowArrow"
@@ -71,8 +70,7 @@ export function ArticlePage({ slug, article, articleTitles }: {
                 return <><Icon weight="regular" className="size-3.5 shrink-0" aria-hidden="true" />{tag.label}</>
               }),
             },
-            { title: "Last edited", items: [formatDate(article.published)] },
-            { title: "Read time", items: [<ReadTime key="read" minutes={article.readMinutes} />] },
+            { title: "Last updated", items: [formatDate(article.updated)] },
           ]}
           next={{ id: first.id, name: first.section.heading ?? "Article" }}
         />

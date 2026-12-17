@@ -14,15 +14,13 @@ function ArticleCardView({ card }: { card: ArticleCard }) {
       <Link
         href={articlePath(card.slug)}
         data-caret-trigger
-        className="card-hover group flex min-w-0 w-full flex-col justify-between gap-6 rounded-lg border p-5 text-left md:p-6"
+        className="card-hover group flex min-w-0 w-full flex-col gap-2 rounded-lg border p-5 text-left md:p-6"
       >
-        {/* Title and preview read as one block; read time and caret sit at the bottom, aligned across a row. */}
-        <span className="flex w-full flex-col gap-2">
-          <span className="text-body font-medium">{card.title}</span>
-          <span className="line-clamp-2 text-caption text-muted">{card.preview}</span>
-        </span>
-        <span className="flex w-full items-center justify-between gap-3 text-caption text-secondary transition-colors duration-(--motion-feedback) group-hover:text-foreground group-focus-visible:text-foreground">
-          <ReadTime minutes={card.readMinutes} />
+        <span className="text-body font-medium">{card.title}</span>
+        <span className="line-clamp-2 text-caption text-muted">{card.preview}</span>
+        {/* mt-auto keeps read time and caret on the bottom edge when a neighbouring card is taller. */}
+        <span className="mt-auto flex w-full items-center justify-between gap-3 text-caption text-secondary transition-colors duration-(--motion-feedback) group-hover:text-foreground group-focus-visible:text-foreground">
+          <ReadTime minutes={card.readMinutes} className="text-caption" />
           <span className="inline-flex items-center gap-1 whitespace-nowrap">
             <span className="sr-only">Read more</span>
             <DirectionalCaret direction="right" className="size-3.5" />
