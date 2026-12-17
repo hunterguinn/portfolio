@@ -330,7 +330,7 @@ html { scroll-behavior: auto; }
 }
 .section-eyebrow-portfolio {
   --eyebrow-dot: var(--green);
-  color: var(--muted);
+  color: var(--secondary);
 }
 .section-eyebrow-dot-green {
   --eyebrow-dot: var(--green);
@@ -609,7 +609,9 @@ html { scroll-behavior: auto; }
   from { opacity: 0; }
   to { opacity: 1; }
 }
-/* A drag can move the page sideways; the viewport never scrolls horizontally because of it. */
+/* A drag can move the page sideways; the viewport never scrolls or zooms out because of it. iOS Safari
+   sizes the viewport from the root element, so the root clips too. */
+html:has([data-carousel-page]),
 body:has([data-carousel-page]) {
   overflow-x: clip;
 }
@@ -848,7 +850,7 @@ html.lenis, html.lenis body { height: auto; }
   min-width: calc(var(--spacing) * 10);
   flex-shrink: 1;
 }
-.project-preview-secondary { color: var(--preview-secondary); }
+.project-preview-secondary { color: var(--secondary); }
 .project-preview-link:focus-visible,
 .project-preview-cover-link:focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
 

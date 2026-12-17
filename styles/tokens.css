@@ -36,8 +36,8 @@
   --grid-dot: color-mix(in srgb, var(--foreground) 8%, transparent);
   --grid-dot-active: color-mix(in srgb, var(--foreground) 6%, transparent);
   --grid-line: color-mix(in srgb, var(--foreground) 6%, transparent);
+  /* The one gray for secondary text. --muted stays as the base gray for strokes, dots and tracks. */
   --secondary: color-mix(in srgb, var(--muted) 74%, var(--foreground));
-  --preview-secondary: color-mix(in srgb, var(--muted) 78%, var(--foreground));
 }
 
 @theme inline {
@@ -80,7 +80,7 @@
   --color-overlay-black: var(--overlay-black);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
+  --color-muted: var(--secondary);
   --color-secondary: var(--secondary);
   --color-surface: var(--surface);
   --color-border: var(--border);

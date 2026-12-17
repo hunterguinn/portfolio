@@ -79,14 +79,14 @@ export function PageCarousel({ items, index, label, noun }: {
     const direction = target > index ? 1 : -1
     const href = items[target].href
     if (!element || reducedMotion()) {
-      router.push(href)
+      router.replace(href)
       return
     }
     sessionStorage.setItem(DIRECTION_KEY, String(direction))
     element.style.setProperty("--carousel-direction", String(direction))
     element.dataset.phase = "out"
     const tokens = getComputedStyle(document.documentElement)
-    window.setTimeout(() => router.push(href), milliseconds(tokens, "--motion-carousel-out"))
+    window.setTimeout(() => router.replace(href), milliseconds(tokens, "--motion-carousel-out"))
   }, [index, items, router])
 
   useEffect(() => {
