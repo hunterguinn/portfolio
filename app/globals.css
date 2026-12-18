@@ -746,17 +746,22 @@ body:has([data-carousel-page]) {
 .tag-pill,
 .btn,
 .section-menu-trigger {
-  height: var(--pill-height);
-  padding-block: 0;
+  height: auto;
+  min-height: 0;
+  padding-block: var(--pill-pad-y);
   padding-inline: var(--pill-pad-x);
   white-space: nowrap;
 }
 /* Interactive pills (buttons, the section menu) get slightly more room than static tags. */
 .btn,
 .section-menu-trigger {
+  --pill-pad-y: var(--button-pad-y);
   --pill-pad-x: var(--button-pad-x);
   --pill-pad-x-icon: var(--button-pad-x-icon);
 }
+/* Every button carries a 1px stroke (transparent when filled) so all pills share one box model. */
+.btn { border: 1px solid transparent; }
+.btn-secondary { border-color: var(--surface-border); }
 .tag-pill {
   display: inline-flex;
   align-items: center;
@@ -882,7 +887,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .section-menu-trigger {
   width: auto;
-  height: var(--pill-height);
+  height: auto;
   min-width: calc(var(--spacing) * 10);
   flex-shrink: 1;
 }
@@ -896,7 +901,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (min-width: 64rem) {
   .icon-control { width: calc(var(--spacing) * 9); height: calc(var(--spacing) * 9); }
-  .section-menu-trigger { width: auto; min-width: calc(var(--spacing) * 9); height: var(--pill-height); }
+  .section-menu-trigger { width: auto; min-width: calc(var(--spacing) * 9); height: auto; }
 }
 /* Desktop: corner controls are larger and sit 24px from the edges; the dots island 12px from the bottom. */
 @media (min-width: 64rem) {

@@ -17,12 +17,10 @@ const icons = {
 export function DirectionalCaret({
   direction,
   className,
-  animated = true,
   disclosure = false,
 }: {
   direction: keyof typeof icons
   className: string
-  animated?: boolean
   disclosure?: boolean
 }) {
   const Icon = icons[direction]
@@ -34,10 +32,7 @@ export function DirectionalCaret({
       data-caret-disclosure={disclosure || undefined}
       aria-hidden="true"
     >
-      <span className="directional-caret-track">
-        <Icon weight="regular" className="directional-caret-icon" />
-        {animated ? <Icon weight="regular" className="directional-caret-icon directional-caret-copy" /> : null}
-      </span>
+      <Icon weight="regular" className="directional-caret-icon" />
     </span>
   )
 }

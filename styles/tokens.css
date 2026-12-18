@@ -7,6 +7,8 @@
   --background: #0d0d0d;
   --foreground: #f0f0f0;
   --muted: #626262;
+  /* The one gray for secondary text. */
+  --secondary: #6a6a6a;
   --surface: #141414;
   --border: #202020;
   --blue: #0a84ff;
@@ -20,6 +22,7 @@
   --background: #eaeaea;
   --foreground: #000000;
   --muted: #555555;
+  --secondary: color-mix(in srgb, #555555 74%, #000000);
   --surface: #f0f0f0;
   --border: #dadada;
   --blue: #007aff;
@@ -40,8 +43,7 @@
   --surface-border: var(--border);
   --shadow-surface: none;
   --shadow-surface-hover: none;
-  /* The one gray for secondary text. --muted stays as the base gray for strokes, dots and tracks. */
-  --secondary: color-mix(in srgb, var(--muted) 74%, var(--foreground));
+  /* --muted stays as the base gray for strokes, dots and tracks. */
 }
 
 @theme inline {
@@ -113,7 +115,9 @@
   /* Side inset shared by the fixed controls and page content: 16px on phones, 24px on desktop. */
   --page-inset: 16px;
   /* Every text pill (tags, buttons, the section menu) shares one height and side padding. */
-  --pill-height: 2.25rem;
+  /* Height comes from padding: static tags 33px, buttons and the section menu 39px. */
+  --pill-pad-y: calc(var(--spacing) * 1.25);
+  --button-pad-y: calc(var(--spacing) * 2);
   /* Static tags are a little tighter than buttons and controls. */
   --pill-pad-x: calc(var(--spacing) * 3);
   --pill-pad-x-icon: calc(var(--spacing) * 2.5);

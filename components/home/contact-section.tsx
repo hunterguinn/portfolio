@@ -23,7 +23,7 @@ export async function ContactSection() {
           <p className="text-body text-muted">{contact.intro}</p>
           <p className="text-caption text-muted">{contact.copyright}</p>
         </div>
-        <ul className="grid grid-cols-2 gap-3">
+        <ul className="grid grid-cols-2 gap-4">
           {contact.links.map((link) => (
             <li key={link.label} data-motion="motion-reveal" data-motion-id="global.contact.link" className="flex">
               <a

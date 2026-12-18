@@ -63,8 +63,6 @@ export const previewSchema = z.object({
   title: text,
   description: copy,
   coverAlt: text,
-  /** Shown beside the button on phone-sized project cards. */
-  platform: text,
   metrics: z.array(metricSchema.required()),
 })
 
@@ -85,6 +83,8 @@ export const homepageSchema = z.object({
 export const articleSchema = z.object({
   title: text,
   cardTitle: text.optional(),
+  /** Optional line under the article title in its masthead. */
+  description: copy.optional(),
   author: text,
   published: z.iso.date(),
   updated: z.iso.date(),

@@ -1,61 +1,50 @@
-@property --caret-progress {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
+/* A caret nudges a few pixels the way it points when its trigger is hovered or focused. */
 .directional-caret {
-  --caret-x: 0%;
-  --caret-y: 0%;
+  --caret-x: 0;
+  --caret-y: 0;
   --caret-angle: 0deg;
+  --caret-nudge: 0.1875rem;
   display: inline-block;
   flex: none;
-  overflow: hidden;
   pointer-events: none;
 }
 
-.directional-caret[data-direction$="right"] { --caret-x: 100%; }
-.directional-caret[data-direction$="left"] { --caret-x: -100%; }
-.directional-caret:is([data-direction="up"], [data-direction^="up-"]) { --caret-y: -100%; }
-.directional-caret:is([data-direction="down"], [data-direction^="down-"]) { --caret-y: 100%; }
+.directional-caret[data-direction$="right"] { --caret-x: 1; }
+.directional-caret[data-direction$="left"] { --caret-x: -1; }
+.directional-caret:is([data-direction="up"], [data-direction^="up-"]) { --caret-y: -1; }
+.directional-caret:is([data-direction="down"], [data-direction^="down-"]) { --caret-y: 1; }
 
 .directional-caret:is([data-direction="up-right"], [data-direction="down-left"]) { --caret-angle: -45deg; }
 .directional-caret:is([data-direction="up-left"], [data-direction="down-right"]) { --caret-angle: 45deg; }
 
+/* An open disclosure flips its caret, which then points (and nudges) up. */
 :is(button[aria-expanded="true"], details[open] > summary) .directional-caret[data-caret-disclosure] {
-  --caret-y: -100%;
+  --caret-y: -1;
   --caret-angle: 180deg;
 }
 
-/* The two carets travel on one track so an interrupted transition reverses in sync. */
-.directional-caret-track,
 .directional-caret-icon {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.directional-caret-track {
-  position: relative;
-  translate: calc(var(--caret-x) * var(--caret-progress)) calc(var(--caret-y) * var(--caret-progress));
-}
-
-.directional-caret-icon { rotate: var(--caret-angle); }
-.directional-caret-copy {
-  position: absolute;
-  inset: 0;
-  translate: calc(-1 * var(--caret-x)) calc(-1 * var(--caret-y));
+  rotate: var(--caret-angle);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .directional-caret-track {
-    transition: --caret-progress var(--motion-caret-duration) var(--motion-caret-ease);
+  .directional-caret-icon {
+    transition:
+      translate var(--motion-caret-duration) var(--motion-caret-ease),
+      rotate var(--motion-caret-duration) var(--motion-caret-ease);
   }
 
-  [data-caret-trigger]:focus-visible .directional-caret-track { --caret-progress: 1; }
+  [data-caret-trigger]:focus-visible .directional-caret-icon {
+    translate: calc(var(--caret-x) * var(--caret-nudge)) calc(var(--caret-y) * var(--caret-nudge));
+  }
 
   @media (hover: hover) and (pointer: fine) {
-    [data-caret-trigger]:not(:disabled):hover .directional-caret-track { --caret-progress: 1; }
+    [data-caret-trigger]:not(:disabled):hover .directional-caret-icon {
+      translate: calc(var(--caret-x) * var(--caret-nudge)) calc(var(--caret-y) * var(--caret-nudge));
+    }
   }
 }
 

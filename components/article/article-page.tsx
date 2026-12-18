@@ -1,4 +1,5 @@
 import { ContactSection } from "@/components/home/contact-section"
+import { ReadTime } from "@/components/home/read-time"
 import { Sparkle } from "@phosphor-icons/react/dist/ssr/Sparkle"
 import { FileText } from "@phosphor-icons/react/dist/ssr/FileText"
 import { FlowArrow } from "@phosphor-icons/react/dist/ssr/FlowArrow"
@@ -61,6 +62,7 @@ export function ArticlePage({ slug, article, articleTitles }: {
           eyebrow={`Article / ${article.published.slice(0, 4)}`}
           dotTone="blue"
           title={article.title}
+          intro={article.description}
           meta={[
             {
               title: "Topics",
@@ -71,6 +73,7 @@ export function ArticlePage({ slug, article, articleTitles }: {
               }),
             },
             { title: "Last updated", items: [formatDate(article.updated)] },
+            { title: "Read time", items: [<ReadTime key="read" minutes={article.readMinutes} />] },
           ]}
           next={{ id: first.id, name: first.section.heading ?? "Article" }}
         />
