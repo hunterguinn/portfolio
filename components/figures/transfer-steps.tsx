@@ -30,7 +30,7 @@ function resolve(item: Step["items"][number], scenario: Scenario): Resolved {
 const badge: Record<Resolved, { text: string; className: string; Icon?: typeof LinkIcon }> = {
   api: { text: "API", className: "text-green", Icon: LinkIcon },
   you: { text: "Req", className: "text-red", Icon: Question },
-  requested: { text: "Cond", className: "text-muted", Icon: User },
+  requested: { text: "Cond", className: "text-secondary", Icon: User },
 }
 
 export function TransferSteps({ steps }: { steps: Step[] }) {
@@ -74,7 +74,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setScenario(option.id)}
               className={`relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-1 py-1 text-caption transition-colors duration-(--motion-control) sm:px-4 motion-reduce:transition-none ${
-                selected ? "font-medium text-foreground" : "text-muted hover:text-foreground"
+                selected ? "font-normal text-foreground" : "text-secondary hover:text-foreground"
               }`}
             >
               <option.Icon weight="regular" className="size-4 shrink-0" aria-hidden="true" />
@@ -97,8 +97,8 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
                 inactive ? "opacity-60" : "opacity-100"
               }`}
             >
-              <span className="text-eyebrow text-muted tabular-nums">{`Step ${step.step}`}</span>
-              <h3 className="text-body font-medium">{step.title}</h3>
+              <span className="text-eyebrow text-secondary tabular-nums">{`Step ${step.step}`}</span>
+              <h3 className="text-body font-normal">{step.title}</h3>
               <ul className="flex flex-col divide-y">
                 {step.items.map((item) => {
                   const resolved = resolve(item, scenario)
@@ -122,7 +122,7 @@ export function TransferSteps({ steps }: { steps: Step[] }) {
           )
         })}
       </ol>
-      <p data-motion="motion-body" data-motion-caption data-motion-id="project.figure.transfer-caption" className="text-caption text-muted">
+      <p data-motion="motion-body" data-motion-caption data-motion-id="project.figure.transfer-caption" className="text-caption text-secondary">
         <span className="text-foreground">API Success:</span> Required account and asset data is returned.
         {" | "}<span className="text-foreground">Partial Data:</span> Missing account details are requested from the client.
         {" | "}<span className="text-foreground">API Failure:</span> Clients enter unavailable information manually.

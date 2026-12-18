@@ -14,20 +14,20 @@ export function Hero({ home, name }: { home: Homepage; name: string }) {
               <MotionHeading as="h1" id="intro-title" motionId="home.hero.name" className="text-hero whitespace-nowrap">
                 {name}
               </MotionHeading>
-              <p data-motion="motion-body" data-motion-id="home.hero.headline" className="text-body text-muted">{home.headline}</p>
+              <p data-motion="motion-body" data-motion-id="home.hero.headline" className="text-body text-secondary">{home.headline}</p>
             </div>
             <dl data-motion="motion-body" data-motion-stage="details" data-motion-id="home.hero.current" className="flex flex-col gap-4">
-              <dt className="text-eyebrow text-muted">{home.current.label}</dt>
+              <dt className="text-eyebrow text-secondary">{home.current.label}</dt>
               <dd className="flex flex-col gap-1">
                 <span className="text-body">{home.current.role}</span>
-                <span className="text-body text-muted">{home.current.company}</span>
-                <span className="text-eyebrow normal-case text-muted">{home.current.period}</span>
+                <span className="text-body text-secondary">{home.current.company}</span>
+                <span className="text-eyebrow normal-case text-secondary">{home.current.period}</span>
               </dd>
             </dl>
           </div>
 
           <dl className="flex flex-col gap-3 md:w-[9.375rem] md:shrink-0 md:pt-16">
-            <dt className="text-eyebrow text-muted"><MotionLabel text={home.toolsLabel} motionId="home.hero.tools-label" stage="tools" /></dt>
+            <dt className="text-eyebrow text-secondary"><MotionLabel text={home.toolsLabel} motionId="home.hero.tools-label" stage="tools" /></dt>
             <dd>
               <ul data-motion="motion-reveal" data-motion-id="home.hero.tools" className="flex flex-wrap gap-2">
                 {home.tools.map((tool) => (

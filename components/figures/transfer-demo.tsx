@@ -65,7 +65,7 @@ export function TransferDemo({
             ? "Securities with a selection checkbox synchronized to an amount field"
             : "Securities where the amount field alone determines what transfers"}
         </caption>
-        <thead className="border-b bg-surface text-muted">
+        <thead className="border-b bg-surface text-secondary">
           <tr>
             {synchronized ? (
               <th scope="col" className="w-12 px-4 py-3 text-eyebrow">
@@ -108,10 +108,10 @@ export function TransferDemo({
                     excluded ? "opacity-50" : "opacity-100"
                   }`}
                 >
-                  <span className="block text-strong">{row.symbol}</span>
-                  <span className="block text-caption text-muted">{row.name}</span>
+                  <span className="block font-normal">{row.symbol}</span>
+                  <span className="block text-caption text-secondary">{row.name}</span>
                 </th>
-                <td className="px-4 py-3 text-right tabular-nums text-muted">{row.shares}</td>
+                <td className="px-4 py-3 text-right tabular-nums text-secondary">{row.shares}</td>
                 <td className="px-4 py-3">
                   <label htmlFor={amountId} className="sr-only">
                     Amount to transfer for {row.name}
@@ -124,7 +124,7 @@ export function TransferDemo({
                     aria-invalid={needsAmount}
                     placeholder={needsAmount ? "Enter amount" : "0"}
                     className={`ml-auto block w-36 rounded-md border bg-surface px-4 py-2 text-right tabular-nums outline-none focus-visible:border-foreground ${
-                      needsAmount ? "placeholder:text-red" : "placeholder:text-muted"
+                      needsAmount ? "placeholder:text-red" : "placeholder:text-secondary"
                     }`}
                   />
                 </td>

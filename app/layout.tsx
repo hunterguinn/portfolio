@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // The site opens in the dark theme regardless of the system setting; ThemeColor follows later changes.
 export const viewport: Viewport = {
-  themeColor: "#0d0d0d", // Dark --background in styles/tokens.css
+  themeColor: "#101010", // Dark --background in styles/tokens.css
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

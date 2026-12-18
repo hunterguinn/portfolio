@@ -3,7 +3,7 @@ import type { ArticleSection } from "./types"
 const WORDS_PER_MINUTE = 200
 
 // Only the copy a reader sees counts: image paths, alt text and placeholders are skipped.
-const HIDDEN_KEYS = new Set(["image", "imagePlaceholder"])
+const HIDDEN_KEYS = new Set(["image", "imagePlaceholder", "prototype"])
 
 function collectText(value: unknown, into: string[]) {
   if (typeof value === "string") into.push(value)

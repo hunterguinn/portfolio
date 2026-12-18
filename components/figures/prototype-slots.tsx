@@ -5,7 +5,7 @@ import { MediaSlot } from "@/components/case-study/figure"
 export function PrototypeSlots({ title, slots, status }: NonNullable<CaseStudy["prototype"]>) {
   return (
     <div className="flex flex-col gap-5">
-      <h3 className="text-body font-medium">{title}</h3>
+      <h3 className="text-body font-normal">{title}</h3>
       <div className="flex flex-col gap-6">
         {slots.map((slot) => (
           <div key={slot.device} className="flex w-full flex-col gap-3">
@@ -17,7 +17,7 @@ export function PrototypeSlots({ title, slots, status }: NonNullable<CaseStudy["
                 aspect: slot.aspect,
               }}
             />
-            <p className="text-eyebrow text-muted">{slot.device}</p>
+            <p className="text-eyebrow text-secondary">{slot.device}</p>
           </div>
         ))}
       </div>

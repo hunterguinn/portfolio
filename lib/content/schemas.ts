@@ -28,6 +28,8 @@ const articleSectionSchema = z.object({
     detail: copy,
   })).optional(),
   imagePlaceholder: text.optional(),
+  // An HTML prototype under private/media, shown in-line to visitors with project access.
+  prototype: z.object({ src: text, title: text }).optional(),
   callout: copy.optional(),
   conclusion: copy.optional(),
   image: z.object({

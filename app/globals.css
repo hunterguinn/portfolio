@@ -38,7 +38,7 @@
   }
   b,
   strong {
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
   }
   ::selection {
     background: var(--foreground);
@@ -197,7 +197,7 @@ html { scroll-behavior: auto; }
   color: var(--background);
 }
 .btn-primary:hover {
-  background-color: var(--muted);
+  background-color: var(--secondary);
 }
 .btn-secondary {
   color: var(--foreground);
@@ -211,7 +211,7 @@ html { scroll-behavior: auto; }
   justify-content: center;
   gap: calc(var(--spacing) * 2);
   border-radius: var(--radius-button);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-normal);
 }
 
 /* Without a viewport state, the server-rendered content is already in its final form. */
@@ -579,7 +579,7 @@ html { scroll-behavior: auto; }
   max-width: 500px;
 }
 .modal-close {
-  @apply relative -mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-icon text-muted transition-colors lg:size-9;
+  @apply relative -mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-icon text-secondary transition-colors lg:size-9;
 }
 .modal-close::after {
   content: "";
@@ -660,7 +660,7 @@ body:has([data-carousel-page]) {
   width: var(--dot-size);
   height: var(--dot-size);
   border-radius: var(--radius-full);
-  background-color: var(--muted);
+  background-color: var(--secondary);
   transition:
     width var(--motion-dot) var(--motion-interaction-ease),
     height var(--motion-dot) var(--motion-interaction-ease),
@@ -686,7 +686,7 @@ body:has([data-carousel-page]) {
     --island-pad-x: calc(var(--spacing) * 3.25);
     border-color: var(--border-hover);
   }
-  .carousel-dot:not([aria-current="true"]):hover { background-color: var(--secondary); }
+  .carousel-dot:not([aria-current="true"]):hover { background-color: color-mix(in srgb, var(--secondary) 50%, var(--foreground)); }
 }
 /* Touch: a steady, compact island; each dot's tap area still meets its neighbours. */
 @media (pointer: coarse) {
@@ -714,7 +714,7 @@ body:has([data-carousel-page]) {
 .transfer-range::-webkit-slider-runnable-track {
   height: var(--spacing);
   border-radius: var(--radius-full);
-  background: linear-gradient(to right, var(--foreground) var(--range-progress), color-mix(in srgb, var(--muted) 20%, transparent) var(--range-progress));
+  background: linear-gradient(to right, var(--foreground) var(--range-progress), color-mix(in srgb, var(--secondary) 20%, transparent) var(--range-progress));
 }
 .transfer-range::-webkit-slider-thumb {
   appearance: none;
@@ -729,7 +729,7 @@ body:has([data-carousel-page]) {
 .transfer-range::-moz-range-track {
   height: var(--spacing);
   border-radius: var(--radius-full);
-  background: linear-gradient(to right, var(--foreground) var(--range-progress), color-mix(in srgb, var(--muted) 20%, transparent) var(--range-progress));
+  background: linear-gradient(to right, var(--foreground) var(--range-progress), color-mix(in srgb, var(--secondary) 20%, transparent) var(--range-progress));
 }
 .transfer-range::-moz-range-thumb {
   box-sizing: border-box;
@@ -830,7 +830,7 @@ body:has([data-carousel-page]) {
 .case-study .metric-value,
 .project-preview-metrics .metric-value {
   font-size: var(--text-body);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-normal);
   line-height: var(--text-body--line-height);
 }
 

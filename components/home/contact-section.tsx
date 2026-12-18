@@ -20,8 +20,8 @@ export async function ContactSection() {
       </SectionTitle>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-6">
         <div data-motion="motion-body" data-motion-id="global.contact.copy" className="flex flex-col gap-4">
-          <p className="text-body text-muted">{contact.intro}</p>
-          <p className="text-caption text-muted">{contact.copyright}</p>
+          <p className="text-body text-secondary">{contact.intro}</p>
+          <p className="text-caption text-secondary">{contact.copyright}</p>
         </div>
         <ul className="grid grid-cols-2 gap-4">
           {contact.links.map((link) => (
@@ -37,7 +37,7 @@ export async function ContactSection() {
                   <span className="text-body">{link.label}</span>
                   <DirectionalCaret direction="up-right" className="size-4 text-foreground" />
                 </span>
-                <span className="font-sans text-caption text-muted transition-colors group-hover:text-foreground">
+                <span className="font-sans text-caption text-secondary transition-colors group-hover:text-foreground">
                   {link.handle}
                   <span className="sr-only">(opens in a new tab)</span>
                 </span>

@@ -8,8 +8,8 @@ function Stage({ label, title, children }: { label: string; title: string; child
   return (
     <div data-motion="motion-reveal" data-motion-id="project.figure.application-step" className="card-surface flex flex-col gap-4 rounded-lg p-5 lg:p-6">
       <div className="flex flex-col gap-title-desc lg:gap-1.5">
-        <p className="text-eyebrow text-muted">{label}</p>
-        <h3 className="text-body font-medium">{title}</h3>
+        <p className="text-eyebrow text-secondary">{label}</p>
+        <h3 className="text-body font-normal">{title}</h3>
       </div>
       {children}
     </div>
@@ -36,7 +36,7 @@ export function ApplicationFlow({ once, selection, paths, review }: NonNullable<
           {selection.products.map((product) => (
             <li key={product.name} className="flex items-center justify-between gap-3 rounded-md border bg-surface px-3 py-2 text-caption">
               {product.name}
-              <span className="text-caption text-muted tabular-nums">{product.count}</span>
+              <span className="text-caption text-secondary tabular-nums">{product.count}</span>
             </li>
           ))}
         </ul>
@@ -46,15 +46,15 @@ export function ApplicationFlow({ once, selection, paths, review }: NonNullable<
         {paths.map((path) => (
           <div key={path.label} data-motion="motion-reveal" data-motion-id="project.figure.application-step" className="flex flex-col gap-4 card-surface rounded-lg p-5 lg:p-6">
             <div className="flex flex-col gap-title-desc lg:gap-1.5">
-              <p className="text-eyebrow text-muted">Product path</p>
-              <h3 className="text-body font-medium">{path.label}</h3>
+              <p className="text-eyebrow text-secondary">Product path</p>
+              <h3 className="text-body font-normal">{path.label}</h3>
             </div>
             <ul className="flex flex-wrap gap-2">
               {path.items.map((item) => (
                 <Chip key={item}>{item}</Chip>
               ))}
             </ul>
-            <p className="flex flex-1 items-end text-caption text-muted">Applies to: {path.appliesTo.join(", ")}</p>
+            <p className="flex flex-1 items-end text-caption text-secondary">Applies to: {path.appliesTo.join(", ")}</p>
           </div>
         ))}
       </div>

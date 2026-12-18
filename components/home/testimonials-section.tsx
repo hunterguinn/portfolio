@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { Quotes } from "@phosphor-icons/react/dist/ssr/Quotes"
 import { SectionHeader, SectionShell } from "@/components/site/section-shell"
 import elsyAvatar from "@/assets/projects/testimonials/elsy-avatar.webp"
 import hunterAvatar from "@/assets/projects/testimonials/hunter-avatar.webp"
@@ -22,9 +23,14 @@ export function TestimonialsSection({ testimonials }: { testimonials: Homepage["
           return (
             <li key={`${item.name}-${index}`} data-motion="motion-reveal" data-motion-id="home.testimonials.card">
               <div className="card-static group flex h-full w-full flex-col justify-between gap-8 rounded-lg border p-5 text-secondary md:p-6">
+                <div className="flex flex-col gap-4">
+                <span className="project-card-icon inline-flex size-10 items-center justify-center self-start rounded-icon text-yellow lg:size-9">
+                  <Quotes weight="regular" className="size-4" aria-hidden="true" />
+                </span>
                 <blockquote>
-                  <p className="text-body font-medium transition-colors duration-(--motion-feedback) group-hover:text-foreground">“{item.quote}”</p>
+                  <p className="text-body font-normal transition-colors duration-(--motion-feedback) group-hover:text-foreground">“{item.quote}”</p>
                 </blockquote>
+                </div>
                 <div className="flex items-center gap-3">
                   {item.avatar ? (
                     <Image

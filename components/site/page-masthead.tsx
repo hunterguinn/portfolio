@@ -27,7 +27,7 @@ function MetaList({ title, items, variant = "list" }: MetaGroup) {
   return (
     // On desktop a pill group moves under the title, so it leaves the details grid.
     <div className={`flex flex-col gap-2 ${variant === "pills" ? "sm:col-span-full lg:hidden" : ""}`}>
-      <dt className="text-eyebrow text-muted">{title}</dt>
+      <dt className="text-eyebrow text-secondary">{title}</dt>
       <dd>
         {variant === "pills" ? (
           <PillRow items={items} />
@@ -69,7 +69,7 @@ export function PageMasthead({ scope, eyebrow, dotTone, title, intro, meta, next
           </div>
         ))}
         {intro ? (
-          <p data-motion="motion-body" data-motion-id={`${scope}.overview.description`} className="text-body text-muted">
+          <p data-motion="motion-body" data-motion-id={`${scope}.overview.description`} className="text-body text-secondary">
             {intro}
           </p>
         ) : null}

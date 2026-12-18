@@ -50,6 +50,9 @@ sections:
       That changes the conversation – stakeholders can react to what they felt, not to what they imagined. Decisions are faster and better pressure-tested because everyone has evaluated the same working experience.
 
       Walking a real journey from start to finish exposes the gaps between screens: missing states, unclear transitions, and information that isn’t available where a step needs it. It also aligns product, technology, and research around the same experience.
+    prototype:
+      src: merrill/mgi.html
+      title: Merrill Guided Investing prototype
   - heading: Proven workflow
     body: >-
       We ran joint application development sessions (JADs) with Product, Technology, and the line of business together at one site. The prototype gave everyone the same thing to react to, and the session structure turned reactions into scope decisions and next steps.
