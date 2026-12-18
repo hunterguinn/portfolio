@@ -57,6 +57,8 @@
   --tracking-heading: 0em;
   --tracking-body: 0em;
   --tracking-eyebrow: 0em;
+  /* Geist reads best slightly tight at 14px. */
+  --tracking-caption: -0.015em;
   --text-display: var(--font-size-display);
   --text-display--font-weight: var(--font-weight-medium);
   --text-display--line-height: 1.2;
@@ -76,7 +78,7 @@
   --text-caption: 0.875rem;
   --text-caption--font-weight: var(--font-weight-normal);
   --text-caption--line-height: 1.5;
-  --text-caption--letter-spacing: 0em;
+  --text-caption--letter-spacing: var(--tracking-caption);
   --text-mono: 0.75rem;
   --text-eyebrow: var(--text-mono);
   --text-eyebrow--font-weight: var(--font-weight-medium);
@@ -123,13 +125,13 @@
   --pill-pad-x-icon: calc(var(--spacing) * 2.5);
   --button-pad-x: calc(var(--spacing) * 4);
   --button-pad-x-icon: calc(var(--spacing) * 3.5);
-  --font-size-hero: 2.75rem;
+  --font-size-hero: min(3.375rem, 16vw); /* shrinks on the narrowest phones so the one-line name fits */
   --font-size-display: 2.25rem;
   --font-size-heading: 1.625rem;
 }
 @media (min-width: 48rem) {
   :root {
-    --font-size-hero: 3.25rem;
+    --font-size-hero: 4rem;
   }
 }
 
