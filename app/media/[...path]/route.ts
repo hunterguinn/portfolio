@@ -7,6 +7,7 @@ const MEDIA_ROOT = path.join(process.cwd(), "private", "media")
 const CONTENT_TYPES: Record<string, string> = {
   ".avif": "image/avif",
   ".gif": "image/gif",
+  ".html": "text/html; charset=utf-8",
   ".jpeg": "image/jpeg",
   ".jpg": "image/jpeg",
   ".png": "image/png",

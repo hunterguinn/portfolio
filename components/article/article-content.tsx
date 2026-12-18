@@ -4,6 +4,7 @@ import type { ArticleSection } from "@/lib/content/types"
 import { MotionHeading } from "@/components/site/motion-content"
 import { BrowserWindow } from "@/components/site/browser-window"
 import { Cards } from "@/components/case-study/content-primitives"
+import { PrototypeEmbed } from "./prototype-embed"
 import { Callout, Prose, headingStack, stack } from "@/components/case-study/block-renderer"
 
 const imageSizes = "(min-width: 956px) 860px, 90vw"
@@ -78,6 +79,7 @@ export function ArticleSubsection({ id, section, withBrowserFrame }: { id?: stri
           {section.imagePlaceholder}
         </div>
       ) : null}
+      {section.prototype ? <PrototypeEmbed {...section.prototype} /> : null}
       {section.conclusion ? <Prose text={section.conclusion} /> : null}
       {section.callout ? <Callout>{section.callout}</Callout> : null}
       {section.image ? (
