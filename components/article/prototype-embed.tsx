@@ -12,13 +12,15 @@ type State = "idle" | "checking" | "open" | "locked"
 /**
  * An HTML prototype from private/media, shown in-line. Nothing loads until the visitor asks for it,
  * so the article stays light; the prototype runs in its own frame, isolated from the site's scripts
- * and styles. It is served only with project access, so visitors without it are pointed to unlock.
+ * and styles. Unless it is listed as public, it is served only with project access, and visitors
+ * without access are pointed to unlock.
  */
-export function PrototypeEmbed({ src, title }: { src: string; title: string }) {
+export function PrototypeEmbed({ src, title, isPublic = false }: { src: string; title: string; isPublic?: boolean }) {
   const [state, setState] = useState<State>("idle")
   const url = `/media/${src}`
 
   const launch = () => {
+    if (isPublic) return setState("open")
     setState("checking")
     checkProjectAccess()
       .catch(() => false)
