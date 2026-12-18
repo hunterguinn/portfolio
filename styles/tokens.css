@@ -4,12 +4,11 @@
 .dark {
   --overlay-white: #ffffff;
   --overlay-black: #000000;
-  --background: #0d0d0d;
+  --background: #101010;
   --foreground: #f0f0f0;
-  --muted: #626262;
   /* The one gray for secondary text. */
   --secondary: #7a7a7a;
-  --surface: #141414;
+  --surface: #1a1a1a;
   --border: #202020;
   --blue: #0a84ff;
   --red: #ff453a;
@@ -21,7 +20,6 @@
 .light {
   --background: #eaeaea;
   --foreground: #000000;
-  --muted: #555555;
   --secondary: color-mix(in srgb, #555555 74%, #000000);
   --surface: #f0f0f0;
   --border: #dadada;
@@ -35,7 +33,7 @@
 :root,
 .dark,
 .light {
-  --border-hover: color-mix(in srgb, var(--muted) 35%, transparent);
+  --border-hover: color-mix(in srgb, var(--secondary) 35%, transparent);
   --grid-dot: color-mix(in srgb, var(--foreground) 8%, transparent);
   --grid-dot-active: color-mix(in srgb, var(--foreground) 6%, transparent);
   --grid-line: color-mix(in srgb, var(--foreground) 6%, transparent);
@@ -43,32 +41,28 @@
   --surface-border: var(--border);
   --shadow-surface: none;
   --shadow-surface-hover: none;
-  /* --muted stays as the base gray for strokes, dots and tracks. */
 }
 
 @theme inline {
   --text-*: initial;
   --font-weight-*: initial;
   --font-weight-normal: 400;
-  --font-weight-medium: 500;
   --leading-default: 1.55;
   --tracking-hero: -0.06em;
   --tracking-display: -0.04em;
   --tracking-heading: 0em;
   --tracking-body: 0em;
   --tracking-eyebrow: 0em;
-  /* Geist reads best slightly tight at 14px. */
-  --tracking-caption: -0.015em;
   --text-display: var(--font-size-display);
-  --text-display--font-weight: var(--font-weight-medium);
+  --text-display--font-weight: var(--font-weight-normal);
   --text-display--line-height: 1.2;
   --text-display--letter-spacing: var(--tracking-display);
   --text-hero: var(--font-size-hero);
-  --text-hero--font-weight: var(--font-weight-medium);
+  --text-hero--font-weight: var(--font-weight-normal);
   --text-hero--line-height: 1.2;
   --text-hero--letter-spacing: var(--tracking-hero);
   --text-heading: var(--font-size-heading);
-  --text-heading--font-weight: var(--font-weight-medium);
+  --text-heading--font-weight: var(--font-weight-normal);
   --text-heading--line-height: 1.2;
   --text-heading--letter-spacing: var(--tracking-heading);
   --text-body: 1rem;
@@ -78,17 +72,16 @@
   --text-caption: 0.875rem;
   --text-caption--font-weight: var(--font-weight-normal);
   --text-caption--line-height: 1.5;
-  --text-caption--letter-spacing: var(--tracking-caption);
+  --text-caption--letter-spacing: 0em;
   --text-mono: 0.75rem;
   --text-eyebrow: var(--text-mono);
-  --text-eyebrow--font-weight: var(--font-weight-medium);
+  --text-eyebrow--font-weight: var(--font-weight-normal);
   --text-eyebrow--line-height: 1.4;
   --text-eyebrow--letter-spacing: var(--tracking-eyebrow);
   --color-*: initial;
   --color-overlay-black: var(--overlay-black);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-muted: var(--secondary);
   --color-secondary: var(--secondary);
   --color-surface: var(--surface);
   --color-border: var(--border);
@@ -125,13 +118,13 @@
   --pill-pad-x-icon: calc(var(--spacing) * 2.5);
   --button-pad-x: calc(var(--spacing) * 4);
   --button-pad-x-icon: calc(var(--spacing) * 3.5);
-  --font-size-hero: min(3.375rem, 16vw); /* shrinks on the narrowest phones so the one-line name fits */
+  --font-size-hero: 2.75rem;
   --font-size-display: 2.25rem;
   --font-size-heading: 1.625rem;
 }
 @media (min-width: 48rem) {
   :root {
-    --font-size-hero: 4rem;
+    --font-size-hero: 3.25rem;
   }
 }
 
@@ -203,10 +196,6 @@
   --motion-heading-gap: 300ms;
   --motion-sequence-cap: 1200ms;
 
-}
-
-@utility text-strong {
-  font-weight: var(--font-weight-medium);
 }
 
 @layer components {

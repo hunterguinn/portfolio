@@ -4,10 +4,10 @@ export function ResearchSummary({ questions, findings }: NonNullable<CaseStudy["
   return (
     <div data-motion-group="project.figure.research" className="grid gap-3 lg:grid-cols-3">
       <section data-motion="motion-reveal" data-motion-id="project.figure.research-card" className="card-surface flex flex-col gap-5 rounded-lg p-5 md:p-6" aria-labelledby="research-questions">
-        <h3 id="research-questions" className="text-body font-medium">
+        <h3 id="research-questions" className="text-body font-normal">
           {questions.title}
         </h3>
-        <ul className="flex flex-col gap-3 text-caption text-muted">
+        <ul className="flex flex-col gap-3 text-caption text-secondary">
           {questions.items.map((item) => (
             <li key={item} className="flex gap-3">
               <span aria-hidden="true" className="text-foreground">
@@ -19,7 +19,7 @@ export function ResearchSummary({ questions, findings }: NonNullable<CaseStudy["
         </ul>
       </section>
       <section data-motion="motion-reveal" data-motion-id="project.figure.research-card" className="card-surface flex flex-col gap-5 rounded-lg p-5 md:p-6" aria-labelledby="research-findings">
-        <h3 id="research-findings" className="text-body font-medium">
+        <h3 id="research-findings" className="text-body font-normal">
           {findings.title}
         </h3>
         <ul className="text-caption flex flex-col gap-4">
@@ -32,16 +32,16 @@ export function ResearchSummary({ questions, findings }: NonNullable<CaseStudy["
               >
                 {item.status}
               </span>
-              <span className="text-muted">{item.text}</span>
+              <span className="text-secondary">{item.text}</span>
             </li>
           ))}
         </ul>
       </section>
       <section data-motion="motion-reveal" data-motion-id="project.figure.research-card" className="card-surface flex flex-col gap-5 rounded-lg p-5 md:p-6" aria-labelledby="research-questions-copy">
-        <h3 id="research-questions-copy" className="text-body font-medium">
+        <h3 id="research-questions-copy" className="text-body font-normal">
           {questions.title}
         </h3>
-        <ul className="flex flex-col gap-3 text-caption text-muted">
+        <ul className="flex flex-col gap-3 text-caption text-secondary">
           {questions.items.map((item) => (
             <li key={item} className="flex gap-3">
               <span aria-hidden="true" className="text-foreground">

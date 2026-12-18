@@ -17,8 +17,8 @@ function ArticleCardView({ card }: { card: ArticleCard }) {
         className="card-hover group flex min-w-0 w-full flex-col gap-4 rounded-lg border p-5 text-left md:p-6"
       >
         <span className="flex w-full flex-col gap-2">
-          <span className="text-body font-medium">{card.title}</span>
-          <span className="line-clamp-2 text-caption text-muted">{card.preview}</span>
+          <span className="text-body font-normal">{card.title}</span>
+          <span className="line-clamp-2 text-caption text-secondary">{card.preview}</span>
         </span>
         {/* mt-auto keeps read time and caret on the bottom edge when a neighbouring card is taller. */}
         <span className="mt-auto flex w-full items-center justify-between gap-3 text-caption text-secondary transition-colors duration-(--motion-feedback) group-hover:text-foreground group-focus-visible:text-foreground">
@@ -39,7 +39,7 @@ export function AiSection({ label, title, intro, cards }: Homepage["articles"] &
       <SectionEyebrow motionId="home.articles.eyebrow">{label}</SectionEyebrow>
       <div className="flex flex-col gap-4">
         <SectionTitle id="ai" motionId="home.articles.heading">{title}</SectionTitle>
-        <p data-motion="motion-body" data-motion-id="home.articles.intro" className="text-body text-muted">{intro}</p>
+        <p data-motion="motion-body" data-motion-id="home.articles.intro" className="text-body text-secondary">{intro}</p>
       </div>
       <ul className="grid gap-2 md:grid-cols-2">
         {cards.map((card) => <ArticleCardView key={card.slug} card={card} />)}

@@ -70,9 +70,9 @@ export function MediaSlot({ slot }: { slot: MediaSlotData }) {
       className="image-card flex flex-col items-center justify-center gap-3 rounded-lg p-4 text-center lg:p-6"
       style={{ aspectRatio: "16 / 9" }}
     >
-      <Icon weight="regular" className="size-5 text-muted" aria-hidden="true" />
-      <span className="text-caption text-muted">{slot.placeholder}</span>
-      <span className="text-eyebrow text-muted">
+      <Icon weight="regular" className="size-5 text-secondary" aria-hidden="true" />
+      <span className="text-caption text-secondary">{slot.placeholder}</span>
+      <span className="text-eyebrow text-secondary">
         {slot.kind === "video" ? "Video pending" : "Asset pending"}
       </span>
     </div>
@@ -105,7 +105,7 @@ export function Figure({ figure }: { figure: FigureData }) {
   const wide = figure.layout === "two-column"
   return (
     <FigureFrame separateItems>
-      {figure.title && <MotionHeading as="h3" motionId="project.figure.title" className="text-body font-medium">{figure.title}</MotionHeading>}
+      {figure.title && <MotionHeading as="h3" motionId="project.figure.title" className="text-body font-normal">{figure.title}</MotionHeading>}
       {figure.layout ? (
         <div className="image-card grid grid-cols-1 items-start gap-3 rounded-lg border p-8 lg:grid-cols-6 lg:gap-6">
           {figure.slots.map(slot => (

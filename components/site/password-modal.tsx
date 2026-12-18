@@ -63,7 +63,7 @@ export function PasswordModal({ email, next, onClose, returnFocusTo, preview }: 
         <div className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-3">
             <h2 id={titleId} className="text-heading">Protected Page</h2>
-            <p id={descriptionId} className="text-body text-pretty text-muted">
+            <p id={descriptionId} className="text-body text-pretty text-secondary">
               This project is password protected. Enter the password below or{" "}
               <a
                 href={`mailto:${email}`}
@@ -102,7 +102,7 @@ export function PasswordModal({ email, next, onClose, returnFocusTo, preview }: 
             placeholder="Enter password"
             aria-invalid={message ? true : undefined}
             aria-describedby={message ? errorId : undefined}
-            className="text-body md:text-caption w-full rounded-input border border-border bg-surface px-4 py-3 text-foreground transition-colors placeholder:text-muted focus-visible:border-foreground"
+            className="text-body md:text-caption w-full rounded-input border border-border bg-surface px-4 py-3 text-foreground transition-colors placeholder:text-secondary focus-visible:border-foreground"
           />
           <div aria-live="polite" className="min-h-6">
             {message ? (

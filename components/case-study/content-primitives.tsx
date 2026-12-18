@@ -55,7 +55,7 @@ function emphasize(text: string) {
 }
 
 export function Paragraph({ children }: { children: string }) {
-  return <p className="text-body text-muted">{emphasize(children)}</p>
+  return <p className="text-body text-secondary">{emphasize(children)}</p>
 }
 
 type CardWithPills = Card & { pills?: string[] }
@@ -80,13 +80,13 @@ export function Cards({ cards, headingLevel = 3 }: { cards: CardWithPills[]; hea
               </span>
             ) : null}
             <div className="flex flex-col gap-title-desc md:gap-1 lg:gap-2">
-              <Heading className="text-body font-medium">{card.title}</Heading>
-              <p className="text-caption text-muted">{card.body}</p>
+              <Heading className="text-body font-normal">{card.title}</Heading>
+              <p className="text-caption text-secondary">{card.body}</p>
             </div>
             {card.pills?.length ? (
               <ul className="flex flex-wrap gap-2">
                 {card.pills.map((pill) => (
-                  <li key={pill} className="tag-pill pill-hover gap-1.5 rounded-full border px-3 py-1 text-caption text-muted">
+                  <li key={pill} className="tag-pill pill-hover gap-1.5 rounded-full border px-3 py-1 text-caption text-secondary">
                     {pill}
                   </li>
                 ))}
@@ -103,13 +103,13 @@ export function TestimonialQuote({ testimonial }: { testimonial: NonNullable<Blo
   return (
     <figure data-motion="motion-reveal" data-motion-id="project.outcome.quote" className="flex h-full flex-col justify-between gap-10 card-surface rounded-lg p-5 md:p-8 lg:p-6">
       <blockquote>
-        <p className="text-body text-muted">{`“${testimonial.quote}”`}</p>
+        <p className="text-body text-secondary">{`“${testimonial.quote}”`}</p>
       </blockquote>
       <figcaption className="flex items-center gap-3 border-t pt-5">
         <Avatar name={testimonial.name} />
         <span className="flex flex-col gap-title-desc">
-          <span className="text-caption text-strong">{testimonial.name}</span>
-          <span className="text-eyebrow block text-muted">{testimonial.role}</span>
+          <span className="text-caption font-normal">{testimonial.name}</span>
+          <span className="text-eyebrow block text-secondary">{testimonial.role}</span>
         </span>
       </figcaption>
     </figure>
@@ -121,7 +121,7 @@ export function Metrics({ metrics }: { metrics: Metric[] }) {
     <dl data-motion-group="project.outcome.metrics" className="grid gap-3 md:grid-cols-3">
       {metrics.map((metric, index) => (
         <div key={`${metric.label}-${index}`} data-motion="motion-reveal" data-motion-id="project.outcome.metric" className="card-surface flex flex-col-reverse gap-3 rounded-lg p-5 md:p-6">
-          <dt className="flex flex-wrap items-center gap-2 text-caption text-muted">
+          <dt className="flex flex-wrap items-center gap-2 text-caption text-secondary">
             {metric.label}
             {/* The value slot announces the pending state; this badge is visual only. */}
             {metric.value === undefined ? <Pending aria-hidden="true">Metric pending</Pending> : null}

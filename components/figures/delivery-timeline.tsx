@@ -9,7 +9,7 @@ export function DeliveryTimeline({ periods, lanes }: NonNullable<CaseStudy["deli
         <div className="grid border-b bg-surface" style={columns} aria-hidden="true">
           <span />
           {periods.map((period) => (
-            <span key={period} className="border-l px-4 py-3 text-eyebrow text-muted">
+            <span key={period} className="border-l px-4 py-3 text-eyebrow text-secondary">
               {period}
             </span>
           ))}
@@ -17,7 +17,7 @@ export function DeliveryTimeline({ periods, lanes }: NonNullable<CaseStudy["deli
         <ul className="divide-y">
           {lanes.map((lane) => (
             <li key={lane.track} className="grid" style={columns}>
-              <h3 className="px-4 py-5 text-eyebrow text-muted">{lane.track}</h3>
+              <h3 className="px-4 py-5 text-eyebrow text-secondary">{lane.track}</h3>
               {lane.cells.map(({ items }, index) => (
                 <div key={periods[index] ?? index} className="flex flex-col gap-2 border-l p-3">
                   <span className="sr-only">{periods[index]}</span>
@@ -26,12 +26,12 @@ export function DeliveryTimeline({ periods, lanes }: NonNullable<CaseStudy["deli
                       key={cell.label}
                       className={`rounded-md border bg-surface px-3 py-2 text-caption ${cell.milestone ? "text-foreground" : "text-secondary"}`}
                     >
-                      <p className="text-strong">
+                      <p className="font-normal">
                         {cell.milestone ? <span className="sr-only">Milestone: </span> : null}
                         {cell.label}
                       </p>
                       {cell.detail?.map((line) => (
-                        <p key={line} className={`text-caption ${cell.milestone ? "text-secondary" : "text-muted"}`}>
+                        <p key={line} className={`text-caption ${cell.milestone ? "text-secondary" : "text-secondary"}`}>
                           {line}
                         </p>
                       ))}

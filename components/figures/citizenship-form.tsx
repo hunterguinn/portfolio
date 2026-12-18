@@ -3,7 +3,7 @@ import { DirectionalCaret } from "@/components/site/directional-caret"
 import type { CaseStudy } from "@/lib/content/study-schema"
 
 const field =
-  "w-full rounded-md border bg-surface px-3 py-3 text-body read-only:text-foreground disabled:cursor-not-allowed disabled:text-muted"
+  "w-full rounded-md border bg-surface px-3 py-3 text-body read-only:text-foreground disabled:cursor-not-allowed disabled:text-secondary"
 
 /** Read-only recreation of the citizenship step, shown as a figure. */
 export function CitizenshipForm({ copy }: { copy: NonNullable<CaseStudy["citizenship"]> }) {
@@ -17,25 +17,25 @@ export function CitizenshipForm({ copy }: { copy: NonNullable<CaseStudy["citizen
     >
       <div className="flex flex-col gap-title-desc">
         <h3 className="text-heading">{copy.heading}</h3>
-        <p className="text-caption text-muted">{copy.required}</p>
+        <p className="text-caption text-secondary">{copy.required}</p>
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-country`} className="text-caption text-strong">
+        <label htmlFor={`${id}-country`} className="text-caption font-normal">
           {copy.countryLabel}
         </label>
         <input id={`${id}-country`} readOnly value={copy.countryValue} aria-describedby={`${id}-country-hint`} className={field} />
-        <p id={`${id}-country-hint`} className="text-caption text-muted">
+        <p id={`${id}-country-hint`} className="text-caption text-secondary">
           {copy.countryHint}
         </p>
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-status`} className="text-caption text-strong">
+        <label htmlFor={`${id}-status`} className="text-caption font-normal">
           {copy.statusLabel}
         </label>
         <input id={`${id}-status`} disabled value={copy.statusValue} className={field} />
-        <details className="text-caption text-muted">
+        <details className="text-caption text-secondary">
           <summary data-caret-trigger className="disclosure-summary flex w-fit cursor-pointer items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground">
             <DirectionalCaret direction="down" className="size-3" disclosure />
             <span className="underline underline-offset-4">{copy.statusHelpLabel}</span>
@@ -45,7 +45,7 @@ export function CitizenshipForm({ copy }: { copy: NonNullable<CaseStudy["citizen
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-ssn`} className="text-caption text-strong">
+        <label htmlFor={`${id}-ssn`} className="text-caption font-normal">
           {copy.ssnLabel}
         </label>
         <input id={`${id}-ssn`} readOnly placeholder={copy.ssnPlaceholder} className={field} />

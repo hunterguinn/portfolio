@@ -247,7 +247,7 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="icon-control section-menu-trigger pill-icon-end max-w-full gap-2 px-3 text-caption text-muted hover:text-foreground"
+        className="icon-control section-menu-trigger pill-icon-end max-w-full gap-2 px-3 text-caption text-secondary hover:text-foreground"
       >
         <span className="sr-only">Current section: </span>
         <span className="truncate">{current.name}</span>
@@ -267,7 +267,7 @@ function MobileSectionMenu({ sections, active }: { sections: RailSection[]; acti
                 aria-current={section.id === active ? "location" : undefined}
                 onClick={() => setOpen(false)}
                 className={`flex items-center gap-3 rounded-md px-3 py-2 text-caption transition-colors hover:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${
-                  section.id === active ? "text-foreground" : "text-muted"
+                  section.id === active ? "text-foreground" : "text-secondary"
                 }`}
               >
                 <span
