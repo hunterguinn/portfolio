@@ -14,21 +14,19 @@ function ArticleCardView({ card }: { card: ArticleCard }) {
       <Link
         href={articlePath(card.slug)}
         data-caret-trigger
-        className="card-hover group flex min-w-0 w-full flex-col gap-4 overflow-hidden rounded-lg border pt-5 pl-5 text-left md:pt-6 md:pl-6"
+        className="card-hover group flex min-w-0 w-full flex-col gap-4 rounded-lg border p-5 text-left md:p-6"
       >
-        <span className="flex w-full flex-col gap-2 pr-5 md:pr-6">
+        <span className="flex w-full flex-col gap-2">
           <span className="text-body font-medium">{card.title}</span>
-          <span className="flex w-full items-center justify-between gap-3 text-caption text-secondary transition-colors duration-(--motion-feedback) group-hover:text-foreground group-focus-visible:text-foreground">
-            <ReadTime minutes={card.readMinutes} className="text-caption" />
-            <span className="inline-flex items-center gap-1 whitespace-nowrap">
-              <span className="sr-only">Read more</span>
-              <DirectionalCaret direction="right" className="size-3.5" />
-            </span>
-          </span>
-        </span>
-        {/* An inset well in the page colour that runs into the card's bottom-right corner. */}
-        <span className="article-card-well flex-1 rounded-tl-lg rounded-br-lg bg-background p-4 md:p-5">
           <span className="line-clamp-2 text-caption text-muted">{card.preview}</span>
+        </span>
+        {/* mt-auto keeps read time and caret on the bottom edge when a neighbouring card is taller. */}
+        <span className="mt-auto flex w-full items-center justify-between gap-3 text-caption text-secondary transition-colors duration-(--motion-feedback) group-hover:text-foreground group-focus-visible:text-foreground">
+          <ReadTime minutes={card.readMinutes} className="text-caption" />
+          <span className="inline-flex items-center gap-1 whitespace-nowrap">
+            <span className="sr-only">Read more</span>
+            <DirectionalCaret direction="right" className="size-3.5" />
+          </span>
         </span>
       </Link>
     </li>
