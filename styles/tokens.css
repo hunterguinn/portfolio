@@ -47,6 +47,8 @@
   --text-*: initial;
   --font-weight-*: initial;
   --font-weight-normal: 400;
+  /* Every style larger than body (hero, display, heading) is medium. */
+  --font-weight-medium: 500;
   --leading-default: 1.55;
   --tracking-hero: -0.06em;
   --tracking-display: -0.04em;
@@ -54,15 +56,15 @@
   --tracking-body: 0em;
   --tracking-eyebrow: 0em;
   --text-display: var(--font-size-display);
-  --text-display--font-weight: var(--font-weight-normal);
+  --text-display--font-weight: var(--font-weight-medium);
   --text-display--line-height: 1.2;
   --text-display--letter-spacing: var(--tracking-display);
   --text-hero: var(--font-size-hero);
-  --text-hero--font-weight: var(--font-weight-normal);
+  --text-hero--font-weight: var(--font-weight-medium);
   --text-hero--line-height: 1.2;
   --text-hero--letter-spacing: var(--tracking-hero);
   --text-heading: var(--font-size-heading);
-  --text-heading--font-weight: var(--font-weight-normal);
+  --text-heading--font-weight: var(--font-weight-medium);
   --text-heading--line-height: 1.2;
   --text-heading--letter-spacing: var(--tracking-heading);
   --text-body: 1rem;

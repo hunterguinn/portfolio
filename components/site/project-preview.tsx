@@ -46,11 +46,11 @@ export function PreviewCard({ href, title, description, cover, coverAlt, metrics
         />
       </Link>
       <div className="project-preview-body flex min-w-0 flex-1 flex-col items-start gap-4 text-left md:gap-5">
-        <div className="flex flex-col gap-2">
-          <MotionHeading as={headingLevel} id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading md:text-display [overflow-wrap:anywhere]">
+        <div className="flex flex-col gap-1 md:gap-2">
+          <MotionHeading as={headingLevel} id={titleId} motionId={`${motionScope}.project-title`} className="min-w-0 text-heading [overflow-wrap:anywhere]">
             {title}
           </MotionHeading>
-          <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="project-preview-secondary text-body">{description}</p>
+          <p data-motion="motion-body" data-motion-id={`${motionScope}.project-description`} className="project-preview-secondary text-caption">{description}</p>
         </div>
         <dl className="project-preview-metrics hidden w-full grid-cols-2 gap-3 md:grid">
           {metrics.map((metric) => (
