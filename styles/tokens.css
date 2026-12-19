@@ -4,12 +4,12 @@
 .dark {
   --overlay-white: #ffffff;
   --overlay-black: #000000;
-  --background: #101010;
-  --foreground: #f0f0f0;
+  --background: #131313;
+  --foreground: #ffffff;
   /* The one gray for secondary text. */
-  --secondary: #7a7a7a;
-  --surface: #1a1a1a;
-  --border: #202020;
+  --secondary: #a0a0a0;
+  --surface: #202020;
+  --border: #2a2a2a;
   --blue: #0a84ff;
   --red: #ff453a;
   --yellow: #f5ff00;
@@ -18,11 +18,11 @@
 }
 
 .light {
-  --background: #f0f0f0;
+  --background: #f8f8f8;
   --foreground: #000000;
-  --secondary: #6a6a6a;
-  --surface: #ffffff;
-  --border: #dadada;
+  --secondary: #707070;
+  --surface: #fdfdfd;
+  --border: #e6e6e6;
   --blue: #007aff;
   --red: #ff3b30;
   --yellow: #e5d000;
