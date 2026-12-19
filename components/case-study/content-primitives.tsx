@@ -80,7 +80,7 @@ export function Cards({ cards, headingLevel = 3 }: { cards: CardWithPills[]; hea
               </span>
             ) : null}
             <div className="flex flex-col gap-title-desc md:gap-1 lg:gap-2">
-              <Heading className="text-body font-normal">{card.title}</Heading>
+              <Heading className="text-body font-medium">{card.title}</Heading>
               <p className="text-caption text-secondary">{card.body}</p>
             </div>
             {card.pills?.length ? (

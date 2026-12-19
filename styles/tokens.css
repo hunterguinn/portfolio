@@ -18,10 +18,10 @@
 }
 
 .light {
-  --background: #eaeaea;
+  --background: #f0f0f0;
   --foreground: #000000;
-  --secondary: color-mix(in srgb, #555555 74%, #000000);
-  --surface: #f0f0f0;
+  --secondary: #6a6a6a;
+  --surface: #ffffff;
   --border: #dadada;
   --blue: #007aff;
   --red: #ff3b30;
@@ -47,8 +47,9 @@
   --text-*: initial;
   --font-weight-*: initial;
   --font-weight-normal: 400;
-  /* Every style larger than body (hero, display, heading) is medium. */
+  /* Styles larger than body: hero and display are medium, heading is semibold. */
   --font-weight-medium: 500;
+  --font-weight-semibold: 600;
   --leading-default: 1.55;
   --tracking-hero: -0.06em;
   --tracking-display: -0.04em;
@@ -64,16 +65,16 @@
   --text-hero--line-height: 1.2;
   --text-hero--letter-spacing: var(--tracking-hero);
   --text-heading: var(--font-size-heading);
-  --text-heading--font-weight: var(--font-weight-medium);
+  --text-heading--font-weight: var(--font-weight-semibold);
   --text-heading--line-height: 1.2;
   --text-heading--letter-spacing: var(--tracking-heading);
   --text-body: 1rem;
   --text-body--font-weight: var(--font-weight-normal);
-  --text-body--line-height: 1.5;
+  --text-body--line-height: 1.4;
   --text-body--letter-spacing: var(--tracking-body);
   --text-caption: 0.875rem;
   --text-caption--font-weight: var(--font-weight-normal);
-  --text-caption--line-height: 1.5;
+  --text-caption--line-height: 1.4;
   --text-caption--letter-spacing: 0em;
   --text-mono: 0.75rem;
   --text-eyebrow: var(--text-mono);
