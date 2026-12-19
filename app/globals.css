@@ -149,8 +149,8 @@ html { scroll-behavior: auto; }
   box-shadow: none;
   background-color: color-mix(in srgb, currentColor 8%, transparent);
 }
-.card-icon:is(.text-red, .text-green, .text-blue, .text-yellow),
-.project-card-icon:is(.text-red, .text-green, .text-blue, .text-yellow) {
+.card-icon:is(.text-red, .text-green, .text-blue, .text-orange),
+.project-card-icon:is(.text-red, .text-green, .text-blue, .text-orange) {
   border: 0;
 }
 
@@ -346,8 +346,8 @@ html { scroll-behavior: auto; }
 .section-eyebrow-dot-green {
   --eyebrow-dot: var(--green);
 }
-.section-eyebrow-dot-yellow {
-  --eyebrow-dot: var(--yellow);
+.section-eyebrow-dot-orange {
+  --eyebrow-dot: var(--orange);
 }
 .section-eyebrow-dot-blue {
   --eyebrow-dot: var(--blue);

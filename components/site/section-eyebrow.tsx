@@ -4,7 +4,7 @@ export function SectionEyebrow({ children, motionId, variant = "section", dotTon
   children: string
   motionId: string
   variant?: "section" | "portfolio"
-  dotTone?: "green" | "yellow" | "blue"
+  dotTone?: "green" | "orange" | "blue"
 }) {
   return (
     <p className={variant === "portfolio" ? "text-eyebrow section-eyebrow section-eyebrow-portfolio" : "text-eyebrow section-eyebrow"}>

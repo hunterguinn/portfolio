@@ -48,7 +48,7 @@ export function PageMasthead({ scope, eyebrow, dotTone, title, intro, meta, next
   /** Motion id prefix, such as "project" or "article". */
   scope: string
   eyebrow: string
-  dotTone?: "green" | "yellow" | "blue"
+  dotTone?: "green" | "orange" | "blue"
   title: string
   intro?: ReactNode
   meta: MetaGroup[]

@@ -29,7 +29,7 @@ export function CaseStudyPage({ slug, study, projectTitles }: {
         <PageMasthead
           scope="project"
           eyebrow={study.eyebrow}
-          dotTone={slug === "merrill" ? "yellow" : "green"}
+          dotTone={slug === "merrill" ? "orange" : "green"}
           title={study.title}
           intro={study.intro}
           meta={[{ title: "The Team", items: study.team }, { title: "The Timeline", items: study.timeline }]}

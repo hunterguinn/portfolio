@@ -27,7 +27,7 @@ export function ResearchSummary({ questions, findings }: NonNullable<CaseStudy["
             <li key={item.text} className="flex flex-col items-start gap-2">
               <span
                 className={`rounded-full border bg-surface px-2 py-1 text-eyebrow ${
-                  item.status === "Confirmed" ? "text-green" : "border-dashed text-yellow"
+                  item.status === "Confirmed" ? "text-green" : "border-dashed text-orange"
                 }`}
               >
                 {item.status}

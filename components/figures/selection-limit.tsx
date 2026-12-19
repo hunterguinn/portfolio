@@ -81,7 +81,7 @@ export function SelectionLimit({ limit }: { limit: number }) {
         </div>
         <div id={hintId} aria-live="polite" className="min-h-6">
           {restricted ? (
-            <p className="text-caption flex items-center justify-start gap-1.5 text-left text-yellow">
+            <p className="text-caption flex items-center justify-start gap-1.5 text-left text-orange">
               <Warning size={16} weight="regular" className="shrink-0" aria-hidden="true" />
               Full transfer is not possible due to ineligible assets.
             </p>
