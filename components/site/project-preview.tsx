@@ -4,9 +4,9 @@ import Link from "next/link"
 import { MetricValue } from "@/components/site/project-metrics"
 import type { ProjectSlug } from "@/lib/auth/protected-routes"
 import { getPreview } from "@/lib/content/reader"
-import merrill from "@/assets/projects/merrill.png"
-import pos from "@/assets/projects/point-of-sale.png"
-import unified from "@/assets/projects/unified.png"
+import merrill from "@/assets/merrill.png"
+import pos from "@/assets/point-of-sale.png"
+import unified from "@/assets/unified.png"
 import { MotionHeading } from "@/components/site/motion-content"
 
 const covers = { merrill, pos, unified }

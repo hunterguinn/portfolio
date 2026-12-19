@@ -10,7 +10,7 @@ import { checkProjectAccess } from "@/app/actions/project-access"
 type State = "idle" | "checking" | "open" | "locked"
 
 /**
- * An HTML prototype from private/media, shown in-line. Nothing loads until the visitor asks for it,
+ * An HTML prototype from private/, shown in-line. Nothing loads until the visitor asks for it,
  * so the article stays light; the prototype runs in its own frame, isolated from the site's scripts
  * and styles. Unless it is listed as public, it is served only with project access, and visitors
  * without access are pointed to unlock.

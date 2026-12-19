@@ -1,10 +1,10 @@
 import Image from "next/image"
 import { Quotes } from "@phosphor-icons/react/dist/ssr/Quotes"
 import { SectionHeader, SectionShell } from "@/components/site/section-shell"
-import elsyAvatar from "@/assets/projects/testimonials/elsy-avatar.webp"
-import hunterAvatar from "@/assets/projects/testimonials/hunter-avatar.webp"
-import natashaAvatar from "@/assets/projects/testimonials/natasha-avatar.webp"
-import nateAvatar from "@/assets/projects/testimonials/nate-avatar.webp"
+import elsyAvatar from "@/assets/testimonials/elsy-avatar.webp"
+import hunterAvatar from "@/assets/testimonials/hunter-avatar.webp"
+import natashaAvatar from "@/assets/testimonials/natasha-avatar.webp"
+import nateAvatar from "@/assets/testimonials/nate-avatar.webp"
 import type { Homepage } from "@/lib/content/types"
 
 const testimonialAvatars = {

@@ -16,7 +16,7 @@ const studyFiles = Object.fromEntries(projects.map(slug => [
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     ...studyFiles,
-    "/media/[...path]": ["./private/media/**/*"],
+    "/media/[...path]": ["./private/**/*"],
   },
   async headers() {
     return [

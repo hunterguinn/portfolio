@@ -3,7 +3,7 @@ import path from "node:path"
 import { hasProjectAccess } from "@/lib/auth/session"
 import { publicMedia } from "@/lib/media/public-media"
 
-const MEDIA_ROOT = path.join(process.cwd(), "private", "media")
+const MEDIA_ROOT = path.join(process.cwd(), "private")
 
 const CONTENT_TYPES: Record<string, string> = {
   ".avif": "image/avif",
