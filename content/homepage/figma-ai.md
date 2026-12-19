@@ -4,6 +4,14 @@ cardTitle: Leading our Figma AI rollout
 author: Hunter Guinn
 published: '2026-10-06'
 updated: '2026-12-16'
+preview:
+  description: "Rolled out Figma AI across our Experience Design org, teaching designers where AI saves time and when human judgment matters more."
+  coverAlt: "Figma file titled Welcome to Figma AI, charting the estimated credit cost of each AI task"
+  metrics:
+    - value: "3"
+      label: "Rollout phases: explore, design, deliver"
+    - value: "12%"
+      label: "Monthly credits to generate one screen"
 tags:
   - label: Figma AI
     icon: sparkle

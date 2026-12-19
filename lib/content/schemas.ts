@@ -85,6 +85,8 @@ export const homepageSchema = z.object({
 export const articleSchema = z.object({
   title: text,
   cardTitle: text.optional(),
+  /** Homepage preview: same shape as a project preview. Not shown on the article page. */
+  preview: z.object({ description: copy, coverAlt: text, metrics: z.array(metricSchema.required()) }),
   /** Optional line under the article title in its masthead. */
   description: copy.optional(),
   author: text,

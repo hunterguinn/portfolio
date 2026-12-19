@@ -4,6 +4,14 @@ cardTitle: Scaling design knowledge
 author: Hunter Guinn
 published: '2026-09-15'
 updated: '2026-12-16'
+preview:
+  description: "Built an ongoing learning program for designers, researchers and project leads, turning one-time training into lasting habits."
+  coverAlt: "Figma training file open to Intro to Auto Layout, with annotated layout controls"
+  metrics:
+    - value: "100+"
+      label: "Designers, researchers and leads supported"
+    - value: "4"
+      label: "Core Figma skill tracks"
 tags:
   - label: Auto Layout
     icon: layout

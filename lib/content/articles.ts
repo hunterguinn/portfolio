@@ -2,7 +2,6 @@
 export const articles = [
   { slug: "figma-ai" },
   { slug: "upskilling-designers" },
-  { slug: "influencing-product-decisions" },
   { slug: "article-four" },
 ] as const
 

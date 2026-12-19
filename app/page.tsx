@@ -7,12 +7,11 @@ import { HOME_SECTIONS, SiteChrome } from "@/components/site/site-chrome"
 import { SectionStack } from "@/components/site/section-shell"
 import { getArticle, getHomepage, getProfile } from "@/lib/content/reader"
 import { articles } from "@/lib/content/articles"
-import { articlePreview } from "@/lib/content/preview"
 import type { ArticleCard } from "@/components/home/ai-section"
 
 async function loadCard({ slug }: (typeof articles)[number]): Promise<ArticleCard> {
   const article = await getArticle(slug)
-  return { slug, title: article.cardTitle || article.title, preview: articlePreview(article), readMinutes: article.readMinutes }
+  return { slug, title: article.cardTitle || article.title, ...article.preview }
 }
 
 export default async function HomePage() {

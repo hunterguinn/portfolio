@@ -4,6 +4,14 @@ cardTitle: AI builds, designers architect
 author: Hunter Guinn
 published: '2026-12-16'
 updated: '2026-12-17'
+preview:
+  description: "Prototyping first with AI so teams react to a working experience before specs or development, not a stack of static screens."
+  coverAlt: "Merrill Guided Investing prototype beside its console panel of flows, notes and comments"
+  metrics:
+    - value: "2 yrs"
+      label: "Today’s path from idea to customer value"
+    - value: "6"
+      label: "Steps in the prototype-first flow"
 tags:
   - label: AI prototyping
     icon: sparkle
