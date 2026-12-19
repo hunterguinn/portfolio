@@ -703,6 +703,64 @@ body:has([data-carousel-page]) {
   .carousel-dots, .carousel-dot { transition: background-color var(--motion-feedback) ease, border-color var(--motion-feedback) ease; }
 }
 
+/* Testimonials: a scroll-snapping row that bleeds to both viewport edges while its first card
+   lines up with the content column. Cards are 75vw so the next one peeks in; phones show one at a time. */
+html:has(.testimonial-track),
+body:has(.testimonial-track) {
+  overflow-x: clip;
+}
+.testimonial-track {
+  /* Viewport edge to content column; spelled without % because scroll-padding resolves % against the scrollport. */
+  --track-bleed: calc((100vw - min(100vw - var(--page-inset) * 2, var(--content-max-width))) / 2);
+  display: flex;
+  gap: calc(var(--spacing) * 2);
+  margin-inline: calc(-1 * var(--track-bleed));
+  padding-inline: var(--track-bleed);
+  scroll-padding-inline: var(--track-bleed);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.testimonial-track::-webkit-scrollbar { display: none; }
+.testimonial-slide {
+  flex: 0 0 calc(100vw - var(--page-inset) * 2);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+@media (min-width: 48rem) {
+  .testimonial-slide { flex-basis: 75vw; }
+}
+.testimonial-slide blockquote p { color: var(--secondary); }
+.testimonial-slide blockquote p[data-active="true"] { color: var(--foreground); }
+
+/* The dots island in the page flow, left-aligned under its carousel. */
+.carousel-dots.carousel-dots-inline {
+  position: static;
+  align-self: flex-start;
+  translate: none;
+}
+@media (min-width: 48rem) {
+  .carousel-dots.carousel-dots-inline { display: none; }
+}
+/* The active dot fills toward the foreground over one dwell before the next card arrives. */
+.carousel-dots-inline .carousel-dot[aria-current="true"]:has(.carousel-dot-fill) {
+  background-color: var(--secondary);
+}
+.carousel-dot-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--foreground);
+  transform-origin: left;
+  animation: carousel-dot-fill var(--motion-testimonial-dwell) linear both;
+}
+.carousel-dot-fill[data-paused="true"] { animation-play-state: paused; }
+@keyframes carousel-dot-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 /* Native range semantics with one shared 1rem thumb geometry for ticks and labels. */
 .transfer-range {
   appearance: none;

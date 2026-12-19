@@ -177,6 +177,8 @@
   --motion-carousel-exit-ease: cubic-bezier(0.4, 0, 1, 1);
   --motion-carousel-reduced: 200ms;
   --motion-dot: var(--motion-control);
+  /* How long each testimonial stays before the phone carousel advances. */
+  --motion-testimonial-dwell: 6000ms;
 
   --grid-size: 24px;
   --grid-dot-size: 1px;
